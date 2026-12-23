@@ -1,0 +1,8 @@
+<div id="logs_exp_abs-m"></div><div class="viz-grid"><div id="logs_exp_abs-g"></div><div><div id="logs_exp_abs-c"></div><div id="logs_exp_abs-t"></div></div></div><div class="status" id="logs_exp_abs-s" aria-live="polite"></div>
+<script>(()=>{
+const F={'ln x':{f:x=>x>0?Math.log(x):NaN,d:x=>x>0?1/x:NaN,D:'1/x，只有 x > 0'},'ln|x|':{f:x=>Math.log(Math.abs(x)),d:x=>1/x,D:'1/x，x ≠ 0'},'ln(x²)':{f:x=>Math.log(x*x),d:x=>2/x,D:'2/x，x ≠ 0'},'2 ln x':{f:x=>x>0?2*Math.log(x):NaN,d:x=>x>0?2/x:NaN,D:'2/x，只有 x > 0'},'2 ln|x|':{f:x=>2*Math.log(Math.abs(x)),d:x=>2/x,D:'2/x，x ≠ 0'}};
+CG.calc.logs_exp_abs=F;const{C,fmt}=CG;let k='ln x',x=-2;const g=CG.plot('logs_exp_abs-g',{x:[-4.6,4.6],y:[-4.2,3.4],h:380,label:'含絕對值的對數函數與切線'});
+function draw(){if(Math.abs(x)<.08)x=x<0?-.08:.08;const o=F[k],y=o.f(x),m=o.d(x),ok=Number.isFinite(y);g.clear();g.fn(o.f,{breaks:[0],n:900});if(ok){const L=1.1/Math.hypot(1,m);g.line([[x-L,y-m*L],[x+L,y+m*L]],{color:C.green,width:3.2});g.dot(x,y);if(Number.isFinite(o.f(-x)))g.dot(-x,o.f(-x),{hollow:1,color:C.muted})}else{g.band({x:[-4.6,0]},{color:C.red,opacity:.1});g.text(-2.3,1.5,'這一側沒有定義',{anchor:'middle',color:C.red})}
+CG.tiles('logs_exp_abs-t',[['x',fmt(x,2)],['函數值',ok?fmt(y,3):'無定義'],['切線斜率',ok?fmt(m,3):'無定義'],['導數',o.D]]);
+CG.$('logs_exp_abs-s').textContent=!ok?`${k} 要求 x > 0。x = ${fmt(x,2)} 不能代，所以不能拿它當 x < 0 那邊的反導函數。`:x<0?`x 是負的，圖形往右下走，斜率 ${fmt(m,3)} 也是負的。公式不用另外加負號。`:`x 是正的，斜率 ${fmt(m,3)}。把 x 拖到負的一側，看函數還在不在。`}
+CG.choice('logs_exp_abs-m',Object.keys(F).map(n=>[n,n]),n=>{k=n;draw()})(0);const S=CG.slider('logs_exp_abs-c',{label:'移動 x',min:-4,max:4,step:.05,value:x,fmt:v=>fmt(v,2),on:v=>{x=v;draw()}});g.onpoint(v=>{x=Math.max(-4,Math.min(4,v));S.set(x);draw()})})()</script>

@@ -1,0 +1,12 @@
+<div class="viz-grid"><div id="logs_exp_product-g"></div><div><div id="logs_exp_product-c"></div><div id="logs_exp_product-t"></div></div></div><div class="status" id="logs_exp_product-s" aria-live="polite"></div>
+<script>(()=>{
+/* 1/t 在 [p,q] 的面積（辛普森法） */
+const area=(p,q,n=400)=>{const h=(q-p)/n;let s=1/p+1/q;for(let i=1;i<n;i++)s+=(i%2?4:2)/(p+i*h);return s*h/3};
+CG.calc.logs_exp_product={area};const{C,fmt,range}=CG;let a=2,b=3,u=0;
+const g=CG.plot('logs_exp_product-g',{x:[-.2,9.4],y:[-.12,1.25],h:380,xname:'t',yname:'1/t',label:'把 1 到 b 的面積拉寬壓扁，接到 1 到 a 的後面'});
+const R=(p,q,c,o)=>g.area([[p,0],...range(p,q,100).map(t=>[t,1/t]),[q,0]],{color:c,opacity:o});
+function draw(){const s=1+(a-1)*u,Z=area(s,s*b),done=u>.995;g.clear();R(1,a,'#b9d3e8',1);R(s,s*b,'#f6dcb0',1);g.fn(t=>1/t,{from:.7});for(let i=0;i<=6;i++){const t=s*(1+(b-1)*i/6);g.seg(t,0,t,1/t,{color:C.amber,width:i%6?1:2.6})}g.seg(1,0,1,1,{color:C.blue,width:2.6});g.seg(a,0,a,1/a,{color:C.blue,width:2.6});
+g.text(a,1/a,`a = ${fmt(a,1)}`,{dx:6,dy:-22,color:C.blue});g.text(s*b,1/(s*b),done?`ab = ${fmt(a*b,1)}`:fmt(s*b,2),{dx:4,dy:-12,color:C.amber});
+CG.tiles('logs_exp_product-t',[['藍色面積 ln a',fmt(area(1,a),4)],['金色的寬度',fmt(s*(b-1),2)],['金色左邊的高',fmt(1/s,3)],['金色面積',fmt(Z,4)]]);
+CG.$('logs_exp_product-s').textContent=done?`金色剛好接在藍色後面，合起來是 1 到 ab 的面積：${fmt(area(1,a),4)} + ${fmt(Z,4)} = ${fmt(area(1,a*b),4)} = ln ${fmt(a*b,1)}。`:`寬度變成 ${fmt(s,2)} 倍，高度變成 1/${fmt(s,2)} 倍，金色面積不變，一直是 ln b = ${fmt(area(1,b),4)}。`}
+const c='logs_exp_product-c';CG.slider(c,{label:'a',min:1.2,max:3,step:.1,value:a,fmt:v=>fmt(v,1),on:v=>{a=v;draw()}});CG.slider(c,{label:'b',min:1.2,max:3,step:.1,value:b,fmt:v=>fmt(v,1),on:v=>{b=v;draw()}});CG.slider(c,{label:'拉寬並壓扁',min:0,max:1,step:.01,value:0,fmt:v=>Math.round(v*100)+'%',on:v=>{u=v;draw()}});draw()})()</script>

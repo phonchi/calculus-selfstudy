@@ -1,0 +1,11 @@
+<div class="viz-grid"><div><div id="logs_exp_area-a"></div><div id="logs_exp_area-b"></div></div><div><div id="logs_exp_area-c"></div><div id="logs_exp_area-t"></div></div></div><div class="status" id="logs_exp_area-s" aria-live="polite"></div>
+<script>(()=>{
+/* area：1/t 從 1 到 x 的帶號面積，用辛普森法實際積分，不呼叫 Math.log */
+const area=(x,n=400)=>{const h=(x-1)/n;let s=1+1/x;for(let i=1;i<n;i++)s+=(i%2?4:2)/(1+i*h);return s*h/3};
+CG.calc.logs_exp_area={area};const{C,fmt,range}=CG;let x=2.5;
+const A=CG.plot('logs_exp_area-a',{x:[-.3,6.3],y:[-.5,4.6],h:290,xname:'t',yname:'1/t',label:'1/t 之下從 1 到 x 的面積'}),B=CG.plot('logs_exp_area-b',{x:[-.3,6.3],y:[-3,2.3],h:290,label:'ln x 的圖形'});
+function draw(){const v=area(x),k=Math.abs(x-1)<.004?C.ink:x>1?C.green:C.red;A.clear();B.clear();A.area([[1,0],...range(1,x,120).map(t=>[t,1/t]),[x,0]],{color:k,opacity:.28});A.fn(t=>1/t,{from:.12});A.seg(1,0,1,1,{color:C.ink});A.seg(x,0,x,Math.min(1/x,4.6),{color:k,width:3});A.text(x,Math.min(1/x,4),`高 1/x = ${fmt(1/x,2)}`,{dx:10,dy:-6,color:k});
+B.vline(x,{color:C.muted,dash:'4 5',width:1});B.line(range(.05,x,300).map(t=>[t,area(t,200)]));const m=1/x,L=.9/Math.hypot(1,m);B.line([[x-L,v-m*L],[x+L,v+m*L]],{color:C.amber,width:3});B.seg(x,0,x,v,{color:k,width:4});B.dot(x,v);B.text(x,v,'(x, ln x)',{dx:12,dy:x>1?22:4});
+CG.tiles('logs_exp_area-t',[['x',fmt(x,2)],['帶號面積 = ln x',fmt(v,3)],['上圖在 x 的高 = 下圖斜率',fmt(m,3)]]);
+CG.$('logs_exp_area-s').textContent=k===C.ink?'上下限都是 1，沒有面積，所以 ln 1 = 0。':x>1?`x 在 1 的右邊，往右積分，面積算正的：ln ${fmt(x,2)} = ${fmt(v,3)}。`:`x 在 1 的左邊，從 1 往左積分，面積要加負號：ln ${fmt(x,2)} = ${fmt(v,3)}。`}
+const S=CG.slider('logs_exp_area-c',{label:'移動 x',min:.06,max:6,step:.02,value:x,fmt:v=>fmt(v,2),on:v=>{x=v;draw()}}),go=v=>{x=Math.min(6,Math.max(.06,v));S.set(x);draw()};A.onpoint(go);B.onpoint(go);const d=document.createElement('div');d.className='controls';CG.$('logs_exp_area-c').append(d);for(const[t,v]of[['x = 1/2',.5],['x = 1',1],['x = 2',2],['x = 4',4]])CG.button(d,t,()=>go(v));draw()})()</script>

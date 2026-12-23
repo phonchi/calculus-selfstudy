@@ -1047,7 +1047,7 @@
    "5.4"
   ],
   "statement": "Evaluate the following integral. $\\int\\frac{e^{4x}-e^{-4x}}{e^{4x}+e^{-4x}}\\,dx$",
-  "answer": "$\\frac14\\ln(e^{4x}-e^{-4x})+C$",
+  "answer": "$\\frac14\\ln(e^{4x}+e^{-4x})+C$",
   "solution": "令 $u=e^{4x}+e^{-4x}$，$du=4(e^{4x}-e^{-4x})dx$，得 $\\frac14\\ln|u|+C$。",
   "src": "calculus1__Final_combine_sol.pdf",
   "page": 3

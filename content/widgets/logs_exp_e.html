@@ -1,0 +1,10 @@
+<div class="viz-grid"><div id="logs_exp_e-g"></div><div><div id="logs_exp_e-c"></div><div id="logs_exp_e-t"></div></div></div><div class="status" id="logs_exp_e-s" aria-live="polite"></div>
+<script>(()=>{
+/* 1/t 遞減：每格右端點的高給下和、左端點的高給上和 */
+const sums=(x,n)=>{const h=(x-1)/n;let L=0,U=0;for(let i=0;i<n;i++){U+=h/(1+i*h);L+=h/(1+(i+1)*h)}return{L,U}},judge=q=>q.L>1?'big':q.U<1?'small':'open';
+CG.calc.logs_exp_e={sums,judge};const{C,fmt}=CG;let x=2,n=4,lo=1,hi=Infinity;
+const g=CG.plot('logs_exp_e-g',{x:[-.15,4.3],y:[-.12,1.25],h:370,xname:'t',yname:'1/t',label:'1/t 之下 1 到 x 的上和與下和'});
+function draw(){const q=sums(x,n),j=judge(q),h=(x-1)/n;if(j==='big')hi=Math.min(hi,x);if(j==='small')lo=Math.max(lo,x);g.clear();for(let i=0;i<n;i++){const s=1+i*h,t=s+h;g.area([[s,0],[s,1/s],[t,1/s],[t,0]],{color:'#f6dcb0',opacity:1});g.area([[s,0],[s,1/t],[t,1/t],[t,0]],{color:'#b9d3e8',opacity:1});if(n<=40){g.seg(s,0,s,1/s,{color:'#fff',width:1})}}g.fn(t=>1/t,{from:.7});g.seg(x,0,x,1/x,{color:C.red,width:3});g.text(x,0,`x = ${fmt(x,3)}`,{dx:6,dy:-10,color:C.red});
+CG.tiles('logs_exp_e-t',[['下和（藍），面積至少',fmt(q.L,4)],['上和（藍加金），面積至多',fmt(q.U,4)],['目前確定 e 在',`${fmt(lo,3)} 與 ${hi===Infinity?'？':fmt(hi,3)} 之間`]]);
+CG.$('logs_exp_e-s').textContent=j==='big'?`下和已經超過 1，真正的面積更大，所以 x 太大：e < ${fmt(x,3)}。`:j==='small'?`上和還不到 1，真正的面積更小，所以 x 太小：e > ${fmt(x,3)}。`:'1 夾在下和與上和之間，還不能判斷。把長方形切細，或移動 x。'}
+const c='logs_exp_e-c';CG.slider(c,{label:'x',min:1.5,max:4,step:.005,value:x,fmt:v=>fmt(v,3),on:v=>{x=v;draw()}});CG.slider(c,{label:'長方形個數',min:0,max:10,step:1,value:2,fmt:v=>2**v,on:v=>{n=2**v;draw()}});const d=document.createElement('div');d.className='controls';CG.$(c).append(d);CG.button(d,'清掉範圍，重新找',()=>{lo=1;hi=Infinity;draw()});draw()})()</script>

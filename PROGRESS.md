@@ -10,7 +10,7 @@
 | extrema | 3.1–3.5 | 完成 |
 | optimization | 3.6–3.9 | 未開始 |
 | integration | 4.1–4.5 | 未開始 |
-| logs_exp | 5.1–5.5 | 未開始 |
+| logs_exp | 5.1–5.5 | 完成 |
 | inverse_trig | 5.6–5.9 | 未開始 |
 | applications | 7.1–7.4 | 未開始 |
 | techniques | 8.1–8.3 | 完成 |

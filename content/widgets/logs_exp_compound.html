@@ -1,0 +1,10 @@
+<div class="viz-grid"><div id="logs_exp_compound-g"></div><div><div id="logs_exp_compound-c"></div><div id="logs_exp_compound-t"></div></div></div><div class="status" id="logs_exp_compound-s" aria-live="polite"></div>
+<script>(()=>{
+/* bal：本金 1000，每年 n 期，只在期末入帳 */
+const bal=(r,n,t,P=1000)=>P*(1+r/n)**Math.floor(n*t+1e-9),cont=(r,t,P=1000)=>P*Math.exp(r*t);CG.calc.logs_exp_compound={bal,cont};
+const{C,fmt}=CG,N=[1,2,4,12,52,365,8760];let r=1,t=1,i=0,g;const nm=['每年','每半年','每季','每月','每週','每天','每小時'];
+function draw(){const n=N[i],T=t,top=cont(r,T)*1.4;g=CG.plot('logs_exp_compound-g',{x:[-.06*T,T*1.04],y:[-.06*top,top],h:370,xname:'年',yname:' ',label:'複利階梯與連續複利曲線'});const p=[],m=n*T;if(m<=800)for(let j=0;j<=m;j++){const y=bal(r,n,j/n);p.push([j/n,y]);if(j<m)p.push([(j+1)/n,y])}else for(let j=0;j<=600;j++)p.push([j/600*T,bal(r,n,j/600*T)]);
+g.fn(s=>cont(r,s),{from:0,to:T,color:C.green,width:3});g.line(p,{color:C.blue,width:n>52?1.8:2.8,dash:n>52?'6 5':'none'});g.dot(T,bal(r,n,T),{color:C.blue});g.dot(T,cont(r,T),{color:C.green,hollow:1});g.text(T*.1,top*.93,'縱軸是餘額（元）。綠 1000·e^(rt)',{color:C.green});g.text(T*.1,top*.84,`藍 ${nm[i]}計息一次`,{color:C.blue});
+const A=bal(r,n,T),B=cont(r,T);CG.tiles('logs_exp_compound-t',[['一年 n 期',n],['每期利率 r/n',fmt(r/n*100,4)+'%'],['1000(1 + r/n)^(nt)',A.toFixed(2)],['1000·e^(rt)',B.toFixed(2)],['還差',(B-A).toFixed(2)]]);
+CG.$('logs_exp_compound-s').textContent=(r===1&&t===1?`年利率 100%、一年，倍數是 (1 + 1/${n})^${n} = ${fmt(A/1000,5)}，往 e = 2.71828 靠近。`:`${nm[i]}計息一次，和連續複利差 ${(B-A).toFixed(2)} 元。`)+(i<6?'期數越多，差距越小，但不會超過綠線。':'再切細也幾乎不變，因為上限就是綠線。')}
+const c='logs_exp_compound-c';CG.slider(c,{label:'一年計息次數 n',min:0,max:6,step:1,value:0,fmt:v=>N[v],on:v=>{i=v;draw()}});CG.slider(c,{label:'年利率 r',min:.02,max:1,step:.02,value:1,fmt:v=>Math.round(v*100)+'%',on:v=>{r=+v.toFixed(2);draw()}});CG.slider(c,{label:'年數 t',min:1,max:10,step:1,value:1,fmt:v=>v,on:v=>{t=v;draw()}});draw()})()</script>

@@ -1,0 +1,10 @@
+<div class="viz-grid"><div id="logs_exp_base-g"></div><div><div id="logs_exp_base-c"></div><div id="logs_exp_base-t"></div></div></div><div class="status" id="logs_exp_base-s" aria-live="polite"></div>
+<script>(()=>{
+/* q：在 0 的差商 (aʰ − 1)/h，不先用 ln a */
+const q=(a,h)=>(a**h-1)/h,k0=a=>(q(a,1e-5)+q(a,-1e-5))/2;CG.calc.logs_exp_base={q,k0};
+const{C,fmt}=CG;let a=2,x=1;const g=CG.plot('logs_exp_base-g',{x:[-2.6,2.6],y:[-1.2,6.4],h:400,label:'指數函數與它的導函數'});
+function draw(){const k=k0(a),e=Math.abs(a-Math.E)<.006;g.clear();g.fn(t=>a**t);g.fn(t=>k*a**t,{color:C.purple,dash:e?'9 7':'none'});g.line([[-2.6,1-2.6*k],[2.6,1+2.6*k]],{color:C.green,width:2.4});g.dot(0,1,{color:C.green});g.seg(x,0,x,a**x,{color:C.blue,width:3});g.seg(x+.07,0,x+.07,k*a**x,{color:C.purple,width:3});g.dot(x,a**x,{color:C.blue});
+g.text(-2.5,5.9,'藍 aˣ',{color:C.blue});g.text(-2.5,5.35,'紫 導函數',{color:C.purple});g.text(-2.5,4.8,'綠 在 x = 0 的切線',{color:C.green});
+CG.tiles('logs_exp_base-t',[['底數 a',fmt(a,3)],['在 0 的斜率 k',fmt(k,4)],['差商（Δx = 0.01）',fmt(q(a,.01),4)],[`x = ${fmt(x,1)}：斜率 ÷ 高度`,`${fmt(k*a**x,3)} ÷ ${fmt(a**x,3)} = ${fmt(k,3)}`]]);
+CG.$('logs_exp_base-s').textContent=e?'a ≈ 2.718，在 0 的斜率是 1，紫線和藍線重合：導數就是自己。這個底數就是 e。':Math.abs(a-1)<.006?'a = 1 是水平線 y = 1，斜率 0。所以指數函數不取底數 1。':a<1?`a 小於 1，函數遞減，k = ${fmt(k,3)} 是負的。每一點的斜率都是高度的 ${fmt(k,3)} 倍。`:`每一點的斜率都是高度的 ${fmt(k,3)} 倍。`+(k<1?'倍率小於 1，紫線在藍線下面，把 a 調大。':'倍率大於 1，紫線在藍線上面，把 a 調小。')}
+const c='logs_exp_base-c',S=CG.slider(c,{label:'底數 a',min:.4,max:4,step:.01,value:a,fmt:v=>fmt(v,3),on:v=>{a=v;draw()}});CG.slider(c,{label:'比較的位置 x',min:-2,max:1.3,step:.1,value:x,fmt:v=>fmt(v,1),on:v=>{x=v;draw()}});const d=document.createElement('div');d.className='controls';CG.$(c).append(d);for(const[t,v]of[['1/2',.5],['2',2],['e',Math.E],['3',3]])CG.button(d,`a = ${t}`,()=>{a=v;S.set(v);draw()});draw()})()</script>

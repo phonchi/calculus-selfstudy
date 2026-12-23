@@ -15,10 +15,16 @@ def ranges(deck):
     for e in E: first.setdefault(e['sec'], []).append(e['page'])
     return {s: (min(p), max(p)) for s, p in first.items()}
 for sec, ids in P.items():
-    if sec == '_' or (sec in V and sec not in force and V[sec]): continue
+    have = {e['id'] for e in V.get(sec, []) if not e.get('untimed')}; raw = lambda v: v in M and not list((D/'timeline').glob(v+'*.json'))   # raw：有影片但還沒抓到時間軸
+    if sec == '_' or (sec in V and sec not in force and V[sec] and not any(e.get('untimed') for e in V[sec]) and not any(raw(v) and v not in have for v in ids)): continue
     out = []
     for v in ids:
         T = [J(f, {}) for f in sorted((D/'timeline').glob(v+'*.json'))]; T = [t for t in T if sec in ranges(t['deck'])]
+        if raw(v):   # 照樣嵌入，但不宣稱本節起點；有看過的起點仍可由 manual 指定
+            m = next((o['start'] for o in X.get(sec, []) if o['id'] == v), None); e = dict(id=v, title=M[v][1], dur=int(M[v][2]), start=m or 0)
+            if m is None: e['untimed'] = True
+            if M[v][3] and term(sec, M[v][3]): e['term'] = term(sec, M[v][3])
+            out.append(e); continue
         if v not in M or not T: continue
         a, b = ranges(T[0]['deck'])[sec]; s = next((s['start'] for s in T[0]['segments'] if s['page'] and a-4 <= s['page'] <= b and s['end']-s['start'] >= 20), None)
         m = next((o['start'] for o in X.get(sec, []) if o['id'] == v), None); e = dict(id=v, title=M[v][1], dur=int(M[v][2]), start=m if m is not None else 0 if s is None or s < 60 else int(s))

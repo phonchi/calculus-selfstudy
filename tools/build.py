@@ -118,7 +118,7 @@ class Page:
         L = VIDEOS.get(a, []); h = ''
         if not L: return f'<p class="no-video">§{esc(a)} 沒有課堂錄影，請直接讀本節內容。</p>'
         for v in L:
-            st = v.get('start', 0); h += f'<div class="video" data-v="{v["id"]}" data-t="{st}"><button type="button" class="vd-play" aria-label="播放：{esc(v["title"])}"><img loading="lazy" src="https://i.ytimg.com/vi/{v["id"]}/mqdefault.jpg" alt="" width="320" height="180"><span class="vd-ic">▶</span></button><div class="vd-info"><div class="vd-tag">課堂錄影{"・" + v["term"] if v.get("term") else ""}</div><p class="vd-title">{esc(v["title"])}</p><p class="vd-meta">本節從 {mmss(st)} 開始・全長 {mmss(v["dur"])}　<a href="https://youtu.be/{v["id"]}?t={st}" target="_blank" rel="noopener">在 YouTube 開啟</a></p></div></div>'
+            st = v.get('start', 0); h += f'<div class="video" data-v="{v["id"]}" data-t="{st}"><button type="button" class="vd-play" aria-label="播放：{esc(v["title"])}"><img loading="lazy" src="https://i.ytimg.com/vi/{v["id"]}/mqdefault.jpg" alt="" width="320" height="180"><span class="vd-ic">▶</span></button><div class="vd-info"><div class="vd-tag">課堂錄影{"・" + v["term"] if v.get("term") else ""}</div><p class="vd-title">{esc(v["title"])}</p><p class="vd-meta">{"" if v.get("untimed") else f"本節從 {mmss(st)} 開始・"}全長 {mmss(v["dur"])}　<a href="https://youtu.be/{v["id"]}?t={st}" target="_blank" rel="noopener">在 YouTube 開啟</a></p></div></div>'
         return h + (s.render(b) if b.strip() else '')
     # ---- 互動、測驗、詞彙卡、速查 ----
     def c_widget(s, k, a, b):

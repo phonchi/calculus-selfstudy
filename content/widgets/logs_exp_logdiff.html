@@ -1,0 +1,16 @@
+<div id="logs_exp_logdiff-m"></div><div class="viz-grid"><div id="logs_exp_logdiff-a"></div><div><div id="logs_exp_logdiff-b"></div><div id="logs_exp_logdiff-c"></div><div id="logs_exp_logdiff-t"></div></div></div>
+<script>(()=>{
+/* T：取對數之後每一項 [名稱, 微分後的式子, 微分後的函數]；它們相加就是 y′/y */
+const F={'(x − 2)²/√(x² + 1)':{f:x=>(x-2)**2/Math.sqrt(x*x+1),x:3,r:[-3,5],bad:2,T:[['2 ln|x − 2|','2/(x − 2)',x=>2/(x-2)],['−½ ln(x² + 1)','−x/(x² + 1)',x=>-x/(x*x+1)]],direct:'商法則、連鎖律、連鎖律。分子是「分母 × 2(x − 2) − (x − 2)² × x/√(x² + 1)」，還要通分。'},
+'x³(x + 1)²/(2x + 5)⁴':{f:x=>x**3*(x+1)**2/(2*x+5)**4,x:1,r:[.2,5],T:[['3 ln x','3/x',x=>3/x],['2 ln(x + 1)','2/(x + 1)',x=>2/(x+1)],['−4 ln(2x + 5)','−8/(2x + 5)',x=>-8/(2*x+5)]],direct:'商法則裡面有積法則，再加兩次連鎖律。四個因子要輪流微分。'},
+'xˣ':{f:x=>x**x,x:1.5,r:[.1,3],sp:1,T:[['x · (ln x)′','x · 1/x = 1',()=>1],['(x)′ · ln x','ln x',x=>Math.log(x)]],direct:'做不到。底數和指數都有 x，指數法則和 aˣ 的公式都不能用。'}};
+const tot=(o,x)=>o.T.reduce((s,t)=>s+t[2](x),0),num=(f,x,h=1e-5)=>(f(x+h)-f(x-h))/(2*h);CG.calc.logs_exp_logdiff={F,tot,num};
+const{C,el,fmt,$}=CG,h='logs_exp_logdiff-';let k=Object.keys(F)[0],x=3,S,K;
+const line=(t,on)=>`<div style="padding:.28rem 0;line-height:1.55;${on?'font-weight:700;color:#2c3e7a':''}">${t}</div>`;
+function frames(){const o=F[k],n=o.T.map(t=>t[0]).join('　').replace(/　−/g,' − ').replace(/　/g,' + '),d=o.T.map(t=>t[1]).join('　').replace(/　−/g,' − ').replace(/　/g,' + ');return[[`y = ${k}`,'先看結構：'+(o.sp?'底數和指數都有 x。':'整個都是乘、除、次方。')],[o.sp?'ln y = ln(xˣ) = x ln x':`ln|y| = ${n}`,o.sp?'兩邊取對數，指數搬到前面，變成乘積。x > 0 才能這樣做。':'兩邊取對數。乘變加，除變減，次方變係數。'],[`y′/y = ${d}`,o.sp?'左邊是連鎖律。右邊用積法則，兩項。':'逐項微分，每一項只用一次 u′/u。左邊 ln|y| 的導數是 y′/y。'],[`y′ = y · [ ${d} ]`,'兩邊乘 y。別忘了最後把 y 換回原來的函數。'],['直接微分：'+o.direct,'拖動 x，確認兩種算法的數值相同。']].map(([t,say],i,A)=>({html:A.slice(0,i+1).map((z,j)=>line(`${j+1}. ${z[0]}`,j===i)).join(''),say}))}
+function bars(){const o=F[k],y=o.f(x),R=[...o.T.map(t=>[t[1],t[2](x),t[2](x)<0?C.red:C.blue]),['合計 y′/y',tot(o,x),C.green]],M=Math.max(1,...R.map(r=>Math.abs(r[1]))),W=440,H=46*R.length+12,s=($(h+'b').innerHTML='',el($(h+'b'),'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'每一項對 y′/y 的貢獻'})),m=265,w=105;el(s,'line',{x1:m,x2:m,y1:4,y2:H-6,stroke:'#55504a','stroke-width':1.4});
+R.forEach(([t,v,c],i)=>{const q=14+46*i,l=Math.abs(v)/M*w;el(s,'rect',{x:v<0?m-l:m,y:q,width:l,height:20,fill:c});el(s,'text',{x:2,y:q+17,'font-size':20,'font-weight':600,fill:C.ink},t);el(s,'text',{x:W-2,y:q+17,'font-size':20,'font-weight':600,'text-anchor':'end',fill:c,'paint-order':'stroke',stroke:'#fff','stroke-width':4},fmt(v,3))});
+CG.tiles(h+'t',[['y',fmt(y,4)],['y × 合計',fmt(y*tot(o,x),4)],['直接用差商算 y′',fmt(num(o.f,x),4)]])}
+const box=document.createElement('div');box.style.cssText='background:#fff;border:1px solid #e8e2d6;border-radius:8px;padding:.7rem 1rem;min-height:12.5rem';
+S=CG.slider(h+'c',{label:'移動 x',min:-3,max:5,step:.05,value:x,fmt:v=>fmt(v,2),on:v=>{const b=F[k].bad;x=b!=null&&Math.abs(v-b)<.04?b+.05:v;bars()}});
+$(h+'a').append(box);K=CG.stepper(h+'a',{frames:frames(),delay:2200,draw:f=>{box.innerHTML=f.html}});CG.choice(h+'m',Object.keys(F).map(n=>[n,n]),n=>{k=n;const o=F[n];x=o.x;[S.min,S.max]=o.r;S.set(x);K.set(frames());bars()})(0)})()</script>

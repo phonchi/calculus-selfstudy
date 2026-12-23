@@ -540,6 +540,13 @@
    "title": "微積分1017 -  3.4 Second derivative test and 3.5 Limits at Infinity",
    "dur": 2955,
    "start": 2294
+  },
+  {
+   "id": "OzX91afiM38",
+   "title": "微積分1017 - 3.5 Limits at infinity and 3.6 A summary of curve sketching",
+   "dur": 2769,
+   "start": 0,
+   "untimed": true
   }
  ],
  "13.10": [
@@ -549,6 +556,330 @@
    "dur": 2905,
    "start": 0,
    "term": "2022 春"
+  }
+ ],
+ "3.6": [
+  {
+   "id": "OzX91afiM38",
+   "title": "微積分1017 - 3.5 Limits at infinity and 3.6 A summary of curve sketching",
+   "dur": 2769,
+   "start": 0,
+   "untimed": true
+  },
+  {
+   "id": "XPSQKtO4Wxc",
+   "title": "微積分1031 - 3.6 Curve sketching and 3.7  Optimization problems",
+   "dur": 2713,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "3.7": [
+  {
+   "id": "XPSQKtO4Wxc",
+   "title": "微積分1031 - 3.6 Curve sketching and 3.7  Optimization problems",
+   "dur": 2713,
+   "start": 0,
+   "untimed": true
+  },
+  {
+   "id": "0xu9dANUoyc",
+   "title": "微積分1031 - 3.7 Optimization problems and 3.8 Newton's method",
+   "dur": 2980,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "3.8": [
+  {
+   "id": "0xu9dANUoyc",
+   "title": "微積分1031 - 3.7 Optimization problems and 3.8 Newton's method",
+   "dur": 2980,
+   "start": 0,
+   "untimed": true
+  },
+  {
+   "id": "Psx3WEgKtSM",
+   "title": "微積分1031 - 3.8 Newton's method and 3.9 Differentials",
+   "dur": 2647,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "3.9": [
+  {
+   "id": "Psx3WEgKtSM",
+   "title": "微積分1031 - 3.8 Newton's method and 3.9 Differentials",
+   "dur": 2647,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "4.1": [
+  {
+   "id": "jlOK0ShjZR8",
+   "title": "微積分1114 - 4.1 Antiderivatives and indefinite integration",
+   "dur": 2671,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "4.2": [
+  {
+   "id": "qq0p_LOqw30",
+   "title": "微積分1114 - 4.2 Area",
+   "dur": 2969,
+   "start": 0,
+   "untimed": true
+  },
+  {
+   "id": "TB-STsgDEJM",
+   "title": "微積分1114 - 4.2 Area and 4.3 Riemann sums",
+   "dur": 1312,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "4.3": [
+  {
+   "id": "TB-STsgDEJM",
+   "title": "微積分1114 - 4.2 Area and 4.3 Riemann sums",
+   "dur": 1312,
+   "start": 0,
+   "untimed": true
+  },
+  {
+   "id": "xGRxjUqKdMA",
+   "title": "微積分1121 - 4.3 Definite Integrals",
+   "dur": 2631,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "4.4": [
+  {
+   "id": "6sl9Yj8Sf8I",
+   "title": "微積分1121 - 4.4 The Fundamental Theorem of Calculus",
+   "dur": 2911,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "4.5": [
+  {
+   "id": "K3kIuzwl-Dk",
+   "title": "微積分1121 - 4.5 Integration by substitution",
+   "dur": 2904,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "5.1": [
+  {
+   "id": "pxWFy7zJozA",
+   "title": "微積分1128 - 5.1 The natural log function: differentiation",
+   "dur": 3457,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "5.2": [
+  {
+   "id": "k25b2vLrHYA",
+   "title": "微積分1128 - 5.2 The natural log function: integration",
+   "dur": 2539,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "5.3": [
+  {
+   "id": "CJFei2gV4HI",
+   "title": "微積分1128 - 5.3 Inverse functions (part 1)",
+   "dur": 1372,
+   "start": 0,
+   "untimed": true
+  },
+  {
+   "id": "n-1mI3Zzsso",
+   "title": "5.3 Inverse function and its derivative",
+   "dur": 2795,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "5.4": [
+  {
+   "id": "Z5EGTsGgXyo",
+   "title": "5.4 Exponential functions: Differentiation and integration",
+   "dur": 2653,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "5.5": [
+  {
+   "id": "mqHFjz9v6Vc",
+   "title": "5.5 Base other than e and applications",
+   "dur": 2796,
+   "start": 0,
+   "untimed": true
+  },
+  {
+   "id": "k7oop9pAN1c",
+   "title": "微積分1205 - 5.5 Base other than e and applications, Indeterminate forms and L'Hopital's rule",
+   "dur": 2877,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "5.6": [
+  {
+   "id": "k7oop9pAN1c",
+   "title": "微積分1205 - 5.5 Base other than e and applications, Indeterminate forms and L'Hopital's rule",
+   "dur": 2877,
+   "start": 0,
+   "untimed": true
+  },
+  {
+   "id": "bV8VYMikkbo",
+   "title": "微積分1212 - L'Hopital's Rule (part2)",
+   "dur": 1741,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "5.7": [
+  {
+   "id": "oMs50pV8S3M",
+   "title": "微積分1212 - Inverse trigonometric functions: differentiation",
+   "dur": 2197,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "5.8": [
+  {
+   "id": "GDlArIRvGjg",
+   "title": "微積分1212 - Inverse trigonometric functions: integration",
+   "dur": 2636,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "7.1": [
+  {
+   "id": "JnVWx5SLvZM",
+   "title": "微積分1212 - Area of a region between two curves",
+   "dur": 1283,
+   "start": 0,
+   "untimed": true
+  },
+  {
+   "id": "nk8hnWehEdQ",
+   "title": "7.1 Area of a region between two curves",
+   "dur": 2442,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "7.2": [
+  {
+   "id": "3VRmclMHOhE",
+   "title": "7.2 Volume: The Disk Method",
+   "dur": 2469,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "7.3": [
+  {
+   "id": "QdUnol5aHd4",
+   "title": "7.3 Volume: The Shell Method",
+   "dur": 1664,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "7.4": [
+  {
+   "id": "eBe_iEomAWc",
+   "title": "7.4 Arc length and surfaces of revolution",
+   "dur": 3049,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "15.1": [
+  {
+   "id": "Th5EwBKCEP8",
+   "title": "3. 大學部銜接課程 - 向量微積分 - Vector fields",
+   "dur": 4198,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "15.2": [
+  {
+   "id": "wmvZDY26kk0",
+   "title": "向量微積分- Line integrals",
+   "dur": 3586,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "15.3": [
+  {
+   "id": "6fBJcUBEonE",
+   "title": "向量微積分 - Conservertive vector fields and independence of path",
+   "dur": 2736,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "15.4": [
+  {
+   "id": "8hQuE89P51Q",
+   "title": "向量微積分 - Green's theorem",
+   "dur": 2333,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "15.5": [
+  {
+   "id": "gmdKsdN_W9Y",
+   "title": "向量微積分 - Parametric surfaces",
+   "dur": 2452,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "15.6": [
+  {
+   "id": "82I5sDPsD6c",
+   "title": "向量微積分 - Surface integrals",
+   "dur": 3327,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "15.7": [
+  {
+   "id": "G5JfoZpNv-U",
+   "title": "向量微積分 - Divergence theorem",
+   "dur": 2466,
+   "start": 0,
+   "untimed": true
+  }
+ ],
+ "15.8": [
+  {
+   "id": "CkSOMNBy1tE",
+   "title": "向量微積分 - Stokes's theorem",
+   "dur": 1799,
+   "start": 0,
+   "untimed": true
   }
  ]
 }
