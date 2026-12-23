@@ -1,0 +1,192 @@
+{
+  "video": "UvDHtZ-Oaxo",
+  "deck": "ch14",
+  "step": 5,
+  "segments": [
+    {
+      "page": 2,
+      "start": 0,
+      "end": 79,
+      "score": 0.95
+    },
+    {
+      "page": 24,
+      "start": 79,
+      "end": 269,
+      "score": 0.658
+    },
+    {
+      "page": 4,
+      "start": 269,
+      "end": 289,
+      "score": 0.512
+    },
+    {
+      "page": 5,
+      "start": 289,
+      "end": 392,
+      "score": 0.822
+    },
+    {
+      "page": null,
+      "start": 392,
+      "end": 405,
+      "score": 0.0
+    },
+    {
+      "page": 6,
+      "start": 405,
+      "end": 674,
+      "score": 0.943
+    },
+    {
+      "page": 7,
+      "start": 674,
+      "end": 720,
+      "score": 0.704
+    },
+    {
+      "page": 6,
+      "start": 720,
+      "end": 730,
+      "score": 0.936
+    },
+    {
+      "page": null,
+      "start": 730,
+      "end": 731,
+      "score": 0.0
+    },
+    {
+      "page": 8,
+      "start": 731,
+      "end": 818,
+      "score": 0.912
+    },
+    {
+      "page": 9,
+      "start": 818,
+      "end": 1089,
+      "score": 0.936
+    },
+    {
+      "page": 15,
+      "start": 1089,
+      "end": 1114,
+      "score": 0.715
+    },
+    {
+      "page": 9,
+      "start": 1114,
+      "end": 1135,
+      "score": 0.917
+    },
+    {
+      "page": null,
+      "start": 1135,
+      "end": 1137,
+      "score": 0.0
+    },
+    {
+      "page": 15,
+      "start": 1137,
+      "end": 1155,
+      "score": 0.704
+    },
+    {
+      "page": null,
+      "start": 1155,
+      "end": 1156,
+      "score": 0.0
+    },
+    {
+      "page": 10,
+      "start": 1156,
+      "end": 1203,
+      "score": 0.498
+    },
+    {
+      "page": 11,
+      "start": 1203,
+      "end": 1214,
+      "score": 0.838
+    },
+    {
+      "page": 12,
+      "start": 1214,
+      "end": 1286,
+      "score": 0.692
+    },
+    {
+      "page": 13,
+      "start": 1286,
+      "end": 1517,
+      "score": 0.963
+    },
+    {
+      "page": 12,
+      "start": 1517,
+      "end": 1534,
+      "score": 0.688
+    },
+    {
+      "page": 13,
+      "start": 1534,
+      "end": 1559,
+      "score": 0.96
+    },
+    {
+      "page": 15,
+      "start": 1559,
+      "end": 1935,
+      "score": 0.951
+    },
+    {
+      "page": null,
+      "start": 1935,
+      "end": 1936,
+      "score": 0.0
+    },
+    {
+      "page": 16,
+      "start": 1936,
+      "end": 1947,
+      "score": 0.899
+    },
+    {
+      "page": 17,
+      "start": 1947,
+      "end": 2278,
+      "score": 0.952
+    },
+    {
+      "page": null,
+      "start": 2278,
+      "end": 2320,
+      "score": 0.0
+    },
+    {
+      "page": 17,
+      "start": 2320,
+      "end": 2407,
+      "score": 0.947
+    }
+  ],
+  "first": {
+    "2": 0,
+    "24": 79,
+    "4": 269,
+    "5": 289,
+    "6": 405,
+    "7": 674,
+    "8": 731,
+    "9": 818,
+    "15": 1089,
+    "10": 1156,
+    "11": 1203,
+    "12": 1214,
+    "13": 1286,
+    "16": 1936,
+    "17": 1947
+  }
+}

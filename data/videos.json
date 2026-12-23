@@ -90,5 +90,68 @@
    "dur": 2705,
    "start": 31
   }
+ ],
+ "13.5": [
+  {
+   "id": "N-EX74HleZE",
+   "title": "微積分0515 - 13.5 Chain rules",
+   "dur": 2593,
+   "start": 0
+  }
+ ],
+ "13.6": [
+  {
+   "id": "z7nJnnwYJSw",
+   "title": "微積分0509 - Directional derivatives and gradients (part 1)",
+   "dur": 2722,
+   "start": 0,
+   "term": "2025 春"
+  },
+  {
+   "id": "0qc6LQ_jOc8",
+   "title": "微積分0516 - Directional derivatives and gradients (part2)",
+   "dur": 1307,
+   "start": 61,
+   "term": "2025 春"
+  }
+ ],
+ "13.7": [
+  {
+   "id": "F8wu_T4BOGE",
+   "title": "微積分0516 - Tangent plane and normal lines",
+   "dur": 2681,
+   "start": 0,
+   "term": "2025 春"
+  }
+ ],
+ "13.8": [
+  {
+   "id": "sZ16KuyunDI",
+   "title": "微積分0522 - Extrema of functions of two variables",
+   "dur": 3037,
+   "start": 759
+  },
+  {
+   "id": "sxFaAbY922I",
+   "title": "微積分0529 - 13.8 Absolute extrema",
+   "dur": 1070,
+   "start": 0
+  }
+ ],
+ "14.1": [
+  {
+   "id": "UvDHtZ-Oaxo",
+   "title": "微積分0529 - 14.1 Iterated integrals and area in the plane",
+   "dur": 2407,
+   "start": 0
+  }
+ ],
+ "14.2": [
+  {
+   "id": "0aQIQ-2ZMmg",
+   "title": "微積分0529 - 14.2 Double integrals and volume",
+   "dur": 3738,
+   "start": 0
+  }
  ]
 }

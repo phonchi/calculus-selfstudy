@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """由 data/timeline/*.json 產生 data/timecodes.json：例題 -> [[影片, 秒]]。
-規則：講義例題所在頁第一次連續停留 ≥20 秒的起點；data/timecodes_manual.json 可覆寫（null＝不放）。每個時間點都要再用 frames.py 看影格確認。"""
+規則：講義例題所在頁第一次連續停留 ≥20 秒的起點；data/timecodes/<頁>.json 可覆寫（null＝不放）。每個時間點都要再用 frames.py 看影格確認。"""
 import json, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent; D = R/'data'; out = {}
 for f in sorted((D/'timeline').glob('*.json')):
@@ -10,8 +10,10 @@ for f in sorted((D/'timeline').glob('*.json')):
         if x['kind'] != 'example': continue
         s = next((s for s in t['segments'] if s['page'] == x['page'] and s['end']-s['start'] >= 20), None)
         if s: out.setdefault(f'{t["deck"]}/{x["sec"]}/{x["n"]}', []).append([t['video'], int(s['start'])+1])
-m = D/'timecodes_manual.json'
-for k, v in (json.loads(m.read_text()) if m.exists() else {}).items():
+man = {}
+for f in [D/'timecodes_manual.json', *sorted((D/'timecodes').glob('*.json'))]:
+    if f.exists(): man.update(json.loads(f.read_text()))
+for k, v in man.items():
     if v is None: out.pop(k, None)
     else: out[k] = v
 (D/'timecodes.json').write_text(json.dumps(out, ensure_ascii=False, indent=0)); print(len(out), '題有時間點')

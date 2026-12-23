@@ -69,8 +69,8 @@
 
 ## 影片
 - `data/video_plan.json` 是節次與影片的對應；`data/timeline/<影片>.json` 是投影片頁碼與秒數；`data/timecodes.json` 是例題時間點（由 `tools/timecodes.py` 產生）。
-- 把該頁各節寫進 `data/videos.json`（照既有格式；不是本學期的錄影加 `term`）。影片涵蓋兩節時 `start` 是該節開始的秒數。
-- **每個時間點都要用 `python3 tools/frames.py` 抽影格看過**（起點後 3 秒），畫面要真的是那一題。不對就在 `data/timecodes_manual.json` 覆寫，找不到就設 `null`。
+- 執行 `.venv/bin/python tools/videos.py` 會自動產生 `data/videos.json` 與 `data/timecodes.json`（不要手改這兩個檔）。某節起點不對：寫進 `data/videos_manual.json` 後執行 `tools/videos.py <節號>` 重算。
+- **每個時間點都要用 `python3 tools/frames.py` 抽影格看過**（起點後 3 秒），畫面要真的是那一題。不對就在 `data/timecodes/<頁>.json` 覆寫（格式 `{"ch1/1.5/3": [["影片ID", 秒]]}`），找不到就設 `null`。
 
 ## 橫幅
 `content/hero/gen_<頁>.py` 由函數算座標產生 `content/hero/<頁>.svg`（480×330，class `hero-art`，深色底上的亮色線）。圖要畫出這一頁的核心概念。`tools/pages.json` 的 `subtitle`、`formula`、`tint` 也要補上。

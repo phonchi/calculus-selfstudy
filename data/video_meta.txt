@@ -11,3 +11,8 @@ iI6JqPkAw_E|微積分0515 - 13.4 Differentials|2705|20260515|unlisted|True
 N-EX74HleZE|微積分0515 - 13.5 Chain rules|2593|20260515|unlisted|True
 z7nJnnwYJSw|微積分0509 - Directional derivatives and gradients (part 1)|2722|20250509|unlisted|True
 0qc6LQ_jOc8|微積分0516 - Directional derivatives and gradients (part2)|1307|20250516|unlisted|True
+F8wu_T4BOGE|微積分0516 - Tangent plane and normal lines|2681|20250516|unlisted|True
+sZ16KuyunDI|微積分0522 - Extrema of functions of two variables|3037|20260522|unlisted|True
+sxFaAbY922I|微積分0529 - 13.8 Absolute extrema|1070|20260529|unlisted|True
+UvDHtZ-Oaxo|微積分0529 - 14.1 Iterated integrals and area in the plane|2407|20260529|unlisted|True
+0aQIQ-2ZMmg|微積分0529 - 14.2 Double integrals and volume|3738|20260529|unlisted|True
