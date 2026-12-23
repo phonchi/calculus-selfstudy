@@ -1,0 +1,10 @@
+<div class="viz-grid"><div id="extrema_critical-g"></div><div id="extrema_critical-c"></div></div><div id="extrema_critical-t"></div><div class="status" id="extrema_critical-s" aria-live="polite"></div>
+<script>(()=>{
+/* c = 0 是不是臨界數、是不是相對極值。at：f′(0)，null 表示不存在；def：0 在不在定義域 */
+const F={'x²':{f:x=>x*x,d:x=>2*x,at:0,def:1},'x³':{f:x=>x**3,d:x=>3*x*x,at:0,def:1},'|x|':{f:Math.abs,d:Math.sign,at:null,def:1,why:'尖角，左右斜率是 −1 與 1'},'x^(2/3)':{f:x=>Math.cbrt(x*x),d:x=>2/(3*Math.cbrt(x)),at:null,def:1,why:'尖點，斜率衝向 ±∞'},'∛x':{f:Math.cbrt,d:x=>1/(3*Math.cbrt(x*x)),at:null,def:1,why:'切線是鉛直線'},'1/x²':{f:x=>1/(x*x),d:x=>-2/x**3,at:null,def:0}};
+function judge(o,h=.01){const l=Math.sign(o.d(-h)),r=Math.sign(o.d(h)),crit=!!o.def&&(o.at===0||o.at===null);return{crit,l,r,kind:!crit?'不是臨界數':l<0&&r>0?'相對極小':l>0&&r<0?'相對極大':'不是極值'}}
+CG.calc.extrema_critical={F,judge};const{C,fmt}=CG;let k='x²',h=1;const p=CG.plot('extrema_critical-g',{x:[-2,2],y:[-2.2,3.2],label:'x = 0 附近的函數'});
+function draw(){const o=F[k],j=judge(o);p.clear();p.fn(o.f,{breaks:o.def?[]:[0]});for(const s of[-1,1]){const x=s*h,m=o.d(x),w=.45/Math.hypot(1,m),y=o.f(x);p.seg(x-w,y-m*w,x+w,y+m*w,{color:C.green,width:4});p.dot(x,y,{color:C.green})}if(o.def)p.dot(0,o.f(0),{r:7});else p.vline(0,{color:C.muted,dash:'6 6'});
+ const g=v=>v>0?'正 ↗':'負 ↘';CG.table('extrema_critical-t',['0 在定義域？','f′(0)','是臨界數？','左邊 f′(−h)','右邊 f′(h)','結論'],[[o.def?'在':'不在',o.at===0?'0':'不存在',j.crit?'是':'不是',fmt(o.d(-h),2)+'　'+g(j.l),fmt(o.d(h),2)+'　'+g(j.r),`<b>${j.kind}</b>`]]);
+ CG.$('extrema_critical-s').innerHTML=!o.def?'f(0) 沒有定義。圖形上根本沒有這個點，所以 0 不是臨界數，也不可能是極值。它仍然要拿來分段。':j.kind==='不是極值'?`<b>是臨界數，但不是極值。</b>左右兩邊的 f′ 同號，函數一路${j.l>0?'往上':'往下'}，只在 0 ${o.at===0?'平了一下':'變得很陡'}。`:`<b>是臨界數，也是${j.kind}。</b>f′ 由${j.l<0?'負變正':'正變負'}。`+(o.why?`這裡 f′(0) 不存在（${o.why}），沒有水平切線，照樣有極值。`:'')}
+const q='extrema_critical-c',K=Object.keys(F);CG.choice(q,K.map(n=>[n,n]),n=>{k=n;draw()})(0);CG.slider(q,{label:'左右各看多遠 h',min:.1,max:1.5,step:.05,value:h,on:x=>{h=x;draw()}})})()</script>

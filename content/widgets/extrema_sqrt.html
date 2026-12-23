@@ -1,0 +1,8 @@
+<div class="viz-grid"><div id="extrema_sqrt-g"></div><div id="extrema_sqrt-c"></div></div><div id="extrema_sqrt-t"></div><div class="status" id="extrema_sqrt-s" aria-live="polite"></div>
+<script>(()=>{
+const f=x=>(3*x-2)/Math.sqrt(2*x*x+1),wrong=x=>(3-2/x)/Math.sqrt(2+1/(x*x)),right=x=>x>0?wrong(x):-wrong(x),L=3/Math.SQRT2;CG.calc.extrema_sqrt={f,wrong,right,L};
+const{C,fmt}=CG;let x=-6,W=true;const p=CG.plot('extrema_sqrt-g',{x:[-20,20],y:[-4,4],label:'兩條水平漸近線'});
+function draw(){p.clear();p.hline(L,{color:C.green,dash:'8 5',width:1.8});p.hline(-L,{color:C.green,dash:'8 5',width:1.8});p.text(19.5,L,'y = 3/√2',{anchor:'end',dy:-10,color:C.green});p.text(-19.5,-L,'y = −3/√2',{dy:22,color:C.green});if(W)p.fn(wrong,{to:-1,color:C.red,dash:'7 6',width:2.2});p.fn(f);const z=Math.abs(x)<1e-9;if(!z&&W&&x<0){p.seg(x,f(x),x,wrong(x),{color:C.red,width:1.4,dash:'3 4'});p.dot(x,wrong(x),{hollow:1})}p.dot(x,f(x));
+ CG.table('extrema_sqrt-t',['x','√(x²)','x 還是 −x？','真正的 f(x)','寫 √(x²) = x 算出來的'],[[fmt(x,1),fmt(Math.abs(x),1),z?'都是 0':x>0?'x':'−x',fmt(f(x)),z?'—':fmt(wrong(x))]]);
+ CG.$('extrema_sqrt-s').innerHTML=z?'x = 0 不能拿來除。求 x → ±∞ 的極限時 x 早就離開 0 了。':x>0?'x 是正的，√(x²) = x，兩個算法一致，靠向 3/√2 ≈ 2.121。':`x 是負的，√(x²) = ${fmt(-x,1)} = −x。寫成 x 的人答案<b>差一個負號</b>：真正的值是 ${fmt(f(x))}，他算出 ${fmt(wrong(x))}。`}
+const q='extrema_sqrt-c';const sl=CG.slider(q,{label:'x',min:-20,max:20,step:.5,value:x,fmt:v=>fmt(v,1),on:v=>{x=v;draw()}});p.onpoint(v=>{x=Math.max(-20,Math.min(20,Math.round(v*2)/2));sl.set(x);draw()});CG.choice(q,[['顯示錯誤算法',true],['只看正確的',false]],v=>{W=v;draw()})(0)})()</script>

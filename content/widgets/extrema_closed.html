@@ -1,0 +1,18 @@
+<div class="viz-grid"><div id="extrema_closed-g"></div><div id="extrema_closed-c"></div></div><div id="extrema_closed-t"></div><div class="status" id="extrema_closed-s" aria-live="polite"></div>
+<script>(()=>{
+/* 閉區間找極值。crit：臨界數；hole：[x, 該處的極限值]（值取不到） */
+const P=Math.PI,F={'2x − 3x^(2/3)':{f:x=>2*x-3*Math.cbrt(x*x),crit:[0,1],a:[-1,1.4],b:[1.5,3],y:[-6,2]},
+ '3x⁴ − 4x³':{f:x=>3*x**4-4*x**3,crit:[0,1],a:[-1,.4],b:[.5,2],y:[-3,18]},
+ '2 sin x − cos 2x':{f:x=>2*Math.sin(x)-Math.cos(2*x),crit:[P/2,7*P/6,3*P/2,11*P/6],a:[0,3],b:[3.2,2*P],y:[-2.4,3.8]},
+ 'g(x)：x² + 1，但 g(0) 改成 2（不連續）':{f:x=>Math.abs(x)<1e-12?2:x*x+1,crit:[0],hole:[0,1],a:[-1,-.2],b:[.2,2],y:[-.5,6]}};
+/* 候選點表；ok=這個值真的取得到 */
+function cand(o,a,b,closed){const R=[{x:a,t:'左端點',v:o.f(a),ok:closed},...o.crit.filter(c=>c>a+1e-9&&c<b-1e-9).map(c=>({x:c,t:'臨界數',v:o.f(c),ok:true})),{x:b,t:'右端點',v:o.f(b),ok:closed}];if(o.hole)R.push({x:o.hole[0],t:'空心圈',v:o.hole[1],ok:false});
+ const pick=s=>{const m=s*Math.max(...R.map(r=>s*r.v)),at=R.filter(r=>Math.abs(r.v-m)<1e-9&&r.ok);return{v:m,at:at.map(r=>r.x)}};return{R,max:pick(1),min:pick(-1)}}
+CG.calc.extrema_closed={F,cand};const{C,fmt}=CG;let k=Object.keys(F)[0],u=0,v=1,closed=true,p;const val=(r,t)=>r[0]+(r[1]-r[0])*t;
+function draw(){const o=F[k],a=val(o.a,u),b=val(o.b,v),K=cand(o,a,b,closed),is=(r,m)=>r.ok&&Math.abs(r.v-m.v)<1e-9;p.clear();p.band({x:[a,b]},{opacity:.13});p.fn(o.f,{color:C.muted,width:1.6,dash:'5 5',breaks:o.hole?[0]:[]});p.fn(o.f,{from:a,to:b,breaks:o.hole?[0]:[]});
+ for(const r of K.R){const M=is(r,K.max),m=is(r,K.min);p.dot(r.x,r.v,{hollow:!r.ok,color:M?C.red:m?C.green:C.blue,r:M||m?7:5});if(M||m)p.text(r.x,r.v,M?'最大':'最小',{anchor:'middle',dy:M?-14:24,color:M?C.red:C.green})}
+ CG.table('extrema_closed-t',['x','身分','f(x)','結論'],[...K.R].sort((p,q)=>p.x-q.x).map(r=>[fmt(r.x),r.t,r.ok?fmt(r.v):'靠近 '+fmt(r.v)+'，取不到',is(r,K.max)?'<b>最大值</b>':is(r,K.min)?'<b>最小值</b>':'']));
+ const s=(n,m)=>m.at.length?`${n}是 ${fmt(m.v)}`:`<b>沒有${n}</b>（可以任意靠近 ${fmt(m.v)}，但是取不到）`,g=closed&&!o.hole;
+ CG.$('extrema_closed-s').innerHTML=`${s('最大值',K.max)}；${s('最小值',K.min)}。`+(g?'函數連續、區間含端點，極值定理保證兩個都有。':o.hole?'函數不連續，極值定理不適用。':'區間不含端點，極值定理不適用，有沒有極值要自己看。')}
+const h='extrema_closed-c',S=[];CG.select(h,'函數',Object.keys(F).map(n=>[n,n]),n=>{k=n;u=0;v=1;S[0].set(0);S[1].set(1);mk()});S[0]=CG.slider(h,{label:'左端點 a',min:0,max:1,step:.01,value:0,fmt:t=>fmt(val(F[k].a,t),2),on:t=>{u=t;draw()}});S[1]=CG.slider(h,{label:'右端點 b',min:0,max:1,step:.01,value:1,fmt:t=>fmt(val(F[k].b,t),2),on:t=>{v=t;draw()}});
+function mk(){const o=F[k],w=o.b[1]-o.a[0];p=CG.plot('extrema_closed-g',{x:[o.a[0]-w*.12,o.b[1]+w*.12],y:o.y,label:'區間上的函數與候選點'});draw()}mk();CG.choice(h,[['含端點 [a, b]',true],['不含端點 (a, b)',false]],x=>{closed=x;draw()})(0)})()</script>

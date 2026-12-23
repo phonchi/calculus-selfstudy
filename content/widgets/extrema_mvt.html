@@ -1,0 +1,14 @@
+<div class="viz-grid"><div id="extrema_mvt-g"></div><div id="extrema_mvt-c"></div></div><div id="extrema_mvt-t"></div><div class="status" id="extrema_mvt-s" aria-live="polite"></div>
+<script>(()=>{
+/* A、B：a、b 可拖的範圍；bad：不可微或不連續的點 */
+const F={'5 − 4/x':{f:x=>5-4/x,d:x=>4/x**2,A:[1,2.2],B:[2.4,4],a:0,b:1,x:[.4,4.8],y:[-1.5,5.7]},'x³ + 2x + 4':{f:x=>x**3+2*x+4,d:x=>3*x*x+2,A:[-1.5,-.1],B:[.1,1.5],a:.36,b:.64,x:[-2,2],y:[-4,12]},'x⁴ − 2x²':{f:x=>x**4-2*x*x,d:x=>4*x**3-4*x,A:[-2,-.2],B:[.2,2],a:0,b:1,x:[-2.4,2.4],y:[-3,10]},'|x|：在 0 有尖角':{f:Math.abs,d:Math.sign,A:[-2,-.2],B:[.2,2],a:0,b:.5,x:[-2.4,2.4],y:[-1.2,3],bad:0,why:'f 在 0 不可微'},'在 0 斷開：左邊 x，右邊 x − 1':{f:x=>x<0?x:x-1,d:()=>1,A:[-2,-.2],B:[.2,2],a:0,b:1,x:[-2.4,2.4],y:[-3,2.4],bad:0,jump:1,why:'f 在 0 不連續'}};
+const avg=(o,a,b)=>(o.f(b)-o.f(a))/(b-a);
+/* 在 (a,b) 找 f′(c)=平均變化率：掃描變號再二分；避開 bad */
+function cs(o,a,b){const m=avg(o,a,b),g=x=>o.d(x)-m,R=[],N=2000;let u=a+(b-a)*1e-6;for(let i=1;i<=N;i++){const v=i===N?b-(b-a)*1e-6:a+(b-a)*i/N,p=g(u),q=g(v);if(Math.abs(q)<1e-12&&i<N&&o.bad==null)R.push(v);else if(p*q<0&&!(o.bad!=null&&u<=o.bad&&v>=o.bad)){let l=u,r=v;for(let j=0;j<60;j++){const c=(l+r)/2;g(l)*g(c)<=0?r=c:l=c}R.push((l+r)/2)}u=v}return R.filter((c,i)=>!i||c-R[i-1]>1e-6)}
+CG.calc.extrema_mvt={F,avg,cs};const{C,fmt}=CG;let k=Object.keys(F)[0],u=0,v=1,p;const val=(r,t)=>r[0]+(r[1]-r[0])*t;
+function draw(){const o=F[k],a=val(o.A,u),b=val(o.B,v),m=avg(o,a,b),R=cs(o,a,b),X=p.x,ln=(x0,y0,s)=>p.seg(X[0],y0+s*(X[0]-x0),X[1],y0+s*(X[1]-x0),s===undefined?{}:{color:C.green,width:2.2});p.clear();p.fn(o.f,{breaks:o.jump?[0]:[]});p.seg(X[0],o.f(a)+m*(X[0]-a),X[1],o.f(a)+m*(X[1]-a),{color:C.amber,width:2.4,dash:'8 5'});
+ for(const c of R){ln(c,o.f(c),m);p.dot(c,o.f(c),{color:C.green,r:6.5});p.text(c,o.f(c),'c',{dx:-6,dy:-14,color:C.green})}if(o.jump){p.dot(0,0,{hollow:1,color:C.blue});p.dot(0,-1,{color:C.blue})}p.dot(a,o.f(a));p.dot(b,o.f(b));p.text(a,o.f(a),'a',{dx:-4,dy:22,color:C.red});p.text(b,o.f(b),'b',{dx:-4,dy:22,color:C.red});
+ CG.tiles('extrema_mvt-t',[['割線斜率（平均變化率）',fmt(m)],['條件',o.bad==null?'成立':'不成立：'+o.why],['找到的 c',R.length?R.map(c=>fmt(c)).join('、'):'沒有']]);
+ CG.$('extrema_mvt-s').innerHTML=R.length?`有 <b>${R.length}</b> 個 c，切線（綠）和割線（橘虛線）平行。`+(Math.abs(m)<5e-4?'這時割線是水平的，正好是洛爾定理。':''):`<b>找不到 c。</b>切線斜率只有 ${o.jump?'1':'−1 和 1'} 兩邊可選，沒有一個等於 ${fmt(m)}。`.replace('只有 1 兩邊可選，沒有一個','永遠是 1，不')+'條件壞掉，結論就沒有保證。'}
+const q='extrema_mvt-c',S=[];CG.select(q,'函數',Object.keys(F).map(n=>[n,n]),n=>{k=n;mk()});S[0]=CG.slider(q,{label:'a',min:0,max:1,step:.01,value:0,fmt:t=>fmt(val(F[k].A,t),2),on:t=>{u=t;draw()}});S[1]=CG.slider(q,{label:'b',min:0,max:1,step:.01,value:1,fmt:t=>fmt(val(F[k].B,t),2),on:t=>{v=t;draw()}});
+function mk(){const o=F[k];u=o.a;v=o.b;S[0].set(u);S[1].set(v);p=CG.plot('extrema_mvt-g',{x:o.x,y:o.y,label:'割線與平行的切線'});draw()}mk()})()</script>
