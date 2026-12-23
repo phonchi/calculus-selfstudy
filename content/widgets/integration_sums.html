@@ -1,0 +1,12 @@
+<div class="viz-grid"><div id="integration_sums-g"></div><div id="integration_sums-c"></div></div><div id="integration_sums-t"></div><div class="status" id="integration_sums-s" aria-live="polite"></div>
+<script>(()=>{
+/* crit：區間內部的臨界點；I：真正的面積 */
+const R={'x²，[0, 2]（例題 4）':{f:x=>x*x,a:0,b:2,crit:[],I:8/3,x:[-.2,2.3],y:[-.4,4.6]},'5 − x²，[0, 2]（例題 3）':{f:x=>5-x*x,a:0,b:2,crit:[],I:22/3,x:[-.2,2.3],y:[-.5,5.6]},'x³，[0, 1]（例題 5）':{f:x=>x**3,a:0,b:1,crit:[],I:.25,x:[-.1,1.15],y:[-.1,1.15]},'4x − x²，[0, 4]':{f:x=>4*x-x*x,a:0,b:4,crit:[2],I:32/3,x:[-.4,4.5],y:[-.5,4.7]}};
+const ends=(o,n)=>Array.from({length:n},(_,i)=>{const l=o.a+(o.b-o.a)*i/n,r=o.a+(o.b-o.a)*(i+1)/n,v=[l,r,...o.crit.filter(c=>c>l&&c<r)].map(o.f);return[l,r,Math.min(...v),Math.max(...v)]});
+const sums=(k,n)=>{const o=R[k],d=(o.b-o.a)/n;return ends(o,n).reduce((s,e)=>[s[0]+e[2]*d,s[1]+e[3]*d],[0,0])};CG.calc.integration_sums={R,sums};
+const{C,fmt}=CG,id='integration_sums',N=[1,2,4,5,8,10,16,32,64,128];let k=Object.keys(R)[0],n=4,p;
+function draw(){const o=R[k],[s,S]=sums(k,n);p.clear();for(const[l,r,m,M]of ends(o,n)){p.area([[l,m],[l,M],[r,M],[r,m]],{color:'#fbe3b0',opacity:1});p.area([[l,0],[l,m],[r,m],[r,0]],{color:'#a9bfe6',opacity:1});if(n<=64){p.line([[l,0],[l,M],[r,M],[r,0]],{color:C.amber,width:1});p.line([[l,m],[r,m]],{color:C.blue,width:1.2})}}
+ p.fn(o.f,{from:o.a,to:o.b,width:3,color:C.red});
+ CG.tiles(id+'-t',[['下和 s(n)',fmt(s,4)],['真正的面積',fmt(o.I,4)],['上和 S(n)',fmt(S,4)],['差 S(n) − s(n)',fmt(S-s,4)]]);CG.$(id+'-s').textContent=`${n} 個長方形：${fmt(s,4)} ≤ 面積 ≤ ${fmt(S,4)}`}
+const mk=()=>{p=CG.plot(id+'-g',{x:R[k].x,y:R[k].y,label:'內接與外接長方形'});draw()},q=id+'-c';
+CG.select(q,'函數',Object.keys(R).map(x=>[x,x]),v=>{k=v;mk()});CG.slider(q,{label:'長方形個數',min:0,max:N.length-1,step:1,value:2,fmt:v=>'n = '+N[Math.round(v)],on:v=>{n=N[Math.round(v)];draw()}});mk()})()</script>

@@ -1,0 +1,15 @@
+<div class="viz-grid"><div><div id="integration_accum-a"></div><div id="integration_accum-b"></div></div><div id="integration_accum-c"></div></div><div id="integration_accum-t"></div><div class="status" id="integration_accum-s" aria-live="polite"></div>
+<script>(()=>{
+const R={'cos t（例題 6）':{f:Math.cos,P:Math.sin,a:0,A:[-1.5,1.5],x:[-2,5],y:[-1.5,1.6],Y:[-2.4,2.4],x0:1},'t³ − 10t² + 29t − 20（例題 10）':{f:t=>t**3-10*t*t+29*t-20,P:t=>t**4/4-10*t**3/3+29*t*t/2-20*t,a:1,A:[.6,3],x:[.4,5.7],y:[-6,8],Y:[-10,14],x0:3},'t − 1':{f:t=>t-1,P:t=>t*t/2-t,a:0,A:[-1.5,3],x:[-2,4],y:[-3.5,3.5],Y:[-4,5],x0:2.5},'√(1 + t²)（例題 7）':{f:t=>Math.sqrt(1+t*t),P:t=>(t*Math.sqrt(1+t*t)+Math.asinh(t))/2,a:0,A:[-1.5,1.5],x:[-2.2,3],y:[-.6,3.5],Y:[-6,8],x0:1}};
+const F=(k,a,x)=>R[k].P(x)-R[k].P(a);CG.calc.integration_accum={R,F};
+const{C,fmt,range}=CG,id='integration_accum';let k=Object.keys(R)[0],a=0,x=1,u,v,sx,sa;
+function draw(){const o=R[k],y=o.f(x),A=F(k,a,x),s=x>=a?1:-1,lo=Math.min(a,x),hi=Math.max(a,x);u.clear();v.clear();
+ /* 塗色：對 F 的貢獻為正用藍、為負用紅 */
+ for(const g of[1,-1])if(hi>lo)u.area([[lo,0],...range(lo,hi,160).map(t=>[t,g*Math.max(0,g*o.f(t))]),[hi,0]],{color:g*s>0?'#a9bfe6':'#f1b3a8',opacity:1});
+ u.fn(o.f);u.seg(a,0,a,o.f(a),{color:C.muted,width:2});u.seg(x,0,x,y,{color:C.amber,width:4});u.dot(x,y);u.text(a,0,'a',{dy:18,anchor:'middle',color:C.muted});u.text(x,0,'x',{dy:18,anchor:'middle',color:C.red});u.text(x,y,'高 f(x) = '+fmt(y,2),{dx:x>(o.x[0]+o.x[1])/2?-10:10,dy:y>=0?-10:20,anchor:x>(o.x[0]+o.x[1])/2?'end':'start',color:C.amber});
+ v.fn(t=>F(k,a,t),{color:C.green});const w=o.x[1]-o.x[0],d=w*.15/Math.hypot(1,y*(w/588)/((o.Y[1]-o.Y[0])/228));v.seg(x-d,A-y*d,x+d,A+y*d,{color:C.amber,width:3.4});v.seg(x,0,x,A,{color:C.red,width:2,dash:'5 4'});v.dot(x,A);v.text(x,A,'F(x) = '+fmt(A,2),{dx:x>(o.x[0]+o.x[1])/2?-12:12,dy:(y>0)===(x>(o.x[0]+o.x[1])/2)?-14:24,anchor:x>(o.x[0]+o.x[1])/2?'end':'start',color:C.red});
+ const h=.001;CG.tiles(id+'-t',[['累積 F(x)',fmt(A)],['高度 f(x)',fmt(y)],['F 的斜率（差商）',fmt((F(k,a,x+h)-F(k,a,x-h))/(2*h))]]);
+ CG.$(id+'-s').textContent=(Math.abs(x-a)<1e-9?'x 就在起點，還沒有累積，F = 0。':x<a?'x 在起點左邊，是往左累積，所以軸上的部分算負的。':'x 在起點右邊，軸上的部分算正的，軸下的算負的。')+(Math.abs(y)<.02?'這裡 f(x) ≈ 0，F 的切線是水平的。':y>0?'f(x) > 0，F 正在遞增。':'f(x) < 0，F 正在遞減。')}
+function mk(){const o=R[k];u=CG.plot(id+'-a',{x:o.x,y:o.y,h:300,xname:'t',yname:'f',ny:4,label:'被積函數與累積的帶號面積'});v=CG.plot(id+'-b',{x:o.x,y:o.Y,h:280,yname:'F',ny:4,label:'累積函數'});for(const q of[u,v])q.onpoint(t=>{x=Math.max(o.x[0]+.1,Math.min(o.x[1]-.1,t));sx.set(x);draw()});draw()}
+const q=id+'-c';CG.select(q,'被積函數 f(t)',Object.keys(R).map(n=>[n,n]),n=>{k=n;const o=R[n];a=o.a;x=o.x0;sx.min=o.x[0]+.1;sx.max=o.x[1]-.1;sa.min=o.A[0];sa.max=o.A[1];sx.set(x);sa.set(a);mk()});
+sx=CG.slider(q,{label:'上限 x',min:-1.9,max:4.9,step:.01,value:1,fmt:t=>'x = '+fmt(t,2),on:t=>{x=t;draw()}});sa=CG.slider(q,{label:'起點 a',min:-1.5,max:1.5,step:.1,value:0,fmt:t=>'a = '+fmt(t,2),on:t=>{a=t;draw()}});mk()})()</script>

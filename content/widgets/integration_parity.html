@@ -1,0 +1,12 @@
+<div class="viz-grid"><div id="integration_parity-g"></div><div id="integration_parity-c"></div></div><div id="integration_parity-t"></div><div class="status" id="integration_parity-s" aria-live="polite"></div>
+<script>(()=>{
+const s=Math.sin,c=Math.cos,PI=Math.PI;
+const R={'sin³x cos x + sin x cos x（例題 10）':{f:x=>s(x)**3*c(x)+s(x)*c(x),F:x=>s(x)**4/4+s(x)**2/2,t:'奇',m:PI/2,x:[-1.8,1.8],y:[-1,1]},'x³':{f:x=>x**3,F:x=>x**4/4,t:'奇',m:1.5,x:[-1.8,1.8],y:[-4,4]},'x²':{f:x=>x*x,F:x=>x**3/3,t:'偶',m:1.5,x:[-1.8,1.8],y:[-.4,2.8]},'cos x':{f:c,F:s,t:'偶',m:1.5,x:[-1.8,1.8],y:[-.3,1.3]},'x² + x':{f:x=>x*x+x,F:x=>x**3/3+x*x/2,t:'都不是',m:1.5,x:[-1.8,1.8],y:[-1,4.2]}};
+const parts=(k,a,sym)=>{const F=R[k].F,l=sym?-a:-a/2;return{l,L:F(0)-F(l),R:F(a)-F(0)}};CG.calc.integration_parity={R,parts};
+const{C,fmt,range}=CG,id='integration_parity';let k=Object.keys(R)[0],r=.8,sym=true,p;
+function draw(){const o=R[k],a=o.m*r,q=parts(k,a,sym),S=q.L+q.R;p.clear();for(const[l,h]of[[q.l,0],[0,a]])for(const g of[1,-1])p.area([[l,0],...range(l,h,140).map(x=>[x,g*Math.max(0,g*o.f(x))]),[h,0]],{color:g>0?'#a9bfe6':'#f1b3a8',opacity:1});
+ p.fn(o.f);for(const e of[q.l,a]){p.seg(e,0,e,o.f(e),{color:C.amber,width:2.4});p.text(e,0,fmt(e,2),{anchor:'middle',dy:o.f(e)>=0?18:-8,color:C.amber})}
+ CG.tiles(id+'-t',[['左半 ∫ 到 0',fmt(q.L,4)],['右半 0 到 a',fmt(q.R,4)],['總和',fmt(S,4)]]);
+ CG.$(id+'-s').textContent=!sym?'區間不對稱，定理 4.15 不能用，要老實積分。':o.t==='奇'?'奇函數：左右大小相同、符號相反，總和是 0。':o.t==='偶'?'偶函數：左右相等，總和是右半的兩倍。':`不奇也不偶：拆成 x² 加 x，x 的部分抵消，總和是 2 × ${fmt(a**3/3,4)}。`}
+const mk=()=>{p=CG.plot(id+'-g',{x:R[k].x,y:R[k].y,label:'對稱區間上的積分'});draw()},q=id+'-c';
+CG.select(q,'函數',Object.keys(R).map(x=>[x,x]),v=>{k=v;mk()});CG.slider(q,{label:'右端 a',min:.1,max:1,step:.02,value:.8,fmt:v=>'a = '+fmt(R[k].m*v,2),on:v=>{r=v;p&&draw()}});CG.choice(q,[['對稱 [−a, a]',true],['不對稱 [−a/2, a]',false]],v=>{sym=v;p&&draw()})(0);mk()})()</script>

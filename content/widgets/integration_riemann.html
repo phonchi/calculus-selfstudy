@@ -1,0 +1,15 @@
+<div class="viz-grid"><div id="integration_riemann-g"></div><div id="integration_riemann-c"></div></div><div id="integration_riemann-t"></div><div class="status" id="integration_riemann-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,R={'2x，[−2, 1]（例題 2）':{f:x=>2*x,a:-2,b:1,I:-3,A:5,T:[[-2,'−2'],[-1,'−1'],[1,'1']],x:[-2.3,1.4],y:[-4.6,2.8]},'sin x，[0, 2π]':{f:Math.sin,a:0,b:2*PI,I:0,A:4,T:[[PI/2,'π/2'],[PI,'π'],[3*PI/2,'3π/2'],[2*PI,'2π']],x:[-.4,6.7],y:[-1.35,1.35]},'√x，[0, 1]（不等寬）':{f:Math.sqrt,a:0,b:1,I:2/3,A:2/3,T:[[.25,'0.25'],[.5,'0.5'],[1,'1']],x:[-.1,1.15],y:[-.12,1.2]},'√(4 − x²)，[−2, 2]（例題 3）':{f:x=>Math.sqrt(Math.max(0,4-x*x)),a:-2,b:2,I:2*PI,A:2*PI,T:[[-2,'−2'],[-1,'−1'],[1,'1'],[2,'2']],x:[-2.4,2.4],y:[-.35,2.5]}};
+/* 分割：eq 等寬；否則 x_i = a+(b−a)(i/n)²。取樣：t∈[0,1] 是每段的相對位置；t<0 表示每段位置都不同 */
+const part=(o,n,eq)=>Array.from({length:n+1},(_,i)=>o.a+(o.b-o.a)*(eq?i/n:(i/n)**2)),pos=(t,i)=>t<0?(i*.618034+.35)%1:t;
+const run=(k,n,eq,t)=>{const o=R[k],P=part(o,n,eq);let up=0,dn=0,norm=0;const B=[];for(let i=0;i<n;i++){const d=P[i+1]-P[i],c=P[i]+d*pos(t,i),v=o.f(c);B.push([P[i],P[i+1],c,v]);v>=0?up+=v*d:dn+=v*d;norm=Math.max(norm,d)}return{B,up,dn,sum:up+dn,norm}};CG.calc.integration_riemann={R,run};
+const{C,fmt}=CG,id='integration_riemann',N=[1,2,3,4,6,8,12,20,40,100,200];let k=Object.keys(R)[0],n=6,eq=true,pt=1,mix=0,t=1,p;
+function draw(){const o=R[k],r=run(k,n,eq,t);p.clear();for(const[l,u,c,v]of r.B){const q=[[l,0],[l,v],[u,v],[u,0]];p.area(q,{color:v>=0?'#a9bfe6':'#f1b3a8',opacity:1});if(n<=40)p.line(q,{color:v>=0?C.blue:C.red,width:1})}
+ p.fn(o.f,{from:o.a,to:o.b,color:C.ink,width:2.8});if(n<=20)for(const[,,c,v]of r.B)p.dot(c,v,{color:C.ink,r:4});
+ for(const[v,s]of o.T)p.text(v,0,s,{anchor:'middle',dy:o.f(v-.01)<-.03?-6:17,size:13,color:C.muted});CG.tiles(id+'-t',[['軸上的部分',fmt(r.up,4)],['軸下的部分',fmt(r.dn,4)],['黎曼和',fmt(r.sum,4)],['定積分',fmt(o.I,4)],['最寬一段 ‖Δ‖',fmt(r.norm,4)]]);
+ CG.$(id+'-s').textContent=`黎曼和與定積分相差 ${fmt(Math.abs(r.sum-o.I),4)}。`+(o.A-Math.abs(o.I)>1e-9?`圖形和軸圍成的總面積是 ${fmt(o.A)}，不等於定積分。`:'函數不是負的，定積分就是面積。')}
+const mk=()=>{p=CG.plot(id+'-g',{x:R[k].x,y:R[k].y,xticks:R[k].T.map(q=>q[0]),xfmt:()=>'',label:'黎曼和的帶號長方形'});draw()},q=id+'-c';
+CG.select(q,'函數',Object.keys(R).map(x=>[x,x]),v=>{k=v;mk()});CG.slider(q,{label:'段數',min:0,max:N.length-1,step:1,value:4,fmt:v=>'n = '+N[Math.round(v)],on:v=>{n=N[Math.round(v)];p&&draw()}});
+CG.slider(q,{label:'取樣位置',min:0,max:1,step:.05,value:1,fmt:v=>v===0?'左端':v===1?'右端':v===.5?'中點':fmt(v*100,0)+'%',on:v=>{pt=v;if(!mix)t=v;p&&draw()}});CG.choice(q,[['每段照滑桿取',0],['每段位置不同',1]],v=>{mix=v;t=v?-1:pt;p&&draw()})(0);
+CG.choice(q,[['等寬',true],['不等寬',false]],v=>{eq=v;p&&draw()})(0);mk()})()</script>

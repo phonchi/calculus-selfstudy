@@ -1,0 +1,15 @@
+<div class="viz-grid"><div id="integration_mvt-g"></div><div id="integration_mvt-c"></div></div><div id="integration_mvt-t"></div><div class="status" id="integration_mvt-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,R={'3x² − 2x，[1, 4]（例題 4）':{f:x=>3*x*x-2*x,a:1,b:4,I:48,x:[-.3,4.6],y:[-4,44],K:[0,40],k:28,st:.5},'sin x，[0, π]':{f:Math.sin,a:0,b:PI,I:2,x:[-.3,3.6],y:[-.15,1.25],K:[0,1],k:.3,st:.01},'x²，[0, 3]':{f:x=>x*x,a:0,b:3,I:9,x:[-.3,3.5],y:[-1,10],K:[0,9],k:6,st:.1},'跳躍函數，[0, 2]':{f:x=>x<1?0:1,a:0,b:2,I:1,x:[-.2,2.3],y:[-.2,1.35],K:[0,1],k:.25,st:.01,br:[1]}};
+/* f(c) = k 的所有解：掃描變號再二分；跳躍處不算 */
+const roots=(o,k)=>{const n=700,r=[],g=x=>o.f(x)-k;for(let i=0;i<n;i++){let l=o.a+(o.b-o.a)*i/n,u=o.a+(o.b-o.a)*(i+1)/n,p=g(l),q=g(u);if(Math.abs(p)<1e-12){r.push(l);continue}if(p*q<0){for(let j=0;j<60;j++){const m=(l+u)/2;g(l)*g(m)<=0?u=m:l=m}if(Math.abs(g((l+u)/2))<1e-6)r.push((l+u)/2)}}if(Math.abs(g(o.b))<1e-12)r.push(o.b);return r};CG.calc.integration_mvt={R,roots};
+const{C,fmt,range}=CG,id='integration_mvt';let n=Object.keys(R)[0],k=28,p,s;
+function draw(){const o=R[n],X=range(o.a,o.b,500),D=k*(o.b-o.a)-o.I,ok=Math.abs(D)<1e-6*Math.max(1,o.I);p.clear();
+ p.area([[o.a,0],...X.map(x=>[x,Math.min(k,o.f(x))]),[o.b,0]],{color:'#dfe7f5',opacity:1});p.area([...X.map(x=>[x,Math.max(k,o.f(x))]),[o.b,k],[o.a,k]],{color:'#8fb0e6',opacity:1});p.area([...X.map(x=>[x,Math.min(k,o.f(x))]),[o.b,k],[o.a,k]],{color:'#fbd88a',opacity:1});
+ p.fn(o.f,{from:o.a,to:o.b,breaks:o.br});p.line([[o.a,0],[o.a,k],[o.b,k],[o.b,0]],{color:ok?C.green:C.amber,width:2.4});const r=ok&&!o.br?roots(o,k):[];
+ for(const c of r){p.seg(c,0,c,k,{color:C.red,dash:'5 4'});p.dot(c,k);p.text(c,0,'c',{dy:-6,dx:7,color:C.red})}
+ CG.tiles(id+'-t',[['長方形面積',fmt(k*(o.b-o.a))],['∫ f dx',fmt(o.I)],['相差',fmt(D)],['平均值',ok?fmt(k):'？']]);
+ CG.$(id+'-s').textContent=ok?(o.br?`高度 ${fmt(k)} 時面積相等，但 f 只取 0 和 1，找不到 c。不連續，定理不適用。`:`面積相等。平均值 ${fmt(k)}，在 c = ${r.map(c=>fmt(c)).join('、')} 達到。`):D>0?'長方形太大，把高度降低。':'長方形太小，把高度提高。'}
+const mk=()=>{p=CG.plot(id+'-g',{x:R[n].x,y:R[n].y,label:'等面積長方形與平均值'});draw()},q=id+'-c';
+CG.select(q,'函數',Object.keys(R).map(x=>[x,x]),v=>{n=v;const o=R[v];s.min=o.K[0];s.max=o.K[1];s.step=o.st;k=o.k;s.set(k);mk()});
+s=CG.slider(q,{label:'長方形的高度',min:0,max:40,step:.5,value:28,fmt:v=>fmt(v,2),on:v=>{k=v;draw()}});CG.button(q,'調到平均值',()=>{const o=R[n];k=o.I/(o.b-o.a);s.set(k);draw()},true);mk()})()</script>

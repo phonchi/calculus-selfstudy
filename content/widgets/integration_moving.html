@@ -1,0 +1,12 @@
+<div class="viz-grid"><div id="integration_moving-g"></div><div id="integration_moving-c"></div></div><div id="integration_moving-t"></div><div class="status" id="integration_moving-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,R={'cos t，從 π/2 到 x³（例題 8）':{f:Math.cos,h:()=>PI/2,dh:()=>0,g:x=>x**3,dg:x=>3*x*x,X:[.4,1.6],x0:1.35,x:[-.3,4.4],y:[-1.4,1.4]},'√(1 + t²)，從 x 到 x²（2023 期中）':{f:t=>Math.sqrt(1+t*t),h:x=>x,dh:()=>1,g:x=>x*x,dg:x=>2*x,X:[.2,1.9],x0:1.5,x:[-.2,4],y:[-.5,4.4]},'1 + sin t，從 x 到 x + 1':{f:t=>1+Math.sin(t),h:x=>x,dh:()=>1,g:x=>x+1,dg:()=>1,X:[0,5],x0:.6,x:[-.3,6.4],y:[-.3,2.5]}};
+const F=(k,x)=>{const o=R[k],a=o.h(x),n=400,d=(o.g(x)-a)/n;let s=0;for(let i=0;i<=n;i++)s+=(i===0||i===n?1:i%2?4:2)*o.f(a+d*i);return s*d/3},D=(k,x)=>{const o=R[k];return[o.f(o.g(x))*o.dg(x),o.f(o.h(x))*o.dh(x)]};CG.calc.integration_moving={R,F,D};
+const{C,fmt,range}=CG,id='integration_moving';let k=Object.keys(R)[0],x=1.35,p,s;
+function draw(){const o=R[k],a=o.h(x),b=o.g(x),l=Math.min(a,b),h=Math.max(a,b),q=b>=a?1:-1,[r,m]=D(k,x),e=1e-4;p.clear();
+ if(h-l>1e-9)for(const g of[1,-1])p.area([[l,0],...range(l,h,140).map(t=>[t,g*Math.max(0,g*o.f(t))]),[h,0]],{color:g*q>0?'#a9bfe6':'#f1b3a8',opacity:1});
+ p.fn(o.f);const lab=(t,s,c,dy,an='middle')=>{p.seg(t,0,t,o.f(t),{color:c,width:4});p.dot(t,o.f(t),{color:c});p.text(t,0,s,{anchor:an,dy,dx:an==='end'?-6:0,color:c})};lab(a,'下限 '+fmt(a,2),C.green,o.f(a)<0?-10:20,a<=b&&a>.9?'end':'middle');lab(b,'上限 '+fmt(b,2),C.red,o.f(b)<0?-10:Math.abs(b-a)<(o.x[1]-o.x[0])*.18?36:20);
+ CG.tiles(id+'-t',[['F(x)',fmt(F(k,x),4)],['上限：f(g)·g′',`${fmt(o.f(b))} × ${fmt(o.dg(x))} = ${fmt(r)}`],['下限：f(h)·h′',`${fmt(o.f(a))} × ${fmt(o.dh(x))} = ${fmt(m)}`],['F′(x) = 相減',fmt(r-m,3)],['差商核對',fmt((F(k,x+e)-F(k,x-e))/(2*e),3)]]);
+ CG.$(id+'-s').textContent=`x = ${fmt(x,2)}。如果漏掉 g′ 和 h′，會得到 ${fmt(o.f(b)-(o.dh(x)?o.f(a):0))}，`+(Math.abs(o.f(b)-(o.dh(x)?o.f(a):0)-r+m)<5e-4?'這裡剛好相同，因為兩端都以速率 1 移動，或那一項是 0。':'和差商不合。')+(b<a?'現在上限在下限左邊，面積的正負要反過來。':'')}
+const mk=()=>{p=CG.plot(id+'-g',{x:R[k].x,y:R[k].y,xname:'t',label:'上下限都會移動的積分'});draw()},q=id+'-c';
+CG.select(q,'積分',Object.keys(R).map(n=>[n,n]),v=>{k=v;const o=R[v];s.min=o.X[0];s.max=o.X[1];x=o.x0;s.set(x);mk()});s=CG.slider(q,{label:'x',min:.4,max:1.6,step:.01,value:1.35,fmt:v=>'x = '+fmt(v,2),on:v=>{x=v;draw()}});mk()})()</script>
