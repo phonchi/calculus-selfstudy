@@ -1147,7 +1147,7 @@ $n$ 大時 $2$ 不重要，它像 $\sum\frac1{3^n}$，公比 $\frac13$ 的幾何
 == 驗算與錯法
 **換方法驗算。** 極限比較：$\frac{1/(2+\sqrt n)}{1/\sqrt n}=\frac{\sqrt n}{2+\sqrt n}\to1$。$\sum\frac1{\sqrt n}$ 發散，所以原級數發散。這個方法不用管誰大誰小，快得多。
 
-**常見錯法。** 寫「$\frac1{2+\sqrt n}\lt\frac1{\sqrt n}$，$\sum\frac1{\sqrt n}$ 發散，所以發散」。方向錯了。答案對也不給分。
+**常見錯法。** 寫「$\frac1{2+\sqrt n}\lt\frac1{\sqrt n}$，$\sum\frac1{\sqrt n}$ 發散，所以發散」。方向錯了。答案碰巧對，理由是錯的。
 :::
 
 ### 極限比較：只看比值
