@@ -1,0 +1,20 @@
+<div class="viz-grid"><div id="ch_p_line-g"></div><div id="ch_p_line-c"></div></div><div id="ch_p_line-t"></div><div class="status" id="ch_p_line-s" aria-live="polite"></div>
+<script>(()=>{
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),U=s=>String(s).replace(/-/g,'−');
+/* frac(n,d)：約分成字串；d = 0 回傳 null */
+const frac=(n,d)=>{if(d===0)return null;if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?U(n):U(n)+'/'+d};
+const sub=(v,a)=>a===0?v:`(${v} ${a<0?'+':'−'} ${Math.abs(a)})`;
+const info=(P,Q)=>{const dx=Q[0]-P[0],dy=Q[1]-P[1];if(!dx&&!dy)return{same:1,dx,dy};if(!dx)return{vert:1,dx,dy,ps:`x = ${U(P[0])}`,si:'寫不出來',perp:'0'};const m=frac(dy,dx),bn=P[1]*dx-dy*P[0],b=bn/dx,mt=m==='1'?'':m==='−1'?'−':m.includes('/')?`(${m})`:m;
+ const L=P[1]===0?'y':`y ${P[1]<0?'+':'−'} ${Math.abs(P[1])}`;return{dx,dy,m,mv:dy/dx,b,ps:dy?`${L} = ${mt}${sub('x',P[0])}`:`y = ${U(P[1])}`,si:dy?`y = ${mt}x`+(bn?` ${b<0?'−':'+'} ${frac(Math.abs(bn),Math.abs(dx))}`:''):`y = ${U(P[1])}`,perp:dy?frac(-dx,dy):null}};
+CG.calc.ch_p_line={frac,info};const{C,fmt}=CG;const eqH=(x,y,w)=>typeof innerWidth!=='undefined'&&innerWidth<600?((430-52)*(y[1]-y[0])/(x[1]-x[0])+52)*w/430/1.12:(w-52)*(y[1]-y[0])/(x[1]-x[0])+52;
+const x=[-7,7],y=[-6,6],p=CG.plot('ch_p_line-g',{x,y,w:560,h:eqH(x,y,560),nx:14,ny:12,label:'通過 P、Q 的直線'});let P=[-1,1],Q=[5,3],act=null,S=[];
+const full=(a,d,o)=>{const k=30/Math.hypot(...d);/* 不能太長：CG.plot 會截斷遠處的 y，直線會歪 */p.line([[a[0]-k*d[0],a[1]-k*d[1]],[a[0]+k*d[0],a[1]+k*d[1]]],o)};
+function draw(){const i=info(P,Q);p.clear();if(!i.same){full([0,0],[i.dx,i.dy],{color:C.green,width:1.8,dash:'7 5'});full([0,0],[-i.dy,i.dx],{color:C.gold,width:1.8,dash:'7 5'});full(P,[i.dx,i.dy],{width:3});if(i.dx&&i.dy){p.line([P,[Q[0],P[1]],Q],{color:C.amber,width:2,dash:'4 3'});p.text((P[0]+Q[0])/2,P[1],'Δx = '+U(i.dx),{anchor:'middle',dy:i.dy>0?18:-8,color:C.amber});p.text(Q[0],(P[1]+Q[1])/2,'Δy = '+U(i.dy),{dx:i.dx>0?8:-8,anchor:i.dx>0?'start':'end',dy:4,color:C.amber})}}
+ p.dot(...P,{color:C.blue,r:8});p.dot(...Q,{r:8});const N=(a,n,c,s)=>p.text(a[0],a[1],`${n}(${U(a[0])}, ${U(a[1])})`,{anchor:'middle',dy:s>0?-14:26,color:c});N(P,'P',C.blue,P[1]>Q[1]?1:-1);N(Q,'Q',C.red,P[1]>Q[1]?-1:1);
+ CG.tiles('ch_p_line-t',i.same?[['Δx','0'],['Δy','0'],['斜率','兩點重合']]:[['Δx',U(i.dx)],['Δy',U(i.dy)],['斜率 m = Δy/Δx',i.m??'無定義'],[i.vert?'鉛直線':'點斜式',i.ps],['斜截式',i.si],['垂直線的斜率',i.perp??'無定義']]);
+ CG.$('ch_p_line-s').innerHTML=i.same?'兩個點疊在一起了。一個點決定不了一條直線，把它們分開。':i.vert?'<b>Δx = 0</b>，分母是 0，斜率沒有定義。方程式寫成 '+i.ps+'，沒有斜截式。':!i.dy?'<b>Δy = 0</b>，斜率是 0，水平線。和它垂直的是鉛直線，沒有斜率。':`往右走 1，高度${i.mv>0?'增加':'減少'} ${U(frac(Math.abs(i.dy),Math.abs(i.dx)))}。綠線的斜率也是 ${i.m}，橘線的斜率是 ${i.perp}，和 ${i.m} 相乘是 −1。`}
+const clip=(v,m)=>Math.max(-m,Math.min(m,Math.round(v))),sync=()=>{[P[0],P[1],Q[0],Q[1]].forEach((v,i)=>S[i].set(v));draw()};
+p.svg.addEventListener('pointerdown',()=>act=null);p.onpoint((u,v)=>{act??=Math.hypot(u-P[0],v-P[1])<=Math.hypot(u-Q[0],v-Q[1])?'P':'Q';const n=[clip(u,6),clip(v,5)];act==='P'?P=n:Q=n;sync()});
+const c='ch_p_line-c',go=(a,b)=>()=>{P=[...a];Q=[...b];sync()},d=document.createElement('div');d.className='controls';CG.$(c).append(d);
+[['例題 1',[-1,1],[5,3]],['水平',[-2,5],[3,5]],['鉛直',[2,-3],[2,4]]].forEach(([n,a,b])=>CG.button(d,n,go(a,b)));CG.button(d,'往下',go([-3,4],[3,1]));
+S=[['P 的 x',6,()=>P,0],['P 的 y',5,()=>P,1],['Q 的 x',6,()=>Q,0],['Q 的 y',5,()=>Q,1]].map(([n,m,g,i])=>CG.slider(c,{label:n,min:-m,max:m,step:1,value:g()[i],on:v=>{g()[i]=v;draw()}}));draw()})()</script>

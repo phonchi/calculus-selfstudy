@@ -1,0 +1,20 @@
+<div class="viz-grid"><div id="ch_p_domain-g"></div><div id="ch_p_domain-c"></div></div><div id="ch_p_domain-t"></div><div class="status" id="ch_p_domain-s" aria-live="polite"></div>
+<script>(()=>{
+/* ys(x)：鉛直線 x 上的交點高度；D、R：定義域與值域在視窗裡的線段，[a, b, 左端含, 右端含] */
+const s=Math.sqrt,z=0,I=Infinity,F={
+ a:{n:'√(x − 1)',ys:x=>x>=1?[s(x-1)]:[],D:[[1,I,1]],R:[[0,I,1]],d:'[1, ∞)',r:'[0, ∞)',c:[[t=>[t,s(t-1)],1,8]]},
+ b:{n:'分段：1 − x（x < 1），√(x − 1)（x ≥ 1）',ys:x=>[x<1?1-x:s(x-1)],D:[[-I,I]],R:[[0,I,1]],d:'所有實數',r:'[0, ∞)',c:[[t=>[t,1-t],-5,1],[t=>[t,s(t-1)],1,8]]},
+ q:{n:'x² − 2',ys:x=>[x*x-2],D:[[-I,I]],R:[[-2,I,1]],d:'所有實數',r:'[−2, ∞)',c:[[t=>[t,t*t-2],-4,4]]},
+ h:{n:'1/(x² + x)',ys:x=>x*(x+1)===0?[]:[1/(x*x+x)],D:[[-I,-1],[-1,0],[0,I]],R:[[-I,-4,0,1],[0,I]],d:'x ≠ 0 且 x ≠ −1',r:'(−∞, −4] ∪ (0, ∞)',c:[[t=>[t,1/(t*t+t)],-6,-1.0001],[t=>[t,1/(t*t+t)],-.9999,-.0001],[t=>[t,1/(t*t+t)],.0001,8]]},
+ p:{n:'曲線 x + y² = 1',ys:x=>x<1?[s(1-x),-s(1-x)]:x===1?[0]:[],D:[[-I,1,0,1]],R:[[-I,I]],d:'x ≤ 1',r:'所有實數',rel:1,c:[[t=>[1-t*t,t],-5,5]]},
+ o:{n:'圓 x² + y² = 4',ys:x=>Math.abs(x)<2?[s(4-x*x),-s(4-x*x)]:Math.abs(x)===2?[0]:[],D:[[-2,2,1,1]],R:[[-2,2,1,1]],d:'[−2, 2]',r:'[−2, 2]',rel:1,c:[[t=>[2*Math.cos(t),2*Math.sin(t)],0,2*Math.PI]]}};
+CG.calc.ch_p_domain=F;const{C,fmt,range}=CG;let k='a',v=3;const eqH=(x,y,w)=>typeof innerWidth!=='undefined'&&innerWidth<600?((430-52)*(y[1]-y[0])/(x[1]-x[0])+52)*w/430/1.12:(w-52)*(y[1]-y[0])/(x[1]-x[0])+52;
+const x=[-5,7],y=[-5.4,4],p=CG.plot('ch_p_domain-g',{x,y,w:560,h:eqH(x,y,560),label:'圖形、定義域與值域'});
+function draw(){const o=F[k],Y=o.ys(v),cl=(a,b,q)=>[Math.max(a,q[0]),Math.min(b,q[1])];p.clear();
+ for(const[a,b,i,j]of o.D){const[u,w]=cl(a,b,x);p.seg(u,0,w,0,{color:'#5fbf8f',width:11});for(const[e,t]of[[a,i],[b,j]])if(Number.isFinite(e))p.dot(e,0,{color:C.green,hollow:!t})}
+ for(const[a,b,i,j]of o.R){const[u,w]=cl(a,b,y);p.seg(0,u,0,w,{color:'#c39bd3',width:11});for(const[e,t]of[[a,i],[b,j]])if(Number.isFinite(e))p.dot(0,e,{color:C.purple,hollow:!t})}
+ for(const[g,a,b]of o.c)p.line(range(a,b,1500).map(g),{width:3});p.vline(v,{color:C.red,dash:'6 5'});for(const h of Y)if(h>y[0]&&h<y[1]){p.line([[v,h],[0,h]],{color:C.purple,width:1.6,dash:'3 4'});p.dot(v,h)}
+ p.text(6.9,0,'定義域',{anchor:'end',dy:-12,color:C.green});p.text(0,3.8,'值域',{dx:12,dy:2,color:C.purple});
+ CG.tiles('ch_p_domain-t',[['鉛直線 x',fmt(v)],['交點個數',Y.length],['y',Y.length?Y.map(h=>fmt(h,2)).join(' 和 '):'沒有']]);
+ CG.$('ch_p_domain-s').innerHTML=(Y.length===0?`x = ${fmt(v)} 沒有對應的 y，它<b>不在定義域</b>。`:Y.length===1?`x = ${fmt(v)} 恰好得到一個 y。`:`x = ${fmt(v)} 同時得到<b>兩個 y</b>，所以 y 不是 x 的函數。`)+(o.rel?` 圖形涵蓋的 x 是 ${o.d}，y 是 ${o.r}。`:` 定義域：${o.d}，值域：${o.r}。`)+(Y.length&&Y.every(h=>h<=y[0]||h>=y[1])?' 交點在圖外。':'')}
+const c='ch_p_domain-c';CG.select(c,'圖形',Object.keys(F).map(n=>[F[n].n,n]),n=>{k=n;draw()});CG.slider(c,{label:'鉛直線 x',min:-5,max:6.5,step:.25,value:3,on:u=>{v=u;draw()}});draw()})()</script>

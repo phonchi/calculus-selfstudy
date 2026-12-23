@@ -1,0 +1,14 @@
+<div class="viz-grid"><div id="ch_p_sym-g"></div><div id="ch_p_sym-c"></div></div><div id="ch_p_sym-t"></div><div class="status" id="ch_p_sym-s" aria-live="polite"></div>
+<script>(()=>{
+const F={'x²':{f:x=>x*x,k:'even'},'x³':{f:x=>x**3,k:'odd'},'x³ + x²':{f:x=>x**3+x*x,k:'none'},'x³ − 3x':{f:x=>x**3-3*x,k:'odd'},'x⁴ − 2x²':{f:x=>x**4-2*x*x,k:'even'},'|x|':{f:Math.abs,k:'even'},'sin x':{f:Math.sin,k:'odd'},'cos x':{f:Math.cos,k:'even'},'x + 1':{f:x=>x+1,k:'none'}};
+/* move：翻到一半的位置。y 軸：橫座標乘 cos(πt)；原點：旋轉 πt */
+const move=(m,t,[x,y])=>m==='y'?[x*Math.cos(Math.PI*t),y]:[x*Math.cos(Math.PI*t)-y*Math.sin(Math.PI*t),x*Math.sin(Math.PI*t)+y*Math.cos(Math.PI*t)];
+const kind=f=>{const X=[.3,.7,1.1,1.9,2.6];return X.every(x=>Math.abs(f(-x)-f(x))<1e-9)?'even':X.every(x=>Math.abs(f(-x)+f(x))<1e-9)?'odd':'none'};
+CG.calc.ch_p_sym={F,move,kind};const{C,fmt,range}=CG;const eqH=(x,y,w)=>typeof innerWidth!=='undefined'&&innerWidth<600?((430-52)*(y[1]-y[0])/(x[1]-x[0])+52)*w/430/1.12:(w-52)*(y[1]-y[0])/(x[1]-x[0])+52;
+const x=[-4,4],y=[-3.2,3.2],p=CG.plot('ch_p_sym-g',{x,y,w:560,h:eqH(x,y,560),label:'函數圖形與翻轉後的圖形'});let k='x²',m='y',t=.3,u=1.5;
+function draw(){const o=F[k],pts=range(-4,4,641).map(v=>[v,o.f(v)]).filter(q=>Math.abs(q[1])<7);p.clear();if(m==='y')p.vline(0,{color:C.amber,width:3});else p.dot(0,0,{color:C.amber,r:7});p.line(pts,{width:5,opacity:.45});p.line(pts.map(q=>move(m,t,q)),{color:C.red,width:2.4});
+ const a=o.f(u),b=o.f(-u);p.dot(u,a,{color:C.blue});p.dot(-u,b,{color:C.green});p.text(u,a,'(x, f(x))',{dx:9,dy:16,color:C.blue});p.text(-u,b,'(−x, f(−x))',{dx:-9,dy:16,anchor:'end',color:C.green});
+ CG.tiles('ch_p_sym-t',[['x',fmt(u)],['f(x)',fmt(a)],['f(−x)',fmt(b)],['−f(x)',fmt(-a)]]);
+ const g=o.k,hit=m==='y'?g==='even':g==='odd',N={even:'偶函數，對稱於 y 軸',odd:'奇函數，對稱於原點',none:'兩種都不是'};
+ CG.$('ch_p_sym-s').innerHTML=t<1?`${m==='y'?'繞著 y 軸翻面':'繞著原點旋轉'}中，完成 ${fmt(100*t,0)}%。把滑桿拉到底，看紅線會不會蓋住藍線。`:hit?`<b>重合。</b>f(x) = ${k} 是${N[g]}。`:`<b>沒有重合。</b>f(x) = ${k} ${g==='none'?'兩種對稱都沒有，不是奇函數也不是偶函數。':'是'+N[g]+'，請換另一種翻法。'}`}
+const c='ch_p_sym-c';CG.select(c,'f(x) =',Object.keys(F).map(n=>[n,n]),v=>{k=v;draw()});CG.choice(c,[['對 y 軸','y'],['對原點','o']],v=>{m=v;draw()})(0);CG.slider(c,{label:'翻轉',min:0,max:1,step:.02,value:.3,fmt:v=>fmt(180*v,0)+'°',on:v=>{t=v;draw()}});CG.slider(c,{label:'x',min:0,max:3,step:.1,value:1.5,on:v=>{u=v;draw()}});draw()})()</script>

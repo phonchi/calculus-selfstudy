@@ -1,0 +1,32 @@
+<div id="ch_p_trig-c"></div><div id="ch_p_trig-q" style="font:700 1.35rem 'JetBrains Mono','Noto Sans TC',monospace;color:#2c3e7a;margin:.7rem 0 .2rem"></div><div class="controls" id="ch_p_trig-o"></div><div class="status" id="ch_p_trig-s" aria-live="polite"></div><div class="controls" id="ch_p_trig-n"></div><div id="ch_p_trig-t"></div>
+<script>(()=>{
+const PI=Math.PI,gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),U=v=>String(v).replace('-','−'),rad=d=>{if(!d)return'0';const g=gcd(d,180),n=d/g,m=180/g;return(n===1?'':n===-1?'−':U(n))+'π'+(m===1?'':'/'+m)};
+const V={'0':0,'1/2':.5,'√2/2':Math.SQRT1_2,'√3/2':Math.sqrt(3)/2,'1':1,'1/√3':1/Math.sqrt(3),'√3':Math.sqrt(3)};
+/* exact(函數, 度)：特殊角的精確值字串 */
+const exact=(f,d)=>{const t=d*PI/180,c=Math.cos(t),v=f==='sin'?Math.sin(t):f==='cos'?c:Math.abs(c)<1e-12?NaN:Math.tan(t);if(!Number.isFinite(v))return'無定義';const k=Object.keys(V).find(q=>Math.abs(V[q]-Math.abs(v))<1e-9);return(v<-1e-9?'−':'')+k};
+const why=(f,d)=>{const e=((d%360)+360)%360,t=d*PI/180,x=Math.cos(t),y=Math.sin(t),deg=`${rad(d)} = ${U(d)}°`;if(e%90===0)return`${deg}，單位圓上的點是 (${U(Math.round(x))}, ${U(Math.round(y))})。`+(f==='sin'?'sin 是縱座標。':f==='cos'?'cos 是橫座標。':Math.round(x)?'tan 是縱除以橫。':'橫座標是 0，tan 沒有定義。');const r=Math.min(e%180,180-e%180),q=x>0?(y>0?0:3):y>0?1:2,s=(f==='sin'?y:f==='cos'?x:x*y)>0;return`${deg}，第${'一二三四'[q]}象限，參考角 ${r}°。${f} ${r}° = ${exact(f,r)}，這個象限的 ${f} 是${s?'正':'負'}的。`};
+const A=[['sin',30],['cos',60],['tan',45],['sin',120],['cos',135],['tan',150],['sin',210],['cos',240],['tan',90],['sin',270],['cos',180],['tan',300],['sin',-60],['cos',-45],['sin',315],['cos',330],['tan',225],['cos',90]];
+const pool={sin:['1/2','√2/2','√3/2','1','0'],cos:['√3/2','√2/2','1/2','0','1'],tan:['1','√3','1/√3','0','無定義']};
+const neg=s=>s==='0'||s==='無定義'?s:s[0]==='−'?s.slice(1):'−'+s;
+/* 四個選項：正解、正負弄反、另外兩個常見值；順序由題號決定，不用亂數 */
+const opts=(f,d,i)=>{const a=exact(f,d),S=[a];for(const o of[neg(a),...pool[f].flatMap(v=>a[0]==='−'?[neg(v),v]:[v,neg(v)])])if(!S.includes(o)&&S.length<4)S.push(o);const k=(i*3+1)%4;const R=S.slice(1);R.splice(k,0,a);return R};
+/* 恆等式：第一個選項是正解，附可計算的函數供檢查；t 是示範用的角 */
+const s=Math.sin,c=Math.cos,T=Math.tan,B=[
+ ['sin²θ + cos²θ',t=>1,[['1',t=>1],['sin 2θ',t=>s(2*t)],['(sin θ + cos θ)²',t=>(s(t)+c(t))**2]],'單位圓 x² + y² = 1。'],
+ ['1 + tan²θ',t=>1+T(t)**2,[['sec²θ',t=>1/c(t)**2],['csc²θ',t=>1/s(t)**2],['sec θ',t=>1/c(t)]],'把 sin²θ + cos²θ = 1 除以 cos²θ。'],
+ ['sin 2θ',t=>s(2*t),[['2 sin θ cos θ',t=>2*s(t)*c(t)],['2 sin θ',t=>2*s(t)],['sin²θ',t=>s(t)**2]],'和角公式取兩個相同的角。'],
+ ['cos 2θ',t=>c(2*t),[['1 − 2 sin²θ',t=>1-2*s(t)**2],['2 cos θ',t=>2*c(t)],['1 − sin²θ',t=>1-s(t)**2]],'由 cos²θ − sin²θ，把 cos²θ 換成 1 − sin²θ。'],
+ ['cos²θ',t=>c(t)**2,[['(1 + cos 2θ)/2',t=>(1+c(2*t))/2],['(1 − cos 2θ)/2',t=>(1-c(2*t))/2],['1 + sin²θ',t=>1+s(t)**2]],'由 cos 2θ = 2cos²θ − 1 移項。'],
+ ['sin²θ',t=>s(t)**2,[['(1 − cos 2θ)/2',t=>(1-c(2*t))/2],['(1 + cos 2θ)/2',t=>(1+c(2*t))/2],['sin θ²',t=>s(t*t)]],'由 cos 2θ = 1 − 2sin²θ 移項。'],
+ ['cos(−θ)',t=>c(-t),[['cos θ',t=>c(t)],['−cos θ',t=>-c(t)],['sin θ',t=>s(t)]],'上下翻轉，橫座標不變。cos 是偶函數。'],
+ ['sin(π − θ)',t=>s(PI-t),[['sin θ',t=>s(t)],['−sin θ',t=>-s(t)],['cos θ',t=>c(t)]],'左右對稱的兩點，高度相同。'],
+ ['cos(π + θ)',t=>c(PI+t),[['−cos θ',t=>-c(t)],['cos θ',t=>c(t)],['−sin θ',t=>-s(t)]],'轉半圈，橫座標變號。'],
+ ['sin(π/2 + θ)',t=>s(PI/2+t),[['cos θ',t=>c(t)],['−cos θ',t=>-c(t)],['1 + sin θ',t=>1+s(t)]],'加 π/2 要換名字，第二象限 sin 是正的。'],
+ ['cos(θ + φ)，其中 φ = π/3',t=>c(t+PI/3),[['cos θ cos φ − sin θ sin φ',t=>c(t)*c(PI/3)-s(t)*s(PI/3)],['cos θ cos φ + sin θ sin φ',t=>c(t)*c(PI/3)+s(t)*s(PI/3)],['cos θ + cos φ',t=>c(t)+c(PI/3)]],'cos 的和角公式，中間的符號相反。']];
+const bopts=i=>{const O=B[i][2].map((o,j)=>({t:o[0],f:o[1],ok:j===0})),k=(i*2+1)%3,[a]=O.splice(0,1);O.splice(k,0,a);return O};
+CG.calc.ch_p_trig={exact,A,opts,B,bopts,V,rad};const{fmt}=CG;let m=0,i=0,hit=0,did=0,done=0;const E=n=>CG.$('ch_p_trig-'+n);
+function show(){const O=m?bopts(i):opts(...A[i],i).map(t=>({t,ok:t===exact(...A[i])}));E('q').textContent=(m?B[i][0]:`${A[i][0]}(${rad(A[i][1])})`)+' = ?';E('o').innerHTML='';done=0;E('s').textContent='選一個答案。';
+ for(const o of O){const b=CG.button('ch_p_trig-o',o.t,()=>{if(!b.isConnected)return;const first=!done;if(first){did++;done=1;if(o.ok)hit++}b.style.outline='3px solid '+(o.ok?'#1a6b4a':'#c0392b');
+  const t=.5;E('s').innerHTML=(o.ok?'<b>正確。</b>':'<b>不對。</b>')+(m?(o.ok?B[i][3]:`代 θ = 0.5：左邊 ${fmt(B[i][1](t),4)}，這個選項 ${fmt(o.f(t),4)}。再選一次。`):(o.ok||!first?'':'再選一次。提示：')+why(...A[i]));tally()})}tally()}
+function tally(){const N=m?B.length:A.length;CG.tiles('ch_p_trig-t',[['題目',`${i+1} / ${N}`],['第一次就答對',`${hit} / ${did}`]])}
+CG.choice('ch_p_trig-c',[['特殊角',0],['恆等式',1]],v=>{m=v;i=hit=did=0;show()})(0);CG.button('ch_p_trig-n','下一題',()=>{i=(i+1)%(m?B.length:A.length);show()},true);CG.button('ch_p_trig-n','從頭開始',()=>{i=hit=did=0;show()})})()</script>

@@ -1,0 +1,22 @@
+<div id="ch_p_comp-c"></div><div id="ch_p_comp-g"></div><div id="ch_p_comp-t"></div><div class="status" id="ch_p_comp-s" aria-live="polite"></div>
+<script>(()=>{
+const s=Math.sqrt,I=Infinity,all=[[-I,I]],G={n:'√(□² − 1)',f:x=>x*x<1?NaN:s(x*x-1),D:[[-I,-1],[1,I]]},L={n:'3□ + 4',f:x=>3*x+4,D:all};
+/* A 先做，B 後做；D 是合成後的定義域；open 表示端點不含 */
+const K={u13a:{n:'例題 (a)：f(g(x))，先 g(x) = √(x² − 1)，再 f(x) = 3x + 4',A:G,B:L,a:'g',b:'f',D:[[-I,-1],[1,I]],d:'(−∞, −1] ∪ [1, ∞)',e:'3√(x² − 1) + 4'},
+ u13b:{n:'例題 (b)：g(f(x))，先 f(x) = 3x + 4，再 g(x) = √(x² − 1)',A:L,B:G,a:'f',b:'g',D:[[-I,-5/3],[-1,I]],d:'(−∞, −5/3] ∪ [−1, ∞)',e:'√(9x² + 24x + 15)'},
+ rec:{n:'先 g(x) = x − 3，再 f(x) = 1/x',A:{n:'□ − 3',f:x=>x-3,D:all},B:{n:'1/□',f:x=>x===0?NaN:1/x,D:[[-I,0],[0,I]],open:1},a:'g',b:'f',D:[[-I,3],[3,I]],open:1,d:'x ≠ 3',e:'1/(x − 3)'},
+ trap:{n:'先 g(x) = √x，再 f(x) = x²',A:{n:'√□',f:x=>x<0?NaN:s(x),D:[[0,I]]},B:{n:'□²',f:x=>x*x,D:all},a:'g',b:'f',D:[[0,I]],d:'[0, ∞)',e:'x（但是只有 x ≥ 0）'}};
+const run=(k,x)=>{const o=K[k],u=o.A.f(x),v=Number.isFinite(u)?o.B.f(u):NaN;return{u,v,stop:!Number.isFinite(u)?1:!Number.isFinite(v)?2:0}};
+CG.calc.ch_p_comp={K,run};const{C,fmt,el}=CG;let k='u13b',x=-1.3,W,X,sm;
+function row(g,y,t,D,open,c,val,bad){const x0=X(-9),x1=X(9);el(g,'line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'#cfc8ba','stroke-width':5,'stroke-linecap':'round'});for(const[a,b]of D)el(g,'line',{x1:X(Math.max(a,-9)),x2:X(Math.min(b,9)),y1:y,y2:y,stroke:c,'stroke-width':10,opacity:.55});
+ for(let v=-8;v<=8;v+=sm?4:2){el(g,'line',{x1:X(v),x2:X(v),y1:y-7,y2:y+7,stroke:C.muted});el(g,'text',{x:X(v),y:y+24,'text-anchor':'middle','font-size':13,fill:C.muted},fmt(v))}
+ for(const[a,b]of D)for(const e of[a,b])if(Number.isFinite(e))el(g,'circle',{cx:X(e),cy:y,r:5.5,fill:open?'#fff':c,stroke:c,'stroke-width':2.4});
+ el(g,'text',{x:x0,y:y-19,'font-size':14,'font-weight':600,fill:C.ink},t);if(val!=null&&Number.isFinite(val)&&Math.abs(val)<=9)el(g,'circle',{cx:X(val),cy:y,r:7.5,fill:bad?C.red:C.ink,stroke:'#fff','stroke-width':2})}
+function draw(){const o=K[k],r=run(k,x),h=CG.$('ch_p_comp-g');h.innerHTML='';sm=typeof innerWidth!=='undefined'&&innerWidth<600;W=sm?430:760;X=v=>24+(v+9)/18*(W-48);const g=el(h,'svg',{viewBox:`0 0 ${W} 372`,role:'img','aria-label':'三條數線：輸入、中間值、輸出'}),Y=[56,182,308];
+ const link=(a,b,i,lab,ok)=>{const xa=X(a),bIn=ok&&Math.abs(b)<=9,xb=bIn?X(b):ok?X(b>0?9:-9):xa,ya=Y[i]+30,yb=ok?Y[i+1]-(bIn?10:34):ya+34;el(g,'line',{x1:xa,y1:ya,x2:xb,y2:yb,stroke:ok?C.amber:C.red,'stroke-width':2.4,'stroke-dasharray':ok?'none':'5 4'});if(!ok)el(g,'text',{x:xb,y:yb+16,'text-anchor':'middle','font-size':17,'font-weight':700,fill:C.red},'✕ 停住');el(g,'text',{x:W-24,y:Y[i]+68,'text-anchor':'end','font-size':15,'font-weight':700,fill:C.purple,'paint-order':'stroke',stroke:'#fff','stroke-width':5},lab)};
+ row(g,Y[0],'輸入 x（藍色：能走到底的 x）',o.D,o.open,C.sky,x,r.stop);if(Math.abs(x)<=9)link(x,r.u,0,`第一台 ${o.a}：${o.A.n}`,r.stop!==1);
+ row(g,Y[1],`${o.a}(x)（綠色：第二台能接受的）`,o.B.D,o.B.open,'#3a9d6e',r.u,r.stop===2);if(r.stop!==1&&Math.abs(r.u)<=9)link(r.u,r.v,1,`第二台 ${o.b}：${o.B.n}`,r.stop!==2);else el(g,'text',{x:W-24,y:Y[1]+68,'text-anchor':'end','font-size':15,'font-weight':700,fill:C.purple,'paint-order':'stroke',stroke:'#fff','stroke-width':5},`第二台 ${o.b}：${o.B.n}`);
+ row(g,Y[2],`輸出 ${o.b}(${o.a}(x))`,[],0,C.blue,r.v);
+ CG.tiles('ch_p_comp-t',[['x',fmt(x,2)],[`${o.a}(x)`,fmt(r.u)],[`${o.b}(${o.a}(x))`,fmt(r.v)],['合成後的式子',o.e],['合成的定義域',o.d]]);
+ const far=v=>Number.isFinite(v)&&Math.abs(v)>9;CG.$('ch_p_comp-s').innerHTML=r.stop===1?`x = ${fmt(x,2)} 連<b>第一台</b>都進不去，不在定義域。`:r.stop===2?`第一台輸出 ${fmt(r.u)}，掉在綠色範圍外，<b>第二台</b>不接受。所以 x = ${fmt(x,2)} 不在定義域。`:`兩關都通過，輸出 ${fmt(r.v)}。`+(far(r.u)||far(r.v)?'（數值超出圖上的範圍，點沒有畫出來。）':'')}
+const c='ch_p_comp-c';CG.select(c,'組合',Object.keys(K).map(n=>[K[n].n,n]),v=>{k=v;draw()}).value=1;CG.slider(c,{label:'輸入 x',min:-5,max:5,step:.1,value:-1.3,fmt:v=>fmt(v,1),on:v=>{x=+v.toFixed(1);draw()}});draw()})()</script>

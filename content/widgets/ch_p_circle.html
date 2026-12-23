@@ -1,0 +1,18 @@
+<div id="ch_p_circle-c"></div><div class="viz-two"><div id="ch_p_circle-a"></div><div id="ch_p_circle-b"></div></div><div id="ch_p_circle-t"></div><div class="status" id="ch_p_circle-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),U=v=>String(v).replace('-','−');
+/* rad(度)：弧度寫成 π 的分數 */
+const rad=d=>{if(!d)return'0';const g=gcd(d,180),n=d/g,m=180/g;return(n===1?'':n===-1?'−':U(n))+'π'+(m===1?'':'/'+m)};
+const ex=d=>{const t=d*PI/180,z=v=>Math.abs(v)<1e-12?0:v,x=z(Math.cos(t)),y=z(Math.sin(t));return{x,y,tan:x===0?NaN:y/x}};
+const quad=d=>{const e=ex(d);return e.x===0||e.y===0?0:e.x>0?(e.y>0?1:4):e.y>0?2:3};
+CG.calc.ch_p_circle={rad,ex,quad};const{C,fmt,range}=CG;const eqH=(x,y,w)=>typeof innerWidth!=='undefined'&&innerWidth<600?((430-52)*(y[1]-y[0])/(x[1]-x[0])+52)*w/430/1.12:(w-52)*(y[1]-y[0])/(x[1]-x[0])+52;
+let d=60,m='sin',a,b;const X=[-1.75,1.75],Y=[-1.75,1.75];
+function mk(){a=CG.plot('ch_p_circle-a',{x:X,y:Y,w:460,h:eqH(X,Y,460),xticks:[-1,1],yticks:[-1,1],label:'單位圓'});b=CG.plot('ch_p_circle-b',{x:[-6.8,6.8],y:Y.map(v=>m==='tan'?v*2.4:v),w:460,h:eqH(X,Y,460),xticks:[-2,-1.5,-1,-.5,.5,1,1.5,2].map(v=>v*PI),xfmt:v=>rad(Math.round(v*180/PI)),yticks:m==='tan'?[-3,-2,-1,1,2,3]:[-1,1],xname:'θ',yname:' ',label:m+' 的圖形'});draw()}
+function draw(){const t=d*PI/180,e=ex(d),f={sin:Math.sin,cos:Math.cos,tan:Math.tan}[m],v=m==='sin'?e.y:m==='cos'?e.x:e.tan,turn=range(0,t,200);a.clear();b.clear();
+ a.line(range(0,2*PI,200).map(u=>[Math.cos(u),Math.sin(u)]),{color:C.muted,width:1.6});a.line(turn.map(u=>[Math.cos(u),Math.sin(u)]),{color:C.gold,width:5});a.line(turn.map(u=>{const r=.24+.012*Math.abs(u);return[r*Math.cos(u),r*Math.sin(u)]}),{color:C.amber,width:2});
+ a.line([[0,0],[e.x,e.y]],{width:2.6});const S={sin:C.red,cos:C.green,tan:C.purple};a.line([[e.x,e.y],[e.x,0]],{color:C.red,width:m==='sin'?5:2});a.line([[0,0],[e.x,0]],{color:C.green,width:m==='cos'?5:2});if(m==='tan'&&Number.isFinite(e.tan)){a.line([[1,0],[1,e.tan]],{color:C.purple,width:5});a.line([[0,0],[1,e.tan]],{color:C.purple,width:1.6,dash:'4 4'});if(Math.abs(e.tan)<1.6)a.text(1,e.tan/2,'tan θ',{dx:8,dy:5,color:C.purple})}
+ a.dot(e.x,e.y,{r:7});a.text(e.x,e.y,'(cos θ, sin θ)',{anchor:e.x>.35?'middle':e.x<-.35?'middle':'middle',dy:e.y>=0?-14:26});
+ const br=m==='tan'?[-1.5,-.5,.5,1.5].map(u=>u*PI):[];for(const q of br)b.vline(q,{color:C.muted,width:1.2,dash:'4 4'});b.fn(f,{breaks:br,color:'#a9b3cf',width:2,n:900});if(t)b.fn(f,{from:Math.min(0,t),to:Math.max(0,t),breaks:br,color:S[m],width:3.6,n:700});if(Number.isFinite(v)&&Math.abs(v)<4.1){b.seg(t,0,t,v,{color:S[m],width:2,dash:'4 3'});b.dot(t,v,{r:6.5})}else b.vline(t,{color:C.red,width:2});
+ CG.tiles('ch_p_circle-t',[['角度',U(d)+'°'],['弧度',rad(d)],['弧長（小數）',fmt(t)],['cos θ（橫）',fmt(e.x)],['sin θ（縱）',fmt(e.y)],['tan θ',fmt(e.tan)]]);
+ const q=quad(d),r=q?Math.min(((d%180)+180)%180,180-((d%180)+180)%180):0;CG.$('ch_p_circle-s').innerHTML=(q?`終邊在第${'一二三四'[q-1]}象限，參考角 ${r}°。cos ${e.x>0?'正':'負'}、sin ${e.y>0?'正':'負'}、tan ${e.tan>0?'正':'負'}。`:'終邊在座標軸上。'+(Number.isFinite(e.tan)?'':'橫座標是 0，tan θ 沒有定義。'))+(Math.abs(d)===360?' 剛好一整圈，回到起點，曲線走完一個週期。':d<0?' 負的角是順時針轉。':'')}
+const c='ch_p_circle-c';CG.choice(c,[['sin','sin'],['cos','cos'],['tan','tan']],v=>{m=v;mk()})(0);const s=CG.slider(c,{label:'角度 θ',min:-360,max:360,step:5,value:60,fmt:v=>U(v)+'°',on:v=>{d=v;draw()}}),g=document.createElement('div');g.className='controls';CG.$(c).append(g);[30,45,60,90,120,135,150,180,210,270,300,330,-45].forEach(v=>CG.button(g,rad(v),()=>{s.set(v);d=v;draw()}));mk()})()</script>

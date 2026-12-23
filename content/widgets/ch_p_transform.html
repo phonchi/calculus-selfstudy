@@ -1,0 +1,14 @@
+<div class="viz-grid"><div id="ch_p_transform-g"></div><div id="ch_p_transform-c"></div></div><div id="ch_p_transform-t"></div><div class="status" id="ch_p_transform-s" aria-live="polite"></div>
+<script>(()=>{
+const s=Math.sqrt,F={'x²':{f:x=>x*x,q:[1,1]},'|x|':{f:Math.abs,q:[1,1]},'√x':{f:x=>x<0?NaN:s(x),q:[1,1]},'x³':{f:x=>x**3,q:[1,1]},'1/x':{f:x=>x===0?NaN:1/x,q:[1,1],brk:1},'sin x':{f:Math.sin,q:[Math.PI/2,1]}};
+const T=(f,a,b,h,k)=>x=>a*f(b*(x-h))+k,pt=([p,q],a,b,h,k)=>b?[p/b+h,a*q+k]:null;
+const U=v=>String(v).replace('-','−'),say=(n,a,b,h,k)=>{const B=(b===1?'':b===-1?'−':U(b)),In=h===0?B+'x':(B==='')?`x ${h<0?'+':'−'} ${Math.abs(h)}`:`${B}(x ${h<0?'+':'−'} ${Math.abs(h)})`;return`y = ${a===1?'':a===-1?'−':U(a)+'·'}f(${In})${k?` ${k<0?'−':'+'} ${Math.abs(k)}`:''}`};
+CG.calc.ch_p_transform={F,T,pt,say};const{C,fmt}=CG;const eqH=(x,y,w)=>typeof innerWidth!=='undefined'&&innerWidth<600?((430-52)*(y[1]-y[0])/(x[1]-x[0])+52)*w/430/1.12:(w-52)*(y[1]-y[0])/(x[1]-x[0])+52;
+const x=[-6.5,6.5],y=[-5.5,5.5],p=CG.plot('ch_p_transform-g',{x,y,w:560,h:eqH(x,y,560),label:'原圖形與變換後的圖形'});let n='x²',V={a:1,b:1,h:0,k:0},S={};
+function draw(){const o=F[n],{a,b,h,k}=V,q=pt(o.q,a,b,h,k);p.clear();p.fn(o.f,{color:'#8a8578',width:2,dash:'6 5',breaks:o.brk?[0]:[],n:1200});p.fn(T(o.f,a,b,h,k),{width:3.2,breaks:o.brk?[h]:[],n:1200});p.dot(...o.q,{color:'#8a8578',r:5});if(q){p.arrow(...o.q,...q,{color:C.amber,width:1.6});p.dot(...q,{r:6.5})}
+ CG.tiles('ch_p_transform-t',[['原圖的點',`(${fmt(o.q[0],2)}, ${fmt(o.q[1],2)})`],['搬到',q?`(${fmt(q[0],2)}, ${fmt(q[1],2)})`:'無定義']]);
+ const w=[];if(a===0)w.push('a = 0，圖形被壓成水平線');else{if(Math.abs(a)!==1)w.push(`上下伸縮成 ${fmt(Math.abs(a))} 倍`);if(a<0)w.push('上下翻轉')}if(b===0)w.push('b = 0，x 不再影響結果，不是一般的伸縮');else{if(Math.abs(b)!==1)w.push(`左右伸縮成 ${fmt(1/Math.abs(b),2)} 倍`);if(b<0)w.push('左右翻轉')}if(h)w.push(`往${h>0?'右':'左'} ${Math.abs(h)}`);if(k)w.push(`往${k>0?'上':'下'} ${Math.abs(k)}`);
+ CG.$('ch_p_transform-s').innerHTML=w.length?`<b>${say(n,a,b,h,k)}</b>，f(x) = ${n}：`+w.join('，')+'。':'還沒有變換，兩條線重合。動一個滑桿看看。'}
+const c='ch_p_transform-c',set=(o)=>{V={a:1,b:1,h:0,k:0,...o};for(const i in S)S[i].set(V[i]);draw()};CG.select(c,'f(x) =',Object.keys(F).map(v=>[v,v]),v=>{n=v;draw()});
+for(const[i,l,m,st]of[['a','a 上下伸縮',3,.5],['b','b 左右伸縮',3,.5],['h','h 左右平移',4,.5],['k','k 上下平移',4,.5]])S[i]=CG.slider(c,{label:l,min:-m,max:m,step:st,value:V[i],on:v=>{V[i]=v;draw()}});
+const d=document.createElement('div');d.className='controls';CG.$(c).append(d);[['往右 1',{h:1}],['往下 1',{k:-1}],['−f(x)',{a:-1}],['f(−x)',{b:-1}],['−f(−x)',{a:-1,b:-1}],['還原',{}]].forEach(([t,o])=>CG.button(d,t,()=>set(o)));set({h:2,k:1})})()</script>

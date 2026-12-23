@@ -84,3 +84,7 @@ JnVWx5SLvZM|微積分1212 - Area of a region between two curves|1283|20251212|un
 nk8hnWehEdQ|7.1 Area of a region between two curves|2441|20241206|unlisted|True
 3VRmclMHOhE|7.2 Volume: The Disk Method|2468|20241213|unlisted|True
 QdUnol5aHd4|7.3 Volume: The Shell Method|1663|20241213|unlisted|True
+eBe_iEomAWc|7.4 Arc length and surfaces of revolution|3049|20241213|unlisted|True
+Th5EwBKCEP8|3. 大學部銜接課程 - 向量微積分 - Vector fields|4198|20240602|unlisted|True
+wmvZDY26kk0|向量微積分- Line integrals|3586|20240602|unlisted|True
+6fBJcUBEonE|向量微積分 - Conservertive vector fields and independence of path|2735|20240604|unlisted|True

@@ -1,0 +1,16 @@
+<div class="viz-grid"><div id="ch_p_inverse-g"></div><div id="ch_p_inverse-c"></div></div><div id="ch_p_inverse-t"></div><div class="status" id="ch_p_inverse-s" aria-live="polite"></div>
+<script>(()=>{
+const s=Math.sqrt,cb=Math.cbrt,F={lin:{n:'2x − 3',f:x=>2*x-3,g:x=>(x+3)/2,D:[-6,6],one:1,gi:'(x + 3)/2',gd:'所有實數'},
+ root:{n:'√(2x − 3)',f:x=>s(Math.max(0,2*x-3)),g:x=>(x*x+3)/2,D:[1.5,6],one:1,gi:'(x² + 3)/2',gd:'x ≥ 0'},
+ par:{n:'x² − 1（所有實數）',f:x=>x*x-1,D:[-3,3],one:0},
+ half:{n:'x² − 1（只取 x ≥ 0）',f:x=>x*x-1,g:x=>s(x+1),D:[0,3],one:1,gi:'√(x + 1)',gd:'x ≥ −1'},
+ cube:{n:'x³ + 1',f:x=>x**3+1,g:x=>cb(x-1),D:[-2,2],one:1,gi:'³√(x − 1)',gd:'所有實數'}};
+CG.calc.ch_p_inverse=F;const{C,fmt,range}=CG;const eqH=(x,y,w)=>typeof innerWidth!=='undefined'&&innerWidth<600?((430-52)*(y[1]-y[0])/(x[1]-x[0])+52)*w/430/1.12:(w-52)*(y[1]-y[0])/(x[1]-x[0])+52;
+const x=[-5,6],y=[-4.5,6],p=CG.plot('ch_p_inverse-g',{x,y,w:560,h:eqH(x,y,560),label:'f 與它對 y = x 的鏡射'});let k='lin',t=.45,rec=0;
+function draw(){const o=F[k],[a,b]=o.D,lo=k==='lin'?-1:k==='cube'?-1.6:a,hi=k==='lin'?4.4:k==='cube'?1.65:k==='root'?6:2.6,u=lo+(hi-lo)*t,v=o.f(u),pts=range(a,b,600).map(q=>[q,o.f(q)]);p.clear();p.line([[-9,-9],[9,9]],{color:C.muted,width:1.6,dash:'6 5'});p.text(5.2,5.2,'y = x',{dx:-8,dy:-10,anchor:'end',color:C.muted});
+ if(rec){const z=k==='lin'||k==='root'?[1.5]:k==='par'?[-1,1]:k==='half'?[1]:[-1];p.fn(q=>1/o.f(q),{from:Math.max(a,x[0]),to:Math.min(b,x[1]),breaks:z,color:C.gold,width:2.4,n:1200});p.text(3,1/o.f(3),'1/f(x)',{dy:-10,color:C.amber})}
+ p.line(pts,{width:3});p.line(pts.map(q=>[q[1],q[0]]),{color:o.one?C.green:C.red,width:3,dash:o.one?'none':'7 5'});if(!o.one){p.hline(v,{color:C.amber,width:1.6,dash:'4 4'});p.vline(v,{color:C.red,width:1.4,dash:'4 4'});if(Math.abs(u)>1e-9){p.dot(-u,v,{color:C.blue});p.dot(v,-u,{color:C.red})}}
+ p.seg(u,v,v,u,{color:C.amber,width:1.8,dash:'4 3'});p.dot(u,v,{color:C.blue,r:6.5});p.dot(v,u,{color:o.one?C.green:C.red,r:6.5});const near=Math.abs(u-v)<1.2,w=v<u;p.text(u,v,`(${fmt(u,2)}, ${fmt(v,2)})`,{dx:w?10:-10,anchor:w?'start':'end',dy:w?16:-8,color:C.blue});p.text(v,u,`(${fmt(v,2)}, ${fmt(u,2)})`,{dx:w?-10:10,anchor:w?'end':'start',dy:w?-8:16,color:o.one?C.green:C.red});
+ CG.tiles('ch_p_inverse-t',[['a',fmt(u,2)],['b = f(a)',fmt(v,2)],['f⁻¹(b)',o.one?fmt(o.g(v),2):'不唯一'],['1/f(a)',Math.abs(v)<1e-9?'無定義':fmt(1/v,2)]]);
+ CG.$('ch_p_inverse-s').innerHTML=o.one?`f⁻¹(x) = ${o.gi}，定義域：${o.gd}。去程 a → b，回程 b → a，點的兩個座標對調。`:`高度 ${fmt(v,2)} 有${Math.abs(u)>1e-9?'兩個 x：'+fmt(u,2)+' 和 '+fmt(-u,2):'一個 x，但是其他高度有兩個'}。翻過去的紅色曲線${Math.abs(u)>1e-9?'和鉛直線交兩次，':''}不是函數，所以<b>沒有反函數</b>。`}
+const c='ch_p_inverse-c';CG.select(c,'f(x) =',Object.keys(F).map(n=>[F[n].n,n]),n=>{k=n;draw()});CG.slider(c,{label:'移動點',min:0,max:1,step:.01,value:.45,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});CG.choice(c,[['不畫 1/f(x)',0],['加畫 1/f(x)',1]],v=>{rec=v;draw()})(0)})()</script>

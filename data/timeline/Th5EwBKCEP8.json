@@ -1,0 +1,127 @@
+{
+  "video": "Th5EwBKCEP8",
+  "deck": "ch15",
+  "step": 5,
+  "segments": [
+    {
+      "page": null,
+      "start": 0,
+      "end": 11,
+      "score": 0.0
+    },
+    {
+      "page": 2,
+      "start": 11,
+      "end": 144,
+      "score": 0.871
+    },
+    {
+      "page": null,
+      "start": 144,
+      "end": 170,
+      "score": 0.0
+    },
+    {
+      "page": 2,
+      "start": 170,
+      "end": 221,
+      "score": 0.865
+    },
+    {
+      "page": null,
+      "start": 221,
+      "end": 297,
+      "score": 0.0
+    },
+    {
+      "page": 2,
+      "start": 297,
+      "end": 374,
+      "score": 0.86
+    },
+    {
+      "page": null,
+      "start": 374,
+      "end": 384,
+      "score": 0.0
+    },
+    {
+      "page": 2,
+      "start": 384,
+      "end": 451,
+      "score": 0.86
+    },
+    {
+      "page": null,
+      "start": 451,
+      "end": 1995,
+      "score": 0.005
+    },
+    {
+      "page": 14,
+      "start": 1995,
+      "end": 2046,
+      "score": 0.82
+    },
+    {
+      "page": null,
+      "start": 2046,
+      "end": 3120,
+      "score": 0.017
+    },
+    {
+      "page": 21,
+      "start": 3120,
+      "end": 3166,
+      "score": 0.776
+    },
+    {
+      "page": null,
+      "start": 3166,
+      "end": 3202,
+      "score": 0.0
+    },
+    {
+      "page": 21,
+      "start": 3202,
+      "end": 3227,
+      "score": 0.912
+    },
+    {
+      "page": null,
+      "start": 3227,
+      "end": 3595,
+      "score": 0.0
+    },
+    {
+      "page": 21,
+      "start": 3595,
+      "end": 3630,
+      "score": 0.912
+    },
+    {
+      "page": null,
+      "start": 3630,
+      "end": 3920,
+      "score": 0.04
+    },
+    {
+      "page": 28,
+      "start": 3920,
+      "end": 3943,
+      "score": 0.735
+    },
+    {
+      "page": null,
+      "start": 3943,
+      "end": 4198,
+      "score": 0.0
+    }
+  ],
+  "first": {
+    "2": 11,
+    "14": 1995,
+    "21": 3120,
+    "28": 3920
+  }
+}

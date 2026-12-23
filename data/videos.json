@@ -704,7 +704,7 @@
    "id": "mqHFjz9v6Vc",
    "title": "5.5 Base other than e and applications",
    "dur": 2795,
-   "start": 0,
+   "start": 18,
    "term": "2024 秋"
   },
   {
@@ -749,32 +749,32 @@
    "id": "JnVWx5SLvZM",
    "title": "微積分1212 - Area of a region between two curves",
    "dur": 1283,
-   "start": 174
+   "start": 20
   },
   {
    "id": "nk8hnWehEdQ",
    "title": "7.1 Area of a region between two curves",
-   "dur": 2442,
+   "dur": 2441,
    "start": 0,
-   "untimed": true
+   "term": "2024 秋"
   }
  ],
  "7.2": [
   {
    "id": "3VRmclMHOhE",
    "title": "7.2 Volume: The Disk Method",
-   "dur": 2469,
-   "start": 0,
-   "untimed": true
+   "dur": 2468,
+   "start": 138,
+   "term": "2024 秋"
   }
  ],
  "7.3": [
   {
    "id": "QdUnol5aHd4",
    "title": "7.3 Volume: The Shell Method",
-   "dur": 1664,
+   "dur": 1663,
    "start": 0,
-   "untimed": true
+   "term": "2024 秋"
   }
  ],
  "7.4": [
@@ -783,7 +783,7 @@
    "title": "7.4 Arc length and surfaces of revolution",
    "dur": 3049,
    "start": 0,
-   "untimed": true
+   "term": "2024 秋"
   }
  ],
  "15.1": [
@@ -792,7 +792,8 @@
    "title": "3. 大學部銜接課程 - 向量微積分 - Vector fields",
    "dur": 4198,
    "start": 0,
-   "untimed": true
+   "untimed": true,
+   "term": "2024 春"
   }
  ],
  "15.2": [

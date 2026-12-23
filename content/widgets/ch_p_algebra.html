@@ -1,0 +1,19 @@
+<div class="viz-grid"><div id="ch_p_algebra-g"></div><div id="ch_p_algebra-c"></div></div><div id="ch_p_algebra-t"></div><div class="status" id="ch_p_algebra-s" aria-live="polite"></div>
+<script>(()=>{
+/* L：左邊；R：常被誤寫成的右邊；T：正確的右邊 */
+const F={sq:{n:'(a + b)² 和 a² + b²',l:'(a + b)²',r:'a² + b²',L:(a,b)=>(a+b)**2,R:(a,b)=>a*a+b*b,when:'a = 0 或 b = 0',fix:'差的就是兩塊 a × b，也就是 2ab。'},
+ root:{n:'√(a² + b²) 和 a + b',l:'√(a² + b²)',r:'a + b',L:(a,b)=>Math.hypot(a,b),R:(a,b)=>a+b,when:'a、b 都不是負的，而且其中一個是 0',fix:'斜邊是直線，一定不會比走兩股遠。'},
+ inv:{n:'1/(a + b) 和 1/a + 1/b',l:'1/(a + b)',r:'1/a + 1/b',L:(a,b)=>a+b===0?NaN:1/(a+b),R:(a,b)=>a*b===0?NaN:1/a+1/b,when:'沒有任何實數 a、b',fix:'正確的通分是 1/a + 1/b = (a + b)/(ab)。'},
+ abs:{n:'√(a²) 和 a（只動 a）',l:'√(a²)',r:'a',L:a=>Math.sqrt(a*a),R:a=>a,when:'a ≥ 0',fix:'a 是負的時候，√(a²) = −a = |a|。'}};
+CG.calc.ch_p_algebra=F;const{C,fmt}=CG;let k='sq',a=3,b=2;
+function draw(){const o=F[k],l=o.L(a,b),r=o.R(a,b),same=Math.abs(l-r)<1e-9;
+ if((k==='sq'||k==='root')&&a>0&&b>0){const m=k==='sq'?a+b+.6:Math.max(a,b)+1,p=CG.plot('ch_p_algebra-g',{x:[-.6,m],y:[-.6,m],w:420,h:420,xticks:[],yticks:[],xname:' ',yname:' ',label:o.n+' 的圖'});
+  if(typeof innerWidth!=='undefined'&&innerWidth<600)p.svg.setAttribute('viewBox',`0 0 ${p.w} ${p.h}`);
+  if(k==='sq'){const R=(x0,y0,w,h,c)=>p.area([[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]],{color:c,opacity:1});R(0,0,a,a,'#c5d2ef');R(a,a,b,b,'#cfe6da');R(a,0,b,a,'#f6cf8a');R(0,a,a,b,'#f6cf8a');p.line([[0,0],[a+b,0],[a+b,a+b],[0,a+b],[0,0]]);p.line([[a,0],[a,a+b]],{width:1.6});p.line([[0,a],[a+b,a]],{width:1.6});
+   p.text(a/2,a/2,'a²',{anchor:'middle',dy:5,size:17});p.text(a+b/2,a+b/2,'b²',{anchor:'middle',dy:5,size:17});p.text(a+b/2,a/2,'ab',{anchor:'middle',dy:5,size:17,color:C.amber});p.text(a/2,a+b/2,'ab',{anchor:'middle',dy:5,size:17,color:C.amber});p.text(a/2,0,'a = '+fmt(a),{anchor:'middle',dy:19});p.text(a+b/2,0,'b = '+fmt(b),{anchor:'middle',dy:19})}
+  else{p.line([[0,0],[a,0],[a,b]],{color:C.red,width:3.4});p.line([[0,0],[a,b]],{width:3.4});p.text(a/2,0,'a = '+fmt(a),{anchor:'middle',dy:19,color:C.red});p.text(a,b/2,'b = '+fmt(b),{dx:7,color:C.red,anchor:'start'});p.text(a/2,b/2,'√(a² + b²)',{anchor:'end',dx:-8,dy:-8,color:C.blue})}}
+ else{const v=[l,r].filter(Number.isFinite),hi=Math.max(1,...v)*1.25,lo=Math.min(0,...v)*1.25-(Math.min(0,...v)<0?0:hi*.08),p=CG.plot('ch_p_algebra-g',{x:[0,4],y:[lo,hi],w:420,h:420,xticks:[],xname:' ',yname:'大小',label:o.n+' 的長條'});
+  [[1.2,l,C.blue,o.l],[2.9,r,C.red,o.r]].forEach(([x,y,c,t])=>{if(Number.isFinite(y)){p.area([[x-.45,0],[x+.45,0],[x+.45,y],[x-.45,y]],{color:c,opacity:.8});p.text(x,y,t+' = '+fmt(y),{anchor:'middle',dy:y<0?20:-8,color:c})}else p.text(x,0,t+'：無定義',{anchor:'middle',dy:-8,color:c})})}
+ CG.tiles('ch_p_algebra-t',[['左邊 '+o.l,fmt(l)],['右邊 '+o.r,fmt(r)],['右邊減左邊',Number.isFinite(l-r)?fmt(r-l):'無法比較']]);
+ const ok=Number.isFinite(l)&&Number.isFinite(r);CG.$('ch_p_algebra-s').innerHTML=!ok?'有一邊的分母是 0，算不出來。換別的數。':same?`這一組剛好相等。只有在 ${o.when} 時才會這樣，所以它不是恆等式。`:`<b>不相等。</b>一組數字就足夠推翻它。${o.fix}`}
+const c='ch_p_algebra-c';CG.select(c,'式子',Object.keys(F).map(x=>[F[x].n,x]),v=>{k=v;draw()});CG.slider(c,{label:'a',min:-5,max:5,step:.5,value:3,on:v=>{a=v;draw()}});CG.slider(c,{label:'b',min:-5,max:5,step:.5,value:2,on:v=>{b=v;draw()}});draw()})()</script>
