@@ -1,0 +1,24 @@
+<div id="power_series_geo-c"></div><div class="viz-grid"><div id="power_series_geo-g"></div><div><div id="power_series_geo-b"></div><div id="power_series_geo-t"></div></div></div><div class="status" id="power_series_geo-s" aria-live="polite"></div>
+<script>(()=>{
+const F={
+ '起點 1/(1 − x)':{f:x=>1/(1-x),a:()=>1,R:1,e:[0,0],s:'1 + x + x² + x³ + ⋯',how:'幾何級數，公比 x。兩個端點的通項都不趨近 0。',bad:[1]},
+ 'x 換成 −x':{f:x=>1/(1+x),a:n=>n%2?-1:1,R:1,e:[0,0],s:'1 − x + x² − x³ + ⋯',how:'得到 1/(1 + x)。條件 |−x| < 1 還是 |x| < 1。',bad:[-1]},
+ 'x 換成 x/2':{f:x=>1/(1-x/2),a:n=>.5**n,R:2,e:[0,0],s:'1 + x/2 + x²/4 + x³/8 + ⋯',how:'得到 1/(1 − x/2)。條件變成 |x/2| < 1，半徑變成 2。代換會改變半徑。',bad:[2]},
+ 'x 換成 −x²':{f:x=>1/(1+x*x),a:n=>n%2?0:n%4?-1:1,R:1,e:[0,0],s:'1 − x² + x⁴ − x⁶ + ⋯',how:'得到 1/(1 + x²)。條件 |−x²| < 1 就是 |x| < 1。函數在所有實數都有定義，級數卻只在 (−1, 1) 有效。',bad:[]},
+ '起點微分':{f:x=>1/(1-x)**2,a:n=>n+1,R:1,e:[0,0],s:'1 + 2x + 3x² + 4x³ + ⋯',how:'得到 1/(1 − x)²。半徑不變。端點本來就發散，微分以後還是發散。',bad:[1]},
+ '起點積分':{f:x=>x<1?-Math.log(1-x):NaN,a:n=>n?1/n:0,R:1,e:[1,0],s:'x + x²/2 + x³/3 + ⋯',how:'得到 −ln(1 − x)。半徑不變，但 x = −1 從發散變成收斂（交錯級數檢定）。x = 1 是調和級數，仍發散。',bad:[1]},
+ '−x 代換後積分':{f:x=>x>-1?Math.log(1+x):NaN,a:n=>n?(n%2?1:-1)/n:0,R:1,e:[0,1],s:'x − x²/2 + x³/3 − ⋯',how:'得到 ln(1 + x)。半徑不變，x = 1 變成收斂，和是 ln 2。x = −1 仍發散。',bad:[-1]},
+ '−x² 代換後積分':{f:Math.atan,a:n=>n%2?(n%4===1?1:-1)/n:0,R:1,e:[1,1],s:'x − x³/3 + x⁵/5 − ⋯',how:'得到 arctan x。半徑不變，兩個端點都變成收斂，x = 1 的和是 π/4。',bad:[]}};
+const S=(o,N,x)=>{let s=0;for(let n=N;n>=0;n--)s=s*x+o.a(n);return s};
+CG.calc.power_series_geo={F,S};
+const{C}=CG,I='power_series_geo-';let k='起點 1/(1 − x)',N=4,x=.5,p;
+const iv=o=>(o.e[0]?'[':'(')+`−${o.R}, ${o.R}`+(o.e[1]?']':')');
+function draw(){const o=F[k];p.clear();for(const q of o.bad)p.vline(q,{color:'#a49d92',dash:'3 5',width:1.6});p.fn(o.f,{breaks:o.bad,width:3});p.fn(t=>S(o,N,t),{color:C.amber,width:2.6});
+ p.seg(-o.R,-2.6,o.R,-2.6,{color:C.green,width:6});[-1,1].forEach((s,i)=>p.dot(s*o.R,-2.6,{r:7,hollow:!o.e[i],color:o.e[i]?C.green:C.red}));
+ const v=o.f(x),A=S(o,N,x);if(Number.isFinite(v)&&Math.abs(v)<5)p.dot(x,v,{color:C.blue});if(Math.abs(A)<5)p.dot(x,A,{color:C.amber});
+ const g=q=>!Number.isFinite(q)?'無定義':Math.abs(q)>=1e5?'絕對值超過十萬':CG.fmt(q,5),end=Math.abs(Math.abs(x)-o.R)<1e-9,ok=Math.abs(x)<o.R-1e-9||(end&&o.e[x<0?0:1]);
+ CG.tiles(I+'t',[['新級數',o.s],['半徑 R',o.R],['收斂區間',iv(o)],[`取到 x 的 ${N} 次方`,g(A)],['函數值',g(v)]]);
+ CG.$(I+'s').textContent=o.how+(ok?` 在 x = ${CG.fmt(x,2)}，級數收斂，加的項越多越接近函數值。`:` 在 x = ${CG.fmt(x,2)}，級數發散，加再多項也沒有用。`)}
+p=CG.plot(I+'g',{x:[-2.6,2.6],y:[-3.2,5],h:440,label:'由幾何級數得到的函數與部分和'});
+CG.slider(I+'b',{label:'取到幾次方',min:0,max:30,step:1,value:N,fmt:v=>v+'',on:v=>{N=v;draw()}});CG.slider(I+'b',{label:'看哪個 x',min:-2.5,max:2.5,step:.1,value:x,fmt:v=>CG.fmt(v,1),on:v=>{x=+v.toFixed(6);draw()}});
+CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;draw()})(0)})()</script>

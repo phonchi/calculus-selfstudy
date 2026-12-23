@@ -1,0 +1,18 @@
+<div id="power_series_integral-c"></div><div class="viz-grid"><div id="power_series_integral-g"></div><div><div id="power_series_integral-b"></div><div id="power_series_integral-t"></div></div></div><div class="status" id="power_series_integral-s" aria-live="polite"></div>
+<script>(()=>{
+const f1=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r},sg=n=>n%2?-1:1;
+/* t(n,x)：被積函數的第 n 項；T(n,b)：積分後第 n 項的絕對值。b ≤ 1.5 時 T 遞減，交錯級數的誤差界可用 */
+const F={
+ 'e^(−x²)':{f:x=>Math.exp(-x*x),t:(n,x)=>sg(n)*x**(2*n)/f1(n),T:(n,b)=>b**(2*n+1)/((2*n+1)*f1(n))},
+ 'cos(x²)':{f:x=>Math.cos(x*x),t:(n,x)=>sg(n)*x**(4*n)/f1(2*n),T:(n,b)=>b**(4*n+1)/((4*n+1)*f1(2*n))},
+ '(1 − e^(−x²))/x²':{f:x=>Math.abs(x)<1e-4?1:(1-Math.exp(-x*x))/x/x,t:(n,x)=>sg(n)*x**(2*n)/f1(n+1),T:(n,b)=>b**(2*n+1)/((2*n+1)*f1(n+1))}};
+const sum=(o,N,b)=>{let s=0;for(let n=N-1;n>=0;n--)s+=sg(n)*o.T(n,b);return s},exact=(o,b)=>sum(o,40,b),bound=(o,N,b)=>o.T(N,b),need=(o,b,tol)=>{for(let N=1;N<=30;N++)if(bound(o,N,b)<tol)return N;return null};
+CG.calc.power_series_integral={F,sum,exact,bound,need};
+const{C}=CG,I='power_series_integral-',ex=v=>v<1e-13?'小於 1e−13':v>=1e-4?CG.fmt(v,6):v.toExponential(2).replace('-','−');let k='e^(−x²)',N=2,b=1,m=2,p;
+function draw(){const o=F[k],g=x=>{let s=0;for(let n=0;n<N;n++)s+=o.t(n,x);return s};p.clear();const X=CG.range(0,b,80);p.area([[0,0],...X.map(x=>[x,o.f(x)]),[b,0]],{opacity:.2});p.fn(o.f,{from:0,width:3});p.fn(g,{from:0,color:C.amber,width:2.8});p.seg(b,0,b,o.f(b),{color:C.red});p.text(b,0,'b',{dy:-8,dx:6,color:C.red});
+ const A=sum(o,N,b),E=exact(o,b),B=bound(o,N,b),tol=10**-m,q=need(o,b,tol);
+ CG.tiles(I+'t',[[`前 ${N} 項的近似值`,CG.fmt(A,6)],['誤差上界（下一項）',ex(B)],['積分真值',CG.fmt(E,6)],['實際誤差',ex(Math.abs(A-E))]]);
+ CG.$(I+'s').textContent=(B<tol?`下一項小於 ${tol}，可以保證達標。`:`下一項還沒小於 ${tol}，不能保證達標。`)+`這個範圍最少要 ${q} 項。`+(N%2?'取奇數項時最後加的是正項，近似值偏大。':'取偶數項時最後加的是負項，近似值偏小。')}
+p=CG.plot(I+'g',{x:[-.1,1.7],y:[-.6,1.4],h:420,label:'被積函數與截斷的級數'});
+CG.slider(I+'b',{label:'積分上限 b',min:.2,max:1.5,step:.05,value:b,fmt:v=>CG.fmt(v,2),on:v=>{b=v;draw()}});CG.slider(I+'b',{label:'取幾項',min:1,max:9,step:1,value:N,fmt:v=>v+'',on:v=>{N=v;draw()}});CG.slider(I+'b',{label:'誤差要小於',min:1,max:8,step:1,value:m,fmt:v=>CG.fmt(10**-v,8),on:v=>{m=v;draw()}});
+CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;draw()})(0)})()</script>

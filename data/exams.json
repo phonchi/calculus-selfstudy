@@ -4871,7 +4871,7 @@
    "9.8"
   ],
   "statement": "Determine the interval of convergence for the power series, including testing the endpoints for convergence. $\\sum_{n=1}^\\infty\\frac{3^n+(-2)^n}n(x+1)^n$",
-  "answer": "$\\left[-\\frac43,\\frac23\\right)$",
+  "answer": "$\\left[-\\frac43,-\\frac23\\right)$",
   "solution": "比值檢定得 $|x+1|<\\frac13$。$x=-\\frac43$ 時拆成 $\\sum\\frac{(-1)^n}n+\\sum\\frac{(2/3)^n}n$，收斂；$x=-\\frac23$ 時含調和級數，發散。",
   "src": "calculus2-2025__Quiz1_sol.pdf",
   "page": 2

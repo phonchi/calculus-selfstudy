@@ -1,0 +1,29 @@
+<div id="power_series_rem-c"></div><div id="power_series_rem-b"></div><div class="viz-grid"><div id="power_series_rem-g"></div><div id="power_series_rem-t"></div></div><div class="status" id="power_series_rem-s" aria-live="polite"></div>
+<script>(()=>{
+const NM=14,H=Math.PI/2;
+/* 全部以 0 為中心。a(k)：xᵏ 的係數；M(n,x)：0 與 x 之間 |f⁽ⁿ⁺¹⁾| 的最大值除以 (n+1)!；z(n,x,q)：由 q=|R|/|x|ⁿ⁺¹ 反解 z */
+const f1=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+/* sin：偶數階導數是 ±sin，奇數階是 ±cos；cos 相反 */
+const mkT=(cosine)=>{const isSin=n=>cosine?(n+1)%2===1:(n+1)%2===0;return{a:k=>(cosine?k%2:!(k%2))?0:(Math.floor(k/2)%2?-1:1)/f1(k),M:(n,x)=>(isSin(n)?Math.sin(Math.abs(x)):1)/f1(n+1),z:(n,x,q)=>{const u=Math.min(1,q*f1(n+1));return Math.sign(x)*(isSin(n)?Math.asin(u):Math.acos(u))},x:[-1.5,1.5]}};
+const F={
+ 'eˣ':{f:Math.exp,a:k=>1/f1(k),M:(n,x)=>Math.max(1,Math.exp(x))/f1(n+1),z:(n,x,q)=>Math.log(q*f1(n+1)),x:[-2,3],x0:1},
+ 'sin x':{f:Math.sin,...mkT(false),x0:.1},
+ 'cos x':{f:Math.cos,...mkT(true),x0:.5},
+ 'ln(1 + x)':{f:Math.log1p,a:k=>k?(k%2?1:-1)/k:0,M:(n,x)=>Math.max(1,(1+x)**-(n+1))/(n+1),z:(n,x,q)=>((n+1)*q)**(-1/(n+1))-1,x:[-.6,1],x0:.1}};
+const Pn=(o,n,x)=>{let s=0;for(let k=n;k>=0;k--)s=s*x+o.a(k);return s};
+/* 誤差大時直接相減，小時改加總尾項，避免捨入 */
+const err=(o,n,x)=>{const d=o.f(x)-Pn(o,n,x);if(Math.abs(d)>1e-7)return d;let s=0,t=x**(n+1);for(let k=n+1;k<=n+(o===F['ln(1 + x)']?400:60);k++){s+=o.a(k)*t;t*=x}return s};
+const row=(o,x,n)=>{const R=err(o,n,x),q=Math.abs(R)/Math.abs(x)**(n+1);return{n,P:Pn(o,n,x),B:o.M(n,x)*Math.abs(x)**(n+1),E:Math.abs(R),z:o.z(n,x,q)}};
+const table=(o,x)=>Array.from({length:NM+1},(_,n)=>row(o,x,n)),need=(T,tol,key)=>{const r=T.find(r=>r[key]<tol);return r?r.n:null};
+CG.calc.power_series_rem={F,row,table,need};
+const{C}=CG,ex=v=>v<1e-16?'< 1e−16':v>=.001?CG.fmt(v,4):v.toExponential(2).replace('-','−'),I='power_series_rem-';let k='eˣ',x=1,m=4;
+function draw(){const o=F[k],T=table(o,x),tol=10**-m,nb=need(T,tol,'B'),ne=need(T,tol,'E'),L=v=>Math.log10(Math.max(v,1e-18));
+ const p=CG.plot(I+'g',{x:[-.8,NM+.6],y:[-16,2],h:430,label:'餘項上界與實際誤差（對數刻度）',xname:'n',yname:'誤差',xticks:[2,4,6,8,10,12,14],yticks:[-15,-12,-9,-6,-3,0],yfmt:v=>v===0?'1':'10'+String(v).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])});
+ p.hline(-m,{color:C.green,dash:'7 5'});p.text(NM+.5,-m,'要求的誤差',{color:C.green,anchor:'end',dy:-7,size:13});
+ p.line(T.map(r=>[r.n,L(r.B)]),{color:C.red,width:2});p.line(T.map(r=>[r.n,L(r.E)]),{color:C.blue,width:1.6,dash:'4 4'});
+ T.forEach(r=>{if(L(r.B)>-16)p.dot(r.n,L(r.B),{r:4.5});if(L(r.E)>-16)p.dot(r.n,L(r.E),{color:C.blue,r:4})});
+ if(nb!=null)p.dot(nb,L(T[nb].B),{r:9,hollow:1});
+ p.text(NM+.5,1,'● 上界',{color:C.red,anchor:'end'});p.text(NM+.5,1,'● 實際誤差',{color:C.blue,anchor:'end',dy:19});
+ const s=Math.max(0,Math.min(NM-5,(nb??3)-3));CG.table(I+'t',['n','Pₙ(x)','上界','誤差','z'],T.slice(s,s+6).map(r=>[r.n,CG.fmt(r.P,5),ex(r.B),ex(r.E),r.E<1e-15?'—':CG.fmt(r.z,3)]),r=>r[0]===nb?'hi':'');
+ CG.$(I+'s').textContent=nb==null?`到 n = ${NM} 為止，上界都沒有降到 10 的 −${m} 次方以下。${k==='ln(1 + x)'&&x<-.5?'x < −1/2 時這個上界會越來越大，雖然實際誤差仍在縮小：上界太鬆，不代表近似失敗。':'離中心太遠，需要更高的階數。'}`:`用上界保證誤差小於 10 的 −${m} 次方，最小要 n = ${nb}。${ne===nb?`實際誤差也是從 n = ${ne} 開始達標，這次上界沒有多算。`:`實際上 n = ${ne} 就夠了，但這要先知道 f(x) 的真值才看得出來。`}z 每一列都不同，而且都落在 0 和 x 之間。`}
+CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;const o=F[t],B=I+'b';x=o.x0;CG.$(B).innerHTML='';CG.slider(B,{label:'要估計的 x（中心是 0）',min:o.x[0],max:o.x[1],step:.05,value:x,fmt:v=>CG.fmt(v,2),on:v=>{x=Math.abs(v)<.03?.05:v;draw()}});CG.slider(B,{label:'誤差要小於',min:1,max:9,step:1,value:m,fmt:v=>CG.fmt(10**-v,9),on:v=>{m=v;draw()}});draw()})(0)})()</script>

@@ -16,7 +16,7 @@
 | techniques | 8.1–8.3 | 完成 |
 | techniques2 | 8.4–8.6、8.8 | 未開始 |
 | series | 9.1–9.6 選讀 | 未開始 |
-| power_series | 9.7–9.10 | 未開始 |
+| power_series | 9.7–9.10 | 完成 |
 | polar | 10.2–10.5 | 完成 |
 | vectors | 11.6–12.2 | 完成 |
 | partial | 13.1–13.4 | 完成 |

@@ -1,0 +1,14 @@
+<div id="power_series_flat-c"></div><div id="power_series_flat-b"></div><div class="viz-grid"><div id="power_series_flat-g"></div><div id="power_series_flat-t"></div></div><div class="status" id="power_series_flat-s" aria-live="polite"></div>
+<script>(()=>{
+const H=Math.PI/2,f1=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r},sn=(n,x)=>{let s=0;for(let k=1;k<=n;k+=2)s+=((k-1)/2%2?-1:1)*x**k/f1(k);return s};
+/* P(n,x)：f 在 0 的 n 階多項式；lim(x)：級數的和 */
+const F={
+ 'sin x':{f:Math.sin,P:sn,lim:Math.sin,x:[-6.5,6.5],y:[-2,2],q:3},
+ 'e^(−1/x²)，在 0 補上 0':{f:x=>x?Math.exp(-1/x/x):0,P:()=>0,lim:()=>0,x:[-4,4],y:[-.4,1.2],q:1},
+ '兩側拉平的 sin x':{f:x=>x<-H?-1:x>H?1:Math.sin(x),P:sn,lim:Math.sin,x:[-6.5,6.5],y:[-2,2],q:3}};
+CG.calc.power_series_flat={F};
+const{C}=CG,I='power_series_flat-';let k='e^(−1/x²)，在 0 補上 0',n=3,x=1;
+function draw(){const o=F[k],p=CG.plot(I+'g',{x:o.x,y:o.y,h:380,label:'函數與它的馬克勞林多項式'});p.fn(o.f,{width:3.2});p.fn(t=>o.P(n,t),{color:C.amber,width:2.6});const v=o.f(x),A=o.P(n,x),g=v=>Math.abs(v)<1e-6?'0':CG.fmt(v,5);p.seg(x,v,x,Math.max(o.y[0],Math.min(o.y[1],A)),{width:3});p.dot(x,v,{color:C.blue});if(Math.abs(A)<=o.y[1])p.dot(x,A,{color:C.amber});p.dot(0,o.f(0),{color:C.green});
+ CG.table(I+'t',['n','Pₙ(x)','f(x)','Rₙ(x) = f(x) − Pₙ(x)'],[1,3,5,9,13,21,31].map(m=>[m,g(o.P(m,x)),g(v),g(v-o.P(m,x))]),r=>r[0]===n?'hi':'');
+ const d=v-o.lim(x),bad=Math.abs(d)>1e-9;CG.$(I+'s').textContent=Math.abs(x)<1e-9?'在中心，每個多項式都等於 f(0)。換一個 x 再看。':bad?`級數收斂到 ${CG.fmt(o.lim(x),5)}，f(x) 卻是 ${CG.fmt(v,5)}。Rₙ(x) 趨近 ${CG.fmt(d,5)}，不是 0，所以級數不等於 f(x)。`:`Rₙ(x) 趨近 0，級數在這個 x 收斂到 f(x)。`+(k==='sin x'?'這對每個 x 都成立。':Math.abs(x)<=H+1e-9&&k!=='sin x'?'往右拉到 x > π/2 再看。':'')}
+CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;const o=F[t];x=o.q;CG.$(I+'b').innerHTML='';CG.slider(I+'b',{label:'階數 n',min:1,max:31,step:2,value:n,fmt:v=>v+'',on:v=>{n=v;draw()}});CG.slider(I+'b',{label:'看哪個 x',min:o.x[0],max:o.x[1],step:.1,value:x,fmt:v=>CG.fmt(v,1),on:v=>{x=+v.toFixed(6);draw()}});draw()})(1)})()</script>

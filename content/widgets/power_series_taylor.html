@@ -1,0 +1,27 @@
+<div id="power_series_taylor-c"></div><div class="viz-grid"><div id="power_series_taylor-g"></div><div><div id="power_series_taylor-b"></div><div id="power_series_taylor-t"></div></div></div><div class="status" id="power_series_taylor-s" aria-live="polite"></div>
+<script>(()=>{
+const fac=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+/* co(c,k)：f 在 c 的泰勒係數 f⁽ᵏ⁾(c)/k!；R(c)：收斂半徑 */
+const F={
+ 'eˣ':{f:Math.exp,co:(c,k)=>Math.exp(c)/fac(k),R:()=>Infinity,x:[-4,4],y:[-3,12],c:[-2,2,0],q:1.5},
+ 'sin x':{f:Math.sin,co:(c,k)=>Math.sin(c+k*Math.PI/2)/fac(k),R:()=>Infinity,x:[-8,8],y:[-3,3],c:[-3,3,0],q:2},
+ 'cos x':{f:Math.cos,co:(c,k)=>Math.cos(c+k*Math.PI/2)/fac(k),R:()=>Infinity,x:[-8,8],y:[-3,3],c:[-3,3,0],q:2},
+ 'ln x':{f:x=>x>0?Math.log(x):NaN,co:(c,k)=>k?(k%2?1:-1)/(k*c**k):Math.log(c),R:c=>c,x:[-.5,5],y:[-3,3],c:[.5,2,1],q:1.8,lo:.05},
+ '1/(1 + x²)':{f:x=>1/(1+x*x),co:(c,k)=>{let a=1,b=0;const d=c*c+1,p=-c/d,q=-1/d;for(let i=0;i<=k;i++)[a,b]=[a*p-b*q,a*q+b*p];return-b},R:c=>Math.hypot(1,c),x:[-3,3],y:[-1,2],c:[-1,1,0],q:.8}};
+const P=(o,c,n,x)=>{let s=0;for(let k=n;k>=0;k--)s=s*(x-c)+o.co(c,k);return s};
+CG.calc.power_series_taylor={F,P};
+const{C}=CG,num=(v,d=5)=>!Number.isFinite(v)?'無定義':Math.abs(v)>=1e5||(v&&Math.abs(v)<1e-4)?v.toExponential(2).replace(/-/g,'−'):CG.fmt(v,d);
+let k='eˣ',c=0,n=1,x=1.5,p,sc,sx;const I='power_series_taylor-';
+function draw(){const o=F[k],R=o.R(c),v=o.f(x),A=P(o,c,n,x),e=Math.abs(v-A),e0=n?Math.abs(v-P(o,c,n-1,x)):null;p.clear();
+ if(Number.isFinite(R)){p.band({x:[Math.max(o.x[0],c-R),Math.min(o.x[1],c+R)]},{color:C.green,opacity:.1})}
+ p.fn(o.f,{from:o.lo??o.x[0],width:3});p.fn(t=>P(o,c,n,t),{color:C.amber,width:3});
+ p.dot(c,o.f(c),{color:C.green,r:6.5});
+ p.seg(x,v,x,A,{color:C.red,width:3});p.dot(x,v,{color:C.blue,r:5});if(A>=o.y[0]&&A<=o.y[1])p.dot(x,A,{color:C.amber,r:5});
+ CG.tiles(I+'t',[['f(x)',num(v)],['Pₙ(x)',num(A)],['誤差 |f(x) − Pₙ(x)|',num(e)],['離中心 |x − c|',CG.fmt(Math.abs(x-c),2)]]);
+ const out=Number.isFinite(R)&&Math.abs(x-c)>R+1e-9;
+ CG.$(I+'s').textContent=(n===0?'n = 0 只對齊高度，是一條水平線。':n===1?'n = 1 對齊高度和斜率，就是切線。':`在 c 對齊了函數值和前 ${n} 階導數。`)+(e0==null?'':e<1e-12?'這裡已經看不出誤差。':out?`這個 x 在綠色範圍外（|x − c| > ${CG.fmt(R,3)}），n 再大也不會靠近 f(x)。`:Math.abs(e-e0)<1e-12?'這一階的係數是 0，多項式和上一階相同。':e<e0?`比 n = ${n-1} 時的誤差 ${num(e0)} 小。`:`誤差比 n = ${n-1} 時的 ${num(e0)} 大。離中心遠的時候，低階會先變差，n 夠大才開始改善。`)}
+function mk(){const o=F[k];p=CG.plot(I+'g',{x:o.x,y:o.y,h:420,label:'函數與泰勒多項式'});p.onpoint(a=>{x=Math.min(o.x[1],Math.max(o.lo??o.x[0],a));sx.set(x);draw()});
+ CG.$(I+'b').innerHTML='';sc=CG.slider(I+'b',{label:'中心 c',min:o.c[0],max:o.c[1],step:.1,value:c=o.c[2],fmt:v=>CG.fmt(v,1),on:v=>{c=v;draw()}});
+ CG.slider(I+'b',{label:'階數 n',min:0,max:15,step:1,value:n,fmt:v=>v+'',on:v=>{n=v;draw()}});
+ sx=CG.slider(I+'b',{label:'看哪個 x',min:o.lo??o.x[0],max:o.x[1],step:.05,value:x=o.q,fmt:v=>CG.fmt(v,2),on:v=>{x=v;draw()}});draw()}
+CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;mk()})(0)})()</script>

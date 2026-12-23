@@ -1,0 +1,31 @@
+<div id="power_series_interval-c"></div><div id="power_series_interval-l"></div><div id="power_series_interval-b"></div><div class="viz-grid"><div id="power_series_interval-g"></div><div id="power_series_interval-t"></div></div><div class="status" id="power_series_interval-s" aria-live="polite"></div>
+<script>(()=>{
+/* 端點的判定是用檢定法證明的結論，直接寫死，不由部分和的圖形猜 */
+const D=(ok,why)=>({ok,why});
+const F={
+ 'Σ xⁿ':{c:0,R:1,n0:0,r:x=>x,a0:()=>1,e:[D(0,'通項是 (−1)ⁿ，不趨近 0，第 n 項檢定：發散'),D(0,'通項一直是 1，不趨近 0，第 n 項檢定：發散')]},
+ 'Σ xⁿ/n':{c:0,R:1,n0:1,r:(x,n)=>x*(n-1)/n,a0:x=>x,e:[D(1,'Σ (−1)ⁿ/n，交錯級數檢定：收斂'),D(0,'Σ 1/n，調和級數（p = 1）：發散。部分和漲得很慢，看起來像停住，其實沒有上限')]},
+ 'Σ xⁿ/n²':{c:0,R:1,n0:1,r:(x,n)=>x*((n-1)/n)**2,a0:x=>x,e:[D(1,'取絕對值是 Σ 1/n²，絕對收斂'),D(1,'Σ 1/n²，p 級數，p = 2 > 1：收斂')]},
+ 'Σ (−1)ⁿ(x − 2)ⁿ/(n·3ⁿ)':{c:2,R:3,n0:1,r:(x,n)=>-(x-2)/3*(n-1)/n,a0:x=>-(x-2)/3,e:[D(0,'(−1)ⁿ(−3)ⁿ/(n·3ⁿ) = 1/n，調和級數：發散'),D(1,'Σ (−1)ⁿ/n，交錯級數檢定：收斂')]},
+ 'Σ n! xⁿ':{c:0,R:0,n0:0,r:(x,n)=>x*n,a0:()=>1,v:[-1,1]},
+ 'Σ xⁿ/n!':{c:0,R:Infinity,n0:0,r:(x,n)=>x/n,a0:()=>1,v:[-6,6]}};
+/* 部分和 S_N，共 N 項；r(x,n) 是第 n 項除以第 n−1 項 */
+const sums=(o,x,N=40)=>{let t=o.a0(x),s=t;const S=[[o.n0,s]];for(let n=o.n0+1;S.length<N;n++){t*=o.r(x,n);s+=t;S.push([n,s])}return S};
+const judge=(o,x)=>{const d=Math.abs(x-o.c);if(d<1e-9)return{ok:1,why:'x 就是中心，除了常數項以外每一項都是 0：收斂',L:0};if(o.R===0)return{ok:0,why:'相鄰兩項的比是 (n + 1)|x| → ∞，比值檢定：發散',L:Infinity};if(o.R===Infinity)return{ok:1,why:'相鄰兩項的比是 |x|/(n + 1) → 0，比值檢定：收斂',L:0};
+ const L=d/o.R;if(Math.abs(L-1)<1e-6){const e=o.e[x<o.c?0:1];return{...e,L:1,end:1}}return L<1?{ok:1,why:'極限小於 1，比值檢定：絕對收斂',L}:{ok:0,why:'極限大於 1，比值檢定：發散',L}};
+CG.calc.power_series_interval={F,sums,judge};
+const{C}=CG,I='power_series_interval-';let k='Σ xⁿ/n',x=.8,sl;
+function line(o,v,j){const a=v[0],b=v[1],sm=typeof innerWidth!=='undefined'&&innerWidth<600,W=sm?430:900,h=78,X=t=>34+(t-a)/(b-a)*(W-68),t=CG.$(I+'l');t.innerHTML='';const s=CG.el(t,'svg',{viewBox:`0 0 ${W} ${h}`,role:'img','aria-label':'數線上的收斂區間'}),B='#c9c2b4',L=(p,q,c,w)=>CG.el(s,'line',{x1:X(p),x2:X(q),y1:34,y2:34,stroke:c,'stroke-width':w});
+ L(a,b,'#e2b8b2',7);const lo=o.R===Infinity?a:o.c-o.R,hi=o.R===Infinity?b:o.c+o.R;if(o.R)L(lo,hi,C.green,9);
+ const T=(t,y,q,c=C.muted,w=500,z=14)=>CG.el(s,'text',{x:X(t),y,'text-anchor':'middle','font-size':z,fill:c,'font-weight':w},q);
+ CG.el(s,'line',{x1:X(o.c),x2:X(o.c),y1:25,y2:43,stroke:C.ink,'stroke-width':2});T(o.c,64,`c = ${CG.fmt(o.c)}`,C.ink,700);
+ if(o.R>0&&o.R<Infinity)[lo,hi].forEach((q,i)=>{CG.el(s,'circle',{cx:X(q),cy:34,r:8,fill:o.e[i].ok?C.green:'#fff',stroke:o.e[i].ok?C.green:C.red,'stroke-width':3});T(q,64,CG.fmt(q),C.ink,700)});
+ CG.el(s,'path',{d:`M${X(x)} 22l-8 -14h16z`,fill:j.ok?C.green:C.red})}
+function draw(){const o=F[k],v=o.v||[o.c-1.5*o.R,o.c+1.5*o.R],j=judge(o,x),S=sums(o,x),cap=j.ok?1e9:25,Y=S.map(s=>s[1]).filter(y=>Math.abs(y)<=cap),lo=Math.min(0,...Y),hi=Math.max(1,...Y),pad=.12*(hi-lo);line(o,v,j);
+ const p=CG.plot(I+'g',{x:[-1,41],y:[lo-pad,hi+pad],h:340,label:'部分和 S_N',xname:'N',yname:'部分和',nx:8});const G=S.filter(s=>Number.isFinite(s[1])&&s[1]>=lo-pad&&s[1]<=hi+pad);
+ p.line(S.map(s=>Number.isFinite(s[1])?s:null),{color:'#9fb0d6',width:1.4});G.forEach(s=>p.dot(s[0],s[1],{r:3.6,color:j.ok?C.green:C.red}));
+ const f=y=>!Number.isFinite(y)||Math.abs(y)>=1e6?'超過百萬':CG.fmt(y,4),g=N=>f(S[N-1][1]);
+ CG.tiles(I+'t',[['x',CG.fmt(x,2)],['相鄰項比值的極限 L',j.L===Infinity?'無限大':CG.fmt(j.L,3)],['前 10 項的和',g(10)],['前 20 項的和',g(20)],['前 40 項的和',g(40)],['結論',j.ok?'收斂':'發散']]);
+ CG.$(I+'s').textContent=(j.end?'這是端點，L = 1，比值檢定沒有結論，要另外判斷。':'')+j.why+'。'}
+CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;const o=F[t],v=o.v||[o.c-1.5*o.R,o.c+1.5*o.R],u=o.R>0&&o.R<Infinity?o.R:1;x=o.c+.8*u;CG.$(I+'b').innerHTML='';sl=CG.slider(I+'b',{label:'選 x',min:v[0],max:v[1],step:.05*u,value:x,fmt:q=>CG.fmt(q,2),on:q=>{x=+q.toFixed(6);draw()}});
+ const d=document.createElement('div');d.className='controls';CG.$(I+'b').append(d);const go=q=>()=>{x=q;sl.set(q);draw()};if(o.e){CG.button(d,'左端點',go(o.c-o.R));CG.button(d,'右端點',go(o.c+o.R))}CG.button(d,'中心',go(o.c));draw()})(1)})()</script>
