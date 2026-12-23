@@ -1,0 +1,22 @@
+<div class="viz-grid"><canvas id="vectors_curve-g" style="aspect-ratio:1/1"></canvas><div><div id="vectors_curve-c"></div><div id="vectors_curve-t"></div><div class="status" id="vectors_curve-s" aria-live="polite"></div><div id="vectors_curve-v"></div></div></div>
+<script>(()=>{
+const h4=t=>Math.sqrt(Math.max(0,(6+t*t)*(4-t*t)/6));
+const K=CG.calc.vectors_curve={
+ helix:{I:[0,4*Math.PI],t0:6.6,k:.5,r:t=>[4*Math.cos(t),4*Math.sin(t),t],d:t=>[-4*Math.sin(t),4*Math.cos(t),1]},
+ inter:{I:[-2,2],t0:-1,k:1,r:t=>[t,t*t,h4(t)],d:t=>{const z=h4(t);return[1,2*t,z<1e-9?NaN:(-2*t-2*t**3)/(6*z)]}},
+ q:(o,t,h)=>{const a=o.r(t),b=o.r(t+h);return b.map((v,i)=>(v-a[i])/h)},len:v=>Math.hypot(...v)};
+const{fmt,range}=CG;let k='helix',t=2,h=1.2,on=1,T;
+const sc=CG3.scene('vectors_curve-g',{axis:5,axisZ:7.2,zmin:0,neg:.6,radius:19.5,phi:1.12,theta:.55,center:[0,.4,2.7],grid:4},A=>{const o=K[k],m=v=>v.map(q=>q*o.k),P=o.r(t),add=(a,b,c=1)=>a.map((v,i)=>v+c*b[i]);
+ if(on){if(k==='helix'){A.param((a,z)=>[2*Math.cos(a),2*Math.sin(a),z],[0,2*Math.PI],[0,2*Math.PI],0x8fb4ee,.22,72,1);for(const z of[0,2*Math.PI])A.line(range(0,2*Math.PI,73).map(a=>[2*Math.cos(a),2*Math.sin(a),z]),0x6b86c2)}
+  else{A.param((a,b)=>[Math.sqrt(12)*Math.sin(a)*Math.cos(b),Math.sqrt(24)*Math.sin(a)*Math.sin(b),2*Math.cos(a)],[0,Math.PI/2],[0,2*Math.PI],0xb4cdf4,1);A.param((u,z)=>[u,u*u,z],[-2.15,2.15],[0,2.6],0xf5d9a0,1,60,2)}}
+ A.curve(range(...o.I,200).map(u=>m(o.r(u))),0x2c3e7a,.055);A.curve([[0,0,0],m(P)],0x6d685d,.02);A.dot(m(P),0xc0392b,.14);
+ if(Math.abs(h)>1e-9){const Q=o.r(t+h);A.dot(m(Q),0xa86b07,.12);A.arrow(m(P),m(Q),0xa86b07,.04);A.arrow(m(P),m(add(P,K.q(o,t,h))),0x8e44ad,.04)}A.arrow(m(P),m(add(P,o.d(t))),0x1a6b4a,.055)});
+function draw(){const o=K[k],d=o.d(t),V=v=>`(${v.map(q=>fmt(q,2)).join(', ')})`,z=Math.abs(h)<1e-9,q=z?null:K.q(o,t,h),e=z?0:K.len(q.map((v,i)=>v-d[i]));
+ CG.tiles('vectors_curve-t',[['r(t)',V(o.r(t))],['差商 [r(t+Δt) − r(t)] / Δt',z?'0/0，沒有值':V(q)],['r′(t)',V(d)],['差商與 r′(t) 差多少',z?'沒有值':fmt(e,3)]]);
+ CG.$('vectors_curve-s').textContent=z?'Δt = 0 時兩點重合，差商是 0/0。所以導數要用極限定義，不能直接代 0。':h<0?'Δt 是負的，割線向量（棕）指向後方；除以負數以後，差商（紫）仍然指向 t 增加的方向。':e<.35?'差商（紫）已經很接近綠色的 r′(t)：切於曲線，指向 t 增加的方向。':'棕色是割線向量，紫色是它除以 Δt。把 |Δt| 縮小，紫色會轉向綠色的 r′(t)。';sc.redraw()}
+const c='vectors_curve-c',lim=()=>{const o=K[k],b=1.5;return k==='helix'?[0,o.I[1]]:[-1.8,1.8]};
+const p=CG.choice(c,[['例題 2 的螺線','helix'],['例題 4 的交線','inter']],v=>{k=v;t=K[v].t0;if(T){[T.min,T.max]=lim();T.set(t);fixh();draw()}});
+T=CG.slider(c,{label:'t',min:0,max:4*Math.PI,value:6.6,fmt:v=>fmt(v,2),on:v=>{t=v;fixh();draw()}});let hs=1.2;const S=CG.slider(c,{label:'Δt',min:-1.5,max:1.5,step:.05,value:1.2,fmt:v=>fmt(v,2),on:v=>{hs=v;fixh();draw()}});
+/* t+Δt 不能跑出定義域 */
+function fixh(){const I=K[k].I;h=Math.max(I[0]-t,Math.min(I[1]-t,hs));if(Math.abs(h)<1e-9)h=0}
+const B=document.createElement('div');B.className='controls';CG.at(c).append(B);CG.button(B,'顯示／隱藏曲面',()=>{on=1-on;draw()});CG.button(B,'Δt 減半',()=>{hs/=2;S.set(hs);fixh();draw()},true);p(0);CG3.tools('vectors_curve-v',sc)})()</script>

@@ -1,0 +1,26 @@
+<div id="triple_int_jac-c"></div><div class="viz-two"><div id="triple_int_jac-a"></div><div id="triple_int_jac-b"></div></div><div id="triple_int_jac-x"></div><div id="triple_int_jac-t"></div><div class="status" id="triple_int_jac-s" aria-live="polite"></div>
+<script>(()=>{
+const E=Math.E,H=Math.PI/2;
+/* T：(u,v)→(x,y)；D：[x_u,x_v,y_u,y_v]；S：uv 平面的矩形 */
+const K=CG.calc.triple_int_jac={M:{
+ lin:{T:(u,v)=>[(2*u+v)/3,(u-v)/3],D:()=>[2/3,1/3,1/3,-1/3],S:[[1,4],[-4,0]],a:[[-.5,5.2],[-4.9,.8]],b:[[-1.3,3.4],[-.6,4.1]],h:1,n:['u','v'],p:[2,-3]},
+ sq:{T:(u,v)=>[(u+v)/2,(u-v)/2],D:()=>[.5,.5,.5,-.5],S:[[1,3],[-1,1]],a:[[-.5,3.6],[-2,2.1]],b:[[-.4,2.6],[-.4,2.6]],h:.7,n:['u','v'],p:[1.6,-.4]},
+ pol:{T:(u,v)=>[u*Math.cos(v),u*Math.sin(v)],D:(u,v)=>[Math.cos(v),-u*Math.sin(v),Math.sin(v),u*Math.cos(v)],S:[[0,2],[0,H]],a:[[-.3,2.4],[-.4,2.3]],b:[[-.3,2.4],[-.3,2.4]],h:.5,n:['r','θ'],p:[1.2,.6]},
+ hyp:{T:(u,v)=>[v,u/v],D:(u,v)=>[0,1,1/v,-u/v/v],S:[[1,3],[1,E]],a:[[-.2,3.6],[-.2,3.6]],b:[[-.2,3.5],[-.2,3.5]],h:.6,n:['u','v'],p:[1.8,1.4]}},
+ J(m,u,v){const[a,b,c,d]=m.D(u,v);return a*d-c*b},
+ /* 像格的邊界（逆時針走 uv 小格一圈）與鞋帶公式的有號面積 */
+ rim(m,u,v,h,n=60){const P=[];for(const[a,b,c,d]of[[0,0,1,0],[1,0,0,1],[1,1,-1,0],[0,1,0,-1]])for(let i=0;i<n;i++)P.push(m.T(u+h*(a+c*i/n),v+h*(b+d*i/n)));return P},
+ area(P){let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1]}return s/2}};
+const{C,fmt,range}=CG,I='triple_int_jac-';let m=K.M.lin,k='lin',u=2,v=-3,h=1,A,B,sh;
+function mk(){const o=(x,y,n,l)=>({x,y,w:480,h:480,xname:n[0],yname:n[1],label:l});A=CG.plot(I+'a',o(...m.a,m.n,'uv 平面的矩形 S'));B=CG.plot(I+'b',o(...m.b,['x','y'],'xy 平面的區域 R'));A.onpoint((x,y)=>{u=x-h/2;v=y-h/2;draw()})}
+function draw(){const[su,sv]=m.S;u=Math.max(su[0],Math.min(su[1]-h,u));v=Math.max(sv[0],Math.min(sv[1]-h,v));A.clear();B.clear();
+ const rec=[[su[0],sv[0]],[su[1],sv[0]],[su[1],sv[1]],[su[0],sv[1]]],edge=[...range(...su,40).map(a=>[a,sv[0]]),...range(...sv,40).map(b=>[su[1],b]),...range(su[1],su[0],40).map(a=>[a,sv[1]]),...range(sv[1],sv[0],40).map(b=>[su[0],b])],T=q=>m.T(...q);
+ A.area(rec,{opacity:.1});B.area(edge.map(T),{opacity:.1});for(let i=0;i<=6;i++){const a=su[0]+(su[1]-su[0])*i/6,b=sv[0]+(sv[1]-sv[0])*i/6,w=i%6?1:2.2,c=i%6?'#93a5cc':C.blue,L=range(...sv,50).map(t=>[a,t]),N=range(...su,50).map(t=>[t,b]);for(const l of[L,N]){A.line(l,{color:c,width:w});B.line(l.map(T),{color:c,width:w})}}
+ const P=K.rim(m,u,v,h),J=K.J(m,u,v),q=m.T(u,v),D=m.D(u,v),S=K.area(P),dA=h*h;A.area([[u,v],[u+h,v],[u+h,v+h],[u,v+h]],{color:C.gold,opacity:.6});B.area(P,{color:C.gold,opacity:.6});
+ const U=[q[0]+D[0]*h,q[1]+D[2]*h],V=[q[0]+D[1]*h,q[1]+D[3]*h],W=[U[0]+V[0]-q[0],U[1]+V[1]-q[1]];B.line([q,U,W,V,q],{color:C.green,width:2,dash:'6 4'});
+ A.arrow(u,v,u+h,v,{width:3.4});A.arrow(u,v,u,v+h,{color:C.purple,width:3.4});B.arrow(...q,...U,{width:3.4});B.arrow(...q,...V,{color:C.purple,width:3.4});A.dot(u,v,{color:C.ink});B.dot(...q,{color:C.ink});
+ A.text(u+h,v,'Δ'+m.n[0],{dx:4,dy:-6,color:C.red});A.text(u,v+h,'Δ'+m.n[1],{dx:-4,dy:-8,anchor:'end',color:C.purple});A.text(m.a[0][1],m.a[1][1],k==='pol'?'rθ 平面':'uv 平面',{anchor:'end',dy:14});B.text(m.b[0][1],m.b[1][1],'xy 平面',{anchor:'end',dy:14});
+ CG.tiles(I+'t',[['∂(x,y)/∂('+m.n.join(',')+') 在角點',fmt(J,4)],['左邊小格面積',fmt(dA,4)],['右邊像格面積',fmt(Math.abs(S),4)],['面積比 右 ÷ 左',fmt(Math.abs(S)/dA,4)]]);
+ const l=k==='lin'||k==='sq';CG.$(I+'s').innerHTML=(J<0?`<b>Jacobian 是負的</b>：左邊從紅箭頭轉到紫箭頭是逆時針，右邊變成順時針，圖被翻面了。面積比是 |J| = ${fmt(Math.abs(J),4)}，不會是負的。`:`方向沒有翻面，Jacobian 是正的或 0。`)+(l?' 變換是線性的，每一格的面積比都一樣。':` 角點的 |J| = ${fmt(Math.abs(J),4)}，實際面積比 ${fmt(Math.abs(S)/dA,4)}。把小格縮小，兩個數字會靠近。`)}
+const pk=CG.choice(I+'c',[['例 2、3：平行四邊形','lin'],['例 4：斜的正方形','sq'],['極座標（例 1）','pol'],['u = xy、v = x（考古題）','hyp']],z=>{k=z;m=K.M[z];[u,v]=m.p;h=m.h;if(sh){sh.max=m.h;sh.min=m.h/10;sh.set(h)}mk();draw()});pk(0);
+sh=CG.slider(I+'x',{label:'小格邊長',min:.1,max:1,value:1,fmt:z=>fmt(z,2),on:z=>{h=z;draw()}});CG.slider(I+'x',{label:'左右移動小格',min:0,max:100,step:1,value:50,fmt:z=>fmt(z,0)+'%',on:z=>{u=m.S[0][0]+(m.S[0][1]-m.S[0][0]-h)*z/100;draw()}});CG.slider(I+'x',{label:'上下移動小格',min:0,max:100,step:1,value:33,fmt:z=>fmt(z,0)+'%',on:z=>{v=m.S[1][0]+(m.S[1][1]-m.S[1][0]-h)*z/100;draw()}})})()</script>

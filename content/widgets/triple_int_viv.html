@@ -1,0 +1,14 @@
+<div class="viz-two"><canvas id="triple_int_viv-g" style="aspect-ratio:12/11"></canvas><div id="triple_int_viv-p"></div></div><div id="triple_int_viv-c"></div><div id="triple_int_viv-t"></div><div class="status" id="triple_int_viv-s" aria-live="polite"></div><div id="triple_int_viv-v"></div>
+<script>(()=>{
+/* 球 ρ=2 與圓柱 r=2sinθ。g：∫cos³；vol(t)：θ 從 0 掃到 t 的體積；bad：把 |cosθ| 寫成 cosθ */
+const g=t=>Math.sin(t)-Math.sin(t)**3/3,K=CG.calc.triple_int_viv={vol:t=>16/3*(t-(t<=Math.PI/2?g(t):4/3-g(t))),bad:t=>16/3*(t-g(t)),top:r=>Math.sqrt(Math.max(0,4-r*r))};
+const{C,fmt,range}=CG,PI=Math.PI;let d=115;
+const sc=CG3.scene('triple_int_viv-g',{axis:3.4,axisZ:2.7,radius:8.8,phi:1.12,theta:2.75,center:[0,.4,.1],grid:0,zmin:-2.8,neg:.8},A=>{const t=d*PI/180,P=(r,s,z)=>[r*Math.cos(s),r*Math.sin(s),z],S=(f,s)=>[2*Math.sin(f)*Math.cos(s),2*Math.sin(f)*Math.sin(s),2*Math.cos(f)];
+ for(let i=1;i<6;i++)A.line(range(0,2*PI,80).map(s=>S(i*PI/6,s)),0xc3cbdb);for(let i=0;i<12;i++)A.line(range(0,PI,50).map(f=>S(f,i*PI/6)),0xc3cbdb);
+ for(const z of[1,-1]){A.param((v,s)=>{const r=2*Math.sin(s)*v;return P(r,s,z*K.top(r))},[0,1],[0,t],0x9dbdf0,1,24,60);A.curve(range(0,PI,90).map(s=>P(2*Math.sin(s),s,z*2*Math.abs(Math.cos(s)))),0x2c3e7a,.022)}
+ A.param((s,v)=>P(2*Math.sin(s),s,v*2*Math.abs(Math.cos(s))),[0,t],[-1,1],0x86a9e2,1,60,1);const R=2*Math.sin(t);A.param((v,w)=>P(R*v,t,w*K.top(R*v)),[0,1],[-1,1],0xf0b95a,1,20,1);A.curve([[0,0,0],P(Math.max(R,.02),t,0)],0xc0392b,.04);A.line(range(0,PI,60).map(s=>P(2*Math.sin(s),s,0)),0xa86b07)});
+const p=CG.plot('triple_int_viv-p',{x:[-2.6,2.6],y:[-2.35,2.35],w:480,h:436,label:'xy 平面上的投影'});
+function draw(){const t=d*PI/180,V=K.vol(t),B=K.bad(t),q=s=>[2*Math.sin(s)*Math.cos(s),2*Math.sin(s)**2];p.clear();p.line(range(0,2*PI,120).map(s=>[2*Math.cos(s),2*Math.sin(s)]),{color:C.muted,width:1.4});p.line(range(0,PI,120).map(q),{color:C.amber});p.area(range(0,t,80).map(q),{color:C.gold,opacity:.45});const e=q(t);p.arrow(0,0,...e);p.text(e[0],e[1],'r = 2 sinθ',{dx:e[0]>0?8:-8,dy:-9,anchor:e[0]>0?'start':'end',color:C.red});p.text(0,-1.75,'灰圈是球的赤道 r = 2',{anchor:'middle',size:13,color:C.muted});
+ CG.tiles('triple_int_viv-t',[['r 的範圍','0 到 '+fmt(2*Math.sin(t),3)],['θ 掃到',fmt(d,0)+'°'],['體積（正確，用 |cosθ|）',fmt(V,3)],['把 |cosθ| 寫成 cosθ',fmt(B,3)]]);
+ CG.$('triple_int_viv-s').innerHTML=d<=90?'θ 在 0 到 90° 時 cosθ 是正的，兩種寫法一樣。':d>=179.5?`圓已經走完一圈，體積是 <b>${fmt(V,3)}</b>。θ 只需要到 180°，走到 360° 會把同一個圓再走一次。`:'θ 超過 90° 之後 cosθ 是負的。丟掉絕對值，多出來的體積是假的。';sc.redraw()}
+CG.slider('triple_int_viv-c',{label:'θ 掃到',min:2,max:180,step:1,value:115,fmt:v=>fmt(v,0)+'°',on:v=>{d=v;draw()}});draw();CG3.tools('triple_int_viv-v',sc)})()</script>

@@ -1,0 +1,26 @@
+<div id="triple_int_patch-c"></div><div class="viz-two"><canvas id="triple_int_patch-g"></canvas><canvas id="triple_int_patch-z"></canvas></div><div id="triple_int_patch-t"></div><div class="status" id="triple_int_patch-s" aria-live="polite"></div><div id="triple_int_patch-v"></div>
+<script>(()=>{
+/* 三個曲面都來自 14.5 的例題。s：畫圖的等比例縮放；角點 (x,y) 在離原點 r、方向 θ 的位置 */
+const K=CG.calc.triple_int_patch={
+ par:{f:(x,y)=>1+x*x+y*y,g:(x,y)=>[2*x,2*y],R:1.4,s:1.35,r:[0,.95],h:[.05,.3],r0:.7},
+ hem:{f:(x,y)=>Math.sqrt(25-x*x-y*y),g:(x,y)=>{const z=Math.sqrt(25-x*x-y*y);return[-x/z,-y/z]},R:5,s:.62,r:[0,4],h:[.1,.6],r0:3},
+ pl:{f:(x,y)=>2-x-y,g:()=>[-1,-1],R:1,s:1.9,r:[0,.7],h:[.05,.2],r0:.35},
+ k:(S,x,y)=>Math.hypot(1,...S.g(x,y)),
+ /* 曲面小塊的真正面積：放大倍率在小方格上的中點和 */
+ area(S,x,y,h,n=40){let a=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)a+=K.k(S,x+(i+.5)*h/n,y+(j+.5)*h/n);return a*h*h/n/n}};
+const{fmt}=CG;let id='par',r=.7,th=35*Math.PI/180,h=.18;const P=()=>[r*Math.cos(th),r*Math.sin(th)];
+const sc=CG3.scene('triple_int_patch-g',{axis:3.6,axisZ:4.4,radius:10.6,phi:1.12,theta:.3,center:[0,0,1.7],grid:3},A=>{const S=K[id],s=S.s,[x,y]=P(),q=(a,b,d=0)=>[s*a,s*b,s*S.f(a,b)+d];
+ A.param((a,t)=>q(a*Math.cos(t),a*Math.sin(t)),[0,S.R*.9999],[0,id==='pl'?Math.PI/2:2*Math.PI],0x9dbdf0,1,48,72);
+ const n=id==='pl'?7:24;for(let i=0;i<n;i++){const t=i*Math.PI/12;A.line(CG.range(0,S.R*.999,40).map(a=>q(a*Math.cos(t),a*Math.sin(t),.012)),0x5f7fb5)}
+ for(const d of[.03,-.03])A.param((a,b)=>q(a,b,d),[x,x+h],[y,y+h],0xc0392b,1,10,10);A.param((a,b)=>[s*a,s*b,.02],[x,x+h],[y,y+h],0xc0392b,1,1,1);
+ for(const[a,b]of[[0,0],[1,0],[1,1],[0,1]])A.line([[s*(x+a*h),s*(y+b*h),0],q(x+a*h,y+b*h)],0xc0392b)});
+/* 放大圖：小方格放大成邊長 2.4，高度用同一倍率 */
+const zo=CG3.scene('triple_int_patch-z',{axis:2.7,axisZ:4.6,neg:0,radius:9.8,phi:1.22,theta:-.95,center:[.7,.7,1.9],grid:0},A=>{const S=K[id],[x,y]=P(),z=S.f(x,y),[p,q]=S.g(x,y),c=Math.min(z,S.f(x+h,y+h),z+h*(Math.min(0,p)+Math.min(0,q))),W=Math.min(1.4,2.75*h/(Math.max(z,S.f(x+h,y+h),z+h*(Math.max(0,p)+Math.max(0,q)))-c)),m=W/h,H=(a,b,w)=>[W*a,W*b,m*(w-c)+1],E=[0,1,2,3].map(i=>H(i&1,i>>1,z+h*(p*(i&1)+q*(i>>1)))[2]),lo=.01;
+ const up=id==='par',F=(a,b)=>H(a,b,S.f(x+a*h,y+b*h)),T=(a,b)=>{const v=H(a,b,z+h*(p*a+q*b));v[2]+=up?0:.02;return v},rim=(g,c)=>{const t=CG.range(0,1,16);for(const e of[0,1]){A.curve(t.map(v=>g(v,e)),c,.018);A.curve(t.map(v=>g(e,v)),c,.018)}};A.param(F,[0,1],[0,1],0x9dbdf0,up?.5:1,14,14);A.param(T,[0,1],[0,1],0x3fae7a,up?1:.5,1,1);rim(F,0x2c3e7a);rim(T,0x1a6b4a);
+ A.param((a,b)=>[W*a,W*b,lo],[0,1],[0,1],0xd9d3c4,1,1,1);for(let i=0;i<4;i++){const a=i&1,b=i>>1;A.line([[W*a,W*b,lo],[W*a,W*b,E[i]]],0x8a8474)}
+ const O=H(0,0,z),U=H(1,0,z+h*p),V=H(0,1,z+h*q);A.arrow(O,U,0xc0392b,.045);A.arrow(O,V,0xa86b07,.045);A.label('u',[U[0]+.25,U[1]-.1,U[2]+.1],0xc0392b,.42);A.label('v',[V[0]-.1,V[1]+.25,V[2]+.15],0xa86b07,.42);A.label('ΔA',[W/2,W/2,.05],0x55504a,.38)});
+function draw(){const S=K[id],[x,y]=P(),g=S.g(x,y),k=K.k(S,x,y),T=k*h*h,a=K.area(S,x,y,h);
+ CG.tiles('triple_int_patch-t',[['f_x、f_y',fmt(g[0],2)+' , '+fmt(g[1],2)],['放大倍率 √(1+f_x²+f_y²)',fmt(k,4)],['平行四邊形 ΔT ÷ ΔA',fmt(T/h/h,4)],['曲面小塊 ΔS ÷ ΔA',fmt(a/h/h,4)]]);
+ const e=Math.abs(a-T)/a*100;CG.$('triple_int_patch-s').innerHTML=(id==='pl'?'平面的斜率到處一樣，倍率永遠是 √3，平行四邊形就是曲面本身。':k<1.02?'這裡幾乎是水平的，曲面面積和底面積差不多。':`這裡往上走最快的坡度是 ${fmt(Math.hypot(...g),2)}，1 平方單位的底面對應約 ${fmt(k,2)} 平方單位的曲面。`)+(id==='pl'?'':` 平行四邊形和曲面小塊差 ${fmt(e,2)}%。`);sc.redraw();zo.redraw()}
+const C='triple_int_patch-c';let sr,sh;const pk=CG.choice(C,[['拋物面（例 3）','par'],['半球（例 4）','hem'],['平面（例 1）','pl']],v=>{id=v;zo.view(v==='par'?-2.05:.35,v==='par'?1.1:.95);const S=K[v];r=S.r0;h=S.h[1]*.6;if(sr){sr.min=S.r[0];sr.max=S.r[1];sr.set(r);sh.min=S.h[0];sh.max=S.h[1];sh.set(h);draw()}});
+pk(0);sr=CG.slider(C,{label:'離原點的距離 r',min:0,max:.95,value:.7,fmt:v=>fmt(v,2),on:v=>{r=v;draw()}});CG.slider(C,{label:'方向 θ',min:5,max:75,step:1,value:35,fmt:v=>fmt(v,0)+'°',on:v=>{th=v*Math.PI/180;draw()}});sh=CG.slider(C,{label:'方格邊長 h',min:.05,max:.3,value:.18,fmt:v=>fmt(v,2),on:v=>{h=v;draw()}});draw();CG3.tools('triple_int_patch-v',sc)})()</script>

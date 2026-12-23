@@ -1,0 +1,15 @@
+<div class="viz-grid"><canvas id="vectors_cyl-g"></canvas><div><div id="vectors_cyl-c"></div><div id="vectors_cyl-t"></div><div class="status" id="vectors_cyl-s" aria-live="polite"></div><div id="vectors_cyl-v"></div></div></div>
+<script>(()=>{
+/* at(u,s)：母曲線參數 u，缺的變數取 s；F：方程式左減右 */
+const K=CG.calc.vectors_cyl={
+ a:{miss:'x',eq:'z = y²',curve:'yz 平面上的拋物線',U:[-2,2],at:(u,s)=>[s,u,u*u],F:(x,y,z)=>z-y*y,p:1.5},
+ b:{miss:'y',eq:'z = sin x',curve:'xz 平面上的正弦曲線',U:[0,2*Math.PI],at:(u,s)=>[u,s,Math.sin(u)],F:(x,y,z)=>z-Math.sin(x),p:Math.PI/2},
+ c:{miss:'z',eq:'x² + y² = 4',curve:'xy 平面上的圓',U:[0,2*Math.PI],at:(u,s)=>[2*Math.cos(u),2*Math.sin(u),s],F:(x,y,z)=>x*x+y*y-4,p:Math.PI/3},
+ d:{miss:'z',eq:'y = x²',curve:'xy 平面上的拋物線',U:[-2,2],at:(u,s)=>[u,u*u,s],F:(x,y,z)=>y-x*x,p:1.5}};
+const{fmt,range}=CG;let k='a',s=2.5;const L=3.5;
+const sc=CG3.scene('vectors_cyl-g',{axis:6.6,axisZ:5.4,zmin:-3.8,neg:.6,radius:16.8,phi:1.1,theta:.75,center:[.6,.6,.6],grid:4},A=>{const o=K[k],C=v=>range(...o.U,81).map(u=>o.at(u,v));
+ if(s>-L+.01){A.param((u,v)=>o.at(u,v),o.U,[-L,s],0x9dbdf0,1,80,2);for(const u of range(...o.U,k==='c'?17:13))A.line([o.at(u,-L),o.at(u,s)],0x2c3e7a)}
+ A.curve(C(0),0x1a6b4a,.05);A.curve(C(s),0xc0392b,.065);A.dot(o.at(o.p,s),0xc0392b,.15)});
+function draw(){const o=K[k],p=o.at(o.p,s);CG.tiles('vectors_cyl-t',[['方程式',o.eq],['缺的變數',o.miss],['直紋線平行',o.miss+' 軸'],['紅點',`(${p.map(v=>fmt(v,2)).join(', ')})`]]);
+ CG.$('vectors_cyl-s').textContent=`母曲線是 ${o.curve}（綠線）。現在 ${o.miss} = ${fmt(s,1)}，紅點的另外兩個座標沒有變，所以仍然滿足 ${o.eq}。${o.miss} 可以是任何實數，曲面往兩端無限延伸。`;sc.redraw()}
+const h='vectors_cyl-c',p=CG.choice(h,[['z = y²','a'],['z = sin x','b'],['x² + y² = 4','c'],['y = x²','d']],v=>{k=v;draw()});CG.slider(h,{label:'把母曲線推到',min:-3.5,max:3.5,step:.5,value:2.5,fmt:v=>fmt(v,1),on:v=>{s=v;draw()}});p(0);CG3.tools('vectors_cyl-v',sc)})()</script>

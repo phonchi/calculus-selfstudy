@@ -1,0 +1,14 @@
+<div id="vectors_smooth-c"></div><div class="viz-two"><div id="vectors_smooth-p"></div><div id="vectors_smooth-q"></div></div><div id="vectors_smooth-t"></div><div class="status" id="vectors_smooth-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,K=CG.calc.vectors_smooth={
+ epi:{r:t=>[5*Math.cos(t)-Math.cos(5*t),5*Math.sin(t)-Math.sin(5*t)],d:t=>[-5*Math.sin(t)+5*Math.sin(5*t),5*Math.cos(t)-5*Math.cos(5*t)],I:[0,2*PI],zero:[0,PI/2,PI,3*PI/2,2*PI],x:[-9,9],y:[-8,8],t0:.6,k:.35,m:11.5},
+ cusp:{r:t=>[t*t,t**3],d:t=>[2*t,3*t*t],I:[-1.5,1.5],zero:[0],x:[-1.2,3.6],y:[-3.8,3.8],t0:-1,k:.45,m:8},
+ par:{r:t=>[t**3,t**6],d:t=>[3*t*t,6*t**5],I:[-1.25,1.25],zero:[0],x:[-2.6,2.6],y:[-.6,4.2],t0:-.9,k:.3,m:20}};
+const{C,fmt,range}=CG;let k='epi',t=.6,p,q,S;
+function mk(){const o=K[k];p=CG.plot('vectors_smooth-p',{x:o.x,y:o.y,w:500,h:450,label:'曲線與導數向量'});q=CG.plot('vectors_smooth-q',{x:o.I,y:[0,o.m],w:460,h:414,xname:'t',yname:'‖r′(t)‖',xticks:k==='epi'?[PI/2,PI,3*PI/2,2*PI]:undefined,xfmt:k==='epi'?v=>['','π/2','π','3π/2','2π'][Math.round(v/PI*2)]:undefined,label:'導數向量的長度'})}
+function draw(){const o=K[k],P=o.r(t),d=o.d(t),L=Math.hypot(...d),z=o.zero.find(v=>Math.abs(v-t)<1e-3);p.clear();q.clear();p.line(range(...o.I,601).map(o.r));for(const v of o.zero)p.dot(...o.r(v),{hollow:1,color:C.amber});
+ if(L>.02)p.arrow(...P,P[0]+o.k*d[0],P[1]+o.k*d[1],{color:C.green,width:3.4});p.dot(...P,{r:7});q.fn(v=>Math.hypot(...o.d(v)),{color:C.green});for(const v of o.zero)q.dot(v,0,{hollow:1,color:C.amber});q.dot(t,L,{r:7});
+ CG.tiles('vectors_smooth-t',[['t',fmt(t,3)],['r(t)',`(${fmt(P[0],2)}, ${fmt(P[1],2)})`],['r′(t)',`(${fmt(d[0],2)}, ${fmt(d[1],2)})`],['‖r′(t)‖',fmt(L,3)]]);
+ CG.$('vectors_smooth-s').textContent=z!==undefined?(k==='par'?'r′ = 0，這個參數式在 t = 0 不平滑。可是圖形是拋物線 y = x²，沒有尖點。不平滑說的是參數式，尖點只是可能的結果。':'r′ = 0，速度降到零。曲線在這裡掉頭，形成尖點，這個 t 要從平滑區間裡拿掉。'):'r′ ≠ 0，有明確的切線方向，附近是平滑的。把 t 拖向空心點，看箭頭縮短。'}
+const c='vectors_smooth-c',h=CG.choice(c,[['例題 3 的外擺線','epi'],['⟨t², t³⟩','cusp'],['⟨t³, t⁶⟩','par']],v=>{k=v;const o=K[v];t=o.t0;mk();if(S){[S.min,S.max]=o.I;S.set(t);draw()}});
+S=CG.slider(c,{label:'t',min:0,max:2*PI,value:.6,fmt:v=>fmt(v,2),on:v=>{t=v;draw()}});const B=document.createElement('div');B.className='controls';CG.at(c).append(B);CG.button(B,'跳到下一個 r′ = 0 的點',()=>{const Z=K[k].zero;t=Z.find(v=>v>t+1e-3)??Z[0];S.set(t);draw()},true);h(0)})()</script>

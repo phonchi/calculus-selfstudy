@@ -1,0 +1,38 @@
+<div id="vectors_quadric-c"></div><div class="viz-two"><canvas id="vectors_quadric-g" style="aspect-ratio:1/1"></canvas><div id="vectors_quadric-p"></div></div><div id="vectors_quadric-t"></div><div class="status" id="vectors_quadric-s" aria-live="polite"></div><div id="vectors_quadric-v"></div>
+<script>(()=>{
+/* αx²+βy²+γz²+δz = ε；c=[α,β,γ,δ,ε] */
+const S={ell:{n:'橢球面',eq:'x²/16 + y²/9 + z²/4 = 1',c:[1/16,1/9,1/4,0,1],q:['x²/16','y²/9','z²/4'],sg:'三個平方項都是正的，右邊是 1'},
+ one:{n:'單葉雙曲面',eq:'x²/4 + y² − z²/4 = 1',c:[1/4,1,-1/4,0,1],q:['x²/4','y²','−z²/4'],sg:'一個負號，右邊是 1'},
+ two:{n:'雙葉雙曲面',eq:'z²/4 − x²/4 − y² = 1',c:[-1/4,-1,1/4,0,1],q:['−x²/4','−y²','z²/4'],sg:'兩個負號，右邊是 1'},
+ cone:{n:'橢錐面',eq:'x²/4 + y² − z²/4 = 0',c:[1/4,1,-1/4,0,0],q:['x²/4','y²','−z²/4'],sg:'一個負號，右邊是 0'},
+ par:{n:'橢圓拋物面',eq:'z = x²/4 + y²',c:[1/4,1,0,-1,0],q:['x²/4','y²',''],sg:'z 只有一次方，兩個平方項同號'},
+ hyp:{n:'雙曲拋物面',eq:'z = y²/4 − x²/4',c:[-1/4,1/4,0,-1,0],q:['−x²/4','y²/4',''],sg:'z 只有一次方，兩個平方項異號'}};
+const Z=4,range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const K=CG.calc.vectors_quadric={S,F:(n,x,y,z)=>{const c=S[n].c;return c[0]*x*x+c[1]*y*y+c[2]*z*z+c[3]*z-c[4]},
+ pt:(w,k,u,v)=>w==='x'?[k,u,v]:w==='y'?[u,k,v]:[u,v,k],
+ /* 切面 w=k 的截痕：p·u²+q·v²+d·v=R。U、V 是畫圖範圍；回傳類型與折線 */
+ trace(n,w,k,U=5,V=5){const[a,b,g,d,e]=S[n].c,i='xyz'.indexOf(w);if(w==='z'){return K.conic(a,b,0,e-g*k*k-d*k,U,V)}return K.conic(i?a:b,g,d,e-(i?b:a)*k*k,U,V)},
+ conic(p,q,d,R,U,V){const T=range(0,2*Math.PI,121);if(Math.abs(R)<1e-12)R=0;
+  if(d){const f=u=>(R-p*u*u)/d;/* 限制 |v|≤V */const c=(R-d*Math.sign(-p/d)*V)/p,m=Math.min(U,Math.sqrt(Math.max(0,c)));return{type:'拋物線',L:m<1e-9?[[[0,f(0)]]]:[range(-m,m,81).map(u=>[u,f(u)])]}}
+  if(p*q>0){if(R===0)return{type:'一個點',L:[[[0,0]]]};if(R/p<0)return{type:'沒有交點',L:[]};const A=Math.sqrt(R/p),B=Math.sqrt(R/q);return{type:Math.abs(A-B)<1e-9?'圓':'橢圓',A,B,L:[T.map(t=>[A*Math.cos(t),B*Math.sin(t)])]}}
+  if(R===0){const m=Math.sqrt(-p/q),u=Math.min(U,V/m);return{type:'兩條相交直線',L:[1,-1].map(s=>[[-u,-s*m*u],[u,s*m*u]])}}
+  const A=Math.sqrt(Math.abs(R/p)),B=Math.sqrt(Math.abs(R/q)),h=R/p>0,ac=x=>x>1?Math.acosh(x):0,m=h?Math.min(Math.asinh(V/B),ac(U/A)):Math.min(Math.asinh(U/A),ac(V/B));
+  return{type:'雙曲線',open:h?'u':'v',L:m<1e-9?[]:[1,-1].map(s=>range(-m,m,81).map(t=>h?[s*A*Math.cosh(t),B*Math.sinh(t)]:[A*Math.sinh(t),s*B*Math.cosh(t)]))}}};
+const{C,fmt}=CG;let n='ell',w='z',k=1,g;const P2=[0,2*Math.PI],col=0xa9c6f3,ink=0x3b5490;
+const sf={ell:[(a,t)=>[4*Math.sin(a)*Math.cos(t),3*Math.sin(a)*Math.sin(t),2*Math.cos(a)],[[0,Math.PI]]],one:[(z,t)=>{const r=Math.sqrt(1+z*z/4);return[2*r*Math.cos(t),r*Math.sin(t),z]},[[-4,4]]],
+ two:[(a,t)=>[2*Math.sinh(a)*Math.cos(t),Math.sinh(Math.abs(a))*Math.sin(t),2*Math.sign(a)*Math.cosh(a)],[[1e-6,Math.acosh(2)],[-Math.acosh(2),-1e-6]]],cone:[(z,t)=>[z*Math.cos(t),z/2*Math.sin(t),z],[[0,4],[-4,0]]],
+ par:[(r,t)=>[2*r*Math.cos(t),r*Math.sin(t),r*r],[[0,2]]]};
+const sc=CG3.scene('vectors_quadric-g',{axis:5.4,zmin:-4.8,neg:.95,radius:16.5,phi:1.13,theta:.62,grid:0,center:[0,0,.1]},A=>{
+ if(n==='hyp'){A.graph((x,y)=>(y*y-x*x)/4,[-4,4],[-4,4],col,1,48);for(const v of range(-4,4,9)){A.line(range(-4,4,41).map(u=>[u,v,(v*v-u*u)/4]),ink);A.line(range(-4,4,41).map(u=>[v,u,(u*u-v*v)/4]),ink)}}
+ else for(const I of sf[n][1]){const f=sf[n][0];A.param(f,I,P2,col,1,40,80);for(const a of range(...I,I[0]===-4&&I[1]===4?9:n==='ell'?9:5))A.line(range(...P2,73).map(t=>f(a,t)),ink);for(const t of range(...P2,17))A.line(range(...I,31).map(a=>f(a,t)),ink)}
+ const pl=(u,v)=>K.pt(w,k,u,v);A.param(pl,[-4.6,4.6],[-4.6,4.6],0xf39c12,.24,1,1);A.line([[-4.6,-4.6],[4.6,-4.6],[4.6,4.6],[-4.6,4.6],[-4.6,-4.6]].map(q=>pl(...q)),0xa86b07);
+ for(const L of K.trace(n,w,k,n==='hyp'?4:n==='par'?99:99,Z).L)L.length>1?A.curve(L.map(q=>pl(...q)),0xc0392b,.07):A.dot(pl(...L[0]),0xc0392b,.16)});
+function mk(){g=CG.plot('vectors_quadric-p',{x:[-5,5],y:[-5,5],w:460,h:460,xname:w==='x'?'y':'x',yname:w==='z'?'y':'z',label:'切面上的截痕'})}
+const eqn=()=>{const s=S[n],i='xyz'.indexOf(w),lin=n==='par'||n==='hyp',cap=s.c[i]*k*k,sum=J=>J.map(j=>s.q[j]).filter(Boolean).map((t,m)=>m?t[0]==='−'?' − '+t.slice(1):' + '+t:t).join('');
+ if(lin)return w==='z'?`${sum([0,1])} = ${fmt(k)}`:`z = ${sum([1-i])}${cap?(cap<0?' − ':' + ')+fmt(Math.abs(cap)):''}`;return`${sum([0,1,2].filter(j=>j!==i))} = ${fmt(s.c[4]-cap)}`};
+function draw(){const t=K.trace(n,w,k),s=S[n];g.clear();for(const L of t.L)L.length>1?g.line(L,{color:C.red,width:3.2}):g.dot(...L[0],{r:7});if(!t.L.length)g.text(0,2.2,'這個切面沒有碰到曲面',{anchor:'middle',color:C.muted});g.text(-5,5,`切面 ${w} = ${fmt(k,1)}`,{dx:6,dy:16,color:C.amber});
+ CG.tiles('vectors_quadric-t',[['曲面',s.n],['標準式',s.eq],['代入 '+w+' = '+fmt(k,1),eqn()],['截痕',t.type]]);
+ const X={ell:'三個方向的截痕都是橢圓，走太遠就碰不到。',one:'水平截痕永遠是橢圓，最細在 z = 0，曲面連成一片。垂直截痕是雙曲線；x = ±2 或 y = ±1 時剛好變成兩條直線。',two:'|z| < 2 時水平切面碰不到曲面，所以分成上下兩片。',cone:'水平截痕是橢圓，z = 0 縮成一點。通過頂點的垂直截痕是兩條直線。',par:'水平截痕是橢圓，垂直截痕是拋物線，全部開口向上。z < 0 沒有交點。',hyp:'x 固定時拋物線開口向上，y 固定時開口向下。水平截痕是雙曲線，z = 0 時是兩條直線。'};
+ CG.$('vectors_quadric-s').innerHTML=`<b>${s.sg}</b>：${s.n}。${X[n]}`;sc.redraw()}
+const h='vectors_quadric-c',O=Object.keys(S),a=CG.choice(h,O.map(q=>[S[q].n,q]),v=>{n=v;if(g)draw()}),b=CG.choice(h,[['切面 z = k','z'],['切面 x = k','x'],['切面 y = k','y']],v=>{w=v;mk();draw()});
+CG.slider(h,{label:'k',min:-4,max:4,step:.5,value:1,fmt:v=>fmt(v,1),on:v=>{k=v;draw()}});a(0);b(0);CG3.tools('vectors_quadric-v',sc)})()</script>

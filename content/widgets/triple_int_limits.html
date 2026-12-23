@@ -1,0 +1,39 @@
+<div id="triple_int_limits-c"></div><div id="triple_int_limits-o"></div><div id="triple_int_limits-d"></div><div class="viz-two"><canvas id="triple_int_limits-g" style="aspect-ratio:6/5"></canvas><div id="triple_int_limits-p"></div></div><div id="triple_int_limits-t"></div><div class="status" id="triple_int_limits-s" aria-live="polite"></div><div id="triple_int_limits-v"></div>
+<script>(()=>{
+const q=Math.sqrt,p0=v=>Math.max(0,v),r2=q(2);
+/* 每個次序 [內,中,外]：o 外層範圍、m(外) 中層範圍、i(外,中) 內層範圍；tx 是三層的文字；w 是影子畫在哪個位置 */
+const K=CG.calc.triple_int_limits={S:{
+ par:{V:32/15,O:{
+  zyx:{o:[-1,1],m:x=>[2*x*x,2],i:(x,y)=>[0,2-y],tx:['0 ≤ z ≤ 2 − y','2x² ≤ y ≤ 2','−1 ≤ x ≤ 1'],w:-.9},
+  zxy:{o:[0,2],m:y=>[-q(y/2),q(y/2)],i:y=>[0,2-y],tx:['0 ≤ z ≤ 2 − y','−√(y/2) ≤ x ≤ √(y/2)','0 ≤ y ≤ 2'],w:-.9},
+  yzx:{o:[-1,1],m:x=>[0,2-2*x*x],i:(x,z)=>[2*x*x,2-z],tx:['2x² ≤ y ≤ 2 − z','0 ≤ z ≤ 2 − 2x²','−1 ≤ x ≤ 1'],w:-1},
+  xyz:{o:[0,2],m:z=>[0,2-z],i:(z,y)=>[-q(y/2),q(y/2)],tx:['−√(y/2) ≤ x ≤ √(y/2)','0 ≤ y ≤ 2 − z','0 ≤ z ≤ 2'],w:-2}}},
+ cyl:{V:4/3,O:{
+  zxy:{o:[0,1],m:y=>[1-y,3-y],i:y=>[0,1-y*y],tx:['0 ≤ z ≤ 1 − y²','1 − y ≤ x ≤ 3 − y','0 ≤ y ≤ 1'],w:-.7},
+  xzy:{o:[0,1],m:y=>[0,1-y*y],i:y=>[1-y,3-y],tx:['1 − y ≤ x ≤ 3 − y','0 ≤ z ≤ 1 − y²','0 ≤ y ≤ 1'],w:-.8},
+  xyz:{o:[0,1],m:z=>[0,q(p0(1-z))],i:(z,y)=>[1-y,3-y],tx:['1 − y ≤ x ≤ 3 − y','0 ≤ y ≤ √(1 − z)','0 ≤ z ≤ 1'],w:-.8}}},
+ bowl:{V:2*Math.PI*(2*q(6)-11/3),O:{
+  zyx:{o:[-r2,r2],m:x=>[-q(p0(2-x*x)),q(p0(2-x*x))],i:(x,y)=>[x*x+y*y,q(6-x*x-y*y)],tx:['x² + y² ≤ z ≤ √(6 − x² − y²)','−√(2 − x²) ≤ y ≤ √(2 − x²)','−√2 ≤ x ≤ √2'],w:-.8},
+  zxy:{o:[-r2,r2],m:y=>[-q(p0(2-y*y)),q(p0(2-y*y))],i:(y,x)=>[x*x+y*y,q(6-x*x-y*y)],tx:['x² + y² ≤ z ≤ √(6 − x² − y²)','−√(2 − y²) ≤ x ≤ √(2 − y²)','−√2 ≤ y ≤ √2'],w:-.8}}}},
+ /* pt：把（外,中,內）放回 (x,y,z)；vol：掃到外層 = u 為止的體積（中點和） */
+ pt(k,u,m,i){const p={};p[k[2]]=u;p[k[1]]=m;p[k[0]]=i;return[p.x,p.y,p.z]},
+ vol(O,u=O.o[1],n=160){let s=0;const a=O.o[0],H=(u-a)/n;for(let j=0;j<n;j++){const x=a+(j+.5)*H,[c,d]=O.m(x),h=(d-c)/n;for(let l=0;l<n;l++){const[e,f]=O.i(x,c+(l+.5)*h);s+=(f-e)*h*H}}return s}};
+const{C,fmt,range}=CG,mix=(r,t)=>r[0]+(r[1]-r[0])*t,V={par:{s:1.45,c:[0,1.2,.9]},cyl:{s:1.3,c:[1.6,.5,.3]},bowl:{s:1.25,c:[0,0,1.1]}};
+let id='par',k='zyx',st=0,fu=.62,fw=.5,p;const O=()=>K.S[id].O[k];
+const sc=CG3.scene('triple_int_limits-g',{axis:4.3,axisZ:3.9,radius:10.8,phi:1.12,theta:.62,center:[.4,.7,.8],grid:0,zmin:-1.2,neg:.4},A=>{const o=O(),s=V[id].s,[a,b]=o.o,u=mix(o.o,fu),P=(u,m,i)=>K.pt(k,u,m,i).map(v=>v*s),M=(u,f)=>mix(o.m(u),f),I=(u,f,g)=>{const m=M(u,f);return P(u,m,mix(o.i(u,m),g))},G=0x8b93a7;
+ A.param((x,f)=>P(x,M(x,f),o.w),[a,b],[0,1],0xe9dfc6,1,40,1);
+ for(const f of[0,1]){for(const g of[0,1])A.line(range(a,b,60).map(x=>I(x,f,g)),G);A.line(range(a,b,60).map(x=>P(x,M(x,f),o.w)),0xa86b07)}
+ for(const x of[a,(a+b)/2,b]){for(const g of[0,1])A.line(range(0,1,40).map(f=>I(x,f,g)),G);for(const f of[0,1])A.line([I(x,f,0),I(x,f,1)],G)}
+ if(st===2){for(const g of[0,1])A.param((x,f)=>I(x,f,g),[a,u],[0,1],0x9dbdf0,1,40,24);for(const f of[0,1])A.param((x,g)=>I(x,f,g),[a,u],[0,1],0x86a9e2,1,40,1);A.param((f,g)=>I(a,f,g),[0,1],[0,1],0x86a9e2,1,24,1)}
+ if(st>=1){A.param((f,g)=>I(u,f,g),[0,1],[0,1],0xf0b95a,1,30,1);A.curve([P(u,M(u,0),o.w),P(u,M(u,1),o.w)],0xa86b07,.04)}
+ const q0=I(u,fw,0),q1=I(u,fw,1),S=P(u,M(u,fw),o.w);A.curve([q0,q1],0xc0392b,.055);A.dot(q0,0xc0392b,.1);A.dot(q1,0xc0392b,.1);A.line([S,q0],0xc0392b);A.dot(S,0xa86b07,.09)});
+function draw(){const o=O(),u=mix(o.o,fu),mr=o.m(u),m=mix(mr,fw),ir=o.i(u,m),[n,w,x]=k;p.clear();const U=range(...o.o,121);p.area([...U.map(v=>[v,o.m(v)[0]]),...U.map(v=>[v,o.m(v)[1]]).reverse()],{color:C.gold,opacity:.28});for(const f of[0,1])p.line(U.map(v=>[v,o.m(v)[f]]),{color:C.amber,width:2});
+ if(st===2)p.area([...U.filter(v=>v<=u).map(v=>[v,o.m(v)[0]]),...U.filter(v=>v<=u).map(v=>[v,o.m(v)[1]]).reverse()],{color:C.blue,opacity:.25});
+ if(st>=1)p.seg(u,mr[0],u,mr[1],{color:C.amber,width:5});p.dot(u,m,{r:7});
+ const on=i=>st>=i?'':'（下一步）';CG.tiles('triple_int_limits-t',[['內層 d'+n,o.tx[0]],['中層 d'+w+on(1),st>=1?o.tx[1]:'…'],['外層 d'+x+on(2),st>=2?o.tx[2]:'…'],['掃到這裡的體積',st>=2?fmt(K.vol(o,u),3)+' / '+fmt(K.S[id].V,3):'…']]);
+ CG.$('triple_int_limits-s').innerHTML=[`<b>內層：一條線段。</b>固定 ${x} = ${fmt(u,2)}、${w} = ${fmt(m,2)}，沿 ${n} 方向穿過立體，從 ${n} = ${fmt(ir[0],2)} 進去，從 ${n} = ${fmt(ir[1],2)} 出來。端點可以依賴 ${w} 和 ${x}。`,`<b>中層：線段掃成一片。</b>固定 ${x} = ${fmt(u,2)}，${w} 從 ${fmt(mr[0],2)} 走到 ${fmt(mr[1],2)}。這個範圍在影子上讀，只能依賴 ${x}。`,`<b>外層：切片掃出立體。</b>${x} 從 ${fmt(o.o[0],2)} 走到 ${fmt(o.o[1],2)}，上下限是常數。`][st];sc.redraw()}
+const H='triple_int_limits-';let po;function plot(){const o=O(),U=range(...o.o,81),lo=Math.min(...U.map(v=>o.m(v)[0])),hi=Math.max(...U.map(v=>o.m(v)[1])),e=.14*(hi-lo),d=(id==='bowl'?.29:.12)*(o.o[1]-o.o[0]);p=CG.plot(H+'p',{x:[o.o[0]-d,o.o[1]+d],y:[lo-e,hi+e],w:480,h:400,nx:5,xname:k[2],yname:k[1],label:'投影區域'})}
+function orders(){const t=CG.$(H+'o');t.innerHTML='';po=CG.choice(H+'o',Object.keys(K.S[id].O).map(v=>['d'+[...v].join(' d'),v]),v=>{if(!K.S[id].O[v])return;k=v;plot();draw()});po(0)}
+CG.choice(H+'c',[['拋物柱面與斜平面（考古題）','par'],['例 4a','cyl'],['例 4c','bowl']],v=>{id=v;orders()})(0);
+CG.choice(H+'d',[['1 內層線段',0],['2 中層切片',1],['3 外層掃出立體',2]],v=>{st=v;draw()})(1);
+CG.slider(H+'d',{label:'外層位置',min:.02,max:1,value:.62,fmt:v=>fmt(v*100,0)+'%',on:v=>{fu=v;draw()}});CG.slider(H+'d',{label:'中層位置',min:0,max:1,value:.5,fmt:v=>fmt(v*100,0)+'%',on:v=>{fw=v;draw()}});CG3.tools(H+'v',sc)})()</script>

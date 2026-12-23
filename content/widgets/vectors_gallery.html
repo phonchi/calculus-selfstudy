@@ -1,0 +1,25 @@
+<div class="viz-grid"><canvas id="vectors_gallery-g"></canvas><div><div id="vectors_gallery-c"></div><div id="vectors_gallery-t"></div><div class="status" id="vectors_gallery-s" aria-live="polite"></div><div id="vectors_gallery-v"></div></div></div>
+<script>(()=>{
+const R=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1)),P=2*Math.PI,{cos,sin,cosh,sinh,sqrt}=Math,T=R(0,P,97),A2=1.3,H=R(-A2,A2,61);
+/* f：曲面片；F=0：方程式；tr：截痕 {x|y|z: [說明, 折線陣列]} */
+const K=CG.calc.vectors_gallery={
+ e2:{n:'11.6 例題 2',eq:'y²/4 − x²/3 − z² = 1',kind:'雙葉雙曲面，軸是 y 軸',F:(x,y,z)=>y*y/4-x*x/3-z*z-1,f:[1,-1].map(s=>[(a,t)=>[sqrt(3)*sinh(a)*cos(t),2*s*cosh(a),sinh(a)*sin(t)],[0,A2],[0,P]]),
+  tr:{z:['z = 0：y²/4 − x²/3 = 1，雙曲線',[1,-1].map(s=>H.map(a=>[sqrt(3)*sinh(a),2*s*cosh(a),0]))],y:['y = 0：x²/3 + z² = −1，沒有截痕',[]],x:['x = 0：y²/4 − z² = 1，雙曲線',[1,-1].map(s=>H.map(a=>[0,2*s*cosh(a),sinh(a)]))]}},
+ e3:{n:'11.6 例題 3',eq:'x = y² + 4z²',kind:'橢圓拋物面，軸是 x 軸',F:(x,y,z)=>x-y*y-4*z*z,f:[[(r,t)=>[r*r,r*cos(t),r/2*sin(t)],[0,2.2],[0,P]]],
+  tr:{z:['z = 0：x = y²，拋物線',[R(-2.2,2.2,61).map(v=>[v*v,v,0])]],y:['y = 0：x = 4z²，拋物線',[R(-1.1,1.1,61).map(v=>[4*v*v,0,v])]],x:['x = 4：y²/4 + z² = 1，橢圓',[T.map(t=>[4,2*cos(t),sin(t)])]]}},
+ e4:{n:'11.6 例題 4',eq:'(x−2)²/4 + (y+1)²/2 + (z−1)²/4 = 1',kind:'橢球面，中心 (2, −1, 1)',F:(x,y,z)=>(x-2)**2/4+(y+1)**2/2+(z-1)**2/4-1,f:[[(a,t)=>[2+2*sin(a)*cos(t),-1+sqrt(2)*sin(a)*sin(t),1+2*cos(a)],[0,Math.PI],[0,P]]],
+  tr:{z:['z = 1：(x−2)²/4 + (y+1)²/2 = 1，橢圓',[T.map(t=>[2+2*cos(t),-1+sqrt(2)*sin(t),1])]],y:['y = −1：(x−2)² + (z−1)² = 4，圓',[T.map(t=>[2+2*cos(t),-1,1+2*sin(t)])]],x:['x = 2：(y+1)²/2 + (z−1)²/4 = 1，橢圓',[T.map(t=>[2,-1+sqrt(2)*cos(t),1+2*sin(t)])]]}},
+ c3a:{n:'11.7 例題 3a',eq:'x² + y² = 4z²　(r² = 4z²)',kind:'圓錐面，軸是 z 軸',F:(x,y,z)=>x*x+y*y-4*z*z,f:[[0,2],[-2,0]].map(I=>[(z,t)=>[2*z*cos(t),2*z*sin(t),z],I,[0,P]]),
+  tr:{z:['z = 1.5：x² + y² = 9，圓',[T.map(t=>[3*cos(t),3*sin(t),1.5])]],y:['y = 0：x = ±2z，兩條直線',[1,-1].map(s=>[[-4*s,0,-2],[4*s,0,2]])],x:['x = 0：y = ±2z，兩條直線',[1,-1].map(s=>[[0,-4*s,-2],[0,4*s,2]])]}},
+ c3b:{n:'11.7 例題 3b',eq:'y² = x　(r = csc θ cot θ)',kind:'拋物柱面，直紋線平行 z 軸',F:(x,y,z)=>x-y*y,f:[[(u,z)=>[u*u,u,z],[-2.1,2.1],[-1,3]]],
+  tr:{z:['z = 1.5：x = y²，拋物線；z 換成別的值形狀不變',[R(-2.1,2.1,61).map(u=>[u*u,u,1.5])]],y:['y = 1：x = 1，一條直紋線',[[[1,1,-1],[1,1,3]]]],x:['x = 1：y = ±1，兩條直紋線',[1,-1].map(s=>[[1,s,-1],[1,s,3]])]}},
+ c4:{n:'11.7 例題 4',eq:'y² − x² − z² = 1',kind:'雙葉雙曲面，軸是 y 軸',F:(x,y,z)=>y*y-x*x-z*z-1,f:[1,-1].map(s=>[(a,t)=>[sinh(a)*cos(t),s*cosh(a),sinh(a)*sin(t)],[0,1.75],[0,P]]),
+  tr:{z:['z = 0：y² − x² = 1，雙曲線',[1,-1].map(s=>R(-1.75,1.75,61).map(a=>[sinh(a),s*cosh(a),0]))],y:['y = 2：x² + z² = 3，圓',[T.map(t=>[sqrt(3)*cos(t),2,sqrt(3)*sin(t)])]],x:['x = 0：y² − z² = 1，雙曲線',[1,-1].map(s=>R(-1.75,1.75,61).map(a=>[0,s*cosh(a),sinh(a)]))]}},
+ c5:{n:'11.7 例題 5b',eq:'x² + y² + (z−2)² = 4　(ρ = 4 cos φ)',kind:'球面，中心 (0, 0, 2)，半徑 2',F:(x,y,z)=>x*x+y*y+(z-2)**2-4,f:[[(a,t)=>[2*sin(a)*cos(t),2*sin(a)*sin(t),2+2*cos(a)],[0,Math.PI],[0,P]]],
+  tr:{z:['z = 3：x² + y² = 3，圓',[T.map(t=>[sqrt(3)*cos(t),sqrt(3)*sin(t),3])]],y:['y = 0：x² + (z−2)² = 4，通過原點的圓',[T.map(t=>[2*cos(t),0,2+2*sin(t)])]],x:['x = 0：y² + (z−2)² = 4，通過原點的圓',[T.map(t=>[0,2*cos(t),2+2*sin(t)])]]}}};
+let k='e2',w='z';const col={x:0xc0392b,y:0x1a6b4a,z:0x1f3fae};
+const sc=CG3.scene('vectors_gallery-g',{axis:5.2,axisZ:4.8,zmin:-3,neg:.8,radius:16.5,phi:1.08,theta:.72,center:[.3,0,.5],grid:0},A=>{const o=K[k];
+ for(const[f,U,V]of o.f){A.param(f,U,V,0xb4cdf4,1,48,72);for(const u of R(...U,7))A.line(R(...V,73).map(v=>f(u,v)),0x7f97c9);for(const v of R(...V,V[1]===P?13:7))A.line(R(...U,41).map(u=>f(u,v)),0x7f97c9)}
+ for(const q of'xyz')for(const L of o.tr[q][1])A.curve(L.length===2?R(0,1,9).map(t=>L[0].map((v,i)=>v+t*(L[1][i]-v))):L,col[q],q===w?.085:.03)});
+function draw(){const o=K[k];CG.tiles('vectors_gallery-t',[['方程式',o.eq],['名稱',o.kind]]);CG.$('vectors_gallery-s').textContent=o.tr[w][0]+'。';sc.redraw()}
+const h='vectors_gallery-c';CG.select(h,'題目',Object.keys(K).map(q=>[K[q].n,q]),v=>{k=v;draw()});CG.choice(h,[['z 固定（藍）','z'],['y 固定（綠）','y'],['x 固定（紅）','x']],v=>{w=v;draw()})(0);CG3.tools('vectors_gallery-v',sc)})()</script>

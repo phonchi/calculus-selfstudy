@@ -1,0 +1,35 @@
+<div class="viz-grid"><canvas id="vectors_coord-g" style="aspect-ratio:1/1"></canvas><div><div id="vectors_coord-m"></div><div id="vectors_coord-a"></div><div id="vectors_coord-b"></div><div id="vectors_coord-f"></div></div></div><div id="vectors_coord-t"></div><div class="status" id="vectors_coord-s" aria-live="polite"></div><div id="vectors_coord-v"></div>
+<script>(()=>{
+const D=Math.PI/180,z0=v=>Math.abs(v)<1e-12?0:v;
+const K=CG.calc.vectors_coord={cyl2rect:(r,t,z)=>[z0(r*Math.cos(t*D)),z0(r*Math.sin(t*D)),z],sph2cyl:(p,t,f)=>[z0(p*Math.sin(f*D)),t,z0(p*Math.cos(f*D))],
+ cyl2sph:(r,t,z)=>{const p=Math.hypot(r,z);return[p,t,p?Math.acos(z/p)/D:null]},
+ rect2cyl:(x,y,z)=>{let t=Math.atan2(y,x)/D;if(t<0)t+=360;return[Math.hypot(x,y),t,z]},
+ /* 計算機的 arctan(y/x)：只給 (−90°, 90°)；x=0 時不能用 */
+ naive:(x,y)=>Math.abs(x)<1e-9?null:Math.atan(y/x)/D,
+ fix:(x,y)=>Math.abs(x)<1e-9?null:x<0?180:y<-1e-9?360:0,
+ /* 角度寫成 π 的倍數（15° 的倍數才寫） */
+ pi:d=>{const k=Math.round(d/15);if(Math.abs(d-15*k)>1e-6)return CG.fmt(d,1)+'°';if(!k)return'0';const g=(a,b)=>b?g(b,a%b):a,q=g(k,12),n=k/q,m=12/q;return(n===1?'':n)+'π'+(m===1?'':'/'+m)}};
+const{fmt,range}=CG;let r=2,t=60,z=2,mode='s',face='none',W={};
+const pol=(R,a)=>[R*Math.cos(a*D),R*Math.sin(a*D)],sph=(R,a,f)=>[R*Math.sin(f*D)*Math.cos(a*D),R*Math.sin(f*D)*Math.sin(a*D),R*Math.cos(f*D)];
+const sc=CG3.scene('vectors_coord-g',{axis:5,zmin:-4.6,neg:.85,radius:15.5,phi:1.1,theta:.5,center:[0,0,.2],grid:4},A=>{const[x,y]=K.cyl2rect(r,t,z),[p,,f]=K.cyl2sph(r,t,z),P=[x,y,z],o=.3,c=0xf39c12,L=4.4,TT=[0,360];
+ const rim=(q,k=0xa86b07)=>A.line(q,k);
+ if(face==='rho'&&p>.05){A.param((a,b)=>sph(p,b,a),[0,180],TT,c,o);for(const a of[30,60,90,120,150])rim(range(0,360,73).map(b=>sph(p,b,a)))}
+ if(face==='phi'&&f!==null){if(f<.5||f>179.5)A.curve([[0,0,0],[0,0,f<90?L:-L]],c,.06);else{A.param((q,b)=>sph(q,b,f),[0,L],TT,c,o);for(const q of[L/3,2*L/3,L])rim(range(0,360,73).map(b=>sph(q,b,f)))}}
+ if(face==='th'){const lo=mode==='s'?0:-L;A.param((q,v)=>[...pol(q,t),v],[lo,L],[-L,L],c,o,1,1);rim([[lo,-L],[L,-L],[L,L],[lo,L],[lo,-L]].map(([q,v])=>[...pol(q,t),v]))}
+ if(face==='r'&&r>.05){A.param((b,v)=>[...pol(r,b),v],TT,[-L,L],c,o,72,1);for(const v of[-L,0,L])rim(range(0,360,73).map(b=>[...pol(r,b),v]))}
+ if(face==='z'){A.param((u,v)=>[u,v,z],[-L,L],[-L,L],c,o,1,1);rim([[-L,-L],[L,-L],[L,L],[-L,L],[-L,-L]].map(q=>[...q,z]))}
+ if(r>.02){A.curve([[0,0,0],[x,y,0]],0x8e44ad,.045);if(Math.abs(z)>.02)A.curve([[x,y,0],P],0x2c3e7a,.045);A.label('r',[x*.55,y*.55,-.35],0x8e44ad)}
+ if(Math.abs(z)>.3&&r>.02)A.label('z',[x*1.1,y*1.1,z/2],0x2c3e7a);if(p>.05){A.curve([[0,0,0],P],0xc0392b,.055);A.label('ρ',[x*.72,y*.72,z*.72+.42],0xc0392b)}
+ if(t>1&&r>.02){A.curve(range(0,t,40).map(a=>[...pol(.9,a),0]),0x1a6b4a,.04);A.label('θ',[...pol(1.3,t/2),0],0x1a6b4a)}
+ if(f>1){A.curve(range(0,f,40).map(a=>sph(1.3,t,a)),0xa86b07,.04);A.label('φ',sph(1.75,t,f/2),0xa86b07)}A.dot(P,0xc0392b,.15);A.label('P',[x*1.08,y*1.08,z+.45],0xc0392b,.5)});
+function draw(){const[x,y]=K.cyl2rect(r,t,z),[p,,f]=K.cyl2sph(r,t,z),n=K.naive(x,y),F=v=>fmt(v,2),fs=f===null?'未定':K.pi(f);
+ CG.tiles('vectors_coord-t',[['直角 (x, y, z)',`(${F(x)}, ${F(y)}, ${F(z)})`],['柱 (r, θ, z)',`(${F(r)}, ${K.pi(t)}, ${F(z)})`],['球 (ρ, θ, φ)',`(${F(p)}, ${K.pi(t)}, ${fs})`],['計算機的 arctan(y/x)',n===null?'x = 0，不能用':fmt(n,1)+'°']]);
+ const N={none:'',rho:`ρ = ${F(p)}：球面。`,phi:f===null?'':f<.5||f>179.5?'φ 是 0 或 π：錐面縮成 z 軸的一半。':Math.abs(f-90)<.5?'φ = π/2：錐面攤平成 xy 平面。':`φ = ${fs}：開口${f<90?'向上':'向下'}的半個圓錐。`,th:mode==='s'?`θ = ${K.pi(t)}：從 z 軸伸出的半平面。`:`θ = ${K.pi(t)}：柱座標允許 r 為負，得到整個垂直平面。`,r:r>.05?`r = ${F(r)}：圓柱面。`:'r = 0：圓柱面縮成 z 軸。',z:`z = ${F(z)}：水平面。`}[face];
+ CG.$('vectors_coord-s').innerHTML=(N?`<b>${N}</b><br>`:'')+(r<.005?'點在 z 軸上，θ 可以是任何值。':n===null?`x = 0 時 y/x 沒有意義，直接看圖：θ = ${K.pi(t)}。`:x<0?`點在 xy 平面的投影有 x < 0，arctan 給的 ${fmt(n,1)}° 指向相反方向，要加 180°：θ = ${fmt(t,1)}°。`:y<-1e-9?`投影在第四象限，arctan 給的 ${fmt(n,1)}° 方向正確；要寫成 0 到 2π 之間就加 360°：θ = ${fmt(t,1)}°。`:`投影有 x > 0、y ≥ 0，arctan 直接給出 θ = ${fmt(t,1)}°。`);sc.redraw()}
+function sync(){const[p,,f]=K.cyl2sph(r,t,z);W.p.set(p);W.t1.set(t);if(f!==null)W.f.set(f);W.r.set(r);W.t2.set(t);W.z.set(z)}
+const deg=v=>K.pi(+v),A='vectors_coord-a',B='vectors_coord-b',fromS=()=>{[r,t,z]=K.sph2cyl(+W.p.value,+W.t1.value,+W.f.value);W.r.set(r);W.t2.set(t);W.z.set(z);draw()},fromC=()=>{r=+W.r.value;t=+W.t2.value;z=+W.z.value;const[p,,f]=K.cyl2sph(r,t,z);W.p.set(p);W.t1.set(t);if(f!==null)W.f.set(f);draw()};
+const md=CG.choice('vectors_coord-m',[['拖球座標','s'],['拖柱座標','c']],v=>{mode=v;CG.$(A).style.display=v==='s'?'':'none';CG.$(B).style.display=v==='c'?'':'none';if(W.z)draw()});
+W.p=CG.slider(A,{label:'ρ',min:0,max:4.2,value:2.828,fmt:v=>fmt(v,2),on:fromS});W.t1=CG.slider(A,{label:'θ',min:0,max:360,step:15,value:60,fmt:deg,on:fromS});W.f=CG.slider(A,{label:'φ',min:0,max:180,value:45,fmt:v=>fmt(v,0)+'°',on:fromS});
+W.r=CG.slider(B,{label:'r',min:0,max:4.2,value:2,fmt:v=>fmt(v,2),on:fromC});W.t2=CG.slider(B,{label:'θ',min:0,max:360,step:15,value:60,fmt:deg,on:fromC});W.z=CG.slider(B,{label:'z',min:-4.2,max:4.2,value:2,fmt:v=>fmt(v,2),on:fromC});
+CG.select('vectors_coord-f','畫出座標面',[['不畫','none'],['ρ = 常數','rho'],['φ = 常數','phi'],['θ = 常數','th'],['r = 常數','r'],['z = 常數','z']],v=>{face=v;draw()});
+const E=document.createElement('div');E.className='controls';CG.at('vectors_coord-f').append(E);for(const[l,q]of[['(1, √3, 2)',[1,Math.sqrt(3),2]],['(√3, −1, 2)',[Math.sqrt(3),-1,2]],['(−2, 2, 2√2)',[-2,2,2*Math.sqrt(2)]],['(0, −3, 0)',[0,-3,0]]])CG.button(E,l,()=>{[r,t,z]=K.rect2cyl(...q);sync();draw()});md(0);draw();CG3.tools('vectors_coord-v',sc)})()</script>

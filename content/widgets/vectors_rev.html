@@ -1,0 +1,15 @@
+<div class="viz-grid"><canvas id="vectors_rev-g"></canvas><div><div id="vectors_rev-c"></div><div id="vectors_rev-t"></div><div class="status" id="vectors_rev-s" aria-live="polite"></div><div id="vectors_rev-v"></div></div></div>
+<script>(()=>{
+const K=CG.calc.vectors_rev={
+ a:{ax:'z',I:[.35,3.5],s0:1,r:z=>1/z,rn:'r(z) = 1/z',eq:'x² + y² = 1/z²',F:(x,y,z)=>x*x+y*y-1/z/z,at:(s,a)=>[Math.sin(a)/s,Math.cos(a)/s,s],sq:'x² + y²'},
+ b:{ax:'y',I:[0,4],s0:3,r:y=>y**1.5/3,rn:'r(y) = y^(3/2) / 3',eq:'x² + z² = y³/9',F:(x,y,z)=>x*x+z*z-y**3/9,at:(s,a)=>[s**1.5/3*Math.cos(a),s,s**1.5/3*Math.sin(a)],sq:'x² + z²'},
+ c:{ax:'y',I:[-Math.sqrt(3),Math.sqrt(3)],s0:.5,r:y=>Math.sqrt(Math.max(0,9-3*y*y)),rn:'r(y) = √(9 − 3y²)',eq:'x² + z² = 9 − 3y²',F:(x,y,z)=>x*x+3*y*y+z*z-9,at:(s,a)=>{const r=Math.sqrt(Math.max(0,9-3*s*s));return[r*Math.cos(a),s,r*Math.sin(a)]},sq:'x² + z²'}};
+const{fmt,range}=CG,D=Math.PI/180;let k='a',an=250,s=1,sl;
+const sc=CG3.scene('vectors_rev-g',{axis:4.7,zmin:-3.2,neg:.7,radius:14.8,phi:1.08,theta:.55,center:[0,.4,.8],grid:0},A=>{const o=K[k],N=61,crv=a=>range(...o.I,N).map(q=>o.at(q,a));
+ if(an>1){A.param(o.at,o.I,[0,an*D],0xb4cdf4,1,60,Math.max(4,Math.round(an/5)));for(const q of range(...o.I,8))A.line(range(0,an*D,60).map(a=>o.at(q,a)),0x6b86c2);for(let a=30;a<an;a+=30)A.line(crv(a*D),0x6b86c2)}
+ A.curve(crv(0),0x1a6b4a,.055);A.curve(crv(an*D),0xf39c12,.045);
+ const ax=o.ax==='z'?[0,0,s]:[0,s,0],r=o.r(s);if(r>.02){A.curve(range(0,360,91).map(a=>o.at(s,a*D)),0xc0392b,.05);A.curve([0,.5,1].map(t=>ax.map((v,i)=>v+t*(o.at(s,0)[i]-v))),0xc0392b,.035)}A.dot(ax,0xc0392b,.09)});
+function draw(){const o=K[k],r=o.r(s);CG.tiles('vectors_rev-t',[['旋轉軸',o.ax+' 軸'],['半徑函數',o.rn],[`${o.ax} = ${fmt(s,2)} 的半徑`,fmt(r)],['曲面方程式',o.eq]]);
+ CG.$('vectors_rev-s').textContent=r<1e-9?'半徑是 0，圓縮成軸上的一個點。':`在 ${o.ax} = ${fmt(s,2)} 切一刀，截痕是圓 ${o.sq} = ${fmt(r)}² = ${fmt(r*r)}。每個高度都這樣做，就得到 ${o.eq}。`;sc.redraw()}
+const h='vectors_rev-c',p=CG.choice(h,[['y = 1/z 繞 z 軸','a'],['9x² = y³ 繞 y 軸','b'],['x = √(9−3y²) 繞 y 軸','c']],v=>{k=v;const o=K[v];s=o.s0;if(sl){sl.min=o.I[0];sl.max=o.I[1];sl.set(s);draw()}});
+CG.slider(h,{label:'旋轉角度',min:0,max:360,step:10,value:250,fmt:v=>v+'°',on:v=>{an=v;draw()}});sl=CG.slider(h,{label:'沿軸的位置',min:.35,max:3.5,value:1,fmt:v=>fmt(v,2),on:v=>{s=v;draw()}});p(0);CG3.tools('vectors_rev-v',sc)})()</script>

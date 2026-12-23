@@ -1,0 +1,18 @@
+<div class="viz-two"><canvas id="triple_int_sph-g" style="aspect-ratio:6/5"></canvas><div id="triple_int_sph-p"></div></div><div id="triple_int_sph-c"></div><div id="triple_int_sph-t"></div><div class="status" id="triple_int_sph-s" aria-live="polite"></div><div id="triple_int_sph-v"></div>
+<script>(()=>{
+const D=Math.PI/180;
+/* 球座標小塊：ρ..ρ+a、φ..φ+b、Δθ = b（弧度） */
+const K=CG.calc.triple_int_sph={P:(r,f,t)=>[r*Math.sin(f)*Math.cos(t),r*Math.sin(f)*Math.sin(t),r*Math.cos(f)],sides:(r,f,a,b)=>[a,r*b,r*Math.sin(f)*b],exact:(r,f,a,b)=>((r+a)**3-r**3)/3*(Math.cos(f)-Math.cos(f+b))*b,approx:(r,f,a,b)=>r*r*Math.sin(f)*a*b*b};
+const{C,fmt,range}=CG;let r=2.2,f=50,b=20;const a=.7,t0=.45,P=K.P;
+const sc=CG3.scene('triple_int_sph-g',{axis:3.8,axisZ:3.3,radius:9.2,phi:1.2,theta:-.28,center:[.8,.9,.55],grid:3,neg:.2,zmin:-3.2},A=>{const F=f*D,B=b*D,G=F+B,t1=t0+B,R=r+a,L=0xf3cf86;
+ for(const s of[r,R])for(const p of[F,G])A.param((t,v)=>P(r+(R-r)*v,p,t),[t0,t1],[0,1],0xe9bd6a,1,16,1);for(const s of[r,R])A.param((p,t)=>P(s,p,t),[F,G],[t0,t1],L,1,16,16);for(const t of[t0,t1])A.param((p,v)=>P(r+a*v,p,t),[F,G],[0,1],0xdfae55,1,16,1);
+ for(const s of[r,R]){for(const p of[F,G])A.line(range(t0,t1,20).map(t=>P(s,p,t)),0x55504a);for(const t of[t0,t1])A.line(range(F,G,20).map(p=>P(s,p,t)),0x55504a)}for(const p of[F,G])for(const t of[t0,t1])A.line([P(r,p,t),P(R,p,t)],0x55504a);
+ for(const t of[t0,t1]){A.line(range(0,Math.PI,60).map(p=>P(r,p,t)),0x9fb2d6);A.line([[0,0,0],P(r,Math.PI/2,t).map(v=>v)],0xb9b2a0)}A.line(range(0,2*Math.PI,90).map(t=>P(r,F,t)),0x1a6b4a);
+ A.line([[0,0,0],P(r,F,t0)],0x2c3e7a);A.line([[0,0,r*Math.cos(F)],P(r,F,t0)],0x1a6b4a);A.curve(range(0,F,30).map(p=>P(.9,p,t0)),0x8e44ad,.025);A.label('φ',P(1.2,F/2,t0),0x8e44ad,.42);if(f>=20&&f<=160)A.label('ρ sinφ',[0,-.75,r*Math.cos(F)+.3],0x1a6b4a,.36);
+ A.curve([P(r,F,t0),P(R,F,t0)],0xc0392b,.045);A.curve(range(F,G,20).map(p=>P(R,p,t0)),0x8e44ad,.045);A.curve(range(t0,t1,20).map(t=>P(R,F,t)),0x1a6b4a,.045);
+ A.label('Δρ',P(r+a/2,F-.13,t0-.12),0xc0392b,.4);A.label('ρΔφ',P(R+.35,F+B/2,t0-.16),0x8e44ad,.4);A.label('ρ sinφ Δθ',f<20?P(R+.3,F+.42,t1+.5):P(R+.42,F-.05,(t0+t1)/2+.12),0x1a6b4a,.4)});
+const p=CG.plot('triple_int_sph-p',{x:[0,180],y:[0,10.9],w:480,h:400,xticks:[45,90,135,180],xfmt:v=>v+'°',xname:'φ',yname:'ρ² sinφ',label:'ρ² sin φ 隨 φ 的變化'});
+function draw(){const F=f*D,B=b*D,S=K.sides(r,F,a,B),E=K.exact(r,F,a,B),W=K.approx(r,F,a,B);p.clear();p.fn(v=>r*r*Math.sin(v*D));p.seg(f,0,f,r*r*Math.sin(F),{color:C.red,dash:'5 4'});p.dot(f,r*r*Math.sin(F),{r:7});p.text(f,r*r*Math.sin(F),fmt(r*r*Math.sin(F),2),{anchor:'middle',dy:-13,color:C.red});p.text(177,10.9,'ρ = '+fmt(r,2),{anchor:'end',dy:16,color:C.blue});
+ CG.tiles('triple_int_sph-t',[['Δρ',fmt(S[0],3)],['ρ Δφ',fmt(S[1],3)],['ρ sinφ Δθ',fmt(S[2],3)],['三邊相乘 / 真正體積',fmt(W,4)+' / '+fmt(E,4)]]);
+ CG.$('triple_int_sph-s').innerHTML=f<20?'φ 接近 0，小塊在正 z 軸旁邊。繞 z 軸的圓很小，ρ sinφ Δθ 這一邊幾乎縮成 0，所以小塊很瘦。':f>90?'φ 大於 90°，小塊在 xy 平面下方。sinφ 仍然是正的，所以 φ 只需要用到 180°。':`三邊分別是 ${fmt(S[0],2)}、${fmt(S[1],2)}、${fmt(S[2],2)}。同樣的 Δρ、Δφ、Δθ，φ 越接近 90° 體積越大，ρ 加倍時約變成 4 倍。`;sc.redraw()}
+const H='triple_int_sph-c';CG.slider(H,{label:'ρ',min:1,max:3,value:2.2,fmt:v=>fmt(v,2),on:v=>{r=v;draw()}});CG.slider(H,{label:'φ（從正 z 軸量）',min:3,max:145,step:1,value:50,fmt:v=>fmt(v,0)+'°',on:v=>{f=v;draw()}});CG.slider(H,{label:'Δφ = Δθ',min:4,max:32,step:1,value:20,fmt:v=>fmt(v,0)+'°',on:v=>{b=v;draw()}});draw();CG3.tools('triple_int_sph-v',sc)})()</script>

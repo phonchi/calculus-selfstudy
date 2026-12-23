@@ -1,0 +1,18 @@
+<div class="viz-two"><canvas id="triple_int_cyl-g" style="aspect-ratio:6/5"></canvas><div id="triple_int_cyl-p"></div></div><div id="triple_int_cyl-c"></div><div id="triple_int_cyl-t"></div><div class="status" id="triple_int_cyl-s" aria-live="polite"></div><div id="triple_int_cyl-v"></div>
+<script>(()=>{
+/* 柱座標小塊：r..r+a、角度 t（弧度）、高 c。exact 由扇環面積得到 */
+const K=CG.calc.triple_int_cyl={exact:(r,a,t,c)=>((r+a)**2-r*r)/2*t*c,approx:(r,a,t,c)=>r*a*t*c,no:(r,a,t,c)=>a*t*c};
+const{C,fmt,range}=CG;let r=1.8,a=.7,d=30;const c=1,z0=1.1,t0=.35;
+const sc=CG3.scene('triple_int_cyl-g',{axis:4.3,axisZ:3.1,radius:9.8,phi:1.02,theta:-.5,center:[1.35,1.2,.95],grid:4,neg:.2},A=>{const t1=t0+d*Math.PI/180,P=(r,t,z)=>[r*Math.cos(t),r*Math.sin(t),z],R=r+a,z1=z0+c,L=0xf3cf86;
+ A.param((s,t)=>P(s,t,.015),[r,R],[t0,t1],0xd9c79a,1,1,24);for(const t of[t0,t1])A.line([[0,0,.02],P(R,t,.02)],0x8a8474);for(const s of[r,R])for(const t of[t0,t1])A.line([P(s,t,0),P(s,t,z0)],0x8a8474);
+ A.line([[0,0,z1],P(r,t0,z1)],0x2c3e7a);A.line([[0,0,z1],P(r,t1,z1)],0x2c3e7a);A.label('r',P(r*.55,t0-.12,z1+.12),0x2c3e7a,.4);
+ for(const z of[z0,z1])A.param((s,t)=>P(s,t,z),[r,R],[t0,t1],L,1,1,24);for(const s of[r,R])A.param((t,z)=>P(s,t,z),[t0,t1],[z0,z1],0xe9bd6a,1,24,1);for(const t of[t0,t1])A.param((s,z)=>P(s,t,z),[r,R],[z0,z1],0xdfae55,1,1,1);
+ for(const s of[r,R])for(const z of[z0,z1])A.line(range(t0,t1,30).map(t=>P(s,t,z)),0x55504a);for(const t of[t0,t1]){for(const s of[r,R])A.line([P(s,t,z0),P(s,t,z1)],0x55504a);A.line([P(r,t,z0),P(R,t,z0)],0x55504a)}
+ A.curve([P(r,t0,z1),P(R,t0,z1)],0xc0392b,.045);A.curve(range(t0,t1,24).map(t=>P(r,t,z1)),0x1a6b4a,.045);A.curve([P(R,t0,z0),P(R,t0,z1)],0x8e44ad,.045);
+ A.label('Δr',P(r+a/2,t0-.16,z1+.28),0xc0392b,.4);A.label('rΔθ',P(Math.max(.1,r-.3),(t0+t1)/2,z1+.36),0x1a6b4a,.4);A.label('Δz',P(R+.4,t0-.06,z0+c/2),0x8e44ad,.4)});
+const p=CG.plot('triple_int_cyl-p',{x:[0,3.6],y:[0,3.6],w:480,h:400,xname:'r',yname:'小塊體積',label:'小塊體積隨 r 的變化'});
+function draw(){const t=d*Math.PI/180,E=K.exact(r,a,t,c),W=K.approx(r,a,t,c),N=K.no(r,a,t,c);let top=1;for(const v of[.5,1,2,4])if(K.exact(3.2,a,t,c)*1.05>top)top=v;p.view([0,3.6],[0,top*1.12]);p.clear();p.fn(s=>K.exact(s,a,t,c),{color:C.blue});p.fn(s=>K.approx(s,a,t,c),{color:C.green,dash:'7 5',width:2.2});p.fn(()=>N,{color:C.red,dash:'3 5',width:2.2});p.dot(r,E,{color:C.blue,r:7});
+ p.text(3.55,top*1.12,'藍：真正的體積',{anchor:'end',dy:16,color:C.blue});p.text(3.55,top*1.12,'綠：r Δr Δθ Δz',{anchor:'end',dy:36,color:C.green});p.text(3.55,top*1.12,'紅：漏掉 r',{anchor:'end',dy:56,color:C.red});
+ CG.tiles('triple_int_cyl-t',[['弧長 r Δθ',fmt(r*t,3)],['真正的體積',fmt(E,4)],['r Δr Δθ Δz',fmt(W,4)],['漏掉 r：Δr Δθ Δz',fmt(N,4)]]);
+ CG.$('triple_int_cyl-s').innerHTML=`Δr、Δθ、Δz 都固定時，小塊離軸越遠越大。用 r Δr Δθ Δz 的誤差是 ${fmt((E-W)/E*100,1)}%，Δr 越小誤差越小。漏掉 r 的誤差是 ${fmt((E-N)/E*100,1)}%，切再細也不會消失。`;sc.redraw()}
+const H='triple_int_cyl-c';CG.slider(H,{label:'內半徑 r',min:.3,max:3,value:1.8,fmt:v=>fmt(v,2),on:v=>{r=v;draw()}});CG.slider(H,{label:'Δr',min:.1,max:1,value:.7,fmt:v=>fmt(v,2),on:v=>{a=v;draw()}});CG.slider(H,{label:'Δθ',min:8,max:60,step:1,value:30,fmt:v=>fmt(v,0)+'°',on:v=>{d=v;draw()}});draw();CG3.tools('triple_int_cyl-v',sc)})()</script>

@@ -1,0 +1,18 @@
+<div id="vectors_motion-c"></div><div id="vectors_motion-p"></div><div id="vectors_motion-t"></div><div class="status" id="vectors_motion-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,{cos,sin}=Math,g=9.8;
+const K=CG.calc.vectors_motion={
+ uni:{r:t=>[3*cos(t),3*sin(t)],d:t=>[-3*sin(t),3*cos(t)],e:t=>[-3*cos(t),-3*sin(t)],I:[0,2*PI],t0:.8,x:[-7.6,7.6],y:[-4.75,4.75],k:[.75,.6]},
+ acc:{r:t=>[3*cos(t*t/2),3*sin(t*t/2)],d:t=>[-3*t*sin(t*t/2),3*t*cos(t*t/2)],e:t=>[-3*sin(t*t/2)-3*t*t*cos(t*t/2),3*cos(t*t/2)-3*t*t*sin(t*t/2)],I:[0,3.55],t0:1.4,x:[-7.6,7.6],y:[-4.75,4.75],k:[.4,.12]},
+ ell:{r:t=>[2*cos(t),-3*sin(t)],d:t=>[-2*sin(t),-3*cos(t)],e:t=>[-2*cos(t),3*sin(t)],I:[0,2*PI],t0:.8,x:[-7.6,7.6],y:[-4.75,4.75],k:[.75,.6]},
+ par:{r:t=>[t,t*t+2],d:t=>[1,2*t],e:t=>[0,2],I:[-2,2],t0:1,x:[-6.4,6.4],y:[-1,7],k:[1,1]},
+ proj:{r:t=>[12*t,16*t-g*t*t/2],d:t=>[12,16-g*t],e:t=>[0,-g],I:[0,32/g],t0:.8,x:[-4,46],y:[-9.25,22],k:[.5,.5]},
+ dot:(a,b)=>a[0]*b[0]+a[1]*b[1]};
+const{C,fmt,range}=CG;let k='uni',t=.8,p,S;
+function draw(){const o=K[k],r=o.r(t),d=o.d(t),e=o.e(t),A=(v,m,c,l)=>{if(Math.hypot(...v)*m<.02*(o.x[1]-o.x[0]))return;const q=[r[0]+m*v[0],r[1]+m*v[1]],L=Math.hypot(...v);p.arrow(...r,...q,{color:c,width:3.2});p.text(...q,l,{color:c,dx:12*v[0]/L-6,dy:-14*v[1]/L+5})};p.clear();
+ p.line(range(...o.I,401).map(o.r),{color:C.blue,width:2.4});p.arrow(0,0,...r,{color:C.muted,width:2});const ln=Math.hypot(...r)||1;p.text(r[0]*.6,r[1]*.6,'r',{anchor:'middle',dx:15*r[1]/ln,dy:15*r[0]/ln+5,color:C.muted});A(d,o.k[0],C.green,'r′');A(e,o.k[1],C.amber,'r″');p.dot(...r,{r:6.5});
+ const z=v=>Math.abs(v)<5e-7?0:v,rd=z(K.dot(r,d)),de=z(K.dot(d,e));CG.tiles('vectors_motion-t',[['‖r‖',fmt(Math.hypot(...r),3)],['‖r′‖',fmt(Math.hypot(...d),3)],['r · r′',fmt(rd,3)],['r′ · r″',fmt(de,3)]]);
+ const M={uni:'‖r‖ 固定，所以 r · r′ = 0。‖r′‖ 也固定，所以 r′ · r″ = 0。r″ 指向圓心。',acc:'‖r‖ 固定，r · r′ = 0 仍然成立。可是越轉越快，‖r′‖ 在變，r′ · r″ 不再是 0（除了起點），r″ 不指向圓心。',ell:'橢圓上 ‖r‖ 會變，r · r′ 通常不是 0。只有在四個頂點，離原點的距離暫時不變，才會是 0。箭頭顯示順時針方向。',par:'r″ = ⟨0, 2⟩ 是常數向量。r′ 永遠切於曲線，t = 1 時 r′ = ⟨1, 2⟩。',proj:'單位是公尺與秒。r″ = ⟨0, −9.8⟩ 處處相同。r′ 的水平分量固定是 12，最高點時 r′ 是水平的，r′ · r″ = 0。'};
+ CG.$('vectors_motion-s').textContent=M[k]+(rd?(rd>0?' 現在 r · r′ > 0，正在遠離原點。':' 現在 r · r′ < 0，正在靠近原點。'):'')}
+const c='vectors_motion-c',h=CG.choice(c,[['等速圓周','uni'],['越轉越快的圓周','acc'],['12.1 例題 1 的橢圓','ell'],['12.2 例題 1 的拋物線','par'],['拋體','proj']],v=>{k=v;const o=K[v];t=o.t0;p=CG.plot('vectors_motion-p',{x:o.x,y:o.y,w:680,h:445,label:'位置向量與它的一、二階導數'});if(S){[S.min,S.max]=o.I;S.set(t);draw()}});
+S=CG.slider(c,{label:'t',min:0,max:2*PI,value:.8,fmt:v=>fmt(v,2),on:v=>{t=v;draw()}});h(0)})()</script>

@@ -1,0 +1,18 @@
+<div id="triple_int_phi-c"></div><div class="viz-two"><canvas id="triple_int_phi-g" style="aspect-ratio:1"></canvas><div id="triple_int_phi-p"></div></div><div id="triple_int_phi-t"></div><div class="status" id="triple_int_phi-s" aria-live="polite"></div><div id="triple_int_phi-v"></div>
+<script>(()=>{
+const D=Math.PI/180,R=3;
+/* 0≤ρ≤3、f1≤φ≤f2、0≤θ≤t 的體積（角度用度） */
+const K=CG.calc.triple_int_phi={vol:(f1,f2,t=360)=>9*(Math.cos(f1*D)-Math.cos(f2*D))*t*D};
+const{C,fmt,range}=CG;let a=0,b=45,t=250;const P=(r,f,t)=>[r*Math.sin(f)*Math.cos(t),r*Math.sin(f)*Math.sin(t),r*Math.cos(f)];
+const sc=CG3.scene('triple_int_phi-g',{axis:4,axisZ:3.55,radius:11.2,phi:1.16,theta:-.62,center:[0,0,.1],grid:3,zmin:-3.6,neg:.9},A=>{const T=[70*D,(70+t)*D],F=[a*D,b*D];
+ for(const f of[30,60,90,120,150])A.line(range(0,2*Math.PI,90).map(s=>P(R,f*D,s)),0xc3cbdb);for(let s=0;s<360;s+=45)A.line(range(0,Math.PI,50).map(f=>P(R,f,s*D)),0xc3cbdb);
+ if(b-a>.5){A.param((f,s)=>P(R,f,s),F,T,0x9dbdf0,1,40,72);for(const[f,c]of[[F[0],0x86c9a6],[F[1],0x86c9a6]])if(f>.01&&f<Math.PI-.01)A.param((r,s)=>P(r,f,s),[0,R],T,c,1,2,72);if(t<359.5)for(const s of T)A.param((r,f)=>P(r,f,s),[0,R],F,0xf0b95a,1,2,40);
+ for(const f of F){A.line(range(...T,90).map(s=>P(R*1.002,f,s)),0x2c3e7a);for(const s of T)A.line([[0,0,0],P(R,f,s)],0x55504a)}}
+ A.label('φ = 0',[0,.75,3.35],0x8e44ad,.42)});
+const p=CG.plot('triple_int_phi-p',{x:[-2.3,4.7],y:[-3.5,3.5],w:440,h:440,xname:'r',yname:'z',label:'固定 θ 的半平面剖面'});
+function name(){if(b-a<.5)return'φ 的範圍是空的，沒有體積。';const s=(x,y)=>Math.abs(a-x)<.6&&Math.abs(b-y)<.6;return s(0,45)?'<b>例 2 的立體</b>：圓錐裡面、球裡面。':s(0,90)?'<b>上半球</b>：φ 只走到 90°。':s(0,180)?'<b>整個球</b>：φ 走到 180° 就夠了，再配 θ 走一圈。':s(45,90)?'球裡面、圓錐<b>外面</b>、xy 平面上方：φ 從 45° 到 90°。':a<.6?(b<90?'圓錐裡面的冰淇淋形：從正 z 軸往外張開到 '+fmt(b,0)+'°。':'上面一整塊，加上 xy 平面下方的一部分。'):'夾在兩個圓錐之間：φ 從 '+fmt(a,0)+'° 到 '+fmt(b,0)+'°。'}
+function draw(){p.clear();const Q=(r,f)=>[r*Math.sin(f*D),r*Math.cos(f*D)];p.line(range(0,180,91).map(f=>Q(R,f)),{color:C.muted,width:1.4});if(b-a>.5){p.area([[0,0],...range(a,b,60).map(f=>Q(R,f))],{color:C.gold,opacity:.4});p.line(range(a,b,60).map(f=>Q(R,f)),{width:3.2})}
+ for(const[f,n]of[[a,'φ₁ = '+fmt(a,0)+'°'],[b,'φ₂ = '+fmt(b,0)+'°']]){const q=Q(R,f);p.seg(0,0,...q,{color:C.green,width:2.6});p.text(q[0],q[1],n,{anchor:'start',dx:10,dy:f<=40?(f===a?-6:-6):f>=140?16:-8,color:C.green})}
+ CG.tiles('triple_int_phi-t',[['φ 的範圍',fmt(a,0)+'° 到 '+fmt(b,0)+'°'],['θ 掃過',fmt(t,0)+'°'],['掃到這裡的體積',fmt(K.vol(a,b,t),3)],['θ 轉滿一圈的體積',fmt(K.vol(a,b),3)]]);CG.$('triple_int_phi-s').innerHTML=name();sc.redraw()}
+const H='triple_int_phi-c';let s1,s2;const pk=CG.choice(H,[['例 2：0–45°',[0,45]],['上半球：0–90°',[0,90]],['圓錐外：45–90°',[45,90]],['整個球：0–180°',[0,180]]],v=>{[a,b]=v;if(s1){s1.set(a);s2.set(b);draw()}});pk(0);
+s1=CG.slider(H,{label:'φ₁（上側的圓錐）',min:0,max:180,step:1,value:0,fmt:v=>fmt(v,0)+'°',on:v=>{a=v;if(b<a){b=a;s2.set(b)}draw()}});s2=CG.slider(H,{label:'φ₂（下側的圓錐）',min:0,max:180,step:1,value:45,fmt:v=>fmt(v,0)+'°',on:v=>{b=v;if(a>b){a=b;s1.set(a)}draw()}});CG.slider(H,{label:'θ 掃過的角度',min:10,max:360,step:1,value:250,fmt:v=>fmt(v,0)+'°',on:v=>{t=v;draw()}});draw();CG3.tools('triple_int_phi-v',sc)})()</script>
