@@ -1,0 +1,61 @@
+{
+  "video": "aAlhiLKONnY",
+  "deck": "ch9",
+  "step": 5,
+  "segments": [
+    {
+      "page": null,
+      "start": 0,
+      "end": 153,
+      "score": 0.486
+    },
+    {
+      "page": 48,
+      "start": 153,
+      "end": 175,
+      "score": 0.883
+    },
+    {
+      "page": null,
+      "start": 175,
+      "end": 182,
+      "score": 0.0
+    },
+    {
+      "page": 63,
+      "start": 182,
+      "end": 204,
+      "score": 0.928
+    },
+    {
+      "page": 69,
+      "start": 204,
+      "end": 216,
+      "score": 0.925
+    },
+    {
+      "page": 68,
+      "start": 216,
+      "end": 235,
+      "score": 0.896
+    },
+    {
+      "page": 69,
+      "start": 235,
+      "end": 827,
+      "score": 0.905
+    },
+    {
+      "page": null,
+      "start": 827,
+      "end": 1282,
+      "score": 0.0
+    }
+  ],
+  "first": {
+    "48": 153,
+    "63": 182,
+    "69": 204,
+    "68": 216
+  }
+}

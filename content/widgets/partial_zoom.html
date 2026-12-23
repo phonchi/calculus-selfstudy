@@ -1,0 +1,15 @@
+<div class="viz-grid"><canvas id="partial_zoom-g"></canvas><div><div id="partial_zoom-c"></div><div id="partial_zoom-t"></div><div id="partial_zoom-v"></div></div></div><div id="partial_zoom-r"></div><div class="status" id="partial_zoom-s" aria-live="polite"></div>
+<script>(()=>{
+/* 都在原點看。dz：由 f_x(0,0)、f_y(0,0) 組成的線性式；worst(s)：半徑 s 的圓上 |Δz−dz|/ρ 的最大值 */
+const K=CG.calc.partial_zoom={
+ good:{f:(x,y)=>x*x+y*y,dz:()=>0,worst:s=>s},
+ cone:{f:(x,y)=>x===0&&y===0?0:5*x*x*y/(x*x+y*y),dz:()=>0,worst:()=>10/(3*Math.sqrt(3))},
+ jump:{f:(x,y)=>x===0&&y===0?0:-3*x*y/(x*x+y*y),dz:()=>0,worst:s=>1.5/s}};
+const{fmt}=CG;let id='jump',e=0;const B=1.5;
+const sc=CG3.scene('partial_zoom-g',{axis:2.4,axisZ:3,zmin:-2.6,neg:.95,radius:9.2,phi:1.08,theta:.55,grid:0},A=>{const s=10**-e,F=K[id],k=B/s,kz=id==='jump'?1:k;
+ A.param((r,t)=>{const x=r*Math.cos(t),y=r*Math.sin(t);return[x,y,kz*F.f(x/k,y/k)]},[1e-3,B],[0,2*Math.PI],0x9dbdf0,1,40,120);
+ A.param((r,t)=>[r*Math.cos(t),r*Math.sin(t),kz*F.dz(r*Math.cos(t)/k,r*Math.sin(t)/k)],[0,B],[0,2*Math.PI],0x2e9e6b,.38,1,60);A.dot([0,0,0],0xc0392b,.08)});
+function draw(){const s=10**-e,F=K[id];CG.tiles('partial_zoom-t',[['視窗半徑 s',fmt(s,4)],['圓上最大的 |Δz−dz| ÷ ρ',fmt(F.worst(s),4)],['高度軸',id==='jump'?'不放大':`放大 ${fmt(1/s,0)} 倍`]]);
+ CG.table('partial_zoom-r',['視窗半徑 s','x²+y²','5x²y/(x²+y²)','−3xy/(x²+y²)'],[0,1,2,3].map(i=>{const q=10**-i;return[fmt(q),...['good','cone','jump'].map(j=>fmt(K[j].worst(q),4))]}),(_,i)=>Math.round(e)===i?'hi':'');
+ CG.$('partial_zoom-s').textContent=id==='good'?'放大後曲面貼上綠色切平面，最大比值跟著 s 趨近 0：在原點可微。':id==='cone'?'三軸同倍率放大，形狀完全不變，一直有皺褶。最大比值停在 1.9245：連續、有偏導數，但不可微。':'x、y 放大，高度不放大，圖形一模一樣，永遠在 −1.5 到 1.5 之間跳。若高度也放大，只會更陡。原點不連續，不可微。'}
+const h='partial_zoom-c',pick=CG.choice(h,[['−3xy/(x²+y²)','jump'],['5x²y/(x²+y²)','cone'],['x²+y²','good']],v=>{id=v;draw();sc.redraw()});CG.slider(h,{label:'放大：視窗半徑 s',min:0,max:3,step:.25,value:0,fmt:v=>fmt(10**-v,3),on:v=>{e=v;draw();sc.redraw()}});pick(0);CG3.tools('partial_zoom-v',sc)})()</script>

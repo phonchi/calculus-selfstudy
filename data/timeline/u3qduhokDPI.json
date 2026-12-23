@@ -1,0 +1,92 @@
+{
+  "video": "u3qduhokDPI",
+  "deck": "ch14",
+  "step": 5,
+  "segments": [
+    {
+      "page": null,
+      "start": 0,
+      "end": 254,
+      "score": 0.0
+    },
+    {
+      "page": 60,
+      "start": 254,
+      "end": 380,
+      "score": 0.969
+    },
+    {
+      "page": null,
+      "start": 380,
+      "end": 383,
+      "score": 0.0
+    },
+    {
+      "page": 45,
+      "start": 383,
+      "end": 400,
+      "score": 0.967
+    },
+    {
+      "page": null,
+      "start": 400,
+      "end": 405,
+      "score": 0.0
+    },
+    {
+      "page": 61,
+      "start": 405,
+      "end": 465,
+      "score": 0.846
+    },
+    {
+      "page": null,
+      "start": 465,
+      "end": 470,
+      "score": 0.0
+    },
+    {
+      "page": 61,
+      "start": 470,
+      "end": 514,
+      "score": 0.751
+    },
+    {
+      "page": 60,
+      "start": 514,
+      "end": 524,
+      "score": 0.964
+    },
+    {
+      "page": 61,
+      "start": 524,
+      "end": 839,
+      "score": 0.846
+    },
+    {
+      "page": 62,
+      "start": 839,
+      "end": 885,
+      "score": 0.97
+    },
+    {
+      "page": 63,
+      "start": 885,
+      "end": 897,
+      "score": 0.914
+    },
+    {
+      "page": 62,
+      "start": 897,
+      "end": 1000,
+      "score": 0.96
+    }
+  ],
+  "first": {
+    "60": 254,
+    "45": 383,
+    "61": 405,
+    "62": 839,
+    "63": 885
+  }
+}

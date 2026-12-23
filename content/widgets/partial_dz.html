@@ -1,0 +1,14 @@
+<div class="viz-grid"><canvas id="partial_dz-g"></canvas><div><div id="partial_dz-c"></div><div id="partial_dz-t"></div></div></div><div id="partial_dz-r"></div><div class="status" id="partial_dz-s" aria-live="polite"></div><div id="partial_dz-v"></div>
+<script>(()=>{
+const K=CG.calc.partial_dz={f:(x,y)=>Math.sqrt(4-x*x-y*y),dz:(a,b)=>-(a+b)/Math.SQRT2,inc:(a,b)=>K.f(1+a,1+b)-K.f(1,1),
+ row:(a,b)=>{const r=Math.hypot(a,b),i=K.inc(a,b),d=K.dz(a,b);return{r,inc:i,dz:d,err:Math.abs(i-d),ratio:Math.abs(i-d)/r}}};
+const{fmt}=CG;let a=.3,b=-.1,n=0;const cur=()=>[a/2**n,b/2**n];
+/* 以 (1,1,√2) 為原點，三軸同倍率放大 k 倍，視窗半寬固定 2 單位 */
+const sc=CG3.scene('partial_dz-g',{axis:2.6,zmin:-2.2,neg:.85,radius:9.6,phi:1.22,theta:-.6,center:[0,0,-.3],grid:0},A=>{const[p,q]=cur(),W=1.15*Math.max(Math.hypot(p,q),1e-9),k=2/W,top=m=>{if(m){Object.assign(m.material,{depthTest:false,transparent:true});m.renderOrder=9}},disc=(F,c,o)=>A.param((r,t)=>{const u=r*Math.cos(t),v=r*Math.sin(t);return[u,v,k*F(u/k,v/k)]},[0,2],[0,2*Math.PI],c,o,30,72);
+ disc(K.inc,0x9dbdf0,1);disc(K.dz,0x2e9e6b,.38);
+ const X=p*k,Y=q*k,i=k*K.inc(p,q),d=k*K.dz(p,q);A.line([[0,0,0],[X,0,0],[X,Y,0]],0x55504a);A.dot([0,0,0],0x1a1a2e,.07);top(A.curve([[X,Y,0],[X,Y,d/2],[X,Y,d]],0x1a6b4a,.035));top(A.curve([[X+.12,Y,0],[X+.12,Y,i/2],[X+.12,Y,i]],0xc0392b,.035));top(A.dot([X,Y,d],0x1a6b4a,.07));top(A.dot([X+.12,Y,i],0xc0392b,.07))});
+function draw(){const[p,q]=cur(),R=K.row(p,q);CG.tiles('partial_dz-t',[['Δx',fmt(p,5)],['Δy',fmt(q,5)],['Δz（紅，曲面）',fmt(R.inc,5)],['dz（綠，切平面）',fmt(R.dz,5)],['畫面放大倍率',R.r?fmt(Math.sqrt(.1)/R.r,1)+' 倍':'—']]);
+ const rows=[];for(let i=0;i<=5;i++){const s=K.row(a/2**i,b/2**i);rows.push([fmt(s.r,4),s.err.toFixed(6),s.r?fmt(s.ratio,4):'—',fmt(s.inc,5),fmt(s.dz,5)])}CG.table('partial_dz-r',['距離 ρ','誤差','誤差÷ρ','Δz','dz'],rows,(_,i)=>i===n?'hi':'');
+ CG.$('partial_dz-s').textContent=R.r?`距離減半 ${n} 次。每減半一次，誤差大約剩四分之一，「誤差 ÷ 距離」大約剩一半，會趨近 0。這就是可微。`:'Δx 和 Δy 都是 0，沒有移動。拖一下滑桿。';sc.redraw()}
+const h='partial_dz-c',sa=CG.slider(h,{label:'Δx',min:-.3,max:.3,step:.01,value:.3,fmt:v=>fmt(v,2),on:v=>{a=v;n=0;draw()}}),sb=CG.slider(h,{label:'Δy',min:-.3,max:.3,step:.01,value:-.1,fmt:v=>fmt(v,2),on:v=>{b=v;n=0;draw()}}),d=document.createElement('div');d.className='controls';CG.at(h).append(d);
+CG.button(d,'Δx、Δy 都減半',()=>{n=Math.min(5,n+1);draw()},true);CG.button(d,'回到原來大小',()=>{n=0;draw()});CG.button(d,'例 3 的數字',()=>{a=.01;b=-.03;n=0;sa.set(a);sb.set(b);draw()});draw();CG3.tools('partial_dz-v',sc)})()</script>

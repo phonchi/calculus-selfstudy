@@ -1,0 +1,18 @@
+<div class="viz-grid"><div id="partial_domain-g"></div><div><div id="partial_domain-c"></div><div id="partial_domain-t"></div><div class="status" id="partial_domain-s" aria-live="polite"></div></div></div>
+<script>(()=>{
+const F=CG.calc.partial_domain=[
+ (x,y)=>{const q=x*x+y*y-9;return{ok:q>=0&&x!==0,v:Math.sqrt(q)/x,rows:[['根號內 x²+y²−9',q],['分母 x',x]],why:q<0?'根號內是負數，在圓 x²+y²=9 裡面，不能代。':x===0?'分母是 0，在 y 軸上，不能代。':'根號內不是負數，分母也不是 0，可以代。'}},
+ (x,y)=>{const q=16-4*x*x-y*y;return{ok:q>=0,v:Math.sqrt(q),rows:[['根號內 16−4x²−y²',q]],why:q<0?'根號內是負數，在橢圓外面，不能代。':'根號內不是負數，可以代。橢圓的邊界也算在內。'}},
+ (x,y)=>{const q=y-x*x;return{ok:q!==0,v:2/q,rows:[['分母 y−x²',q]],why:q===0?'分母是 0，點剛好在拋物線 y=x² 上，不能代。':'分母不是 0，可以代。整個平面只挖掉一條拋物線。'}}];
+const{C,fmt,range}=CG,p=CG.plot('partial_domain-g',{x:[-5,5],y:[-4,4],w:620,h:500,label:'定義域與可拖曳的點'});let k=0,x=1,y=1;
+p.view([-5,5],[-5*(p.h-52)/(p.w-52),5*(p.h-52)/(p.w-52)]);
+const ell=(a,b)=>range(0,2*Math.PI,160).map(t=>[a*Math.cos(t),b*Math.sin(t)]);
+function draw(){p.clear();
+ if(k===0){p.band({},{color:C.blue,opacity:.16});p.area(ell(3,3),{color:'#fff',opacity:1});p.line(ell(3,3));p.vline(0,{color:C.red,width:3,dash:'7 5'});p.text(-4.7,3.4,'藍色：定義域',{color:C.blue});p.text(0,-1.6,'x = 0 挖掉',{dx:8,color:C.red})}
+ if(k===1){p.area(ell(2,4),{opacity:.16});p.line(ell(2,4));p.text(2,1.6,'4x²+y² ≤ 16',{dx:8,color:C.blue})}
+ if(k===2){p.band({},{color:C.blue,opacity:.16});p.fn(u=>u*u,{color:C.red,width:3,dash:'7 5'});p.text(-4.7,3.4,'y = x² 挖掉',{color:C.red})}
+ const r=F[k](x,y);p.dot(x,y,{color:r.ok?C.green:C.red,r:7});p.text(x,y,`(${fmt(x,1)}, ${fmt(y,1)})`,{dx:x>3?-10:10,dy:-9,anchor:x>3?'end':'start'});
+ CG.tiles('partial_domain-t',[...r.rows.map(([a,b])=>[a,fmt(b,2)]),['函數值',r.ok?fmt(r.v,3):'沒有定義']]);CG.$('partial_domain-s').textContent=r.why}
+const c='partial_domain-c',pick=CG.choice(c,[['例 1a',0],['例 2',1],['13.2 例 5b',2]],v=>{k=v;draw()}),R=v=>Math.round(v*10)/10;
+const sx=CG.slider(c,{label:'x',min:-4.5,max:4.5,step:.1,value:1,fmt:v=>fmt(v,1),on:v=>{x=R(v);draw()}}),sy=CG.slider(c,{label:'y',min:-3.9,max:3.9,step:.1,value:1,fmt:v=>fmt(v,1),on:v=>{y=R(v);draw()}});
+p.onpoint((a,b)=>{x=R(Math.max(-4.5,Math.min(4.5,a)));y=R(Math.max(-3.9,Math.min(3.9,b)));sx.set(x);sy.set(y);draw()});pick(0)})()</script>

@@ -1,0 +1,22 @@
+<div id="partial_slice-c"></div><div class="viz-two"><canvas id="partial_slice-g" style="aspect-ratio:12/11"></canvas><div id="partial_slice-m"></div></div><div id="partial_slice-t"></div><div class="status" id="partial_slice-s" aria-live="polite"></div><div id="partial_slice-v"></div>
+<script>(()=>{
+const K=CG.calc.partial_slice={
+ e3:{f:(x,y)=>-x*x/2-y*y+25/8,fx:x=>-x,fy:(x,y)=>-2*y},
+ e4:{f:(x,y)=>1-(x-1)**2-(y-2)**2,fx:x=>-2*(x-1),fy:(x,y)=>-2*(y-2)},
+ q:(F,d,x,y,h)=>d==='x'?(F.f(x+h,y)-F.f(x,y))/h:(F.f(x,y+h)-F.f(x,y))/h};
+const{C,fmt,range}=CG,I={e3:{x:[-1.5,1.5],y:[-1.2,1.2],p:[.5,1],U:[-2.2,2.2],Z:[-.4,4],surf:A=>A.param((r,a)=>{const x=2.5*r*Math.cos(a),y=Math.sqrt(25/8)*r*Math.sin(a);return[x,y,K.e3.f(x,y)]},[0,1],[0,2*Math.PI],0x9dbdf0,1)},
+ e4:{x:[.2,1.8],y:[1.2,2.8],p:[1,2],U:[-.6,3.4],Z:[-1.2,2],surf:A=>A.param((r,a)=>{const x=1+r*Math.cos(a),y=2+r*Math.sin(a);return[x,y,K.e4.f(x,y)]},[0,1.4],[0,2*Math.PI],0x9dbdf0,1)}};
+let id='e3',d='x',x=.5,y=1,h=.8;
+const cut=u=>d==='x'?[u,y,K[id].f(u,y)]:[x,u,K[id].f(x,u)],slope=()=>d==='x'?K[id].fx(x,y):K[id].fy(x,y),u0=()=>d==='x'?x:y;
+/* 只畫曲面有畫出來的那一段截線 */
+const span=()=>{if(id==='e3'){const v=d==='x'?Math.sqrt(Math.max(0,25/4-2*y*y)):Math.sqrt(Math.max(0,25/8-x*x/2));return[-v,v]}const o=d==='x'?y-2:x-1,v=Math.sqrt(1.96-o*o),c=d==='x'?1:2;return[c-v,c+v]};
+const sc=CG3.scene('partial_slice-g',{axis:3.6,axisZ:4.2,radius:10.5,phi:1.08,theta:.72,center:[.2,.4,1.2],grid:3},A=>{I[id].surf(A);const[a,b]=span(),z0=I[id].Z[0]+.4;
+ A.param((u,v)=>d==='x'?[u,y,v]:[x,u,v],[a-.2,b+.2],[z0,id==='e3'?3.7:1.7],0xf7c873,.4,1,1);A.curve(range(a,b,70).map(cut),0xc0392b,.035);
+ const s=slope(),L=1.1/Math.hypot(1,s),P=cut(u0()),T=k=>d==='x'?[P[0]+k,P[1],P[2]+s*k]:[P[0],P[1]+k,P[2]+s*k];A.curve([T(-L),T(0),T(L)],0x1a6b4a,.04);A.dot(P,0xc0392b,.085)});
+const go={x:[-2.2,2.2],y:[-.4,4],w:480,h:440,yname:'z',label:'切面上的截線、割線與切線'},g=CG.plot('partial_slice-m',go);
+function draw(){const q=I[id],F=K[id],u=u0(),z=F.f(x,y),s=slope(),Q=K.q(F,d,x,y,h),v=u+h,nm=d==='x'?'x':'y';go.xname=nm;g.view(q.U,q.Z);g.clear();g.fn(t=>cut(t)[2],{color:C.red});g.fn(t=>z+s*(t-u),{color:C.green,width:2.2});g.fn(t=>z+Q*(t-u),{color:C.amber,width:2,dash:'6 5'});g.dot(v,cut(v)[2],{color:C.amber});g.dot(u,z);
+ const E=s>0?{at:q.U[0],anchor:'start',dx:6}:{at:q.U[1],anchor:'end',dx:-6},w=(t,k,c)=>g.text(E.at,q.Z[1],t,{...E,dy:14+20*k,color:c});w(`切面 ${d==='x'?'y = '+fmt(y,1):'x = '+fmt(x,1)}`,0,C.ink);w(`切線斜率 ${fmt(s,2)}`,1,C.green);w(`割線斜率 ${fmt(Q,2)}`,2,C.amber);
+ CG.tiles('partial_slice-t',[['點',`(${fmt(x,2)}, ${fmt(y,2)}, ${fmt(z,3)})`],[`差商（Δ${nm} = ${fmt(h,2)}）`,fmt(Q,4)],[`∂f/∂${nm} 在這點的值`,fmt(s,4)],['差距',fmt(Math.abs(Q-s),4)]]);
+ CG.$('partial_slice-s').textContent=Math.abs(s)<1e-9?`沿 ${nm} 方向的切線是水平的，偏導數是 0。`:`沿 ${nm} 增加的方向走，高度${s<0?'下降':'上升'}，每走一單位約${s<0?'降':'升'} ${fmt(Math.abs(s),3)}。Δ${nm} 越小，割線越貼近綠色切線。`;sc.redraw()}
+const H='partial_slice-c';let sx=null,sy=null;const pf=CG.choice(H,[['例 3 的曲面','e3'],['2022 春例 4 的曲面','e4']],v=>{id=v;const q=I[v];[x,y]=q.p;if(sx){sx.min=q.x[0];sx.max=q.x[1];sx.set(x);sy.min=q.y[0];sy.max=q.y[1];sy.set(y)}draw()}),pd=CG.choice(H,[['固定 y，沿 x 方向','x'],['固定 x，沿 y 方向','y']],v=>{d=v;draw()});
+sx=CG.slider(H,{label:'x₀',min:-1.5,max:1.5,step:.1,value:.5,fmt:v=>fmt(v,1),on:v=>{x=v;draw()}});sy=CG.slider(H,{label:'y₀',min:-1.2,max:1.2,step:.1,value:1,fmt:v=>fmt(v,1),on:v=>{y=v;draw()}});CG.slider(H,{label:'增量 Δ',min:.02,max:1,step:.02,value:.8,fmt:v=>fmt(v,2),on:v=>{h=v;draw()}});pd(0);pf(0);CG3.tools('partial_slice-v',sc)})()</script>

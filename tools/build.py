@@ -7,7 +7,8 @@ from mdit_py_plugins.dollarmath import dollarmath_plugin
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent; T = ROOT/'tools'; D = ROOT/'data'
 load = lambda p, d: json.loads(p.read_text()) if p.exists() else d
-SITE = json.loads((T/'pages.json').read_text()); PAGES = SITE['pages']; ORDER = ['index'] + [p for g in SITE['groups'] for p in g['pages']]
+SITE = json.loads((T/'pages.json').read_text()); PAGES = SITE['pages']; DONE = load(ROOT/'tools/published.json', [])   # 已審過、可公開連結的頁
+ORDER = ['index'] + [p for g in SITE['groups'] for p in g['pages']]
 DECKS = load(D/'decks.json', {}); EXAMS = {x['id']: x for x in load(D/'exams.json', [])}
 VIDEOS = load(D/'videos.json', {}); CODES = load(D/'timecodes.json', {})
 INV = {}
@@ -114,7 +115,7 @@ class Page:
         return f'<div class="example exam" id="exam-{i}"><div class="ex-head"><span class="ex-tag exam">考古題</span><h4>{s.il(t) if t else ""}</h4><span class="ex-src">{esc(x["term"])} {esc(x["exam"])} 第 {esc(x["q"])} 題・§{"、".join(x["sec"])}</span></div><div class="ex-q">{s.big(s.m.render, x["statement"])}{q}</div><details class="sol"><summary>看完整解答</summary>{sol}</details></div>'
     # ---- 影片 ----
     def c_video(s, k, a, b):
-        L = VIDEOS.get(a) or s.die(f'videos.json 沒有 §{a}'); h = ''
+        L = VIDEOS.get(a, []); h = ''
         if not L: return f'<p class="no-video">§{esc(a)} 沒有課堂錄影，請直接讀本節內容。</p>'
         for v in L:
             st = v.get('start', 0); h += f'<div class="video" data-v="{v["id"]}" data-t="{st}"><button type="button" class="vd-play" aria-label="播放：{esc(v["title"])}"><img loading="lazy" src="https://i.ytimg.com/vi/{v["id"]}/mqdefault.jpg" alt="" width="320" height="180"><span class="vd-ic">▶</span></button><div class="vd-info"><div class="vd-tag">課堂錄影{"・" + v["year"] if v.get("year") else ""}</div><p class="vd-title">{esc(v["title"])}</p><p class="vd-meta">本節從 {mmss(st)} 開始・全長 {mmss(v["dur"])}　<a href="https://youtu.be/{v["id"]}?t={st}" target="_blank" rel="noopener">在 YouTube 開啟</a></p></div></div>'
@@ -148,7 +149,7 @@ class Page:
             c = ''
             for p in g['pages']:
                 if p == 'index': continue
-                M = PAGES[p]; f = T/f'test-runs/{p}.json'; ok = (ROOT/f'content/{p}.md').exists() and f.exists()
+                M = PAGES[p]; f = T/f'test-runs/{p}.json'; ok = p in DONE and f.exists()
                 r = json.loads(f.read_text()) if ok else {}
                 rg, _, tag = M['range'].partition(' '); tag = f'<span class="cm-tag">{esc(tag)}</span>' if tag else ''
                 num = f'{r.get("example", 0)} 題講義例題・{r.get("exam", 0)} 題考古題・{r.get("quiz", 0)} 題測驗' if ok else '製作中'
@@ -163,14 +164,14 @@ class Page:
             if i in s.ids: s.die(f'id 重複 {i}')
             s.ids.add(i); s.toc.append((i, t, no)); badge = '<span class="sec-badge">選讀</span>' if no.endswith('*') else ''; no = no.rstrip('*')
             body += f'<section id="{i}">' + (f'<div class="section-number">{"§ " + esc(no) if no[:1].isdigit() or no[:2] == "P." else esc(no)}</div>' if no else '') + f'<h2>{s.il(t)}{badge}</h2>{s.render(c)}</section>\n'
-        idx = ORDER.index(s.stem); pv, nx = (ORDER[idx-1] if idx else None), (ORDER[idx+1] if idx+1 < len(ORDER) else None); live = lambda p: p and (ROOT/f'content/{p}.md').exists()
+        idx = ORDER.index(s.stem); pv, nx = (ORDER[idx-1] if idx else None), (ORDER[idx+1] if idx+1 < len(ORDER) else None); live = lambda p: p in DONE
         num = lambda n, no: esc(no.rstrip('*') or f'{n:02d}')
         toc = '' if home else '<nav class="toc" aria-label="本頁目錄"><div class="toc-title">本頁目錄</div><div class="toc-grid">' + ''.join(f'<a href="#{i}"><span class="toc-num">{num(n, no)}</span>{s.il(t)}</a>' for n, (i, t, no) in enumerate(s.toc, 1)) + '</div></nav>'
         side = '' if home else '<nav class="float-nav" id="floatNav" aria-label="章節導覽"><div class="fn-title">章節導覽</div>' + ''.join(f'<a href="#{i}" data-target="{i}"><span class="fn-num">{num(n, no)}</span><span class="fn-name">{s.il(t)}</span></a>' for n, (i, t, no) in enumerate(s.toc, 1)) + '<a href="#top" class="fn-top"><span class="fn-num">↑ 頂端</span></a></nav>'
         cell = lambda p, d, c: f'<a class="{c}" href="{p}.html"><div class="nav-dir">{d}</div><div class="nav-title">{esc(PAGES[p]["title"])}</div></a>' if live(p) and p != 'index' else '<span></span>'
         pager = '' if home else f'<nav class="chapter-nav" aria-label="前後章">{cell(pv, "← 上一頁", "prev")}<a class="home" href="index.html"><div class="nav-title">課程地圖</div></a>{cell(nx, "下一頁 →", "next")}</nav>'
         art = ROOT/f'content/hero/{s.stem}.svg'; tint = M.get('tint', ['#2c3e7a', '#1a6b4a'])
-        hero = f'<header class="hero{" has-art" if art.exists() else ""}" id="top" style="--hero-a:{tint[0]};--hero-b:{tint[1]}"><div class="hero-grid"></div><div class="hero-content"><div class="hero-kicker">{esc(M["kicker"])}</div><h1>{M["h1"]}</h1><p class="subtitle">{esc(M["subtitle"])}</p>' + (f'<div class="big-formula">{esc(M["formula"])}</div>' if M.get('formula') else '') + f'</div>{art.read_text() if art.exists() else ""}</header>'
+        hero = f'<header class="hero{" has-art" if art.exists() else ""}" id="top" style="--hero-a:{tint[0]};--hero-b:{tint[1]}"><div class="hero-grid"></div><div class="hero-content"><div class="hero-kicker">{esc(M["kicker"])}</div><h1>{M["h1"]}</h1><p class="subtitle">{esc(M["subtitle"])}</p>' + (f'<div class="big-formula">{re.sub(r"_([a-zA-Z0-9])", r"<sub>\1</sub>", esc(M["formula"]))}</div>' if M.get('formula') else '') + f'</div>{art.read_text() if art.exists() else ""}</header>'
         lib = {'three': '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', 'plotly': '<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>'}
         js = (T/'site.js').read_text() + ((T/'site3d.js').read_text() if 'three' in s.libs else '')
         doc = f'''<!DOCTYPE html>

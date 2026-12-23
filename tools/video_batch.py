@@ -14,8 +14,9 @@ for v, d in jobs:
     t0 = time.time(); url = 'https://www.youtube.com/watch?v='+v; opt = [Y, '-q', '--no-warnings', '--js-runtimes', 'node']
     if not (V/f'{v}.v.mp4').exists():
         r = subprocess.run(opt+['-f', 'bv*[height<=720][ext=mp4]', '-o', str(V/'%(id)s.v.%(ext)s'), url], capture_output=True, text=True)
+        if r.returncode and 'cookies' in r.stderr: print('YouTube 要求驗證，停止；過幾小時再跑', v, flush=True); sys.exit(2)
         if r.returncode: print('FAIL 下載', v, r.stderr[-300:], flush=True); continue
-        time.sleep(2)
+        time.sleep(75)
     if v not in meta.read_text():
         r = subprocess.run(opt+['--skip-download', '--print', '%(id)s|%(title)s|%(duration)s|%(upload_date)s|%(availability)s|%(playable_in_embed)s', url], capture_output=True, text=True); meta.open('a').write(r.stdout)
     old = R/f'data/timeline/{v}.json'; tag = '' if not old.exists() or json.loads(old.read_text())['deck'] == d else '.'+d

@@ -1,0 +1,274 @@
+{
+  "video": "Kkv5-n27szQ",
+  "deck": "ch10",
+  "step": 5,
+  "segments": [
+    {
+      "page": 40,
+      "start": 0,
+      "end": 3,
+      "score": 0.932
+    },
+    {
+      "page": 41,
+      "start": 3,
+      "end": 178,
+      "score": 0.912
+    },
+    {
+      "page": 42,
+      "start": 178,
+      "end": 477,
+      "score": 0.788
+    },
+    {
+      "page": 43,
+      "start": 477,
+      "end": 573,
+      "score": 0.895
+    },
+    {
+      "page": 44,
+      "start": 573,
+      "end": 649,
+      "score": 0.947
+    },
+    {
+      "page": null,
+      "start": 649,
+      "end": 656,
+      "score": 0.0
+    },
+    {
+      "page": 44,
+      "start": 656,
+      "end": 688,
+      "score": 0.945
+    },
+    {
+      "page": 45,
+      "start": 688,
+      "end": 715,
+      "score": 0.899
+    },
+    {
+      "page": 44,
+      "start": 715,
+      "end": 722,
+      "score": 0.947
+    },
+    {
+      "page": 45,
+      "start": 722,
+      "end": 794,
+      "score": 0.948
+    },
+    {
+      "page": 46,
+      "start": 794,
+      "end": 901,
+      "score": 0.941
+    },
+    {
+      "page": 47,
+      "start": 901,
+      "end": 1160,
+      "score": 0.945
+    },
+    {
+      "page": null,
+      "start": 1160,
+      "end": 1162,
+      "score": 0.0
+    },
+    {
+      "page": 48,
+      "start": 1162,
+      "end": 1325,
+      "score": 0.961
+    },
+    {
+      "page": null,
+      "start": 1325,
+      "end": 1335,
+      "score": 0.0
+    },
+    {
+      "page": 45,
+      "start": 1335,
+      "end": 1345,
+      "score": 0.799
+    },
+    {
+      "page": null,
+      "start": 1345,
+      "end": 1346,
+      "score": 0.0
+    },
+    {
+      "page": 50,
+      "start": 1346,
+      "end": 1561,
+      "score": 0.95
+    },
+    {
+      "page": 51,
+      "start": 1561,
+      "end": 1652,
+      "score": 0.73
+    },
+    {
+      "page": 50,
+      "start": 1652,
+      "end": 1664,
+      "score": 0.931
+    },
+    {
+      "page": 51,
+      "start": 1664,
+      "end": 1763,
+      "score": 0.912
+    },
+    {
+      "page": null,
+      "start": 1763,
+      "end": 1823,
+      "score": 0.0
+    },
+    {
+      "page": 52,
+      "start": 1823,
+      "end": 1840,
+      "score": 0.866
+    },
+    {
+      "page": null,
+      "start": 1840,
+      "end": 1850,
+      "score": 0.0
+    },
+    {
+      "page": 52,
+      "start": 1850,
+      "end": 1952,
+      "score": 0.805
+    },
+    {
+      "page": 53,
+      "start": 1952,
+      "end": 2010,
+      "score": 0.931
+    },
+    {
+      "page": 54,
+      "start": 2010,
+      "end": 2263,
+      "score": 0.959
+    },
+    {
+      "page": null,
+      "start": 2263,
+      "end": 2386,
+      "score": 0.0
+    },
+    {
+      "page": 54,
+      "start": 2386,
+      "end": 2398,
+      "score": 0.95
+    },
+    {
+      "page": null,
+      "start": 2398,
+      "end": 2523,
+      "score": 0.0
+    },
+    {
+      "page": 55,
+      "start": 2523,
+      "end": 2565,
+      "score": 0.936
+    },
+    {
+      "page": 56,
+      "start": 2565,
+      "end": 2780,
+      "score": 0.934
+    },
+    {
+      "page": null,
+      "start": 2780,
+      "end": 2786,
+      "score": 0.0
+    },
+    {
+      "page": 51,
+      "start": 2786,
+      "end": 2800,
+      "score": 0.843
+    },
+    {
+      "page": null,
+      "start": 2800,
+      "end": 2802,
+      "score": 0.0
+    },
+    {
+      "page": 56,
+      "start": 2802,
+      "end": 2814,
+      "score": 0.942
+    },
+    {
+      "page": 57,
+      "start": 2814,
+      "end": 2955,
+      "score": 0.939
+    },
+    {
+      "page": 58,
+      "start": 2955,
+      "end": 3023,
+      "score": 0.912
+    },
+    {
+      "page": 59,
+      "start": 3023,
+      "end": 3099,
+      "score": 0.921
+    },
+    {
+      "page": null,
+      "start": 3099,
+      "end": 3171,
+      "score": 0.0
+    },
+    {
+      "page": 57,
+      "start": 3171,
+      "end": 3235,
+      "score": 0.95
+    }
+  ],
+  "first": {
+    "40": 0,
+    "41": 3,
+    "42": 178,
+    "43": 477,
+    "44": 573,
+    "45": 688,
+    "46": 794,
+    "47": 901,
+    "48": 1162,
+    "50": 1346,
+    "51": 1561,
+    "52": 1823,
+    "53": 1952,
+    "54": 2010,
+    "55": 2523,
+    "56": 2565,
+    "57": 2814,
+    "58": 2955,
+    "59": 3023
+  }
+}

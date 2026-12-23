@@ -1,0 +1,17 @@
+<div class="viz-grid"><div id="partial_polar-g"></div><div><div id="partial_polar-c"></div><div id="partial_polar-t"></div></div></div><div id="partial_polar-r"></div><div class="status" id="partial_polar-s" aria-live="polite"></div>
+<script>(()=>{
+/* f(r,θ)：極座標代入後的式子；hi/lo：半徑 r 的圓上的最大、最小值；ray：固定 θ、r→0 的極限 */
+const K=CG.calc.partial_polar={
+ sq:{f:(r,a)=>5*r*Math.cos(a)**2*Math.sin(a),hi:r=>10*r/(3*Math.sqrt(3)),lo:r=>-10*r/(3*Math.sqrt(3)),ray:()=>0,arg:()=>Math.asin(1/Math.sqrt(3))},
+ par:{f:(r,a)=>{const c=Math.cos(a),s=Math.sin(a);return s===0?0:r*c*c*s/(r*r*c**4+s*s)},hi:()=>.5,lo:()=>-.5,ray:()=>0,arg:r=>{const x=Math.sqrt((Math.sqrt(1+4*r*r)-1)/2);return Math.atan2(x*x,x)}},
+ four:{f:(r,a)=>Math.cos(2*a)**2,hi:()=>1,lo:()=>0,ray:a=>Math.cos(2*a)**2,arg:()=>0}};
+const{C,fmt,range}=CG,D=Math.PI/180,Y={sq:[-2.6,2.6],par:[-.7,.7],four:[-.2,1.3]};let k='sq',e=0,a=30;
+const p=CG.plot('partial_polar-g',{x:[-180,180],y:Y.sq,w:640,h:400,xticks:[-180,-90,0,90,180],xfmt:v=>fmt(v)+'°',xname:'θ',yname:'f',label:'半徑 r 的圓上，f 隨角度 θ 的變化'});
+/* 取樣點在 0°、±180° 附近加密，尖峰才畫得到頂 */
+const fine=range(-6,Math.log10(90),260).map(v=>10**v),TH=[...new Set([0,-180,180,...fine,...fine.map(v=>-v),...fine.map(v=>180-v),...fine.map(v=>v-180)])].sort((x,y)=>x-y);
+function draw(){const F=K[k],r=10**-e,v=F.f(r,a*D),m=F.arg(r)/D;p.view([-180,180],Y[k]);p.clear();p.line(TH.map(t=>[t,F.f(r,t*D)]));p.vline(a,{color:C.green,dash:'5 5',width:1.6});p.hline(F.hi(r),{color:C.red,dash:'6 5',width:1.6});p.dot(m,F.hi(r));p.dot(a,v,{color:C.green});
+ p.text(-175,F.hi(r),`圓上最大值 ${fmt(F.hi(r),4)}`,{dy:-8,color:C.red});p.text(175,Y[k][0],`r = ${fmt(r,4)}`,{anchor:'end',dy:-10});
+ CG.tiles('partial_polar-t',[[`固定 θ = ${fmt(a,0)}° 的值`,fmt(v,5)],['整個圓上的最大值',fmt(F.hi(r),5)],['整個圓上的最小值',fmt(F.lo(r),5)],['最大值出現的角度',fmt(m,2)+'°']]);
+ CG.table('partial_polar-r',['r',`固定 θ=${fmt(a,0)}°`,'圓上最小值','圓上最大值'],[1,.1,.01,.001].map(q=>[fmt(q),fmt(F.f(q,a*D),5),fmt(F.lo(q),5),fmt(F.hi(q),5)]),(_,i)=>Math.round(e)===i?'hi':'');
+ CG.$('partial_polar-s').textContent=k==='sq'?'最大值和最小值都跟著 r 一起縮到 0，每個角度都被同一個界管住，所以極限是 0。':k==='par'?'綠點（固定角度）會掉到 0，但紅點（圓上最大值）一直是 0.5，只是尖峰移向 0° 躲起來。所以極限不存在。':'r 怎麼縮，圖形都不變。角度不同，值就不同，所以極限不存在。'}
+const h='partial_polar-c';const pick=CG.choice(h,[['5x²y/(x²+y²)','sq'],['x²y/(x⁴+y²)','par'],['((x²−y²)/(x²+y²))²','four']],v=>{k=v;draw()});CG.slider(h,{label:'縮小 r',min:0,max:3,step:.1,value:0,fmt:v=>fmt(10**-v,3),on:v=>{e=v;draw()}});CG.slider(h,{label:'固定的 θ',min:-175,max:175,step:5,value:30,fmt:v=>fmt(v,0)+'°',on:v=>{a=v;draw()}});pick(0)})()</script>

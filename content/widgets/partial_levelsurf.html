@@ -1,0 +1,12 @@
+<div class="viz-grid"><canvas id="partial_levelsurf-g"></canvas><div><div id="partial_levelsurf-c"></div><div id="partial_levelsurf-t"></div><div class="status" id="partial_levelsurf-s" aria-live="polite"></div><div id="partial_levelsurf-v"></div></div></div>
+<script>(()=>{
+const K=CG.calc.partial_levelsurf={f:(x,y,z)=>4*x*x+y*y+z*z,semi:c=>c<0?null:[Math.sqrt(c)/2,Math.sqrt(c),Math.sqrt(c)],
+ point:(c,a,b)=>{const[p,q,r]=K.semi(c);return[p*Math.sin(a)*Math.cos(b),q*Math.sin(a)*Math.sin(b),r*Math.cos(a)]},
+ cut:(c,w,t)=>{const[p,q,r]=K.semi(c);return w==='x'?[0,q*Math.cos(t),r*Math.sin(t)]:[p*Math.cos(t),q*Math.sin(t),0]}};
+const{fmt,range}=CG;let c=4,w='x';
+const sc=CG3.scene('partial_levelsurf-g',{axis:5,zmin:-4.8,neg:.95,radius:14.6,phi:1.15,theta:.6,grid:0},A=>{
+ const E=(v,k,o)=>A.param((a,b)=>K.point(v,a,b),[0,Math.PI],[0,2*Math.PI],k,o,36,56);
+ if(c!==16)E(16,0x8e9bb8,.13);if(c>0){E(c,0x8fb4ee,1);A.curve(range(0,2*Math.PI,90).map(t=>K.cut(c,w,t)),0xc0392b,.06)}else if(c===0)A.dot([0,0,0],0xc0392b,.14)});
+function draw(){const s=K.semi(c);CG.tiles('partial_levelsurf-t',s?[['x 半軸 √c/2',fmt(s[0],3)],['y 半軸 √c',fmt(s[1],3)],['z 半軸 √c',fmt(s[2],3)]]:[['等位面','空集合']]);
+ CG.$('partial_levelsurf-s').textContent=c<0?'平方和不可能是負數，沒有任何點的函數值是這個 c，等位面是空的。':c===0?'平方和等於 0，只有 x=y=z=0，等位面縮成原點一個點。':w==='x'?`切面 x=0：y²+z² = ${fmt(c,1)}，是半徑 ${fmt(s[1],2)} 的圓。x 方向的半軸只有它的一半，橢球在 x 方向比較扁。`:`切面 z=0：4x²+y² = ${fmt(c,1)}，是橢圓，x 半軸 ${fmt(s[0],2)}，y 半軸 ${fmt(s[1],2)}。`;sc.redraw()}
+const h='partial_levelsurf-c';CG.slider(h,{label:'函數值 c',min:-4,max:16,step:1,value:4,fmt:v=>fmt(v,0),on:v=>{c=v;draw()}});CG.choice(h,[['看切面 x=0','x'],['看切面 z=0','z']],v=>{w=v;draw()})(0);CG3.tools('partial_levelsurf-v',sc)})()</script>

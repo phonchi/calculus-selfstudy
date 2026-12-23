@@ -1,0 +1,248 @@
+{
+  "video": "Tvt1WTi57lI",
+  "deck": "ch8",
+  "step": 5,
+  "segments": [
+    {
+      "page": 52,
+      "start": 0,
+      "end": 165,
+      "score": 0.909
+    },
+    {
+      "page": 54,
+      "start": 165,
+      "end": 208,
+      "score": 0.969
+    },
+    {
+      "page": 52,
+      "start": 208,
+      "end": 220,
+      "score": 0.909
+    },
+    {
+      "page": null,
+      "start": 220,
+      "end": 230,
+      "score": 0.0
+    },
+    {
+      "page": 52,
+      "start": 230,
+      "end": 243,
+      "score": 0.909
+    },
+    {
+      "page": 48,
+      "start": 243,
+      "end": 289,
+      "score": 0.933
+    },
+    {
+      "page": 47,
+      "start": 289,
+      "end": 310,
+      "score": 0.95
+    },
+    {
+      "page": null,
+      "start": 310,
+      "end": 312,
+      "score": 0.0
+    },
+    {
+      "page": 54,
+      "start": 312,
+      "end": 335,
+      "score": 0.968
+    },
+    {
+      "page": null,
+      "start": 335,
+      "end": 372,
+      "score": 0.0
+    },
+    {
+      "page": 55,
+      "start": 372,
+      "end": 388,
+      "score": 0.926
+    },
+    {
+      "page": 56,
+      "start": 388,
+      "end": 568,
+      "score": 0.925
+    },
+    {
+      "page": 57,
+      "start": 568,
+      "end": 687,
+      "score": 0.954
+    },
+    {
+      "page": null,
+      "start": 687,
+      "end": 747,
+      "score": 0.667
+    },
+    {
+      "page": 83,
+      "start": 747,
+      "end": 786,
+      "score": 0.652
+    },
+    {
+      "page": 58,
+      "start": 786,
+      "end": 815,
+      "score": 0.492
+    },
+    {
+      "page": null,
+      "start": 815,
+      "end": 829,
+      "score": 0.0
+    },
+    {
+      "page": 59,
+      "start": 829,
+      "end": 911,
+      "score": 0.854
+    },
+    {
+      "page": null,
+      "start": 911,
+      "end": 1169,
+      "score": 0.0
+    },
+    {
+      "page": 60,
+      "start": 1169,
+      "end": 1198,
+      "score": 0.734
+    },
+    {
+      "page": null,
+      "start": 1198,
+      "end": 1298,
+      "score": 0.0
+    },
+    {
+      "page": 61,
+      "start": 1298,
+      "end": 1342,
+      "score": 0.969
+    },
+    {
+      "page": null,
+      "start": 1342,
+      "end": 1354,
+      "score": 0.0
+    },
+    {
+      "page": 61,
+      "start": 1354,
+      "end": 1535,
+      "score": 0.958
+    },
+    {
+      "page": 63,
+      "start": 1535,
+      "end": 1957,
+      "score": 0.939
+    },
+    {
+      "page": 64,
+      "start": 1957,
+      "end": 2176,
+      "score": 0.822
+    },
+    {
+      "page": 65,
+      "start": 2176,
+      "end": 2481,
+      "score": 0.952
+    },
+    {
+      "page": 66,
+      "start": 2481,
+      "end": 2495,
+      "score": 0.811
+    },
+    {
+      "page": 65,
+      "start": 2495,
+      "end": 2546,
+      "score": 0.945
+    },
+    {
+      "page": 66,
+      "start": 2546,
+      "end": 2557,
+      "score": 0.808
+    },
+    {
+      "page": 65,
+      "start": 2557,
+      "end": 2567,
+      "score": 0.946
+    },
+    {
+      "page": 66,
+      "start": 2567,
+      "end": 2645,
+      "score": 0.81
+    },
+    {
+      "page": 65,
+      "start": 2645,
+      "end": 2651,
+      "score": 0.943
+    },
+    {
+      "page": 66,
+      "start": 2651,
+      "end": 2798,
+      "score": 0.809
+    },
+    {
+      "page": 67,
+      "start": 2798,
+      "end": 2864,
+      "score": 0.801
+    },
+    {
+      "page": 66,
+      "start": 2864,
+      "end": 2883,
+      "score": 0.809
+    },
+    {
+      "page": 65,
+      "start": 2883,
+      "end": 2944,
+      "score": 0.945
+    }
+  ],
+  "first": {
+    "52": 0,
+    "54": 165,
+    "48": 243,
+    "47": 289,
+    "55": 372,
+    "56": 388,
+    "57": 568,
+    "83": 747,
+    "58": 786,
+    "59": 829,
+    "60": 1169,
+    "61": 1298,
+    "63": 1535,
+    "64": 1957,
+    "65": 2176,
+    "66": 2481,
+    "67": 2798
+  }
+}

@@ -5,6 +5,9 @@ import json, pathlib, subprocess, sys
 R = pathlib.Path(__file__).resolve().parent.parent; D = R/'data'; J = lambda p, d: json.loads(p.read_text()) if p.exists() else d
 P, V, X = J(D/'video_plan.json', {}), J(D/'videos.json', {}), J(D/'videos_manual.json', {}); force = sys.argv[1:]
 M = {l.split('|')[0]: l.rsplit('|', 5) for l in (D/'video_meta.txt').read_text().splitlines() if l.count('|') >= 5}
+for f in (R/'sources/playlists').glob('*.tsv'):   # 尚未下載的影片：片名與長度先取自播放清單
+    for l in f.read_text().splitlines():
+        i, d, t = l.split('\t'); M.setdefault(i, [i, t, str(sum(int(x)*60**k for k, x in enumerate(reversed(d.split(':'))))), None])
 def term(sec, d):
     y, m = int(d[:4]), int(d[4:6]); t = f'{y} 秋' if m >= 8 else f'{y-1} 秋' if m == 1 else f'{y} 春'; return None if t == ('2025 秋' if int(sec.split('.')[0]) < 8 else '2026 春') else t
 def ranges(deck):

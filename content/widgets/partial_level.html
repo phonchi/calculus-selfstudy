@@ -1,0 +1,27 @@
+<div id="partial_level-c"></div><div class="viz-two"><canvas id="partial_level-g" style="aspect-ratio:1"></canvas><div id="partial_level-m"></div></div><div id="partial_level-t"></div><div class="status" id="partial_level-s" aria-live="polite"></div><div id="partial_level-v"></div>
+<script>(()=>{
+const range=CG.range,ring=(a,b)=>range(0,2*Math.PI,121).map(t=>[a*Math.cos(t),b*Math.sin(t)]);
+/* curve(c)：高度 c 的等高線（平面上的折線）；gap(c)：由高度 c 走到相鄰高度的水平距離（沿最陡的座標軸） */
+const S=CG.calc.partial_level={
+ ell:{f:(x,y)=>Math.sqrt(16-4*x*x-y*y),semi:c=>[Math.sqrt(16-c*c)/2,Math.sqrt(16-c*c)],curve:c=>c>=4?[[[0,0]]]:[ring(...S.ell.semi(c))],gap:c=>c<1?NaN:S.ell.semi(c-1)[0]-S.ell.semi(c)[0]},
+ hemi:{f:(x,y)=>Math.sqrt(64-x*x-y*y),semi:c=>[Math.sqrt(64-c*c),Math.sqrt(64-c*c)],curve:c=>c>=8?[[[0,0]]]:[ring(...S.hemi.semi(c))],gap:c=>c<1?NaN:S.hemi.semi(c-1)[0]-S.hemi.semi(c)[0]},
+ sad:{f:(x,y)=>y*y-x*x,curve(c){const L=Math.sqrt(9-Math.abs(c)),u=range(-L,L,61);return c===0?[u.map(t=>[t,t]),u.map(t=>[t,-t])]:[1,-1].map(s=>u.map(t=>c>0?[t,s*Math.sqrt(c+t*t)]:[s*Math.sqrt(t*t-c),t]))},gap:c=>Math.sqrt(Math.abs(c)+1)-Math.sqrt(Math.abs(c))}};
+const{C,fmt}=CG,I={
+ ell:{name:'例 2：z = √(16−4x²−y²)',k:1,win:4.6,cs:[0,1,2,3],lo:0,hi:4,c:2,surf:A=>A.param((a,b)=>[2*Math.sin(a)*Math.cos(b),4*Math.sin(a)*Math.sin(b),4*Math.cos(a)],[0,Math.PI/2],[0,2*Math.PI],0x8fb4ee,.62)},
+ hemi:{name:'例 3：z = √(64−x²−y²)',k:.5,win:9,cs:[0,1,2,3,4,5,6,7],lo:0,hi:8,c:4,surf:A=>A.param((a,b)=>[4*Math.sin(a)*Math.cos(b),4*Math.sin(a)*Math.sin(b),4*Math.cos(a)],[0,Math.PI/2],[0,2*Math.PI],0x8fb4ee,.62)},
+ sad:{name:'例 4：z = y² − x²',k:.5,win:3.3,cs:[-8,-6,-4,-2,0,2,4,6,8],lo:-8,hi:8,c:4,surf:A=>A.graph((x,y)=>2*(y*y-x*x),[-1.5,1.5],[-1.5,1.5],0x8fb4ee,1)}};
+let id='ell',c=2;
+const m=CG.plot('partial_level-m',{x:[-5,5],y:[-5,5],w:480,h:480,label:'等高線圖'});
+const sc=CG3.scene('partial_level-g',{axis:5,zmin:-4.6,radius:14,phi:1.12,theta:.75,center:[0,0,.9],grid:5},A=>{const q=I[id],k=q.k,w=id==='sad'?1.7:4.4;q.surf(A);
+ A.param((x,y)=>[x,y,c*k],[-w,w],[-w,w],0xf7c873,.24,1,1);
+ for(const L of S[id].curve(c)){if(L.length<2){A.dot([0,0,c*k],0xc0392b,.12);continue}A.curve(L.map(([x,y])=>[x*k,y*k,c*k]),0xc0392b,.055);A.curve(L.map(([x,y])=>[x*k,y*k,0]),0xa86b07,.035)}});
+function draw(){const q=I[id],s=S[id],W=q.win,H=W*(m.h-52)/(m.w-52);m.view([-W,W],[-H,H]);m.clear();
+ for(const v of q.cs)for(const L of s.curve(v))m.line(L,{color:'#8fa3cf',width:1.5});
+ for(const L of s.curve(c))L.length<2?m.dot(0,0):m.line(L,{color:C.red,width:3.4});
+ const e=s.curve(c)[0],pt=e.length<2?[0,0]:id==='sad'?(c<0?[Math.sqrt(-c),0]:[0,Math.sqrt(c)]):[0,-s.semi(c)[1]];m.text(pt[0],pt[1],`c = ${fmt(c,1)}`,{dx:8,dy:-7,color:C.red});
+ const n=fmt(c*c,2),eq=id==='ell'?`4x²+y² = 16−${n} = ${fmt(16-c*c,2)}`:id==='hemi'?`x²+y² = 64−${n} = ${fmt(64-c*c,2)}`:c===0?'y = x 與 y = −x':`y²−x² = ${fmt(c,1)}`;
+ const T=[['等高線方程式',eq]];if(s.semi)T.push(['x 軸、y 軸上的半徑',s.semi(c).map(v=>fmt(v,2)).join('、')]);else T.push(['頂點',c===0?'兩條交叉直線':c>0?`(0, ±${fmt(Math.sqrt(c),2)})`:`(±${fmt(Math.sqrt(-c),2)}, 0)`]);
+ const g=s.gap(c),sad=id==='sad';T.push([sad?'高度再遠離 0 一單位，要走':'高度再降 1，要往外走',Number.isFinite(g)?fmt(g,3):'已到底部附近']);CG.tiles('partial_level-t',T);
+ CG.$('partial_level-s').textContent=!Number.isFinite(g)?'高度快到 0 了，等高線貼近定義域的邊界，這一帶的曲面最陡。':g<.3?`水平只走 ${fmt(g,3)}，高度就變 1。等高線擠在一起，曲面很陡。`:g<.8?`水平走 ${fmt(g,3)}，高度變 1。坡度中等。`:`要走 ${fmt(g,3)} 這麼遠，高度才變 1。等高線很疏，曲面平緩。`;sc.redraw()}
+const sl=(()=>{const h=CG.$('partial_level-c');const pick=CG.choice(h,Object.entries(I).map(([k,v])=>[v.name,k]),k=>{id=k;c=I[k].c;if(s){s.min=I[k].lo;s.max=I[k].hi;s.set(c)}draw()});let s=null;s=CG.slider(h,{label:'切面高度 c',min:0,max:4,step:.5,value:2,fmt:v=>fmt(v,1),on:v=>{c=v;draw()}});pick(0);return s})();
+CG3.tools('partial_level-v',sc)})()</script>

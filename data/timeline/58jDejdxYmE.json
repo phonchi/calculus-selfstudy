@@ -1,0 +1,105 @@
+{
+  "video": "58jDejdxYmE",
+  "deck": "ch9",
+  "step": 5,
+  "segments": [
+    {
+      "page": null,
+      "start": 0,
+      "end": 106,
+      "score": 0.503
+    },
+    {
+      "page": 47,
+      "start": 106,
+      "end": 145,
+      "score": 0.504
+    },
+    {
+      "page": null,
+      "start": 145,
+      "end": 195,
+      "score": 0.522
+    },
+    {
+      "page": 24,
+      "start": 195,
+      "end": 271,
+      "score": 0.602
+    },
+    {
+      "page": null,
+      "start": 271,
+      "end": 278,
+      "score": 0.0
+    },
+    {
+      "page": 12,
+      "start": 278,
+      "end": 317,
+      "score": 0.891
+    },
+    {
+      "page": 33,
+      "start": 317,
+      "end": 595,
+      "score": 0.921
+    },
+    {
+      "page": 48,
+      "start": 595,
+      "end": 624,
+      "score": 0.586
+    },
+    {
+      "page": 47,
+      "start": 624,
+      "end": 679,
+      "score": 0.604
+    },
+    {
+      "page": 34,
+      "start": 679,
+      "end": 921,
+      "score": 0.913
+    },
+    {
+      "page": null,
+      "start": 921,
+      "end": 1233,
+      "score": 0.081
+    },
+    {
+      "page": 34,
+      "start": 1233,
+      "end": 1297,
+      "score": 0.909
+    },
+    {
+      "page": null,
+      "start": 1297,
+      "end": 1320,
+      "score": 0.39
+    },
+    {
+      "page": 34,
+      "start": 1320,
+      "end": 1344,
+      "score": 0.908
+    },
+    {
+      "page": null,
+      "start": 1344,
+      "end": 1633,
+      "score": 0.113
+    }
+  ],
+  "first": {
+    "47": 106,
+    "24": 195,
+    "12": 278,
+    "33": 317,
+    "48": 595,
+    "34": 679
+  }
+}

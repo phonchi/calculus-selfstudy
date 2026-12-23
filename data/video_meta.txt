@@ -16,3 +16,47 @@ sZ16KuyunDI|微積分0522 - Extrema of functions of two variables|3037|20260522|
 sxFaAbY922I|微積分0529 - 13.8 Absolute extrema|1070|20260529|unlisted|True
 UvDHtZ-Oaxo|微積分0529 - 14.1 Iterated integrals and area in the plane|2407|20260529|unlisted|True
 0aQIQ-2ZMmg|微積分0529 - 14.2 Double integrals and volume|3738|20260529|unlisted|True
+6HjiNyFch9g|微積分0529 - 14.3 Change of variables: Polar coordinates|1247|20260529|unlisted|True
+u3qduhokDPI|微積分0605 - 14.3 Change of variables: Polar coordinates (part 2)|999|20260605|unlisted|True
+empQAK9xniU|微積分0605 - 14.5 Surface Area|2214|20260605|unlisted|True
+O3ZTJjZZN0A|微積分0605 - 14.6 Triple integrals and applications|2638|20260605|unlisted|True
+P8I-GCUWvvE|微積分0605 - 14.7 Triple integrals in cylindrical and spherical coordinates|2091|20260605|unlisted|True
+uZaoH_sI8BQ|補充章節- Change of variables: Jacobians|2312|20240601|unlisted|True
+j4etlRzL0Vk|微積分0424 - 11.6 Surface in space (補充)|1904|20260424|unlisted|True
+ypeO393yn-c|微積分0424 - 11.7 Cylindrical and spherical coordinates|2843|20260424|unlisted|True
+OH1YdLjx5c4|微積分0424 - 12.1 Vector-valued function (Part 1)|2332|20260424|unlisted|True
+gjsKnXl51rA|微積分0508 - 12.1 (second part) and 12.2  Diff and int of vector valued function|3606|20260508|unlisted|True
+Nm1opntjyls|微積分0327 - 10.2 Plane curves and parametric equations|1634|20260327|unlisted|True
+NoA7a3GyAMA|微積分0410 - 10.2 Cycloid|822|20260410|unlisted|True
+YnsIzc02agU|微積分0410 - 10.3 Parametric equations and calculus|3363|20260410|unlisted|True
+Kkv5-n27szQ|微積分0410 - 10.4 Polar coordinates and polar graphs|3234|20260410|unlisted|True
+LATTgEExk9Y|微積分0410 - 10.5 Area and arc length in polar coordinates|1315|20260410|unlisted|True
+xzYYkiqyrwA|微積分0410 - 10.5 Area and surface area in polar coordinates (補充)|1610|20260410|unlisted|True
+hp7B-p1zVEg|微積分0320 - 9.7 Taylor polynomials and approximations|4277|20260320|unlisted|True
+Q51SJWxQkQY|微積分0320 - 9.8 Power series (The definition)|729|20260320|unlisted|True
+fbU0d-G0l-s|微積分0327 - 9.8 Power Series (The properties)|558|20260327|unlisted|True
+58jDejdxYmE|微積分0321 - 9.8 Power Series (Part 2)|1632|20250321|unlisted|True
+dugPc_iz7Hw|微積分0327 - 9.9 Representations of functions by power series (Using formula of geometric series)|1957|20260327|unlisted|True
+s5N2pEM9pCM|微積分0327 - 9.10 Taylor and Maclaurin series|3568|20260327|unlisted|True
+aAlhiLKONnY|微積分0328 - 9.10 Taylor and Maclaurin series (Applications)|1281|20250328|unlisted|True
+ec4KPQhOsIg|微積分0307 - 9.3 - The integration test and p-series|2010|20250307|unlisted|True
+hOUdXngi4uM|微積分0307 - 9.4 - Comparisons of series|2186|20250307|unlisted|True
+xu2RxzQsI80|微積分0307 - 9.5 - Alternating Series|3419|20250307|unlisted|True
+CL_dge7eC8U|微積分0314 - 9.6 The Ratio and Root test|2604|20250314|unlisted|True
+Lx6BNoTLovY|微積分0306 - 8.1 Basic integration rule|2300|20260306|unlisted|True
+77heN-3IQf0|微積分0306 - 8.2 Integration by parts|2103|20260306|unlisted|True
+Sg6NCrWgpCI|微積分0306 - 8.3 Trignometric integrals|2419|20260306|unlisted|True
+eKGhW63tZr0|8.4 - Trigonometric substitution|2700|20260313|unlisted|True
+Tvt1WTi57lI|8.5 - Partial Fractions|2944|20260313|unlisted|True
+IMOvukg7G1A|8.8 Improper Integrals (The first type)|2781|20260313|unlisted|True
+dZr9rAG00J0|微積分0320 - 8.8 Improper integral (The second type)|3256|20260320|unlisted|True
+UDeG4kvsG0E|微積分0926 - 2.1 Differentiability and Continuity|1447|20250926|unlisted|True
+Sw0Fx7P1wY4|微積分0926 -  2.2 Basic Differentiation Rules|2204|20250926|unlisted|True
+KGyq8btyYxQ|微積分0926 - 2.3 Product and Quotient Rules and High-Order Derivatives|2662|20250926|unlisted|True
+0-i8Ui_rv_k|微積分0926 - 2.4 The Chain Rules|1530|20250926|unlisted|True
+3bguYkqg20g|2.4 Chain rule|2548|20241011|unlisted|True
+IJG5SpBMpIo|微積分1003 - 2.5 Implicit Differentiation|2647|20251003|unlisted|True
+eE1KHV4exUw|微積分1003 - 3.1 Extrema on an interval and 3.2 Rolle's Theorem|2873|20251003|unlisted|True
+YE3Nnt47F38|微積分1003 -3.2 Mean value theorem and 3.3 Increasing and decreasing|2196|20251003|unlisted|True
+uRKLABt94zQ|微積分1017 - 3.3 First Derivative Test and 3.4 Concavity|2718|20251017|unlisted|True
+KRUn-UC0wbg|微積分1017 -  3.4 Second derivative test and 3.5 Limits at Infinity|2955|20251017|unlisted|True

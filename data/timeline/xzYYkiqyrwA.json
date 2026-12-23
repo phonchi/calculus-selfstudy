@@ -1,0 +1,84 @@
+{
+  "video": "xzYYkiqyrwA",
+  "deck": "ch10",
+  "step": 5,
+  "segments": [
+    {
+      "page": null,
+      "start": 0,
+      "end": 57,
+      "score": 0.0
+    },
+    {
+      "page": 69,
+      "start": 57,
+      "end": 108,
+      "score": 0.902
+    },
+    {
+      "page": null,
+      "start": 108,
+      "end": 185,
+      "score": 0.0
+    },
+    {
+      "page": 69,
+      "start": 185,
+      "end": 200,
+      "score": 0.899
+    },
+    {
+      "page": null,
+      "start": 200,
+      "end": 1135,
+      "score": 0.002
+    },
+    {
+      "page": 75,
+      "start": 1135,
+      "end": 1149,
+      "score": 0.921
+    },
+    {
+      "page": null,
+      "start": 1149,
+      "end": 1294,
+      "score": 0.016
+    },
+    {
+      "page": 75,
+      "start": 1294,
+      "end": 1304,
+      "score": 0.921
+    },
+    {
+      "page": null,
+      "start": 1304,
+      "end": 1330,
+      "score": 0.0
+    },
+    {
+      "page": 79,
+      "start": 1330,
+      "end": 1371,
+      "score": 0.895
+    },
+    {
+      "page": null,
+      "start": 1371,
+      "end": 1607,
+      "score": 0.0
+    },
+    {
+      "page": 79,
+      "start": 1607,
+      "end": 1611,
+      "score": 0.932
+    }
+  ],
+  "first": {
+    "69": 57,
+    "75": 1135,
+    "79": 1330
+  }
+}

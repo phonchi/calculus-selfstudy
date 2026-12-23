@@ -1,0 +1,128 @@
+{
+  "video": "dugPc_iz7Hw",
+  "deck": "ch9",
+  "step": 5,
+  "segments": [
+    {
+      "page": 30,
+      "start": 0,
+      "end": 4,
+      "score": 0.879
+    },
+    {
+      "page": 37,
+      "start": 4,
+      "end": 28,
+      "score": 0.937
+    },
+    {
+      "page": 20,
+      "start": 28,
+      "end": 57,
+      "score": 0.705
+    },
+    {
+      "page": null,
+      "start": 57,
+      "end": 115,
+      "score": 0.692
+    },
+    {
+      "page": 38,
+      "start": 115,
+      "end": 120,
+      "score": 0.607
+    },
+    {
+      "page": null,
+      "start": 120,
+      "end": 139,
+      "score": 0.657
+    },
+    {
+      "page": 38,
+      "start": 139,
+      "end": 150,
+      "score": 0.606
+    },
+    {
+      "page": null,
+      "start": 150,
+      "end": 161,
+      "score": 0.69
+    },
+    {
+      "page": 38,
+      "start": 161,
+      "end": 300,
+      "score": 0.692
+    },
+    {
+      "page": 39,
+      "start": 300,
+      "end": 461,
+      "score": 0.884
+    },
+    {
+      "page": 40,
+      "start": 461,
+      "end": 499,
+      "score": 0.915
+    },
+    {
+      "page": 41,
+      "start": 499,
+      "end": 740,
+      "score": 0.964
+    },
+    {
+      "page": 42,
+      "start": 740,
+      "end": 985,
+      "score": 0.96
+    },
+    {
+      "page": 43,
+      "start": 985,
+      "end": 1205,
+      "score": 0.935
+    },
+    {
+      "page": null,
+      "start": 1205,
+      "end": 1206,
+      "score": 0.0
+    },
+    {
+      "page": 43,
+      "start": 1206,
+      "end": 1229,
+      "score": 0.726
+    },
+    {
+      "page": 44,
+      "start": 1229,
+      "end": 1522,
+      "score": 0.909
+    },
+    {
+      "page": 45,
+      "start": 1522,
+      "end": 1957,
+      "score": 0.957
+    }
+  ],
+  "first": {
+    "30": 0,
+    "37": 4,
+    "20": 28,
+    "38": 115,
+    "39": 300,
+    "40": 461,
+    "41": 499,
+    "42": 740,
+    "43": 985,
+    "44": 1229,
+    "45": 1522
+  }
+}

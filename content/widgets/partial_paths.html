@@ -1,0 +1,24 @@
+<div id="partial_paths-c"></div><div class="viz-two"><canvas id="partial_paths-g" style="aspect-ratio:6/5"></canvas><div id="partial_paths-m"></div></div><div id="partial_paths-t"></div><div id="partial_paths-r"></div><div class="status" id="partial_paths-s" aria-live="polite"></div><div id="partial_paths-v"></div>
+<script>(()=>{
+/* 路徑：line 是 (t,mt)，par 是 (t,mt²)。lim 是沿路徑 t→0 的極限（手算公式） */
+const K=CG.calc.partial_paths={
+ f:{sq:(x,y)=>5*x*x*y/(x*x+y*y),four:(x,y)=>((x*x-y*y)/(x*x+y*y))**2,par:(x,y)=>x*x*y/(x**4+y*y)},
+ at:(p,m,t)=>[t,p==='line'?m*t:m*t*t],
+ lim:(f,p,m)=>f==='sq'?0:f==='four'?(p==='line'?((1-m*m)/(1+m*m))**2:1):p==='line'?0:m/(1+m*m),
+ /* 路徑留在半徑 R 圓盤內的最大 t */
+ tmax:(p,m,R)=>p==='line'?R/Math.hypot(1,m):m===0?R:Math.sqrt((-1+Math.sqrt(1+4*m*m*R*R))/(2*m*m))};
+const{C,fmt,range}=CG,R=1.6,N={sq:'5x²y/(x²+y²)',four:'((x²−y²)/(x²+y²))²',par:'x²y/(x⁴+y²)'},YR={sq:[-3.4,3.4],four:[-.2,1.3],par:[-.7,.7]};let f='sq',p='line',m=1,s=.6,log=[];
+const cv=(a,b,n)=>range(a,b,n).filter(t=>Math.abs(t)>1e-4).map(t=>{const[x,y]=K.at(p,m,t);return[x,y,K.f[f](x,y)]}),pn=(q,k)=>k===0?'y = 0':(q==='line'?'y = ':'y = ')+(k===1?'':k===-1?'−':fmt(k,1))+(q==='line'?'x':'x²');
+const sc=CG3.scene('partial_paths-g',{axis:2.3,axisZ:2.6,zmin:-2.2,neg:.9,center:[0,0,.25],radius:9.2,phi:1.05,theta:-.75,grid:2},A=>{const top=m=>{if(m){Object.assign(m.material,{depthTest:false,transparent:true});m.renderOrder=9}};
+ const F=K.f[f],w=f==='par'?a=>a-.49*Math.sin(2*a):a=>a;A.param((r,a)=>{const b=w(a),x=r*Math.cos(b),y=r*Math.sin(b);return[x,y,F(x,y)]},[.012,R],[1e-5,2*Math.PI+1e-5],0x9dbdf0,1,40,180);
+ const T=K.tmax(p,m,R);for(const[a,b]of[[-T,-.012],[.012,T]]){top(A.curve(cv(a,b,70),0xc0392b,.028));A.curve(range(a,b,40).map(t=>[...K.at(p,m,t),0]),0xa86b07,.014)}
+ const[x,y]=K.at(p,m,s*T);top(A.dot([x,y,F(x,y)],0xc0392b,.085));top(A.dot([0,0,K.lim(f,p,m)],0x1a6b4a,.08))});
+const g=CG.plot('partial_paths-m',{x:[-1.7,1.7],y:[-3.4,3.4],w:480,h:400,xname:'t',yname:'f',label:'沿路徑的函數值'});
+function draw(){const T=K.tmax(p,m,R),t=s*T,[x,y]=K.at(p,m,t),v=K.f[f](x,y),L=K.lim(f,p,m);g.view([-1.7,1.7],YR[f]);g.clear();g.fn(u=>K.f[f](...K.at(p,m,u)),{from:-T,to:T,breaks:[0],color:C.red});g.dot(0,L,{color:C.green,hollow:1,r:6});g.dot(t,v);
+ g.text(-1.6,YR[f][1],`沿 ${pn(p,m)}，t→0 時 f→${fmt(L,3)}`,{dy:16,color:C.green});CG.tiles('partial_paths-t',[['路徑上的點',`(${fmt(x)}, ${fmt(y)})`],['離原點的距離',fmt(Math.hypot(x,y))],['f 的值',fmt(v,4)],['沿這條路徑的極限',fmt(L,4)]]);sc.redraw()}
+function verdict(){const d=[...new Set(log.map(r=>r[2].toFixed(6)))],S=CG.$('partial_paths-s'),l=log.every(r=>r[0]==='line');CG.table('partial_paths-r',['記下的路徑','沿路徑的極限'],log.length?log.map(r=>[pn(r[0],r[1]),fmt(r[2],4)]):[['還沒有','按「記下這條路徑」']]);
+ S.textContent=!log.length?'換 m、換路徑種類，把看到的極限記下來比較。':d.length>1?'已經有兩條路徑的極限不同，所以 f 在原點的極限不存在。兩條就夠，不必再試。':f==='sq'?'目前記下的都一樣。這還不是證明，要靠上界 |f| ≤ 5|y| 才能說極限是 0。':f==='par'?(l?'試過的直線都給 0。先別下結論，換成拋物線再試。':'目前都一樣。換一個 m 不同的拋物線再記一次。'):'目前都一樣。換一個 m 再記一次。'}
+const add=(q,k)=>{if(!log.some(r=>r[0]===q&&r[1]===k)){log.push([q,k,K.lim(f,q,k)]);if(log.length>7)log.shift()}verdict()};
+const h='partial_paths-c';const pf=CG.choice(h,Object.entries(N).map(([k,v])=>[v,k]),v=>{f=v;log=[];verdict();draw()});const pp=CG.choice(h,[['直線 y=mx','line'],['拋物線 y=mx²','par']],v=>{p=v;draw()});
+CG.slider(h,{label:'路徑的 m',min:-3,max:3,step:.5,value:1,fmt:v=>fmt(v,1),on:v=>{m=v;draw()}});CG.slider(h,{label:'離原點多遠（往左拖就趨近原點）',min:.02,max:1,step:.02,value:.6,fmt:v=>fmt(v,2),on:v=>{s=v;draw()}});
+const d=document.createElement('div');d.className='controls';CG.at(h).append(d);CG.button(d,'記下這條路徑',()=>add(p,m),true);CG.button(d,'一次試四條直線',()=>[0,1,2,-1].forEach(k=>add('line',k)));CG.button(d,'清空紀錄',()=>{log=[];verdict()});pp(0);pf(0);CG3.tools('partial_paths-v',sc)})()</script>
