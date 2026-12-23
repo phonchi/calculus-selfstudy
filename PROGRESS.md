@@ -8,7 +8,7 @@
 | limits | 1.1–1.5 | 完成 |
 | derivatives | 2.1–2.5 | 完成 |
 | extrema | 3.1–3.5 | 完成 |
-| optimization | 3.6–3.9 | 未開始 |
+| optimization | 3.6–3.9 | 完成 |
 | integration | 4.1–4.5 | 完成 |
 | logs_exp | 5.1–5.5 | 完成 |
 | inverse_trig | 5.6–5.9 | 未開始 |

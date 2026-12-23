@@ -1,0 +1,13 @@
+<div id="optimization_wire-c"></div><div class="viz-two"><div id="optimization_wire-b"></div><div id="optimization_wire-g"></div></div><div id="optimization_wire-t"></div><div class="status" id="optimization_wire-s" aria-live="polite"></div>
+<script>(()=>{
+/* x：正方形邊長；圓半徑 r = 2(1−x)/π。cand：在 [a,1] 上的候選點 */
+const PI=Math.PI,K=CG.calc.optimization_wire={r:x=>2*(1-x)/PI,A:x=>x*x+4*(1-x)**2/PI,d:x=>(2*(PI+4)*x-8)/PI,c:4/(PI+4),flip:(4-PI)/(4+PI),cand(a){const R=[{x:a,t:'左端點'},...(K.c>a?[{x:K.c,t:'臨界數'}]:[]),{x:1,t:'右端點'}].map(o=>({...o,A:K.A(o.x)})),v=R.map(o=>o.A);return{R,max:R.filter(o=>o.A>Math.max(...v)-1e-9),min:R.filter(o=>o.A<Math.min(...v)+1e-9)}}};
+const{C,fmt,el}=CG;let x=.4,a=0,sl;
+function pic(){const t=CG.$('optimization_wire-b');t.innerHTML='';const g=el(t,'svg',{viewBox:'0 0 480 340',role:'img','aria-label':'正方形與圓'}),u=165,s=x*u,r=K.r(x)*u,T=(X,Y,m,c)=>el(g,'text',{x:X,y:Y,'text-anchor':'middle','font-size':15,'font-weight':600,fill:c},m);
+ /* 上方：4 公尺鐵絲分成兩段 */
+ el(g,'line',{x1:40,x2:40+400*x,y1:40,y2:40,stroke:C.blue,'stroke-width':7});el(g,'line',{x1:40+400*x,x2:440,y1:40,y2:40,stroke:C.amber,'stroke-width':7});T(110,24,`正方形 ${fmt(4*x,2)} m`,C.blue);T(370,24,`圓 ${fmt(4-4*x,2)} m`,C.amber);
+ el(g,'rect',{x:110-s/2,y:190-s/2,width:s,height:s,fill:'#dfe6f5',stroke:C.blue,'stroke-width':3});el(g,'circle',{cx:350,cy:190,r,fill:'#f6e6c8',stroke:C.amber,'stroke-width':3});T(110,320,`面積 ${fmt(x*x)}`,C.blue);T(350,320,`面積 ${fmt(PI*K.r(x)**2)}`,C.amber)}
+function draw(){pic();const D=K.cand(a),p=CG.plot('optimization_wire-g',{x:[-.08,1.1],y:[-.1,1.62],w:480,h:340,yname:'A',label:'總面積 A(x)'});p.band({x:[a,1]},{opacity:.14});p.fn(K.A,{from:0,to:1,color:C.muted,dash:'5 5',width:1.6});p.fn(K.A,{from:a,to:1});for(const o of D.R){const M=D.max.includes(o),m=D.min.includes(o);p.dot(o.x,o.A,{color:M?C.red:m?C.green:C.blue,r:M||m?7:5});if(M||m)p.text(o.x,o.A,M?'最大':'最小',{anchor:o.x>.9?'end':'start',dx:o.x>.9?-10:10,dy:M?-8:20,color:M?C.red:C.green})}p.dot(x,K.A(x),{hollow:1,color:C.ink,r:8});
+ CG.table('optimization_wire-t',['x','身分','A(x)','結論'],D.R.map(o=>[fmt(o.x),o.t,fmt(o.A),D.max.includes(o)?'<b>最大</b>':D.min.includes(o)?'<b>最小</b>':'']));const m=D.max[0];
+ CG.$('optimization_wire-s').innerHTML=`現在 x = ${fmt(x,2)}，總面積 ${fmt(K.A(x))}。`+(m.x===a?(a?`最大值在<b>左端點</b> x = ${fmt(a,2)}：正方形只用規定的最少量，其餘全部給圓。`:'最大值在<b>左端點</b> x = 0：全部拿去圍圓。A′ = 0 的地方反而是最小值。'):'最大值跳到<b>右端點</b> x = 1：全部圍正方形。可行區間改了，答案就跟著改。')}
+const h='optimization_wire-c';sl=CG.slider(h,{label:'正方形邊長 x',min:0,max:1,step:.01,value:x,fmt:v=>fmt(v,2),on:v=>{x=Math.max(a,v);if(v<a)sl.set(a);draw()}});CG.slider(h,{label:'規定 x 至少是',min:0,max:.9,step:.01,value:0,fmt:v=>fmt(v,2),on:v=>{a=v;if(x<a){x=a;sl.set(a)}draw()}});draw()})()</script>

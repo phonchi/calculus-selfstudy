@@ -1,0 +1,14 @@
+<div class="viz-grid"><div id="optimization_window-g"></div><div id="optimization_window-c"></div></div><div id="optimization_window-t"></div><div class="status" id="optimization_window-s" aria-live="polite"></div>
+<script>(()=>{
+/* x³ − 25x² + 74x − 20：不同視窗看到的特徵。inWin 判斷點在不在視窗裡 */
+const f=x=>x**3-25*x*x+74*x-20,q=Math.sqrt(625-222)/3,crit=[25/3-q,25/3+q],inf=25/3,zero=[.300388,3.079575,21.620037];
+const feat=[...zero.map(x=>({x,y:0,t:'x 截距'})),{x:crit[0],y:f(crit[0]),t:'相對極大'},{x:crit[1],y:f(crit[1]),t:'相對極小'},{x:inf,y:f(inf),t:'反曲點'}],inWin=(p,X,Y)=>p.x>X[0]&&p.x<X[1]&&p.y>Y[0]&&p.y<Y[1];
+CG.calc.optimization_window={f,feat,inWin};const{C,fmt}=CG;
+const W=[['視窗 A',[-2,5],[-10,40]],['視窗 B',[-10,30],[-1200,200]],['視窗 C（更大）',[-60,80],[-3e5,4e5]]];let X=W[0][1],Y=W[0][2];
+function draw(){const p=CG.plot('optimization_window-g',{x:X,y:Y,label:'x³ − 25x² + 74x − 20 的不同視窗'});p.fn(f,{n:900});const V=feat.filter(a=>inWin(a,X,Y));for(const a of V)p.dot(a.x,a.y,{color:a.t==='反曲點'?C.amber:a.t==='x 截距'?C.blue:C.red});if(X[1]-X[0]<60)for(const a of V)if(a.t!=='x 截距')p.text(a.x,a.y,a.t,{dx:8,dy:a.t==='相對極小'?22:-9,color:a.t==='反曲點'?C.amber:C.red});
+ CG.table('optimization_window-t',['特徵','位置（約）','看得到嗎'],feat.map(a=>[a.t,`(${fmt(a.x,2)}, ${fmt(a.y,1)})`,inWin(a,X,Y)?'<b>看得到</b>':'在視窗外']));
+ const n=V.length,big=X[1]-X[0]>100;CG.$('optimization_window-s').innerHTML=big?'六個特徵都在視窗裡，可是全部擠在一起，幾乎分不出來。視窗太大和太小一樣沒用。':n===6?'<b>六個特徵都在。</b>f′ 只有兩個零點、f″ 只有一個零點，全部看到了，視窗外不會再轉彎。這就是微積分給的保證。':`只看到 ${n} 個特徵，少了 ${6-n} 個。光看這張圖不會知道外面還有東西，要先算 f′ 和 f″。`}
+const h='optimization_window-c',L=CG.slider;let a,b;const pick=CG.choice(h,W.map(w=>[w[0],w]),w=>{X=[...w[1]];Y=[...w[2]];a?.set(X[0]);b?.set(X[1]);draw()});
+/* 滑桿改左右邊界，上下邊界跟著曲線走 */
+const fit=()=>{const v=CG.range(X[0],X[1],400).map(f),lo=Math.min(...v),hi=Math.max(...v),m=(hi-lo)*.08;Y=[lo-m,hi+m];draw()};
+a=L(h,{label:'左邊界',min:-10,max:0,step:.5,value:-2,fmt:v=>fmt(v,1),on:v=>{X=[v,Math.min(X[1],30)];fit()}});b=L(h,{label:'右邊界',min:1,max:30,step:.5,value:5,fmt:v=>fmt(v,1),on:v=>{X=[Math.max(X[0],-10),v];fit()}});pick(0)})()</script>
