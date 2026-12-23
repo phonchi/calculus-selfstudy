@@ -1,0 +1,26 @@
+<div id="techniques2_pf-c"></div><div id="techniques2_pf-q" style="text-align:center;font:600 1.2rem 'Noto Serif TC',serif;background:#fff;border:1px solid #e8e2d6;border-radius:8px;padding:.6rem;margin:.6rem 0"></div><div id="techniques2_pf-b"></div><div class="viz-grid"><div id="techniques2_pf-g"></div><div id="techniques2_pf-t"></div></div><div class="status" id="techniques2_pf-s" aria-live="polite"></div>
+<script>(()=>{
+/* 多項式用由低到高的係數陣列。每題：N 分子、D 分母、T 可選的項 {t 名稱, c 係數名, B 通分後該係數乘的多項式, d 該項的分母, on 正確拆法是否需要} */
+const mul=(p,q)=>{const r=Array(p.length+q.length-1).fill(0);p.forEach((a,i)=>q.forEach((b,j)=>r[i+j]+=a*b));return r},ev=(p,x)=>p.reduceRight((s,c)=>s*x+c,0);
+const term=(t,c,q,d,k=0,on=1)=>({t,c,q:mul(q,Array(k).fill(0).concat(1)),d,k,on});
+const K=[{n:'相異一次',q:'1/(x² − 5x + 6)，分母 (x − 3)(x − 2)',N:[1],D:[6,-5,1],br:[2,3],x:[0,5],y:[-9,9],T:[term('A/(x − 3)','A',[-2,1],[-3,1]),term('B/(x − 2)','B',[-3,1],[-2,1])]},
+{n:'一次重根',q:'(5x² + 20x + 6)/(x³ + 2x² + x)，分母 x(x + 1)²',N:[6,20,5],D:[0,1,2,1],br:[-1,0],x:[-4,3],y:[-20,30],T:[term('A/x','A',[1,2,1],[0,1]),term('B/(x + 1)','B',mul([0,1],[1,1]),[1,1]),term('C/(x + 1)²','C',[0,1],[1,2,1])]},
+{n:'一次配二次',q:'(2x³ − 4x − 8)/((x² − x)(x² + 4))，分母 x(x − 1)(x² + 4)',N:[-8,-4,0,2],D:mul([0,-1,1],[4,0,1]),br:[0,1],x:[-4,5],y:[-10,10],T:[term('A/x','A',mul([-1,1],[4,0,1]),[0,1]),term('B/(x − 1)','B',mul([0,1],[4,0,1]),[-1,1]),term('Cx/(x² + 4)','C',[0,-1,1],[4,0,1],1),term('D/(x² + 4)','D',[0,-1,1],[4,0,1])]},
+{n:'二次重根',q:'(8x³ + 13x)/(x² + 2)²',N:[0,13,0,8],D:mul([2,0,1],[2,0,1]),br:[],x:[-6,6],y:[-4,4],T:[term('Ax/(x² + 2)','A',[2,0,1],[2,0,1],1),term('B/(x² + 2)','B',[2,0,1],[2,0,1]),term('Cx/(x² + 2)²','C',[1],mul([2,0,1],[2,0,1]),1),term('D/(x² + 2)²','D',[1],mul([2,0,1],[2,0,1]))]},
+{n:'假分式',q:'(3x² + 6x + 2)/(x² + 3x + 2)，分母 (x + 1)(x + 2)',N:[2,6,3],D:[2,3,1],br:[-2,-1],x:[-6,4],y:[-8,14],T:[term('常數 Q','Q',[2,3,1],[1]),term('A/(x + 1)','A',[2,1],[1,1]),term('B/(x + 2)','B',[1,1],[2,1])]}];
+/* 最小平方解：殘差為 0 才是真的拆得成 */
+function solve(o,use){const I=o.T.map((_,i)=>i).filter(i=>use[i]),m=Math.max(o.D.length,...o.T.map(t=>t.q.length)),g=(p,i)=>p[i]||0,n=I.length;const M=I.map(i=>[...I.map(j=>{let s=0;for(let r=0;r<m;r++)s+=g(o.T[i].q,r)*g(o.T[j].q,r);return s}),(()=>{let s=0;for(let r=0;r<m;r++)s+=g(o.T[i].q,r)*g(o.N,r);return s})()]);
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];for(let r=0;r<n;r++)if(r!==c){const f=M[r][c]/M[c][c];for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k]}}
+ const v=o.T.map(()=>0);I.forEach((i,r)=>v[i]=M[r][n]/M[r][r]);const S=Array(m).fill(0);o.T.forEach((t,i)=>t.q.forEach((c,r)=>S[r]+=v[i]*c));const res=Math.max(...S.map((s,r)=>Math.abs(s-g(o.N,r))));return{v,S,res,ok:res<1e-8,m}}
+const val=(o,i,v,x)=>v*x**o.T[i].k/ev(o.T[i].d,x);CG.calc.techniques2_pf={K,solve,ev,val,mul};
+const{C,fmt,$}=CG,h='techniques2_pf-',col=[C.green,C.amber,C.purple,C.sky],sup=['常數','x','x²','x³','x⁴'];let o=K[0],use=[],p,B=[];
+const tick=(o,g)=>{const w=o.y[1]-o.y[0],d=w>30?10:w>12?5:2;for(let v=Math.ceil(o.y[0]/d)*d;v<o.y[1];v+=d)if(v)g(v)};function draw(){const s=solve(o,use);p.view(o.x,o.y);p.clear();tick(o,v=>p.hline(v,{color:'#e8e2d6',width:1}));const f=x=>ev(o.N,x)/ev(o.D,x),on=o.T.map((_,i)=>i).filter(i=>use[i]);
+ o.br.forEach(b=>p.vline(b,{color:'#b9b2a4',width:1.2,dash:'4 5'}));on.forEach(i=>p.fn(x=>val(o,i,s.v[i],x),{color:col[i],width:1.9,breaks:o.br}));p.fn(f,{color:'#8fa6da',width:7,breaks:o.br});if(on.length)p.fn(x=>on.reduce((a,i)=>a+val(o,i,s.v[i],x),0),{color:C.red,width:2.3,dash:'7 5',breaks:o.br});
+ tick(o,v=>p.text(o.x[1],v,fmt(v),{anchor:'end',dx:-4,dy:-4,size:13,color:C.muted}));
+ const n=Math.max(o.N.length,...o.T.map(t=>t.q.length)),R=[];for(let r=n-1;r>=0;r--){const a=o.N[r]||0,b=s.S[r]||0;R.push([sup[r],fmt(a),fmt(b),Math.abs(a-b)<1e-8?'相同':'<b style="color:#c0392b">不同</b>'])}
+ $(h+'t').innerHTML='<div></div><div></div>';const[t1,t2]=$(h+'t').children;CG.table(t1,['你選的項','係數'],on.length?on.map(i=>[`<span style="color:${col[i]};font-weight:700">${o.T[i].t}</span>`,s.ok?fmt(s.v[i]):'對不出來']):[['還沒選','']]);CG.table(t2,['通分後的分子','題目','你的'],R.map(r=>[r[0],r[1],r[3]==='相同'?r[2]:`<b style="color:#c0392b">${r[2]}</b>`]));
+ const miss=o.T.filter((t,i)=>!use[i]).map(t=>t.t);$(h+'s').innerHTML=s.ok?`係數全部對得上，紅色虛線和藍色粗線重合。${on.some(i=>Math.abs(s.v[i])<1e-9)?'有係數算出來是 0，代表那一項剛好用不到，但解之前並不知道，所以還是要先寫上去。':'每個係數只有一個答案。'}`:`少了 <b>${miss.join('、')}</b>，沒有任何係數能讓分子每一項都相同。紅線是差距最小的一次嘗試，還是和藍線分開。把缺的項加回去。`}
+const row=document.createElement('div');row.className='controls';$(h+'b').append(row);
+function load(q){o=q;use=o.T.map(()=>true);$(h+'q').textContent=o.q;row.innerHTML='';B=o.T.map((t,i)=>{const b=CG.button(row,t.t,()=>{use[i]=!use[i];mark();draw()});return b});mark();draw()}
+function mark(){B.forEach((b,i)=>{b.classList.toggle('on',use[i]);b.setAttribute('aria-pressed',use[i])})}
+p=CG.plot(h+'g',{x:o.x,y:o.y,h:420,yticks:[],label:'原式（粗藍）、各項（細線）與各項的和（紅虛線）'});CG.choice(h+'c',K.map(q=>[q.n,q]),load)(1)})()</script>

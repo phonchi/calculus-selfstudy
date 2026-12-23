@@ -1,0 +1,14 @@
+<div id="techniques2_cmp-c"></div><div id="techniques2_cmp-b"></div><div class="viz-grid"><div id="techniques2_cmp-g"></div><div id="techniques2_cmp-t"></div></div><div class="status" id="techniques2_cmp-s" aria-live="polite"></div>
+<script>(()=>{
+/* f：待判斷；c：是否收斂。g：比較對象。全部在 [1,∞) 上為正 */
+const F=[{n:'e^(−x²)',f:x=>Math.exp(-x*x),c:1},{n:'1/(1 + eˣ)',f:x=>1/(1+Math.exp(x)),c:1},{n:'1/√(x² − 0.1)',f:x=>1/Math.sqrt(x*x-.1),c:0},{n:'√(1 + 1/x⁴)/x',f:x=>Math.sqrt(1+x**-4)/x,c:0},{n:'1/√(x³ + 1)',f:x=>1/Math.sqrt(x**3+1),c:1},{n:'1/(x + 1)',f:x=>1/(x+1),c:0}],
+G=[{n:'1/x',f:x=>1/x,c:0},{n:'1/x²',f:x=>x**-2,c:1},{n:'1/x^(3/2)',f:x=>x**-1.5,c:1},{n:'e^(−x)',f:x=>Math.exp(-x),c:1}];
+/* 比值極限 L，取表：0、有限正數、∞ */
+const L=[[0,0,0,0],[0,0,0,1],[1,Infinity,Infinity,Infinity],[1,Infinity,Infinity,Infinity],[0,Infinity,1,Infinity],[1,Infinity,Infinity,Infinity]];
+const side=(f,g)=>{let lo=1,hi=1;for(let i=0;i<=400;i++){const x=1+i*.05,r=f.f(x)/g.f(x);if(r>1+1e-12)lo=0;if(r<1-1e-12)hi=0}return lo?'below':hi?'above':'cross'};
+const direct=(f,g)=>{const s=side(f,g);return s==='below'&&g.c?'conv':s==='above'&&!g.c?'div':'none'},limit=(l,g)=>l>0&&l<Infinity?(g.c?'conv':'div'):'none';CG.calc.techniques2_cmp={F,G,L,side,direct,limit};
+const{C,fmt,$}=CG,h='techniques2_cmp-';let i=0,j=0,p=CG.plot(h+'g',{x:[.8,6],y:[-.05,1.1],h:400,label:'待判斷的函數與比較對象'});const sc=v=>v<1e-9?'小於 10⁻⁹':v>1e9?'大於 10⁹':v>1e4||v<1e-4?(()=>{const[q,e]=v.toExponential(1).split('e');return q+' × 10'+String(+e).replace(/./g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c])})():fmt(v,4);
+function draw(){const f=F[i],g=G[j],s=side(f,g),d=direct(f,g),l=L[i][j],m=limit(l,g);p.clear();p.fn(g.f,{from:1,to:6,color:C.amber,width:3,dash:'8 5'});p.fn(f.f,{from:1,to:6,width:3});p.text(5.9,1,'藍：'+f.n,{anchor:'end',color:C.blue,size:16});p.text(5.9,.9,'黃：'+g.n,{anchor:'end',color:C.amber,size:16});
+ CG.table(h+'t',['x','題目','對象','題目 ÷ 對象'],[1,2,5,10,20].map(x=>[x,sc(f.f(x)),sc(g.f(x)),sc(f.f(x)/g.f(x))]));
+ const V={conv:'題目<b>收斂</b>',div:'題目<b>發散</b>'},A=g.c?'收斂':'發散';$(h+'s').innerHTML=`對象 ${g.n} 的積分${A}。<br><b>直接比較：</b>`+(s==='below'?'題目比較小，':s==='above'?'題目比較大，':'大小關係中途會換，')+(d!=='none'?`所以${V[d]}。`:s==='cross'?'不能直接用。':g.c?'比收斂的大，什麼都不能說。':'比發散的小，什麼都不能說。')+`<br><b>極限比較：</b>比值趨近 ${l===Infinity?'∞':l===0?'0':'1'}，`+(m!=='none'?`是正的有限數，兩者同進退，所以${V[m]}。`:'不是正的有限數，講義的定理用不上。')+(d==='none'&&m==='none'?'<br>這個對象沒有用，換一個。':'')}
+let go=0;CG.choice(h+'c',F.map((q,k)=>[q.n,k]),k=>{i=k;go&&draw()})(0);go=1;CG.choice(h+'b',G.map((q,k)=>['和 '+q.n+' 比',k]),k=>{j=k;draw()})(0)})()</script>

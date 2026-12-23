@@ -1,0 +1,16 @@
+<div id="techniques2_num-c"></div><div id="techniques2_num-r"></div><div class="viz-grid"><div id="techniques2_num-g"></div><div><div id="techniques2_num-k"></div><div id="techniques2_num-t"></div></div></div><div id="techniques2_num-w"></div><div class="status" id="techniques2_num-s" aria-live="polite"></div>
+<script>(()=>{
+/* M2、M4：|f″|、|f⁗| 在區間上的最大值；I：精確值 */
+const K=[{n:'sin x，0 到 π',f:Math.sin,a:0,b:Math.PI,I:2,M2:1,M4:1,y:[-.12,1.2],x:[-.25,3.4]},{n:'√(1 + x²)，0 到 1',f:x=>Math.sqrt(1+x*x),a:0,b:1,I:(Math.SQRT2+Math.asinh(1))/2,M2:1,M4:3,y:[-.15,1.6],x:[-.12,1.12]},{n:'e^(−x²)，0 到 2',f:x=>Math.exp(-x*x),a:0,b:2,I:.8820813907624217,M2:2,M4:12,y:[-.12,1.2],x:[-.2,2.2]},{n:'x³ − 3x + 3，0 到 2',f:x=>x**3-3*x+3,a:0,b:2,I:4,M2:12,M4:0,y:[-.5,5.6],x:[-.2,2.2]}];
+const trap=(o,n)=>{const d=(o.b-o.a)/n;let s=(o.f(o.a)+o.f(o.b))/2;for(let i=1;i<n;i++)s+=o.f(o.a+i*d);return s*d},simp=(o,n)=>{const d=(o.b-o.a)/n;let s=o.f(o.a)+o.f(o.b);for(let i=1;i<n;i++)s+=(i%2?4:2)*o.f(o.a+i*d);return s*d/3},bT=(o,n)=>(o.b-o.a)**3/(12*n*n)*o.M2,bS=(o,n)=>(o.b-o.a)**5/(180*n**4)*o.M4;
+CG.calc.techniques2_num={K,trap,simp,bT,bS};
+const{C,fmt,$}=CG,h='techniques2_num-',sci=v=>{if(v<1e-13)return'0';if(v>=.001)return fmt(v,5);const[q,e]=v.toExponential(2).split('e');return q+' × 10'+String(+e).replace(/./g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c])};let o=K[0],S=0,n=4,p;
+function draw(){p.view(o.x,o.y);p.clear();const d=(o.b-o.a)/n,X=i=>o.a+i*d,F=S?simp:trap,G=S?bS:bT;
+ if(S)for(let i=0;i<n;i+=2){const x0=X(i),x1=X(i+1),x2=X(i+2),y=[x0,x1,x2].map(o.f),q=x=>{const t=(x-x1)/d;return y[1]+t*(y[2]-y[0])/2+t*t*(y[0]-2*y[1]+y[2])/2},P=CG.range(x0,x2,40).map(x=>[x,q(x)]);p.area([[x0,0],...P,[x2,0]],{color:i%4?'#f6dda6':'#fbeccb',opacity:1});p.line(P,{color:C.amber,width:2.6})}
+ else for(let i=0;i<n;i++){const a=X(i),b=X(i+1);p.area([[a,0],[a,o.f(a)],[b,o.f(b)],[b,0]],{color:i%2?'#f6dda6':'#fbeccb',opacity:1});p.seg(a,o.f(a),b,o.f(b),{color:C.amber,width:2.6})}
+ for(let i=0;i<=n;i++)p.seg(X(i),0,X(i),o.f(X(i)),{color:'#c9a65a',width:1});p.fn(o.f,{from:o.a,to:o.b,width:2.4});if(n<=16)for(let i=0;i<=n;i++)p.dot(X(i),o.f(X(i)),{r:3.6});
+ const A=F(o,n),E=Math.abs(A-o.I);CG.tiles(h+'t',[['近似值',fmt(A,6)],['精確值',fmt(o.I,6)],['實際誤差',sci(E)],['誤差界',sci(G(o,n))]]);
+ const R=[n,2*n,4*n];CG.table(h+'w',['n','實際誤差','縮小','誤差界','縮小'],R.map((m,i)=>{const e=Math.abs(F(o,m)-o.I),g=G(o,m),e0=i&&Math.abs(F(o,R[i-1])-o.I),g0=i&&G(o,R[i-1]);return[m,sci(e),i&&e>1e-13?fmt(e0/e,2)+' 倍':'',sci(g),i&&g>0?fmt(g0/g,2)+' 倍':'']}));
+ $(h+'s').innerHTML=E<1e-12&&S?'辛普森法對三次以下的多項式完全準確，因為四階導數是 0，誤差界也是 0。':S?'n 加倍，誤差<b>界</b>剛好變成 1/16，因為分母是 n⁴。實際誤差只是接近 1/16，而且一定不超過誤差界。':'n 加倍，誤差<b>界</b>剛好變成 1/4，因為分母是 n²。實際誤差接近 1/4，而且一定不超過誤差界。'}
+p=CG.plot(h+'g',{x:o.x,y:o.y,h:400,label:'梯形法或辛普森法的近似面積'});CG.slider(h+'k',{label:'分成 n 段',min:2,max:20,step:2,value:n,fmt:v=>fmt(v,0),on:v=>{n=v;draw()}});
+let go=0;CG.choice(h+'r',[['梯形法',0],['辛普森法',1]],v=>{S=v;go&&draw()})(0);go=1;CG.choice(h+'c',K.map(q=>[q.n,q]),q=>{o=q;draw()})(0)})()</script>

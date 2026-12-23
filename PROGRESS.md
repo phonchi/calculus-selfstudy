@@ -14,7 +14,7 @@
 | inverse_trig | 5.6–5.9 | 未開始 |
 | applications | 7.1–7.4 | 未開始 |
 | techniques | 8.1–8.3 | 完成 |
-| techniques2 | 8.4–8.6、8.8 | 未開始 |
+| techniques2 | 8.4–8.6、8.8 | 完成 |
 | series | 9.1–9.6 選讀 | 完成 |
 | power_series | 9.7–9.10 | 完成 |
 | polar | 10.2–10.5 | 完成 |

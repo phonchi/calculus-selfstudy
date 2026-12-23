@@ -1,0 +1,14 @@
+<div id="techniques2_tail-c"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem"><div id="techniques2_tail-g"></div><div id="techniques2_tail-a"></div></div><div id="techniques2_tail-k"></div><div id="techniques2_tail-t"></div><div class="status" id="techniques2_tail-s" aria-live="polite"></div>
+<script>(()=>{
+/* far(p,b)=∫₁ᵇ x^(−p)dx；near(p,c)=∫_c¹ x^(−p)dx；lim 為極限值 */
+const far=(p,b)=>Math.abs(p-1)<1e-9?Math.log(b):(b**(1-p)-1)/(1-p),near=(p,c)=>-far(p,c),lim=(m,p)=>m?(p<1-1e-9?1/(1-p):Infinity):(p>1+1e-9?1/(p-1):Infinity);CG.calc.techniques2_tail={far,near,lim};
+const{C,fmt,$,range}=CG,h='techniques2_tail-',sup=e=>String(e).replace(/./g,c=>c==='-'?'⁻':c==='.'?'·':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);let m=0,p=1,e=1,P=CG.plot(h+'g',{x:[0,12],y:[0,1.3],h:400,label:'曲線下的面積'}),Q=CG.plot(h+'a',{x:[0,6],y:[0,6],h:400,xname:'k',yname:' ',label:'面積隨端點變化',xfmt:v=>fmt(v)});
+const big=v=>v>=1e5?(()=>{const[q,e]=v.toExponential(3).split('e');return q+' × 10'+String(+e).replace(/./g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c])})():fmt(v,v>100?1:4);
+function draw(){const f=x=>x**-p,b=10**(m?-e:e),A=m?near(p,b):far(p,b),L=lim(m,p);
+ P.view(m?[-.08,1.25]:[-.6,12.6],m?[-.8,12]:[-.09,1.3]);P.clear();const a=m?b:1,z=m?1:Math.min(b,12.6),X=range(0,1,300).map(t=>m?a*(z/a)**t:a+(z-a)*t);P.area([[a,0],...X.map(x=>[x,Math.min(f(x),50)]),[z,0]],{color:'#c6d9f2',opacity:1});P.fn(f,{from:m?1e-3:.5,to:m?1.25:12.6,width:3});P.seg(1,0,1,1,{color:C.green,width:2.4});P.text(1,0,'1',{dy:18,anchor:'middle',color:C.green});
+ if(m){P.seg(b,0,b,12,{color:C.red,width:2.4});P.text(b,11,'c',{dx:8,color:C.red,size:16})}else if(b<12.6){P.seg(b,0,b,f(b),{color:C.red,width:2.6});P.text(b,f(b),'b',{dy:-10,anchor:'middle',color:C.red,size:16})}else P.text(12.4,.35,'b 在圖外 →',{anchor:'end',color:C.red});
+ const top=Number.isFinite(L)?L*1.25:(m?near(p,1e-6):far(p,1e6))*1.05;Q.view([0,6.2],[-top*.06,top]);Q.clear();Q.fn(k=>m?near(p,10**-k):far(p,10**k),{from:0,to:6,width:3});if(Number.isFinite(L)&&L<top){Q.hline(L,{color:C.green,dash:'7 5'});Q.text(6.1,L,'極限 '+fmt(L),{anchor:'end',dy:-8,color:C.green})}Q.dot(e,A);Q.text(.55,top*.9,m?'縱軸：面積。橫軸 k：c = 10⁻ᵏ':'縱軸：面積。橫軸 k：b = 10ᵏ',{color:C.muted});
+ const E=[1,2,3,4,5,6],G=k=>k?(m?near(p,10**-k):far(p,10**k)):0;CG.table(h+'t',[m?'c':'b','面積','比上一列多出'],E.map(k=>[(m?'10⁻':'10')+sup(k),big(G(k)),big(G(k)-G(k-1))]));
+ $(h+'s').innerHTML=`${m?'∫ 從 c 到 1':'∫ 從 1 到 b'}，f(x) = 1/x^${fmt(p,2)}：面積 = <b>${big(A)}</b>。`+(Number.isFinite(L)?`多出的量每列縮小成 ${fmt(10**(m?p-1:1-p),3)} 倍，加起來有上限。極限是 <b>${fmt(L)}</b>，收斂。`:Math.abs(p-1)<1e-9?'每多一列都多出 ln 10 ≈ 2.303，永遠不會變少。面積沒有上限，<b>發散</b>。':'多出的量一列比一列大，面積沒有上限，<b>發散</b>。')}
+CG.slider(h+'k',{label:'次方 p',min:.5,max:2.5,step:.05,value:1,fmt:v=>fmt(v,2),on:v=>{p=v;draw()}});CG.slider(h+'k',{label:'端點走多遠 k',min:.1,max:6,step:.1,value:1,fmt:v=>fmt(v,1),on:v=>{e=v;draw()}});
+CG.choice(h+'c',[['往右到 ∞：1 到 b',0],['靠近 0：c 到 1',1]],v=>{m=v;draw()})(0)})()</script>

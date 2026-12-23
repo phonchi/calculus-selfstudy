@@ -1,0 +1,24 @@
+<div id="techniques2_tri-c"></div><div class="viz-grid"><div id="techniques2_tri-g"></div><div><div id="techniques2_tri-k"></div><div id="techniques2_tri-t"></div></div></div><div class="status" id="techniques2_tri-s" aria-live="polite"></div>
+<script>(()=>{
+/* 三型代換。th(u,a)：θ；pt：斜邊端點（帶正負號的鄰邊、對邊）；root：根號的值；adj/opp/hyp：三邊的名稱 */
+const K=[{n:'√(a² − u²)，u = a sin θ',ok:(u,a)=>Math.abs(u)<=a,th:(u,a)=>Math.asin(u/a),pt:(u,a)=>[Math.sqrt(a*a-u*u),u],hyp:(u,a)=>a,root:(u,a)=>Math.sqrt(a*a-u*u),r:'√(a² − u²)',adj:'√(a² − u²)',opp:'u',h:'a',f:'a cos θ',rng:'−π/2 ≤ θ ≤ π/2',e:t=>Math.cos(t)},
+{n:'√(a² + u²)，u = a tan θ',ok:()=>true,th:(u,a)=>Math.atan(u/a),pt:(u,a)=>[a,u],hyp:(u,a)=>Math.hypot(a,u),root:(u,a)=>Math.hypot(a,u),r:'√(a² + u²)',adj:'a',opp:'u',h:'√(a² + u²)',f:'a sec θ',rng:'−π/2 < θ < π/2',e:t=>1/Math.cos(t)},
+{n:'√(u² − a²)，u = a sec θ',ok:(u,a)=>Math.abs(u)>=a,th:(u,a)=>Math.acos(a/u),pt:(u,a)=>[Math.sign(u)*a,Math.sqrt(u*u-a*a)],hyp:u=>Math.abs(u),root:(u,a)=>Math.sqrt(u*u-a*a),r:'√(u² − a²)',adj:'a',opp:'√(u² − a²)',h:'u',f:'a tan θ',rng:'0 ≤ θ < π/2 或 π/2 < θ ≤ π',e:t=>Math.tan(t)}];
+const six=(o,u,a)=>{const[x,y]=o.pt(u,a),h=o.hyp(u,a),t=o.th(u,a);return{t,side:[y/h,x/h,y/x,h/x],ang:[Math.sin(t),Math.cos(t),Math.tan(t),1/Math.cos(t)],naive:a*o.e(t),root:o.root(u,a)}};
+CG.calc.techniques2_tri={K,six};
+/* 由邊長讀出的寫法 */
+const W=[['u/a','√(a² − u²)/a','u/√(a² − u²)','a/√(a² − u²)'],['u/√(a² + u²)','a/√(a² + u²)','u/a','√(a² + u²)/a'],['√(u² − a²)/|u|','a/u','±√(u² − a²)/a','u/a']];
+const{C,fmt,$}=CG,h='techniques2_tri-';let k=0,a=2,u=1.2,p=CG.plot(h+'g',{x:[-1,1],y:[-1,1],h:430,xticks:[],yticks:[],label:'三角代換的直角三角形'});
+function draw(){const o=K[k],s=six(o,u,a),[x,y]=o.pt(u,a),L=Math.max(1.4,Math.abs(x),Math.abs(y))*1.12,ym=y>=0?[-.3*L,L]:[-L,.3*L],m=1.3*L*(p.w-52)/(p.h-52),c=x/2;p.view([c-m/2,c+m/2],ym);p.clear();
+ if(Math.abs(y)>1e-9&&Math.abs(x)>1e-9)p.area([[0,0],[x,0],[x,y]],{color:'#dfe7f5',opacity:1});
+ p.seg(0,0,x,0,{color:C.green,width:4});p.seg(x,0,x,y,{color:C.amber,width:4});p.seg(0,0,x,y,{color:C.blue,width:4});
+ const R=.2*L,n=40;p.line(Array.from({length:n+1},(_,i)=>[R*Math.cos(s.t*i/n),R*Math.sin(s.t*i/n)]),{color:C.red,width:3});p.text(.29*L*Math.cos(s.t/2),.29*L*Math.sin(s.t/2),'θ',{color:C.red,size:18,anchor:'middle',dy:6});
+ const q=.07*L,sx=Math.sign(x)||1,sy=Math.sign(y)||1;if(Math.abs(x)>.2*L&&Math.abs(y)>.15*L)p.line([[x-sx*q,0],[x-sx*q,sy*q],[x,sy*q]],{color:C.muted,width:1.4});p.dot(x,y);
+ const neg=k===2&&u<0;p.text(x/2,0,neg?'−a':o.adj,{color:C.green,anchor:'middle',dy:y>=0?24:-12,size:19});p.text(x,y/2,o.opp,{color:C.amber,anchor:sx>0?'start':'end',dx:sx*9,dy:5,size:19});p.text(x/2,y/2,neg?'|u|':o.h,{color:C.blue,anchor:sx>0?'end':'start',dx:-sx*9,dy:y>=0?-9:20,size:19});
+ CG.table(h+'t',['','由三角形讀','邊長算出','用 θ 算'],['sin θ','cos θ','tan θ','sec θ'].map((t,i)=>[t,W[k][i],...[s.side[i],s.ang[i]].map(v=>Math.abs(v)>1e6?'無定義':fmt(v))]));
+ const bad=Math.abs(s.naive-s.root)>1e-6;$(h+'s').innerHTML=`θ = ${fmt(s.t)} 弧度（${fmt(s.t*180/Math.PI,1)}°），規定的範圍是 ${o.rng}。${o.r} = <b>${fmt(s.root)}</b>，${o.f} = ${fmt(s.naive)}。`+(bad?'兩者差一個負號：這時 tan θ < 0，所以根號等於 <b>−a tan θ</b>。絕對值不能直接拿掉。':k===2?'u > a 時 tan θ ≥ 0，根號就是 a tan θ。':'在這個範圍內它不會是負的，所以開根號後不用寫絕對值。')}
+let sa,su;const lim=()=>k===0?[-a,a]:[-4,4];
+function fix(){const L=lim();su.min=L[0];su.max=L[1];if(k===2&&Math.abs(u)<a)u=u<0?-a:a;if(k===0)u=Math.max(-a,Math.min(a,u));su.set(u);draw()}
+su=CG.slider(h+'k',{label:'u',min:-4,max:4,step:.05,value:u,fmt:v=>fmt(k===2&&Math.abs(v)<a?(v<0?-a:a):v,2),on:v=>{u=k===2&&Math.abs(v)<a?(v<0?-a:a):v;draw()}});
+sa=CG.slider(h+'k',{label:'a',min:1,max:3,step:.1,value:a,fmt:v=>fmt(v,1),on:v=>{a=v;fix()}});
+CG.choice(h+'c',K.map((o,i)=>[o.n,i]),i=>{k=i;u=[1.2,2.4,3][i];fix()})(0)})()</script>
