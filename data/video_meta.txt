@@ -88,3 +88,8 @@ eBe_iEomAWc|7.4 Arc length and surfaces of revolution|3049|20241213|unlisted|Tru
 Th5EwBKCEP8|3. 大學部銜接課程 - 向量微積分 - Vector fields|4198|20240602|unlisted|True
 wmvZDY26kk0|向量微積分- Line integrals|3586|20240602|unlisted|True
 6fBJcUBEonE|向量微積分 - Conservertive vector fields and independence of path|2735|20240604|unlisted|True
+8hQuE89P51Q|向量微積分 - Green's theorem|2332|20240604|unlisted|True
+gmdKsdN_W9Y|向量微積分 - Parametric surfaces|2451|20240604|unlisted|True
+82I5sDPsD6c|向量微積分 - Surface integrals|3326|20240609|unlisted|True
+G5JfoZpNv-U|向量微積分 - Divergence theorem|2466|20240609|unlisted|True
+CkSOMNBy1tE|向量微積分 - Stokes's theorem|1798|20240609|unlisted|True

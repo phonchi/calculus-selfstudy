@@ -1,0 +1,61 @@
+{
+  "video": "G5JfoZpNv-U",
+  "deck": "ch15",
+  "step": 5,
+  "segments": [
+    {
+      "page": null,
+      "start": 0,
+      "end": 12,
+      "score": 0.0
+    },
+    {
+      "page": 173,
+      "start": 12,
+      "end": 101,
+      "score": 0.666
+    },
+    {
+      "page": 150,
+      "start": 101,
+      "end": 111,
+      "score": 0.685
+    },
+    {
+      "page": null,
+      "start": 111,
+      "end": 1663,
+      "score": 0.002
+    },
+    {
+      "page": 152,
+      "start": 1663,
+      "end": 1685,
+      "score": 0.736
+    },
+    {
+      "page": null,
+      "start": 1685,
+      "end": 1690,
+      "score": 0.0
+    },
+    {
+      "page": 135,
+      "start": 1690,
+      "end": 1727,
+      "score": 0.638
+    },
+    {
+      "page": null,
+      "start": 1727,
+      "end": 2466,
+      "score": 0.015
+    }
+  ],
+  "first": {
+    "173": 12,
+    "150": 101,
+    "152": 1663,
+    "135": 1690
+  }
+}

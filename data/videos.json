@@ -792,7 +792,6 @@
    "title": "3. 大學部銜接課程 - 向量微積分 - Vector fields",
    "dur": 4198,
    "start": 0,
-   "untimed": true,
    "term": "2024 春"
   }
  ],
@@ -802,43 +801,43 @@
    "title": "向量微積分- Line integrals",
    "dur": 3586,
    "start": 0,
-   "untimed": true
+   "term": "2024 春"
   }
  ],
  "15.3": [
   {
    "id": "6fBJcUBEonE",
    "title": "向量微積分 - Conservertive vector fields and independence of path",
-   "dur": 2736,
-   "start": 0,
-   "untimed": true
+   "dur": 2735,
+   "start": 65,
+   "term": "2024 春"
   }
  ],
  "15.4": [
   {
    "id": "8hQuE89P51Q",
    "title": "向量微積分 - Green's theorem",
-   "dur": 2333,
+   "dur": 2332,
    "start": 0,
-   "untimed": true
+   "term": "2024 春"
   }
  ],
  "15.5": [
   {
    "id": "gmdKsdN_W9Y",
    "title": "向量微積分 - Parametric surfaces",
-   "dur": 2452,
+   "dur": 2451,
    "start": 0,
-   "untimed": true
+   "term": "2024 春"
   }
  ],
  "15.6": [
   {
    "id": "82I5sDPsD6c",
    "title": "向量微積分 - Surface integrals",
-   "dur": 3327,
-   "start": 0,
-   "untimed": true
+   "dur": 3326,
+   "start": 113,
+   "term": "2024 春"
   }
  ],
  "15.7": [
@@ -846,17 +845,17 @@
    "id": "G5JfoZpNv-U",
    "title": "向量微積分 - Divergence theorem",
    "dur": 2466,
-   "start": 0,
-   "untimed": true
+   "start": 1663,
+   "term": "2024 春"
   }
  ],
  "15.8": [
   {
    "id": "CkSOMNBy1tE",
    "title": "向量微積分 - Stokes's theorem",
-   "dur": 1799,
+   "dur": 1798,
    "start": 0,
-   "untimed": true
+   "term": "2024 春"
   }
  ]
 }
