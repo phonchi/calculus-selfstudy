@@ -1,0 +1,13 @@
+<div class="viz-grid"><div id="derivatives_rect-g"></div><div id="derivatives_rect-c"></div></div><div id="derivatives_rect-t"></div><div class="status" id="derivatives_rect-s" aria-live="polite"></div>
+<script>(()=>{
+const F={'f = x，g = x²，在 x = 1':{f:x=>x,g:x=>x*x,df:1,dg:2,c:1,x:[-.35,3.7],y:[-.25,2.2]},'f = √x，g = x + 1，在 x = 1':{f:Math.sqrt,g:x=>x+1,df:.5,dg:1,c:1,x:[-.35,3.2],y:[-.2,1.65]}};
+/* parts：三塊新增面積 */
+const parts=(o,h)=>{const f=o.f(o.c),g=o.g(o.c),a=o.f(o.c+h)-f,b=o.g(o.c+h)-g;return{f,g,a,b,right:f*b,top:g*a,corner:a*b,all:o.f(o.c+h)*o.g(o.c+h)-f*g}};CG.calc.derivatives_rect={F,parts};
+const{C,fmt}=CG;let k=Object.keys(F)[0],e=0,p;
+function draw(){const o=F[k],h=.8*10**(-e/10),P=parts(o,h),{f,g,a,b}=P,box=(x0,x1,y0,y1,c)=>p.band({x:[x0,x1],y:[y0,y1]},{color:c,opacity:1}),wide=(x,y,w,t,c,min)=>w>min&&p.text(x,y,t,{anchor:'middle',dy:5,color:c,size:15});p.clear();box(0,g,0,f,'#dfe4f3');box(g,g+b,0,f,'#cfe8dc');box(0,g,f,f+a,'#f6e6c4');box(g,g+b,f,f+a,'#f3c9c3');
+for(const s of[[0,0,g+b,0],[0,f+a,g+b,f+a],[0,0,0,f+a],[g+b,0,g+b,f+a],[g,0,g,f+a],[0,f,g+b,f]])p.seg(...s,{color:'#55504a',width:1.3});
+p.text(g/2,f/2,'原來的面積 f·g',{anchor:'middle',dy:5,color:C.blue,size:14});wide(g+b/2,f/2,b,'f·Δg',C.green,.35);wide(g/2,f+a/2,a,'g·Δf',C.amber,.17);if(b>.6&&a>.15)p.text(g+b/2,f+a/2,'Δf·Δg',{anchor:'middle',dy:5,color:C.red,size:15});p.text(0,f/2,'f',{dx:-12,dy:5,anchor:'end',color:C.ink,size:16});p.text(g/2,0,'g',{dy:19,anchor:'middle',size:16});
+CG.table('derivatives_rect-t',['','f·Δg ÷ Δx','g·Δf ÷ Δx','Δf·Δg ÷ Δx','三塊合計'],[['現在',fmt(P.right/h,4),fmt(P.top/h,4),fmt(P.corner/h,4),fmt(P.all/h,4)],['Δx → 0',`f·g′ = ${fmt(f*o.dg)}`,`g·f′ = ${fmt(g*o.df)}`,'0',fmt(f*o.dg+g*o.df)]]);
+CG.$('derivatives_rect-s').textContent=`Δx = ${fmt(h,4)}。角落那塊占新增面積的 ${fmt(100*P.corner/P.all,2)}%。`+(h>.1?'縮小 Δx，看哪一塊先消失。':`角落消失後，剩下 f·g′ + g·f′ = ${fmt(f*o.dg+g*o.df)}。如果誤用 f′·g′，會得到 ${fmt(o.df*o.dg)}。`)}
+const c='derivatives_rect-c';CG.select(c,'兩個邊',Object.keys(F).map(n=>[n,n]),n=>{k=n;mk()});CG.slider(c,{label:'縮小 Δx',min:0,max:28,step:1,value:0,fmt:v=>fmt(.8*10**(-v/10),4),on:v=>{e=v;draw()}});
+function mk(){const o=F[k];p=CG.plot('derivatives_rect-g',{x:o.x,y:o.y,xname:' ',yname:' ',xticks:[],yticks:[],h:380,label:'兩邊都在長大的長方形'});draw()}mk()})()</script>

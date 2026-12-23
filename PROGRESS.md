@@ -6,7 +6,7 @@
 |---|---|---|
 | ch_p | 選讀 | 未開始 |
 | limits | 1.1–1.5 | 完成 |
-| derivatives | 2.1–2.5 | 未開始 |
+| derivatives | 2.1–2.5 | 完成 |
 | extrema | 3.1–3.5 | 未開始 |
 | optimization | 3.6–3.9 | 未開始 |
 | integration | 4.1–4.5 | 未開始 |

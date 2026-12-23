@@ -1,0 +1,13 @@
+<div class="viz-grid"><div><div id="derivatives_motion-a"></div><div id="derivatives_motion-b"></div><div id="derivatives_motion-d"></div></div><div><div id="derivatives_motion-c"></div><div id="derivatives_motion-t"></div></div></div><div class="status" id="derivatives_motion-s" aria-live="polite"></div>
+<script>(()=>{
+const F={'往上丟的球':{s:t=>-4.9*t*t+14.7*t+19.6,v:t=>-9.8*t+14.7,a:()=>-9.8,T:4,y:[-6,36],vy:[-30,20],ay:[-14,4],up:'往上',dn:'往下',end:'即將著地，速度 −24.5 公尺/秒。'},'直線上來回的滑塊':{s:t=>t**3-6*t*t+9*t,v:t=>3*t*t-12*t+9,a:t=>6*t-12,T:4,y:[-1,5.4],vy:[-5,10],ay:[-14,14],up:'往正向',dn:'往負向'}};
+/* mode：靜止、變快、變慢、等速瞬間 */
+const mode=(v,a)=>Math.abs(v)<1e-6?'stop':Math.abs(a)<1e-6?'flat':v*a>0?'fast':'slow';CG.calc.derivatives_motion={F,mode};
+const{C,fmt}=CG;let k='往上丟的球',t=.5,A,B,D;
+function draw(){const o=F[k],s=o.s(t),v=o.v(t),a=o.a(t),H=o.y[1]-o.y[0],q=mode(v,a);for(const[p,f,c,n]of[[A,o.s,C.blue,'位置 s'],[B,o.v,C.green,'速度 v'],[D,o.a,C.amber,'加速度 a']]){p.clear();p.vline(t,{color:C.muted,dash:'4 5',width:1});p.fn(f,{from:0,to:o.T,color:c});p.dot(t,f(t));p.text(p.x[1],p.y[1],n,{anchor:'end',dx:-6,dy:16,color:c,size:15})}
+A.seg(-.45,s,t,s,{color:C.muted,dash:'2 5',width:1.2});A.dot(-.45,s,{r:9,color:C.red});const L=v/(o.vy[1]-o.vy[0])*H*.9;if(Math.abs(L)>.03*H)A.arrow(-.25,s,-.25,Math.max(o.y[0],Math.min(o.y[1],s+L)),{color:C.green,width:3});
+if(q!=='stop'){const w=.45,sl=v;A.line([[t-w,s-sl*w],[t+w,s+sl*w]],{color:C.green,width:2.6})}else A.line([[t-.45,s],[t+.45,s]],{color:C.green,width:2.6});
+CG.tiles('derivatives_motion-t',[['時間 t（秒）',fmt(t,2)],['s（公尺）',fmt(s,2)],['v（公尺/秒）',fmt(v,2)],['a（公尺/秒²）',fmt(a,2)],['速率 |v|',fmt(Math.abs(v),2)]]);
+const d=v>0?o.up:o.dn;CG.$('derivatives_motion-s').textContent={stop:`v = 0，這一瞬間停住，正要轉向。加速度是 ${fmt(a,1)}，不是 0，所以不會一直停著。`,flat:`a = 0，速度這一瞬間沒有在變。物體仍然${d}移動，速率 ${fmt(Math.abs(v),2)}。`,fast:`${d}移動。v 和 a 同號，速率正在變大。`,slow:`${d}移動。v 和 a 異號，速率正在變小。`}[q]+(o.end&&t>=o.T-1e-9?' '+o.end:'')}
+const c='derivatives_motion-c';CG.choice(c,Object.keys(F).map(n=>[n,n]),n=>{k=n;A&&mk()})(0);const S=CG.slider(c,{label:'時間 t',min:0,max:4,step:.05,value:t,fmt:v=>fmt(v,2)+' 秒',on:v=>{t=v;draw()}}),W=document.createElement('div');W.className='controls';CG.$(c).append(W);CG.button(W,'跳到下一個 v = 0',()=>{const o=F[k],Z=[1,1.5,3].filter(z=>Math.abs(o.v(z))<1e-6);t=Z.find(z=>z>t+1e-6)??Z[0];S.set(t);draw()});
+function mk(){const o=F[k],x=[-.7,4.3],q={x,xname:'t',xticks:[1,2,3,4]};A=CG.plot('derivatives_motion-a',{...q,y:o.y,h:270,yname:'s',label:'位置對時間'});B=CG.plot('derivatives_motion-b',{...q,y:o.vy,h:190,ny:4,yname:'v',label:'速度對時間'});D=CG.plot('derivatives_motion-d',{...q,y:o.ay,h:170,ny:4,yname:'a',label:'加速度對時間'});draw()}mk()})()</script>

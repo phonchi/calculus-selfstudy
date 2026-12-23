@@ -1,0 +1,12 @@
+<div class="viz-grid"><div id="derivatives_secant-g"></div><div id="derivatives_secant-c"></div></div><div id="derivatives_secant-t"></div><div class="status" id="derivatives_secant-s" aria-live="polite"></div>
+<script>(()=>{
+/* m 是切線斜率；null 表示不存在 */
+const F={'x² + 1，c = −1':{f:x=>x*x+1,c:-1,m:-2,x:[-3.2,1.6],y:[-1,8]},'x³ + 2x，c = 1':{f:x=>x**3+2*x,c:1,m:5,x:[-.8,2.4],y:[-4,14]},'√x，c = 1':{f:x=>x<0?NaN:Math.sqrt(x),c:1,m:.5,x:[-.4,3],y:[-.3,2]},'sin x，c = 0':{f:Math.sin,c:0,m:1,x:[-2.6,2.6],y:[-1.7,1.7]},'|x − 2|，c = 2':{f:x=>Math.abs(x-2),c:2,m:null,x:[-.2,4.2],y:[-1,2.4]}};
+const quo=(f,c,h)=>(f(c+h)-f(c))/h;CG.calc.derivatives_secant={F,quo};
+const{C,fmt}=CG;let k=Object.keys(F)[0],e=0,p;
+function draw(){const o=F[k],h=10**(-e/10),y0=o.f(o.c),R=quo(o.f,o.c,h),L=quo(o.f,o.c,-h),ln=(m,a)=>p.line([[o.x[0],y0+m*(o.x[0]-o.c)],[o.x[1],y0+m*(o.x[1]-o.c)]],a);p.clear();p.fn(o.f,{breaks:[o.c]});ln(L,{color:C.amber,width:2});ln(R,{color:C.red,width:2});if(o.m!=null)ln(o.m,{color:C.green,dash:'7 6',width:2.6});
+p.dot(o.c-h,o.f(o.c-h),{color:C.amber});p.dot(o.c+h,o.f(o.c+h));p.dot(o.c,y0,{color:C.ink});if(h>.15){p.text(o.c+h,o.f(o.c+h),'右邊的 Q',{dx:9,dy:14,color:C.red});p.text(o.c-h,o.f(o.c-h),'左邊的 Q',{dx:-9,dy:-9,anchor:'end',color:C.amber})}
+CG.tiles('derivatives_secant-t',[['Δx 的大小',fmt(h,4)],['左邊割線斜率',fmt(L,4)],['右邊割線斜率',fmt(R,4)],['切線斜率',o.m==null?'不存在':fmt(o.m)]]);
+CG.$('derivatives_secant-s').textContent=o.m==null?'左邊永遠是 −1，右邊永遠是 1。再靠近也不會相等，所以沒有切線。':`兩個割線斜率相差 ${fmt(Math.abs(R-L),4)}。`+(h>.05?'繼續縮小 Δx，看兩個數往哪裡靠。':`兩邊都靠向 ${fmt(o.m)}，這就是導數。`)}
+const c='derivatives_secant-c';CG.select(c,'函數',Object.keys(F).map(n=>[n,n]),n=>{k=n;mk()});CG.slider(c,{label:'縮小 Δx',min:0,max:30,step:1,value:0,fmt:v=>fmt(10**(-v/10),4),on:v=>{e=v;draw()}});
+function mk(){p=CG.plot('derivatives_secant-g',{x:F[k].x,y:F[k].y,label:'左右兩條割線與切線'});draw()}mk()})()</script>

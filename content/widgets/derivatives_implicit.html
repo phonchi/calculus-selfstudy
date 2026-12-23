@@ -1,0 +1,16 @@
+<div class="viz-grid"><div id="derivatives_implicit-g"></div><div><div id="derivatives_implicit-c"></div><div id="derivatives_implicit-t"></div></div></div><div class="status" id="derivatives_implicit-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,{cos,sin,sqrt}=Math,r=y=>y**3+y*y-5*y+4;let lo=-4,hi=-3;for(let i=0;i<60;i++){const m=(lo+hi)/2;r(m)<0?lo=m:hi=m}
+/* 例 2：x² = r(y)。右半由上往下，再接左半由下往上 */
+const yb=hi,ex2=t=>{const top=2.4,s=t<.5?1:-1,w=t<.5?t*2:2-2*t,y=top+(yb-top)*w;return[s*sqrt(Math.max(0,r(y))),y]},ty=(y,s)=>{const w=(y-2.4)/(yb-2.4);return s>0?w/2:1-w/2};
+const F={'x² + 4y² = 4':{F:(x,y)=>x*x+4*y*y-4,P:t=>[2*cos(2*PI*t),sin(2*PI*t)],N:(x,y)=>-x,D:(x,y)=>4*y,n:'−x',d:'4y',w:2.9,t0:.875,go:[['例題 4 的點',.875],['右頂點',0],['上頂點',.25]]},'x² + y² = 25':{F:(x,y)=>x*x+y*y-25,P:t=>[5*cos(2*PI*t),5*sin(2*PI*t)],N:(x,y)=>-x,D:(x,y)=>y,n:'−x',d:'y',w:8.5,t0:.1476,go:[['(3, 4)',Math.acos(.6)/(2*PI)],['(5, 0)',0],['(0, −5)',.75]]},'y³ + y² − 5y − x² = −4':{F:(x,y)=>r(y)-x*x,P:ex2,N:(x,y)=>2*x,D:(x,y)=>3*y*y+2*y-5,n:'2x',d:'3y² + 2y − 5',w:5.6,cy:-.7,open:1,t0:ty(0,1),go:[['(2, 0)',ty(0,1)],['(1, 1)',ty(1,1)],['(1, −3)',ty(-3,1)],['最低點',.5]]},'x²(x² + y²) = y²':{F:(x,y)=>x*x*(x*x+y*y)-y*y,P:t=>{const s=t<.5?1:-1,x=(t<.5?4*t-1:3-4*t)*.93;return[x,s*x*x/sqrt(1-x*x)]},N:(x,y)=>x*(2*x*x+y*y),D:(x,y)=>y*(1-x*x),n:'x(2x² + y²)',d:'y(1 − x²)',w:3.2,two:1,t0:(sqrt(.5)/.93+1)/4,go:[['例題 8 的點',(sqrt(.5)/.93+1)/4],['原點',.25]]}};
+/* kind：斜率是數、鉛直、或 0/0 */
+const kind=(n,d)=>Math.abs(d)<1e-6?(Math.abs(n)<1e-6?'both':'vert'):'num';CG.calc.derivatives_implicit={F,kind,ty,yb};
+const{C,fmt,range}=CG;let k=Object.keys(F)[0],t=.875,p,S,B;
+function draw(){const o=F[k],[x,y]=o.P(t),n=o.N(x,y),d=o.D(x,y),q=kind(n,d),m=n/d;p.clear();if(o.two){p.line(range(0,.4999,300).map(o.P));p.line(range(.5,1,300).map(o.P))}else p.line(range(0,1,900).map(o.P));
+if(q==='vert')p.vline(x,{color:C.green,width:3});else if(q==='num'){const L=2.4*o.w/Math.hypot(1,m);p.line([[x-L,y-m*L],[x+L,y+m*L]],{color:C.green,width:2.6})}p.dot(x,y);p.text(x,y,'P',{dx:9,dy:-10,color:C.red,size:16});
+CG.tiles('derivatives_implicit-t',[['點 (x, y)',`(${fmt(x)}, ${fmt(y)})`],['分子 '+o.n,fmt(n)],['分母 '+o.d,fmt(d)],['dy/dx',q==='num'?fmt(m):q==='vert'?'不存在':'0/0']]);
+CG.$('derivatives_implicit-s').textContent={vert:'分母是 0，分子不是 0。切線是鉛直的，在這一點附近 y 不能寫成 x 的可微函數。',both:'分子分母都是 0，公式沒有告訴你答案。這裡有兩支曲線通過，而且都貼著 x 軸，要另外看圖形或用顯函數判斷。',num:Math.abs(m)<5e-4?'分子是 0，切線水平。':Math.abs(m)>8?'分母很小，切線已經很陡，快要鉛直了。':`把 P 的兩個座標都代進公式，斜率 ${fmt(m)}。`}[q]}
+const c='derivatives_implicit-c';CG.select(c,'曲線',Object.keys(F).map(n=>[n,n]),n=>{k=n;mk()});S=CG.slider(c,{label:'沿曲線移動 P',min:0,max:1,step:.0025,value:t,fmt:()=>'',on:v=>{t=v;draw()}});B=document.createElement('div');B.className='controls';CG.$(c).append(B);
+function mk(){const o=F[k];p=CG.plot('derivatives_implicit-g',{x:[-o.w,o.w],y:[-1,1],h:430,label:'隱函數曲線與切線'});const h=o.w*(p.h-52)/(p.w-52),cy=o.cy||0;p.view([-o.w,o.w],[cy-h,cy+h]);B.innerHTML='';for(const[n,v]of o.go)CG.button(B,n,()=>{t=v;S.set(v);draw()});
+p.onpoint((a,b)=>{let z=1e9;for(let i=0;i<=400;i++){const q=o.P(i/400),e=Math.hypot(q[0]-a,q[1]-b);if(e<z){z=e;t=i/400}}S.set(t);draw()});t=o.t0;S.set(t);draw()}mk()})()</script>
