@@ -1,0 +1,34 @@
+<div id="polar_draw-c"></div><div id="polar_draw-p"></div><div class="viz-two"><div id="polar_draw-l"></div><div id="polar_draw-r"></div></div><div id="polar_draw-t"></div><div class="status" id="polar_draw-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,{sin,cos}=Math;
+/* m：右圖半徑；T：θ 的終點；once：描完一次要轉多少 */
+const K=CG.calc.polar_draw={
+ rose:{f:(u,n)=>2*cos(n*u),m:()=>2.3,T:2*PI,once:n=>n%2?PI:2*PI,par:['花瓣參數 n',1,6,1,3],name:n=>`r = 2 cos ${n===1?'':n}θ`,say:n=>n===1?'n = 1 是直徑 2 的圓，轉 π 就畫完。':n%2?`n = ${n} 是奇數：${n} 瓣，轉 π 就畫完，之後整條重描。`:`n = ${n} 是偶數：${2*n} 瓣，要轉 2π 才畫完。`},
+ lima:{f:(u,a)=>a+cos(u),m:a=>a+1.35,T:2*PI,once:()=>2*PI,par:['a/b（b = 1）',.2,3,.1,.5],name:a=>`r = ${CG.fmt(a,1)} + cos θ`,say:a=>a<1-1e-9?'a/b < 1：r 有一段是負的，多出內圈。':Math.abs(a-1)<1e-9?'a/b = 1：r 剛好碰到 0，是心臟線，極點有尖點。':a<2-1e-9?'1 < a/b < 2：r 永遠是正的，左側凹進去。':'a/b ≥ 2：凸蚶線，沒有凹陷。'},
+ card:{f:u=>2-2*cos(u),m:()=>4.4,T:2*PI,once:()=>2*PI,name:()=>'r = 2 − 2 cos θ',say:()=>'心臟線。r 永遠 ≥ 0，在 θ = 0 和 2π 回到極點。'},
+ sine:{f:u=>2*sin(u),m:()=>2.3,T:2*PI,once:()=>PI,name:()=>'r = 2 sin θ',say:()=>'直徑 2 的圓。轉 π 就畫完；之後 r 是負的，點畫在反方向，又描同一個圓。'},
+ lem:{f:u=>cos(2*u)>=-1e-12?2*Math.sqrt(Math.max(0,cos(2*u))):NaN,m:()=>2.3,T:2*PI,once:()=>2*PI,name:()=>'r² = 4 cos 2θ',say:()=>'這裡取 r ≥ 0。cos 2θ < 0 的角度沒有點，所以左圖斷開、右圖上下兩側是空的。'},
+ spi:{f:u=>u/2,m:()=>6.6,T:4*PI,once:()=>4*PI,name:()=>'r = θ/2',say:()=>'阿基米德螺線。左圖是直線，每轉一圈 r 增加 π。'},
+ sec:{f:u=>Math.abs(cos(u))<1e-9?NaN:1/cos(u),m:()=>4.2,T:2*PI,once:()=>PI,name:()=>'r = sec θ',say:()=>'鉛直線 x = 1。θ 超過 π/2 後 r 是負的，點仍然落在 x = 1 上。θ = π/2、3π/2 沒有定義。'}};
+/* 依 r 的正負切段；|r| 太大或沒有定義就斷筆 */
+K.seg=(f,a,b,n,cap)=>{const O=[];let s=0,c=null;for(let i=0;i<=n;i++){const u=a+(b-a)*i/n,r=f(u);if(!Number.isFinite(r)||Math.abs(r)>cap){c=null;continue}const q=r<-1e-9?-1:r>1e-9?1:s||1;if(!c||q!==s){const p=c&&c.p[c.p.length-1];c={s:q,p:p?[p]:[]};O.push(c)}s=q;c.p.push([u,r])}return O};
+const{C,fmt}=CG,pf=v=>{const s=fmt(v,2);return s==='0'?'0':(s==='1'?'':s)+'π'},I='polar_draw-';let k='rose',a=3,u=1.05,L,G,S;const P=(r,t)=>[r*cos(t),r*sin(t)],f=t=>K[k].f(t,a);
+/* 刻度數字重畫在最上層，曲線不會蓋住 */
+const up=p=>{const b=p.svg.querySelector&&p.svg.querySelector('g');if(b&&b.querySelectorAll)b.querySelectorAll('text').forEach(e=>{const c=e.cloneNode(true);c.setAttribute('paint-order','stroke');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',4);p.top.appendChild(c)})};
+const eq=(x,y,w)=>{const q=(y[1]-y[0])/(x[1]-x[0]);return typeof innerWidth!=='undefined'&&innerWidth<600?(378*q+52)*w/430/1.12:Math.round((w-52)*q+52)};
+const nm=v=>{const n=Math.round(2*v/PI);return n===0?'0':n%2?(n===1?'':n)+'π/2':(n===2?'':n/2)+'π'};
+function mk(){const o=K[k],m=o.m(a),lo=k==='spi'||k==='card'||k==='lem'?-m*.15:-m;L=CG.plot(I+'l',{x:[-.25,o.T+.3],y:[lo,m],w:520,h:470,xticks:Array.from({length:Math.round(o.T/PI*(o.T>7?1:2))},(_,i)=>(i+1)*PI/(o.T>7?1:2)),xfmt:nm,xname:'θ',yname:'r',label:'r 對 θ 的函數圖形'});
+ const x=[-m*1.16,m*1.16],y=[-m,m],st=m>5?2:1,tk=[];for(let v=-Math.floor(m/st)*st;v<=m;v+=st)tk.push(v);G=CG.plot(I+'r',{x,y,w:520,h:eq(x,y,520),xticks:tk,yticks:tk,label:'極座標圖形'})}
+function draw(){const o=K[k],m=o.m(a),r=f(u),ok=Number.isFinite(r),col=s=>s<0?C.red:C.blue;L.clear();G.clear();up(L);up(G);
+ for(const s of K.seg(f,0,o.T,900,m*1.3))L.line(s.p,{color:col(s.s),opacity:.28,width:2});for(let q=1;q<m;q+=m>5?2:1)G.line(CG.range(0,2*PI,90).map(t=>P(q,t)),{color:'#cfc8b8',width:1.1});
+ if(u>0){const A=K.seg(f,0,u,900,m*1.3);for(const s of A){L.line(s.p,{color:col(s.s),width:3.2});G.line(s.p.map(([t,q])=>P(q,t)),{color:col(s.s),width:3.2})}}
+ G.seg(0,0,...P(m*.98,u),{color:C.amber,width:2.4});G.text(...P(m*.8,u),'射線 θ',{color:C.amber,dx:6,dy:-6,size:13});
+ if(ok){L.seg(u,0,u,r,{color:C.muted,dash:'4 4',width:1.6});L.dot(u,r,{r:6.5});if(r<0)G.seg(0,0,...P(r,u),{color:C.red,width:2,dash:'5 4'});if(Math.abs(r)<m*1.3)G.dot(...P(r,u),{r:6.5})}
+ const p=ok?P(r,u):null;CG.tiles(I+'t',[['方程式',o.name(a)],['θ',`${pf(u/PI)}`],['r',ok?fmt(r,2):'沒有點'],['點 (x, y)',ok&&Math.abs(r)<100?`(${fmt(p[0],2)}, ${fmt(p[1],2)})`:ok?'很遠':'沒有點'],['描完一次要轉',nm(o.once(a))]]);
+ CG.$(I+'s').textContent=(ok&&r<-1e-9?`r 是負的：先面向 θ，再倒退 ${fmt(-r,2)}，點在射線的反方向。`:'')+(k!=='spi'&&u>o.once(a)+1e-6?'圖形已經畫完，現在是重描。':'')+o.say(a)}
+CG.select(I+'c','圖形',[['玫瑰線 r = 2 cos nθ（例題 4 是 n = 3）','rose'],['蚶線 r = a + b cos θ','lima'],['心臟線 r = 2 − 2 cos θ','card'],['圓 r = 2 sin θ','sine'],['雙紐線 r² = 4 cos 2θ','lem'],['阿基米德螺線 r = θ/2','spi'],['直線 r = sec θ（例題 3c）','sec']],v=>{k=v;const o=K[k];a=o.par?o.par[4]:0;par();S.max=o.T;u=k==='spi'?7:1.05;S.set(u);mk();draw()});
+S=CG.slider(I+'c',{label:'轉到的角度 θ',min:0,max:2*PI,value:1.05,fmt:v=>pf(v/PI),on:v=>{u=v;draw()}});
+const B=document.createElement('div');B.className='controls';CG.at(I+'c').append(B);let T=null;const stop=b=>{clearInterval(T);T=null;b.textContent='播放'};
+CG.button(B,'播放',b=>{if(T)return stop(b);if(u>=K[k].T-1e-9)u=0;b.textContent='暫停';T=setInterval(()=>{const e=K[k].T;u=Math.min(e,u+e/240);S.set(u);draw();if(u>=e)stop(b)},40)},true);CG.button(B,'停在描完一次',()=>{u=K[k].once(a);S.set(u);draw()});
+function par(){const h=CG.at(I+'p');h.innerHTML='';const p=K[k].par;if(p)CG.slider(h,{label:p[0],min:p[1],max:p[2],step:p[3],value:a,fmt:v=>fmt(v,1),on:v=>{a=+v.toFixed(2);mk();draw()}})}
+par();mk();draw()})()</script>

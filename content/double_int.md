@@ -82,7 +82,7 @@ $$\begin{aligned}\int_{g_1(x)}^{g_2(x)}f_y(x,y)\,dy&=f(x,y)\Big|_{g_1(x)}^{g_2(x
 
 == 驗算與錯法
 **換次序驗算。** 同一個三角形也可以寫成 $1\le y\le2$、$y\le x\le2$：
-$$\int_1^2\int_y^2(2xy+3y^2)\,dx\,dy=\int_1^2\left[x^2y+3xy^2\right]_{x=y}^{x=2}dy=\int_1^2(4y+6y^2-4y^3)\,dy$$
+$$\begin{aligned}\int_1^2\int_y^2(2xy+3y^2)\,dx\,dy&=\int_1^2\left[x^2y+3xy^2\right]_{x=y}^{x=2}dy\\&=\int_1^2(4y+6y^2-4y^3)\,dy\end{aligned}$$
 $$=\left[2y^2+2y^3-y^4\right]_1^2=(8+16-16)-(2+2-1)=5$$
 相同。
 
@@ -628,7 +628,7 @@ $$V=\int_0^4\frac{\pi(4-z)}{\sqrt2}\,dz=\frac\pi{\sqrt2}\cdot8=4\sqrt2\,\pi$$
 
 == 驗算與錯法
 **用極座標驗算（14.3）。** 圓 $x^2+y^2=y$ 是 $r=\sin\theta$，$0\le\theta\le\pi$：
-$$V=\int_0^\pi\int_0^{\sin\theta}(r\sin\theta-r^2)\,r\,dr\,d\theta=\int_0^\pi\left(\frac{\sin^4\theta}3-\frac{\sin^4\theta}4\right)d\theta=\frac1{12}\cdot\frac{3\pi}8=\frac\pi{32}$$
+$$\begin{aligned}V&=\int_0^\pi\int_0^{\sin\theta}(r\sin\theta-r^2)\,r\,dr\,d\theta\\&=\int_0^\pi\left(\frac{\sin^4\theta}3-\frac{\sin^4\theta}4\right)d\theta\\&=\frac1{12}\cdot\frac{3\pi}8\\&=\frac\pi{32}\end{aligned}$$
 
 **常見錯法一。** 用拋物面和 $xy$ 平面的交線 $x^2+y^2=1$ 當區域。$z=0$ 不是這個立體的底，區域要由兩個曲面的交線決定。
 

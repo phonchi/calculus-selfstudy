@@ -1,0 +1,19 @@
+<div id="techniques_tabular-c"></div><div id="techniques_tabular-g"></div><div id="techniques_tabular-p"></div>
+<script>(()=>{const e=Math.exp,s=Math.sin,c=Math.cos;
+/* L 左欄（微分）、R 右欄（積分）：[文字, 函數]；T 每個斜乘積的文字（已含正負號）；loop：左欄不會到 0 */
+const K=[{n:'∫ x² sin x dx',f:x=>x*x*s(x),L:[['x²',x=>x*x],['2x',x=>2*x],['2',()=>2],['0',()=>0]],R:[['sin x',s],['−cos x',x=>-c(x)],['−sin x',x=>-s(x)],['cos x',c]],T:['−x² cos x','+ 2x sin x','+ 2 cos x']},
+{n:'∫ x² e⁻ˣ dx',f:x=>x*x*e(-x),L:[['x²',x=>x*x],['2x',x=>2*x],['2',()=>2],['0',()=>0]],R:[['e⁻ˣ',x=>e(-x)],['−e⁻ˣ',x=>-e(-x)],['e⁻ˣ',x=>e(-x)],['−e⁻ˣ',x=>-e(-x)]],T:['−x² e⁻ˣ','− 2x e⁻ˣ','− 2 e⁻ˣ']},
+{n:'∫ x³ e²ˣ dx',f:x=>x**3*e(2*x),L:[['x³',x=>x**3],['3x²',x=>3*x*x],['6x',x=>6*x],['6',()=>6],['0',()=>0]],R:[['e²ˣ',x=>e(2*x)],['e²ˣ/2',x=>e(2*x)/2],['e²ˣ/4',x=>e(2*x)/4],['e²ˣ/8',x=>e(2*x)/8],['e²ˣ/16',x=>e(2*x)/16]],T:['x³e²ˣ/2','− 3x²e²ˣ/4','+ 6xe²ˣ/8','− 6e²ˣ/16']},
+{n:'∫ eˣ sin x dx',loop:1,f:x=>e(x)*s(x),L:[['sin x',s],['cos x',c],['−sin x',x=>-s(x)]],R:[['eˣ',e],['eˣ',e],['eˣ',e]],T:['eˣ sin x','− eˣ cos x']}];
+const sum=(o,x)=>o.T.reduce((t,_,i)=>t+(i%2?-1:1)*o.L[i][1](x)*o.R[i+1][1](x),0),F=(o,x)=>sum(o,x)/(o.loop?2:1);CG.calc.techniques_tabular={K,sum,F};
+const{C,el,$,fmt}=CG,h='techniques_tabular-',sm=innerWidth<600,W=sm?430:640,X=sm?[42,150,300]:[90,240,430],Y=i=>74+i*58;
+function pic(o,k,end){const g=$(h+'g');g.innerHTML='';const n=o.L.length,H=Y(n-1)+44,S=el(g,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'表格法'}),t=(x,y,m,a={})=>el(S,'text',{x,y,'text-anchor':'middle','font-size':a.z||21,'font-weight':a.w||600,fill:a.c||C.ink},m);
+ t(X[0],32,'正負號',{z:14,c:C.muted});t(X[1],32,'u：一直微分',{z:15,c:C.muted});t(X[2],32,'dv：一直積分',{z:15,c:C.muted});el(S,'line',{x1:12,x2:W-12,y1:44,y2:44,stroke:C.line,'stroke-width':1.5});
+ for(let i=0;i<=k;i++){const hot=!end&&i===k-1,c=i%2?C.red:C.green;if(i<n-1&&i<k){el(S,'line',{x1:X[1]+42,y1:Y(i)-2,x2:X[2]-48,y2:Y(i+1)-12,stroke:hot||end?c:'#c9c1b0','stroke-width':hot?5:3});}
+  if(i<n-1||o.loop)t(X[0],Y(i)+1,i%2?'−':'+',{z:27,c});t(X[1],Y(i),o.L[i][0],{c:i===n-1&&!o.loop?C.muted:C.blue});t(X[2],Y(i),o.R[i][0],{c:C.amber})}
+ for(let i=k+1;i<n;i++)for(const x of X.slice(1))t(x,Y(i),'?',{c:'#d6cfbf'});
+ if(o.loop&&k===n-1)el(S,'line',{x1:X[1]+46,y1:Y(k)-7,x2:X[2]-34,y2:Y(k)-7,stroke:C.purple,'stroke-width':4,'stroke-dasharray':'8 5'})}
+function frames(o){const n=o.L.length,Z=[];for(let k=0;k<n;k++)Z.push({k,say:k===0?`先寫第一列：左邊放要微分的 ${o.L[0][0]}，右邊放要積分的 ${o.R[0][0]}，正負號從 + 開始。`:`左欄微分得 ${o.L[k][0]}，右欄積分得 ${o.R[k][0]}。粗線相乘再配上第 ${k} 列的 ${k%2?'+':'−'} 號：<b>${o.T[k-1].replace(/^\+ /,'')}</b>。目前累積：${o.T.slice(0,k).join(' ')}${o.loop&&k===n-1?'。第三列左右相乘是 −eˣ sin x，原式出現了。':!o.loop&&k===n-1?'。左欄到 0，可以停。':''}`});
+ Z.push({k:n-1,end:1,say:o.loop?`第三列不再斜乘，改成橫著乘再積分：I = eˣ sin x − eˣ cos x + ∫ (−sin x) eˣ dx = eˣ(sin x − cos x) − I。移項除以 2：<b>I = eˣ(sin x − cos x)/2 + C</b>。`:`全部相加：<b>${o.T.join(' ')} + C</b>。最後一列是 0，剩下的積分 ∫ 0 dx 只貢獻常數。`});return Z}
+let o=K[0],st;const draw=f=>{pic(o,f.k,f.end);const q=$(h+'p');if(!f.end){q.innerHTML='';return}CG.table(q,['x','答案的導數','原來的函數'],[.5,1,2].map(x=>[x,fmt((F(o,x+1e-5)-F(o,x-1e-5))/2e-5,4),fmt(o.f(x),4)]))};
+const box=document.createElement('div'),pick=CG.choice(h+'c',K.map(q=>[q.n,q]),q=>{o=q;if(st)st.set(frames(q));else st=CG.stepper(box,{frames:frames(q),delay:2200,draw})});$(h+'p').after(box);pick(0)})()</script>

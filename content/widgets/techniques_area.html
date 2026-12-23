@@ -1,0 +1,19 @@
+<div id="techniques_area-c"></div><div class="viz-grid"><div id="techniques_area-g"></div><div><div id="techniques_area-k"></div><div id="techniques_area-t"></div></div></div><div class="status" id="techniques_area-s" aria-live="polite"></div>
+<script>(()=>{
+/* 參數 x：u(x)、v(x) 都遞增且非負；P 是 ∫u dv 的反導函數，R 是 ∫v du 的反導函數 */
+const K=[{n:'arcsin（例 4）',u:Math.asin,v:x=>x,P:x=>x*Math.asin(x)+Math.sqrt(1-x*x),R:x=>-Math.sqrt(1-x*x),t:[0,1],vx:[-.12,1.15],uy:[-.18,1.8],un:'u = arcsin x',vn:'v = x',I:'∫ arcsin x dx',J:'∫ x/√(1 − x²) dx',cap:'u = arcsin v'},
+{n:'ln（例 3）',u:Math.log,v:x=>x,P:x=>x*Math.log(x)-x,R:x=>x,t:[1,4],vx:[-.4,4.5],uy:[-.16,1.6],un:'u = ln x',vn:'v = x',I:'∫ ln x dx',J:'∫ 1 dx',cap:'u = ln v'},
+{n:'x eˣ（例 1）',u:x=>x,v:Math.exp,P:x=>(x-1)*Math.exp(x),R:Math.exp,t:[0,1.6],vx:[-.5,5.6],uy:[-.2,1.85],un:'u = x',vn:'v = eˣ',I:'∫ x eˣ dx',J:'∫ eˣ dx',cap:'u = ln v'}];
+const areas=(o,a,b)=>({blue:o.P(b)-o.P(a),gold:o.R(b)-o.R(a),big:o.u(b)*o.v(b),small:o.u(a)*o.v(a)});CG.calc.techniques_area={K,areas};
+const{C,fmt,$,range}=CG,h='techniques_area-';let o=K[0],fa=0,fb=1,p;const at=f=>o.t[0]+f*(o.t[1]-o.t[0]);
+function draw(){const a=at(fa),b=at(fb),sq=(a,b)=>range(0,1,121).map(t=>a+(b-a)*(1-(1-t)**2)),q=sq(a,b).map(x=>[o.v(x),o.u(x)]),[va,ua]=q[0],[vb,ub]=q[120],r=areas(o,a,b);p.view(o.vx,o.uy);p.clear();
+ p.area([[va,0],...q,[vb,0]],{color:'#c6d9f2',opacity:1});p.area([[0,ua],...q,[0,ub]],{color:'#f6dda6',opacity:1});if(r.small>1e-9)p.area([[0,0],[va,0],[va,ua],[0,ua]],{color:'#cfcabf',opacity:1});
+ p.line([[0,ub],[vb,ub],[vb,0]],{color:C.ink,width:1.8});p.line(sq(o.t[0],o.t[1]).map(x=>[o.v(x),o.u(x)]),{color:C.blue,width:1.6,dash:'5 5'});p.line(q,{width:3.4});p.dot(va,ua,{color:C.green});p.dot(vb,ub);
+ /* 標籤放在各塊的形心 */
+ let B=[0,0,0],G=[0,0,0];for(let i=0;i<120;i++){const[v0,u0]=q[i],[v1,u1]=q[i+1],v=(v0+v1)/2,u=(u0+u1)/2,dv=v1-v0,du=u1-u0;B[0]+=u*dv;B[1]+=v*u*dv;B[2]+=u*u/2*dv;G[0]+=v*du;G[1]+=v*v/2*du;G[2]+=v*u*du}
+ if(r.blue>.1*r.big)p.text(B[1]/B[0],B[2]/B[0],'∫ u dv',{anchor:'middle',dy:5,size:17,color:C.blue});if(r.gold>.1*r.big)p.text(G[1]/G[0],G[2]/G[0],'∫ v du',{anchor:'middle',dy:5,size:17,color:C.amber});p.text(vb,ub,'終點',{dx:-8,dy:-9,anchor:'end',color:C.red});
+ CG.tiles(h+'t',[['藍 ∫ u dv',fmt(r.blue)],['黃 ∫ v du',fmt(r.gold)],['藍 + 黃',fmt(r.blue+r.gold)],['大長方形',fmt(r.big)],['小長方形',fmt(r.small)],['大 − 小',fmt(r.big-r.small)]]);
+ $(h+'s').innerHTML=`${o.un}，${o.vn}。藍色 ${o.I} = ${fmt(r.big-r.small)} − ${fmt(r.gold)} = <b>${fmt(r.blue)}</b>，黃色是 ${o.J}。${r.small>1e-9?`起點的小長方形 ${fmt(r.small)} 不屬於藍也不屬於黃，所以要扣掉。`:'起點的長方形面積是 0，大長方形就是藍加黃。'}`}
+p=CG.plot(h+'g',{x:o.vx,y:o.uy,h:420,xname:'v',yname:'u',label:'長方形被曲線分成兩塊'});
+const sb=CG.slider(h+'k',{label:'終點 x = b',min:.55,max:1,step:.05,value:1,fmt:f=>fmt(at(f),2),on:f=>{fb=f;draw()}}),sa=CG.slider(h+'k',{label:'起點 x = a',min:0,max:.5,step:.05,value:0,fmt:f=>fmt(at(f),2),on:f=>{fa=f;draw()}});
+CG.choice(h+'c',K.map(q=>[q.n,q]),q=>{o=q;sb.set(fb);sa.set(fa);draw()})(0)})()</script>

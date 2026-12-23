@@ -134,7 +134,7 @@ $$\text{曲面面積}=\iint_R dS=\iint_R\sqrt{1+[f_x(x,y)]^2+[f_y(x,y)]^2}\;dA$$
 - $2\sqrt{2+4x^2}=2\sqrt2\sqrt{1+2x^2}$ :: 提出 $\sqrt2$，湊成 $1+(\ )^2$ 的樣子。
 - $x=\frac{\tan\theta}{\sqrt2},\quad dx=\frac{\sec^2\theta}{\sqrt2}\,d\theta$ :: 這樣 $1+2x^2=1+\tan^2\theta=\sec^2\theta$。
 - $\int2\sqrt{2+4x^2}\,dx=2\int\sec^3\theta\,d\theta$ :: $2\sqrt2\cdot\sec\theta\cdot\frac{\sec^2\theta}{\sqrt2}=2\sec^3\theta$。
-- $=\sec\theta\tan\theta+\ln\lvert\sec\theta+\tan\theta\rvert+C$ :: $\int\sec^3\theta\,d\theta=\frac12\sec\theta\tan\theta+\frac12\ln\lvert\sec\theta+\tan\theta\rvert+C$，推導在下一個分頁。
+- $=\sec\theta\tan\theta+\ln\lvert\sec\theta+\tan\theta\rvert+C$ :: $\int\sec^3\theta\,d\theta=\frac12\sec\theta\tan\theta$ $+\frac12\ln\lvert\sec\theta+\tan\theta\rvert+C$，推導在下一個分頁。
 - $=x\sqrt{2+4x^2}+\ln\left(\sqrt2\,x+\sqrt{1+2x^2}\right)+C$ :: $\tan\theta=\sqrt2x$、$\sec\theta=\sqrt{1+2x^2}$，而 $\sqrt2x\sqrt{1+2x^2}=x\sqrt{2+4x^2}$。
 
 **第二項**
@@ -381,7 +381,7 @@ $$\int x^3e^x\,dx=x^3e^x-3x^2e^x+6xe^x-6e^x+C$$
 
 == 步驟
 - 只算第一卦限，再乘 $8$ :: 把 $x$ 換成 $-x$、$y$ 換成 $-y$、$z$ 換成 $-z$，方程式都不變，八塊全等。
-- $0\le z\le2\sqrt{4-x^2-y^2}$ :: 針從 $xy$ 平面進去，從橢球面出來：$z^2=16-4x^2-4y^2=4(4-x^2-y^2)$，第一卦限取正根。
+- $0\le z\le2\sqrt{4-x^2-y^2}$ :: 針從 $xy$ 平面進去，從橢球面出來：$z^2=16-4x^2-4y^2$ $=4(4-x^2-y^2)$，第一卦限取正根。
 - $0\le x\le2,\quad0\le y\le\sqrt{4-x^2}$ :: 投影：令 $z=0$ 得 $x^2+y^2=4$，第一象限的四分之一圓。
 - $V=8\int_0^2\int_0^{\sqrt{4-x^2}}\int_0^{2\sqrt{4-x^2-y^2}}dz\,dy\,dx$ :: 被積函數是 $1$，算的是體積。
 - $=16\int_0^2\int_0^{\sqrt{4-x^2}}\sqrt{(4-x^2)-y^2}\;dy\,dx$ :: 內層就是上限減下限，$8\times2=16$。
@@ -391,7 +391,7 @@ $$\int x^3e^x\,dx=x^3e^x-3x^2e^x+6xe^x-6e^x+C$$
 
 == 不用四分之一圓的寫法
 講義用三角代換算同一個內層積分。令 $y=\sqrt A\sin\theta$，$dy=\sqrt A\cos\theta\,d\theta$，$y=0$ 對應 $\theta=0$，$y=\sqrt A$ 對應 $\theta=\frac\pi2$：
-$$\int_0^{\sqrt A}\sqrt{A-y^2}\,dy=A\int_0^{\pi/2}\cos^2\theta\,d\theta=\frac A2\int_0^{\pi/2}(1+\cos2\theta)\,d\theta=\frac A2\cdot\frac\pi2=\frac{\pi A}4$$
+$$\begin{aligned}\int_0^{\sqrt A}\sqrt{A-y^2}\,dy&=A\int_0^{\pi/2}\cos^2\theta\,d\theta\\&=\frac A2\int_0^{\pi/2}(1+\cos2\theta)\,d\theta\\&=\frac A2\cdot\frac\pi2\\&=\frac{\pi A}4\end{aligned}$$
 寫成反導函數是 $\frac y2\sqrt{A-y^2}+\frac A2\sin^{-1}\frac y{\sqrt A}$。兩種方法答案相同。看到 $\sqrt{a^2-y^2}$ 從 $0$ 積到 $a$，用面積最快。
 
 == 驗算與錯法
@@ -762,7 +762,7 @@ $$V=\frac{2\pi}3\left(27-\frac{27}{\sqrt2}\right)=9\pi(2-\sqrt2)$$
 
 :::supp 半球的質心在高度 $\frac38R$
 均勻半球 $\rho\le R$、$z\ge0$。由對稱，$\bar x=\bar y=0$，只要算 $\bar z$。取密度 $\delta=1$：
-$$M_{xy}=\int_0^{2\pi}\int_0^{\pi/2}\int_0^R(\rho\cos\phi)\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta=2\pi\cdot\frac{R^4}4\cdot\int_0^{\pi/2}\sin\phi\cos\phi\,d\phi$$
+$$\begin{aligned}M_{xy}&=\int_0^{2\pi}\int_0^{\pi/2}\int_0^R(\rho\cos\phi)\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\\&=2\pi\cdot\frac{R^4}4\cdot\int_0^{\pi/2}\sin\phi\cos\phi\,d\phi\end{aligned}$$
 最後的積分是 $\left[\frac{\sin^2\phi}2\right]_0^{\pi/2}=\frac12$，所以 $M_{xy}=\frac{\pi R^4}4$。體積是 $\frac23\pi R^3$，因此
 $$\bar z=\frac{\pi R^4/4}{2\pi R^3/3}=\frac38R$$
 比一半低，因為半球下面寬、上面窄，下半部的質量比較多。
@@ -1294,7 +1294,7 @@ $$V=2\pi\int_0^{2\sqrt3}\left(\sqrt{16-r^2}-\frac r{\sqrt3}\right)r\,dr=2\pi\lef
 
 == 驗算與錯法
 **用柱座標驗算。** 交線：$r=\sqrt{36-r^2}\Rightarrow r=3\sqrt2$。
-$$V=2\pi\int_0^{3\sqrt2}r\left(\sqrt{36-r^2}-r\right)dr=2\pi\left[(72-18\sqrt2)-18\sqrt2\right]=72\pi(2-\sqrt2)$$
+$$\begin{aligned}V&=2\pi\int_0^{3\sqrt2}r\left(\sqrt{36-r^2}-r\right)dr\\&=2\pi\left[(72-18\sqrt2)-18\sqrt2\right]\\&=72\pi(2-\sqrt2)\end{aligned}$$
 
 **用比例驗算。** 和 14.7 例題 2 形狀相同，半徑從 $3$ 變成 $6$，體積變 $8$ 倍：$8\times9\pi(2-\sqrt2)=72\pi(2-\sqrt2)$。
 

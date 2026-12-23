@@ -1,0 +1,12 @@
+<div id="techniques_const-c"></div><div class="viz-grid"><div id="techniques_const-g"></div><div><div id="techniques_const-k"></div><div id="techniques_const-t"></div></div></div><div class="status" id="techniques_const-s" aria-live="polite"></div>
+<script>(()=>{const s=Math.sin,c=Math.cos,t=Math.tan;
+const P=[{n:'∫ sin x cos x dx：(1/2)sin²x 與 −(1/2)cos²x',f:x=>s(x)*c(x),A:['(1/2)sin²x',x=>s(x)**2/2],B:['−(1/2)cos²x',x=>-(c(x)**2)/2],k:6,x:[-3.2,3.2],y:[-1.3,1.3]},
+{n:'∫ sin x cos x dx：(1/2)sin²x 與 −(1/4)cos 2x',f:x=>s(x)*c(x),A:['(1/2)sin²x',x=>s(x)**2/2],B:['−(1/4)cos 2x',x=>-c(2*x)/4],k:3,x:[-3.2,3.2],y:[-1.3,1.3]},
+{n:'∫ tan³x sec⁴x dx：u = tan x 與 u = sec x',f:x=>t(x)**3/c(x)**4,A:['tan⁴x/4 + tan⁶x/6',x=>t(x)**4/4+t(x)**6/6],B:['sec⁶x/6 − sec⁴x/4',x=>1/c(x)**6/6-1/c(x)**4/4],k:1,x:[-.8,.8],y:[-.6,.8]},
+{n:'∫ sin²x dx：x/2 − (1/4)sin 2x 與 (1/3)sin³x',f:x=>s(x)**2,A:['x/2 − (1/4)sin 2x',x=>x/2-s(2*x)/4],B:['(1/3)sin³x',x=>s(x)**3/3],k:null,x:[-3.2,3.2],y:[-1.8,1.8]}];
+CG.calc.techniques_const={P};const{C,fmt,$}=CG,h='techniques_const-';let o=P[0],k=0,p;
+const fr=k=>{if(!k)return'0';const g=(a,b)=>b?g(b,a%b):a,d=g(Math.abs(k),12),n=Math.abs(k)/d,m=12/d;return(k<0?'−':'')+(m===1?n:n+'/'+m)};
+function draw(){p.clear();const w=o.x[1]-o.x[0];p.fn(o.A[1],{width:5.5,color:'#8fb0dc'});p.fn(x=>o.B[1](x)+k/12,{color:C.red,width:2.4,dash:'9 5'});p.text(o.x[0],o.y[1],'藍：'+o.A[0],{color:C.blue,dx:8,dy:16,size:14});p.text(o.x[0],o.y[1],'紅：'+o.B[0]+(k?(k>0?' + ':' − ')+fr(Math.abs(k)):''),{color:C.red,dx:8,dy:36,size:14});
+ const X=[.15,.45,.7,.95].map(q=>o.x[0]+w*q);CG.table(h+'t',['x','藍','紅','藍 − 紅'],X.map(x=>{const a=o.A[1](x),b=o.B[1](x)+k/12;return[fmt(x,2),fmt(a),fmt(b),fmt(a-b)]}));
+ $(h+'s').innerHTML=o.k===null?'「藍 − 紅」隨 x 改變，怎麼平移都合不起來。兩者不可能都是同一個積分的答案：(1/3)sin³x 的導數是 sin²x cos x，多了一個 cos x。':k===o.k?`<b>重合。</b>C = ${fr(k)}，兩個答案只差常數，都正確。`:`「藍 − 紅」在每個 x 都是 ${fmt((o.k-k)/12)}，是固定的數。形狀一樣，只差上下位置。`}
+CG.select(h+'c','積分',P.map(q=>[q.n,q]),q=>{o=q;k=0;S.set(0);p.view(o.x,o.y);draw()});p=CG.plot(h+'g',{x:o.x,y:o.y,h:380,label:'兩個答案的圖形'});const S=CG.slider(h+'k',{label:'紅線加上 C',min:-12,max:12,step:1,value:0,fmt:fr,on:v=>{k=v;draw()}});draw()})()</script>

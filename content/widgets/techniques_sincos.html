@@ -1,0 +1,24 @@
+<div class="viz-grid"><div id="techniques_sincos-g"></div><div><div id="techniques_sincos-k"></div><div id="techniques_sincos-n"></div></div></div><div id="techniques_sincos-q" style="text-align:center;font:600 1.25rem 'Noto Serif TC',serif;margin:.7rem 0 .2rem"></div><div id="techniques_sincos-b"></div><div class="status" id="techniques_sincos-s" aria-live="polite"></div>
+<script>(()=>{
+const s=Math.sin,c=Math.cos,bin=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+/* (1−u²)^k u^p 的係數：[[次方, 係數],...] */
+const poly=(k,p)=>Array.from({length:k+1},(_,j)=>[p+2*j,(j%2?-1:1)*bin(k,j)]);
+const mul=(a,b)=>{const r=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return r},pw=(a,n)=>{let r=[1];while(n-->0)r=mul(r,a);return r};
+/* 兩個偶數次：sin^m cos^n = Σ A[k] cos(2k x)，由 t=cos2x 的多項式換成倍角 */
+const four=(m,n)=>{const q=mul(pw([.5,-.5],m/2),pw([.5,.5],n/2)),A=Array(q.length).fill(0);q.forEach((a,d)=>{for(let j=0;j<=d;j++){const k=Math.abs(d-2*j);A[k]+=a*bin(d,j)/2**d}});return A};
+const judge=(m,n,w)=>{const o=x=>x%2===1;if(m===0&&n===0)return'one';if(w==='s')return o(m)?'ok':m===0?'none':'odd';if(w==='c')return o(n)?'ok':n===0?'none':'odd';return o(m)||o(n)?'waste':'ok'};
+const anti=(m,n)=>{if(m%2===1&&(n%2===0||m<=n)){const P=poly((m-1)/2,n);return x=>-P.reduce((t,[d,a])=>t+a*c(x)**(d+1)/(d+1),0)}if(n%2===1){const P=poly((n-1)/2,m);return x=>P.reduce((t,[d,a])=>t+a*s(x)**(d+1)/(d+1),0)}const A=four(m,n);return x=>A.reduce((t,a,k)=>t+(k?a*s(2*k*x)/(2*k):a*x),0)};
+const simp=(f,a,b,n=400)=>{const h=(b-a)/n;let t=f(a)+f(b);for(let i=1;i<n;i++)t+=f(a+i*h)*(i%2?4:2);return t*h/3};CG.calc.techniques_sincos={poly,four,judge,anti,simp};
+const{C,fmt,$}=CG,h='techniques_sincos-',U='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>n===1?'':String(n).split('').map(d=>U[+d]).join(''),nm=(f,n)=>n?f+sup(n)+'x':'',txt=(m,n)=>[nm('sin',m),nm('cos',n)].filter(Boolean).join(' ')||'1',P=l=>l.map(([d,a],i)=>`${a<0?(i?' − ':'−'):i?' + ':''}${Math.abs(a)===1&&d?'':Math.abs(a)}${d?'u'+sup(d):''}`).join('');
+const fr=x=>{for(let d=1;d<=4096;d*=2)if(Math.abs(x*d-Math.round(x*d))<1e-9){const n=Math.abs(Math.round(x*d));return(d===1?n:n+'/'+d)+''}return fmt(Math.abs(x),4)};
+let m=3,n=4,b=.5,w=null,B=[];const p=CG.plot(h+'g',{x:[0,Math.PI],y:[-1,1],h:360,xticks:[0,.25,.5,.75,1].map(v=>v*Math.PI),xfmt:v=>['0','π/4','π/2','3π/4','π'][Math.round(v/Math.PI*4)],label:'sin 與 cos 次方乘積的圖形'});
+function draw(){const f=x=>s(x)**m*c(x)**n,F=anti(m,n),e=b*Math.PI,v=CG.range(0,Math.PI,181).map(f),M=Math.max(...v),L=Math.min(...v,0);p.view([0,Math.PI],[L<-1e-9?L*1.25:-M*.12,M*1.25]);p.clear();p.area([[0,0],...CG.range(0,e,161).map(x=>[x,f(x)]),[e,0]],{color:'#c6d9f2',opacity:1});p.seg(0,0,Math.PI,0,{color:'#55504a',width:1.4});p.fn(f);p.vline(e,{color:C.red,width:1.6,dash:'5 4'});
+ CG.tiles(h+'n',[['反導函數代值',fmt(F(e)-F(0),5)],['數值積分',fmt(simp(f,0,e),5)]]);$(h+'q').textContent=`∫ ${txt(m,n)} dx`;B.forEach(([q,k])=>{q.classList.toggle('on',k===w);q.setAttribute('aria-pressed',k===w)});$(h+'s').innerHTML=say()}
+function say(){if(!w)return'sin 是 '+m+' 次，cos 是 '+n+' 次。該留 sin x、留 cos x，還是用降冪公式？先想好再按。';const j=judge(m,n,w),S=w==='s',me=S?'sin':'cos',ot=S?'cos':'sin',a=S?m:n,o=S?n:m;
+ if(j==='one')return'次方都是 0，被積函數是 1，直接積出 x + C。';if(j==='none')return`<b>不行。</b>式子裡沒有 ${me} x 可以留。`;
+ if(j==='odd')return`<b>卡住。</b>${me} 有 ${a} 次，留一個之後剩 ${a-1} 次，是奇數。${me}${sup(a-1)}x = (1 − ${ot}²x)<sup>${a-1}/2</sup>，會冒出根號，不是多項式。${m%2===0&&n%2===0?'兩個都是偶數次時，改用降冪公式。':`要留的是奇數次的 ${ot} x。`}`;
+ if(j==='waste')return`<b>不必。</b>${m%2&&n%2?'兩個都是奇數次，留哪一個都行，次方小的比較省事':`${m%2?'sin':'cos'} 是奇數次，留一個給 du 就變成多項式`}。降冪公式只在兩個都是偶數次時才需要。`;
+ if(w==='h'){const A=four(m,n);return`<b>可以。</b>反覆使用降冪公式，最後沒有任何次方：${txt(m,n)} = ${A.map((x,k)=>[x,k]).filter(([x])=>Math.abs(x)>1e-12).map(([x,k],i)=>`${x<0?(i?' − ':'−'):i?' + ':''}${k?(fr(x)==='1'?'':'('+fr(x)+') ')+'cos '+2*k+'x':fr(x)}`).join('')}。每一項都能直接積分，常數項 ${fr(A[0])} 就是平均值。`}
+ const k=(a-1)/2,sg=S?'−':'';return`<b>可以。</b>留一個 ${me} x，剩 ${k?`${me}${sup(a-1)}x = (1 − ${ot}²x)${sup(k)}`:'下的已經全是 '+ot}。令 u = ${ot} x，du = ${S?'−sin x':'cos x'} dx：積分變成 ${sg}∫ (${P(poly(k,o))}) du。${m%2&&n%2?`另一個也是奇數次，留 ${ot} x 也可以。`:''}`}
+const q=h+'k';CG.slider(q,{label:'m（sin 的次方）',min:0,max:7,step:1,value:m,fmt:v=>''+v,on:v=>{m=v;w=null;draw()}});CG.slider(q,{label:'n（cos 的次方）',min:0,max:7,step:1,value:n,fmt:v=>''+v,on:v=>{n=v;w=null;draw()}});CG.slider(q,{label:'積分上限',min:.1,max:1,step:.05,value:b,fmt:v=>fmt(v,2)+'π',on:v=>{b=v;draw()}});
+const d=document.createElement('div');d.className='controls';$(h+'b').append(d);B=[['留 sin x','s'],['留 cos x','c'],['用降冪公式','h']].map(([t,k])=>[CG.button(d,t,()=>{w=k;draw()}),k]);draw()})()</script>

@@ -1311,7 +1311,7 @@ $\mathbf C=\mathbf0$ 時，$x=\frac{t^2}2$、$y=3t$，消去 $t$ 得 $x=\frac{y^
 == 另一種寫法
 用定積分可以跳過待定常數：
 $$\mathbf r(t)=\mathbf r(0)+\int_0^t\mathbf r'(s)\,ds$$
-第二個分量：$-2+\int_0^t(-2\sin s)\,ds=-2+\left[2\cos s\right]_0^t=-2+2\cos t-2=2\cos t-4$。下限代入時自動把 $2$ 扣掉。
+第二個分量：$-2+\int_0^t(-2\sin s)\,ds=-2+\left[2\cos s\right]_0^t$ $=-2+2\cos t-2$ $=2\cos t-4$。下限代入時自動把 $2$ 扣掉。
 
 == 驗算與錯法
 **驗算。** 微分回去：$\frac12\cdot2\cos2t=\cos2t$，$-2\sin t$，$\frac1{1+t^2}$，和題目相同。代 $t=0$：$\langle0+3,2-4,0+1\rangle=\langle3,-2,1\rangle$。

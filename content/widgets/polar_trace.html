@@ -1,0 +1,31 @@
+<div id="polar_trace-c"></div><div class="viz-grid"><div id="polar_trace-g"></div><div><div id="polar_trace-x"></div><div id="polar_trace-y"></div></div></div><div id="polar_trace-t"></div><div class="status" id="polar_trace-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,k=14.7*Math.SQRT2,R=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+/* full：消去參數後，直角座標方程式的完整圖形；lap：走一圈需要的 t */
+const K=CG.calc.polar_trace={
+ ex1:{f:t=>t*t-4,g:t=>t/2,I:[-2,3],v:[[-6,8],[-2.8,3]],full:()=>R(-2.4,2.4,120).map(y=>[4*y*y-4,y]),say:'x 由 −2 ≤ t ≤ 3 決定，曲線只是拋物線 x = 4y² − 4 的一段。'},
+ ex2:{f:t=>1/Math.sqrt(t+1),g:t=>t/(t+1),I:[-.8,15],v:[[-2.7,2.9],[-4.2,1.6]],full:()=>R(-2.6,2.6,120).map(x=>[x,1-x*x]),say:'x = 1/√(t+1) 永遠是正的，所以左半邊的虛線永遠走不到。t 再大，也只是靠近 (0, 1)。'},
+ ex3:{f:t=>3*Math.cos(t),g:t=>4*Math.sin(t),I:[0,2*PI],v:[[-5.6,5.6],[-4.8,4.8]],full:()=>R(0,2*PI,160).map(t=>[3*Math.cos(t),4*Math.sin(t)]),lap:2*PI,say:'逆時針走一圈，實線最後蓋滿整個橢圓。'},
+ c1:{f:Math.cos,g:Math.sin,I:[0,2*PI],v:[[-1.6,1.6],[-1.3,1.3]],full:()=>R(0,2*PI,160).map(t=>[Math.cos(t),Math.sin(t)]),lap:2*PI,say:'x = cos t、y = sin t：從 (1, 0) 出發，逆時針。'},
+ c2:{f:Math.cos,g:t=>-Math.sin(t),I:[0,4*PI],v:[[-1.6,1.6],[-1.3,1.3]],full:()=>R(0,2*PI,160).map(t=>[Math.cos(t),Math.sin(t)]),lap:2*PI,say:'x = cos t、y = −sin t：從 (1, 0) 出發，順時針，t 到 4π 會走兩圈。圖形相同，曲線不同。'},
+ proj:{f:t=>k*t,g:t=>k*t-4.9*t*t,I:[0,3*Math.SQRT2],v:[[-6,98],[-10,42]],full:()=>R(-4,96,100).map(x=>[x,x-x*x/88.2]),say:'水平速度固定，所以 x(t) 是直線；y(t) 先升後降。'},
+ m8:{f:t=>Math.sqrt(t)+1,g:t=>t-3,I:[0,6],v:[[-3,5.4],[-3.9,3.6]],full:()=>R(-1.7,3.7,120).map(x=>[x,(x-1)**2-3]),say:'√t ≥ 0，所以 x ≥ 1，只有拋物線的右半邊。'}};
+const{C,fmt,range}=CG,I='polar_trace-';let c='ex1',t=1,on=1,G,X,Y,S;
+/* 手機版 CG.plot 會改高度，先反算，讓兩軸單位等長 */
+/* 刻度數字重畫在最上層，曲線不會蓋住 */
+const up=p=>{const b=p.svg.querySelector&&p.svg.querySelector('g');if(b&&b.querySelectorAll)b.querySelectorAll('text').forEach(e=>{const c=e.cloneNode(true);c.setAttribute('paint-order','stroke');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',4);p.top.appendChild(c)})};
+const eq=(x,y,w)=>{const q=(y[1]-y[0])/(x[1]-x[0]);return typeof innerWidth!=='undefined'&&innerWidth<600?(378*q+52)*w/430/1.12:Math.round((w-52)*q+52)};
+const ext=(h,[a,b])=>{const v=range(a,b,200).map(h),m=Math.min(...v),M=Math.max(...v),d=(M-m)*.12;return[Math.min(m-d,0),Math.max(M+d,0)]};
+function mk(){const o=K[c];G=CG.plot(I+'g',{x:o.v[0],y:o.v[1],w:560,h:eq(...o.v,560),label:'參數曲線與走過的部分'});const pad=(o.I[1]-o.I[0])*.05,tx=[Math.min(o.I[0]-pad,0),o.I[1]+pad];
+ X=CG.plot(I+'x',{x:tx,y:ext(o.f,o.I),w:320,h:200,ny:4,xname:'t',yname:'x(t)',label:'x 對 t'});Y=CG.plot(I+'y',{x:tx,y:ext(o.g,o.I),w:320,h:200,ny:4,xname:'t',yname:'y(t)',label:'y 對 t'})}
+function draw(){const o=K[c],[a,b]=o.I,x=o.f(t),y=o.g(t),e=1e-4*(b-a),u=Math.min(t+e,b),w=Math.max(t-e,a),dx=o.f(u)-o.f(w),dy=o.g(u)-o.g(w),z=1e-6*(Math.abs(dx)+Math.abs(dy))+1e-9;
+ G.clear();up(G);if(on)G.line(o.full(),{color:C.muted,width:1.8,dash:'6 5'});if(t>a)G.line(range(a,t,400).map(s=>[o.f(s),o.g(s)]),{width:3.4});G.seg(x,0,x,y,{color:C.amber,dash:'4 4',width:1.6});G.seg(0,y,x,y,{color:C.green,dash:'4 4',width:1.6});
+ const L=Math.hypot(dx,dy),m=(o.v[0][1]-o.v[0][0])*.13;if(L>0)G.arrow(x,y,x+dx/L*m,y+dy/L*m,{color:C.red});G.dot(x,y,{r:6.5});
+ for(const[P,h,q]of[[X,o.f,C.amber],[Y,o.g,C.green]]){P.clear();P.line(range(a,b,300).map(s=>[s,h(s)]),{color:q,opacity:.35});if(t>a)P.line(range(a,t,300).map(s=>[s,h(s)]),{color:q,width:3.2});P.seg(t,0,t,h(t),{color:C.muted,dash:'4 4',width:1.4});P.dot(t,h(t))}
+ const D=(Math.abs(dx)>z*50?dx>0?'往右':'往左':'')+(Math.abs(dy)>z*50?dy>0?'往上':'往下':'');
+ CG.tiles(I+'t',[['t',fmt(t,2)],['x(t)',fmt(x,2)],['y(t)',fmt(y,2)],['此刻的方向',D||'停住'],[o.lap?'走了幾圈':'走過的參數範圍',o.lap?fmt((t-a)/o.lap,2):`${fmt(a,2)} 到 ${fmt(t,2)}`]]);CG.$(I+'s').textContent=o.say}
+CG.select(I+'c','曲線',[['例題 1：x = t² − 4，y = t/2','ex1'],['例題 2：x = 1/√(t+1)，y = t/(t+1)','ex2'],['例題 3：x = 3 cos θ，y = 4 sin θ','ex3'],['圓，走一圈','c1'],['圓，反方向走兩圈','c2'],['拋射體，45°、29.4 m/s','proj'],['2025 期中 8：x = √t + 1，y = t − 3','m8']],v=>{c=v;const[a,b]=K[c].I;S.min=a;S.max=b;t=a+(b-a)*.6;S.set(t);mk();draw()});
+S=CG.slider(I+'c',{label:'參數 t',min:-2,max:3,value:1,fmt:v=>fmt(v,2),on:v=>{t=v;draw()}});
+const B=document.createElement('div');B.className='controls';CG.at(I+'c').append(B);let T=null;const stop=b=>{clearInterval(T);T=null;b.textContent='播放'};
+CG.button(B,'播放',b=>{if(T)return stop(b);const[p,q]=K[c].I;if(t>=q-1e-9)t=p;b.textContent='暫停';T=setInterval(()=>{const[p,q]=K[c].I;t=Math.min(q,t+(q-p)/160);S.set(t);draw();if(t>=q)stop(b)},40)},true);
+CG.button(B,'顯示／隱藏完整的直角座標圖形',()=>{on=1-on;draw()});mk();draw()})()</script>

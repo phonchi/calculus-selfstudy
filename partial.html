@@ -278,6 +278,7 @@ table.mini{border-collapse:collapse;width:100%;font:500 .84rem 'JetBrains Mono',
 .x-scroll .cmp-table td:first-child,.x-scroll .cmp-table th:first-child{min-width:5em}
 @media(max-width:600px){.x-scroll .cmp-table td,.x-scroll .cmp-table th{min-width:4.2em}}
 @media(max-width:768px){.float-nav{padding:3px}.float-nav a:not(.fn-top){display:none}.float-nav .fn-top{margin:0;padding:6px 9px;border-top:0}}
+mjx-container.m-more{box-shadow:inset -16px 0 10px -10px rgba(44,62,107,.38);border-radius:4px}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body><script>/* 共用程式庫 CG：互動元件只用這裡的函式（用法見 tools/AUTHORING.md）。計算寫成純函式掛在 CG.calc，node 可直接測。 */
 const CG=(()=>{
 const C={ink:'#1a1a2e',blue:'#2c3e7a',red:'#c0392b',green:'#1a6b4a',amber:'#a86b07',gold:'#f39c12',purple:'#8e44ad',muted:'#6d685d',line:'#e8e2d6',sky:'#2980b9'};
@@ -351,10 +352,11 @@ document.addEventListener('DOMContentLoaded',()=>{const nav=CG.$('floatNav');if(
  new IntersectionObserver(([e])=>nav.classList.toggle('at-hero',e.isIntersecting),{rootMargin:'-35% 0px 0px 0px'}).observe(document.querySelector('.hero'))});
 /* 印出來時把折疊的解答全部打開 */
 addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
-/* 算式比欄寬時先縮小（最多到 65%），還放不下才留給捲軸 */
+/* 算式比欄寬時先縮小（最多到 56%），還放不下才留給捲軸，並在右緣加陰影提示 */
 (()=>{const fit=()=>{for(const m of document.querySelectorAll('main mjx-container')){const b=m.closest('.st-do,.math,.ex-q,.quiz-opt,.info-box,p,li');if(!b||!b.clientWidth||m.closest('.x-scroll,svg'))continue;
   m.dataset.fs??=parseFloat(m.style.fontSize)||100;m.style.fontSize=m.dataset.fs+'%';const c=getComputedStyle(b),w=b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),r=m.firstElementChild?.getBoundingClientRect().width||0;
-  if(r>w+1)m.style.fontSize=m.dataset.fs*Math.max(.65,(w-2)/r)+'%'}};
+  if(r>w+1)m.style.fontSize=m.dataset.fs*Math.max(.56,(w-2)/r)+'%';more(m)}};
+ const more=m=>{const q=()=>m.classList.toggle('m-more',(m.firstElementChild?.getBoundingClientRect().right||0)-m.getBoundingClientRect().right>4);q();if(!m.dataset.sc){m.dataset.sc=1;m.addEventListener('scroll',q,{passive:true})}};
  let t;const soon=()=>{clearTimeout(t);t=setTimeout(fit,60)};let w=innerWidth;
  const go=()=>window.MathJax?.startup?.promise?MathJax.startup.promise.then(fit):setTimeout(go,150);addEventListener('load',go);
  addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;soon()}});document.addEventListener('toggle',soon,true);document.addEventListener('click',e=>e.target.closest('.ct-btn,[data-st],summary')&&soon())})();

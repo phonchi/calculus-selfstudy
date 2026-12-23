@@ -89,3 +89,4 @@ table.mini{border-collapse:collapse;width:100%;font:500 .84rem 'JetBrains Mono',
 .x-scroll .cmp-table td:first-child,.x-scroll .cmp-table th:first-child{min-width:5em}
 @media(max-width:600px){.x-scroll .cmp-table td,.x-scroll .cmp-table th{min-width:4.2em}}
 @media(max-width:768px){.float-nav{padding:3px}.float-nav a:not(.fn-top){display:none}.float-nav .fn-top{margin:0;padding:6px 9px;border-top:0}}
+mjx-container.m-more{box-shadow:inset -16px 0 10px -10px rgba(44,62,107,.38);border-radius:4px}

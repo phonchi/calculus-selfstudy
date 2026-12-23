@@ -1,0 +1,21 @@
+<div id="polar_arc-c"></div><div class="viz-grid"><div id="polar_arc-g"></div><div><div id="polar_arc-t"></div><div class="status" id="polar_arc-s" aria-live="polite"></div></div></div>
+<script>(()=>{
+const PI=Math.PI,{sin,cos,hypot}=Math;
+/* p：曲線；v：速率；once：描完一次的參數；L：圖形真正的總長 */
+const K=CG.calc.polar_arc={
+ epi:{p:t=>[5*cos(t)-cos(5*t),5*sin(t)-sin(5*t)],v:t=>10*Math.abs(sin(2*t)),T:2*PI,once:2*PI,L:40,w:[[-7.4,7.4],[-6.6,6.6]],say:'外擺線。n 是 4 的倍數時，尖點都是折點；n = 4 只剩一個正方形。'},
+ cyc:{p:t=>[t-sin(t),1-cos(t)],v:t=>2*Math.abs(sin(t/2)),T:2*PI,once:2*PI,L:8,w:[[-.6,6.9],[-1.6,3.6]],say:'a = 1 的擺線一拱，長度是 8，正好是滾動圓半徑的 8 倍。'},
+ card:{p:t=>[(2-2*cos(t))*cos(t),(2-2*cos(t))*sin(t)],v:t=>4*Math.abs(sin(t/2)),T:2*PI,once:2*PI,L:16,w:[[-4.9,1.9],[-3,3]],say:'心臟線 r = 2 − 2 cos θ，長度 16。'},
+ twice:{p:t=>[cos(t)**2,cos(t)*sin(t)],v:()=>1,T:2*PI,once:PI,L:PI,w:[[-.35,1.35],[-.75,.75]],say:'r = cos θ 是直徑 1 的圓，周長 π。'}};
+K.poly=(k,n,T)=>{const f=K[k].p;let s=0;for(let i=0;i<n;i++){const a=f(T*i/n),b=f(T*(i+1)/n);s+=hypot(b[0]-a[0],b[1]-a[1])}return s};K.len=(k,T,n=4000)=>{const h=T/n;let s=0;for(let i=0;i<n;i++)s+=K[k].v((i+.5)*h)*h;return s};
+const{C,fmt,range}=CG,pf=v=>{const s=fmt(v,2);return s==='0'?'0':(s==='1'?'':s)+'π'},I='polar_arc-';let k='epi',n=12,e=1,g,E;
+/* 刻度數字重畫在最上層，曲線不會蓋住 */
+const up=p=>{const b=p.svg.querySelector&&p.svg.querySelector('g');if(b&&b.querySelectorAll)b.querySelectorAll('text').forEach(e=>{const c=e.cloneNode(true);c.setAttribute('paint-order','stroke');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',4);p.top.appendChild(c)})};
+const eq=(x,y,w)=>{const q=(y[1]-y[0])/(x[1]-x[0]);return typeof innerWidth!=='undefined'&&innerWidth<600?(378*q+52)*w/430/1.12:Math.round((w-52)*q+52)};
+function mk(){const o=K[k];g=CG.plot(I+'g',{x:o.w[0],y:o.w[1],w:580,h:eq(...o.w,580),label:'曲線與折線'})}
+function draw(){const o=K[k],T=o.T*e;g.clear();up(g);g.line(range(0,o.T,900).map(o.p),{opacity:.3,width:2.4});if(T>0){g.line(range(0,T,900).map(o.p),{width:3});const q=range(0,T,n+1).map(o.p);g.line(q,{color:C.red,width:2.4});q.forEach(p=>g.dot(...p,{r:n>30?2.8:4.2}))}
+ const a=T>0?K.poly(k,n,T):0,b=K.len(k,T),x=T>o.once+1e-9;CG.tiles(I+'t',[['參數終點',`${pf(T/PI)}`],[`${n} 段折線的總長`,fmt(a)],['弧長積分',fmt(b)],['差多少',fmt(b-a)],['整個圖形真正的長度',fmt(o.L)]]);
+ CG.$(I+'s').textContent=o.say+(x?`參數超過 ${pf(o.once/PI)} 之後，曲線在重描，積分還是繼續增加。`:k==='twice'&&Math.abs(T-PI)<.02?'現在剛好描完一次，積分等於周長。':'折線一定不比曲線長。')}
+CG.select(I+'c','曲線',[['例題 4：外擺線','epi'],['擺線一拱','cyc'],['10.5 例題 4：心臟線','card'],['r = cos θ，θ 從 0 到 2π','twice']],v=>{k=v;e=1;E.set(1);mk();draw()});
+CG.slider(I+'c',{label:'折線段數 n',min:2,max:64,step:1,value:12,fmt:v=>fmt(v,0),on:v=>{n=v;draw()}});E=CG.slider(I+'c',{label:'參數走到',min:0,max:1,step:.01,value:1,fmt:v=>fmt(100*v,0)+'%',on:v=>{e=v;draw()}});
+const B=document.createElement('div');B.className='controls';CG.at(I+'c').append(B);CG.button(B,'終點拉回一半',()=>{e=.5;E.set(.5);draw()});mk();draw()})()</script>

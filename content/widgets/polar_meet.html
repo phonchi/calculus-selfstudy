@@ -1,0 +1,22 @@
+<div id="polar_meet-c"></div><div class="viz-grid"><div id="polar_meet-g"></div><div><div id="polar_meet-t"></div><div id="polar_meet-b"></div></div></div><div class="status" id="polar_meet-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,{sin,cos}=Math,H=PI/2;
+/* X：圖形的交點；a、b：兩條曲線各在哪些 θ 到達（0 ≤ θ < 2π） */
+const K=CG.calc.polar_meet={
+ lim:{f:u=>1-2*cos(u),g:()=>1,n:['蚶線 r = 1 − 2 cos θ','圓 r = 1'],v:[[-3.5,2.3],[-2.3,2.3]],X:[{p:[0,1],a:[H],b:[H]},{p:[0,-1],a:[3*H],b:[3*H]},{p:[-1,0],a:[0],b:[PI]}]},
+ ex3:{f:u=>2-2*cos(u),g:u=>-6*cos(u),n:['心臟線 r = 2 − 2 cos θ','圓 r = −6 cos θ'],v:[[-6.6,1.9],[-3.4,3.4]],X:[{p:[-1.5,1.5*Math.sqrt(3)],a:[2*PI/3],b:[2*PI/3,5*PI/3]},{p:[-1.5,-1.5*Math.sqrt(3)],a:[4*PI/3],b:[PI/3,4*PI/3]},{p:[0,0],a:[0],b:[H,3*H]}]},
+ sc:{f:sin,g:cos,n:['圓 r = sin θ','圓 r = cos θ'],v:[[-.85,1.35],[-.75,1.15]],X:[{p:[.5,.5],a:[PI/4,5*PI/4],b:[PI/4,5*PI/4]},{p:[0,0],a:[0,PI],b:[H,3*H]}]}};
+const P=(r,t)=>[r*cos(t),r*sin(t)];K.hit=x=>x.a.some(a=>x.b.some(b=>Math.abs(a-b)<1e-9));K.P=P;
+const{C,fmt,range}=CG,pf=v=>{const s=fmt(v,2);return s==='0'?'0':(s==='1'?'':s)+'π'},I='polar_meet-';let k='lim',u=.9,g,S;
+/* 刻度數字重畫在最上層，曲線不會蓋住 */
+const up=p=>{const b=p.svg.querySelector&&p.svg.querySelector('g');if(b&&b.querySelectorAll)b.querySelectorAll('text').forEach(e=>{const c=e.cloneNode(true);c.setAttribute('paint-order','stroke');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',4);p.top.appendChild(c)})};
+const eq=(x,y,w)=>{const q=(y[1]-y[0])/(x[1]-x[0]);return typeof innerWidth!=='undefined'&&innerWidth<600?(378*q+52)*w/430/1.12:Math.round((w-52)*q+52)};
+const nm=v=>{for(const d of[1,2,3,4]){const n=v*d/PI;if(Math.abs(n-Math.round(n))<1e-9){const m=Math.round(n);return m===0?'0':(m===1?'':m)+'π'+(d>1?'/'+d:'')}}return fmt(v,2)};
+function mk(){const o=K[k];g=CG.plot(I+'g',{x:o.v[0],y:o.v[1],w:580,h:eq(...o.v,580),label:'兩條極座標曲線與同一個 θ 的兩個點'});CG.table(I+'b',['交點 (x, y)','藍曲線到達的 θ','綠曲線到達的 θ','聯立找得到？'],o.X.map(x=>[`(${fmt(x.p[0],2)}, ${fmt(x.p[1],2)})`,x.a.map(nm).join('、'),x.b.map(nm).join('、'),K.hit(x)?'可以':'漏掉']),r=>r[3]==='漏掉'?'hi':'')}
+function draw(){const o=K[k],p=P(o.f(u),u),q=P(o.g(u),u),W=o.v[0][1]-o.v[0][0],d=Math.hypot(p[0]-q[0],p[1]-q[1]);g.clear();up(g);g.line(range(0,2*PI,500).map(t=>P(o.f(t),t)));g.line(range(0,2*PI,500).map(t=>P(o.g(t),t)),{color:C.green});
+ g.seg(...P(-W*.6,u),...P(W*.6,u),{color:C.muted,dash:'5 4',width:1.4});for(const x of o.X)g.dot(...x.p,{hollow:1,color:C.red,r:9});g.dot(...p,{color:C.blue,r:7});g.dot(...q,{color:C.green,r:d<.02*W?4:7});
+ const on=c=>o.X.find(x=>Math.hypot(x.p[0]-c[0],x.p[1]-c[1])<.012*W),a=on(p),b=on(q);CG.tiles(I+'t',[['共同的 θ',`${pf(u/PI)}`],['藍點的 r',fmt(o.f(u),2)],['綠點的 r',fmt(o.g(u),2)],['兩點的距離',fmt(d,2)]]);const t=x=>`(${fmt(x.p[0],2)}, ${fmt(x.p[1],2)})`;
+ CG.$(I+'s').textContent=d<.012*W?'兩點重合，r 也相等。這是聯立找得到的交點。':a?`藍點正通過交點 ${t(a)}，綠點不在這裡。只看聯立，這個 θ 不是解。`:b?`綠點正通過交點 ${t(b)}，藍點不在這裡。只看聯立，這個 θ 不是解。`:'兩個點共用一條直線（同一個 θ），但各自在自己的曲線上。r 是負的時候，點在反方向。'}
+CG.select(I+'c','曲線',[['蚶線 r = 1 − 2 cos θ 與圓 r = 1','lim'],['例題 3：圓與心臟線','ex3'],['圓 r = sin θ 與圓 r = cos θ','sc']],v=>{k=v;mk();draw()});
+S=CG.slider(I+'c',{label:'共同的 θ',min:0,max:2*PI,value:.9,fmt:v=>pf(v/PI),on:v=>{u=v;draw()}});const B=document.createElement('div');B.className='controls';CG.at(I+'c').append(B);
+CG.button(B,'跳到下一個到達交點的 θ',()=>{const L=[...new Set(K[k].X.flatMap(x=>[...x.a,...x.b]))].sort((a,b)=>a-b),m=L.filter(v=>v>u+1e-3);u=m.length?m[0]:L[0];S.set(u);draw()},true);mk();draw()})()</script>

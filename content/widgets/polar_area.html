@@ -1,0 +1,30 @@
+<div id="polar_area-c"></div><div class="viz-grid"><div id="polar_area-g"></div><div><div id="polar_area-e" style="font-size:1.02rem;line-height:2.5"></div><div id="polar_area-t"></div></div></div><div class="status" id="polar_area-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,{sin,cos}=Math,z=()=>0,ro=u=>3*cos(3*u),li=u=>1-2*sin(u),ci=u=>-6*cos(u),ca=u=>2-2*cos(u);
+/* S：分段 {a,b,外 o,內 i}；D：要畫的曲線；A：題目要求的面積；tex：積分式 */
+const R={
+ petal:{v:[[-2.9,4.1],[-3,3]],S:[{a:-PI/6,b:PI/6,o:ro,i:z}],D:[[ro,0,PI]],A:3*PI/4,tex:['\\frac12\\int_{-\\pi/6}^{\\pi/6}(3\\cos3\\theta)^2d\\theta'],say:'θ 從 −π/6 到 π/6，r 從 0 長到 3 再回到 0，剛好一瓣。'},
+ bad:{v:[[-2.9,4.1],[-3,3]],S:[{a:0,b:PI/3,o:ro,i:z}],D:[[ro,0,PI]],A:3*PI/4,tex:['\\frac12\\int_0^{\\pi/3}(3\\cos3\\theta)^2d\\theta'],say:'掃到右瓣的上半，加上左下瓣的一半。數值碰巧相同，但不是同一瓣。'},
+ all:{v:[[-2.9,4.1],[-3,3]],S:[{a:0,b:2*PI,o:ro,i:z}],D:[[ro,0,PI]],A:9*PI/4,tex:['\\frac12\\int_0^{2\\pi}(3\\cos3\\theta)^2d\\theta'],say:'過了 π 就開始重掃。拉到底是 9π/2，真正的面積是 9π/4。'},
+ inn:{v:[[-3,3],[-3.4,1.5]],S:[{a:PI/6,b:5*PI/6,o:li,i:z}],D:[[li,0,2*PI]],A:PI-1.5*Math.sqrt(3),tex:['\\frac12\\int_{\\pi/6}^{5\\pi/6}(1-2\\sin\\theta)^2d\\theta'],say:'r 是負的，射線指向上方，掃到的卻是下方的內圈。平方之後面積是正的。'},
+ gap:{v:[[-3,3],[-3.4,1.5]],S:[{a:5*PI/6,b:13*PI/6,o:li,i:u=>Math.max(0,-1-2*sin(u))}],D:[[li,0,2*PI]],A:PI+3*Math.sqrt(3),tex:['\\frac12\\int_{5\\pi/6}^{13\\pi/6}r^2\\,d\\theta','-\\frac12\\int_{\\pi/6}^{5\\pi/6}r^2\\,d\\theta'],say:'外圈內部的面積減掉內圈，中間要留空。'},
+ com:{v:[[-6.6,1.9],[-3.4,3.4]],S:[{a:PI/2,b:2*PI/3,o:ci,i:z},{a:2*PI/3,b:4*PI/3,o:ca,i:z},{a:4*PI/3,b:3*PI/2,o:ci,i:z}],D:[[ci,PI/2,3*PI/2,1],[ca,0,2*PI]],A:5*PI,tex:['2\\cdot\\frac12\\int_{\\pi/2}^{2\\pi/3}(-6\\cos\\theta)^2d\\theta','+2\\cdot\\frac12\\int_{2\\pi/3}^{\\pi}(2-2\\cos\\theta)^2d\\theta'],say:'共同部分只到比較近的那條曲線。邊界在 2π/3 和 4π/3 換人，要拆開。'},
+ moon:{v:[[-2.4,4.6],[-2.5,2.5]],S:[{a:-PI/3,b:PI/3,o:u=>4*cos(u),i:()=>2}],D:[[u=>4*cos(u),0,PI,1],[()=>2,0,2*PI]],A:4*PI/3+2*Math.sqrt(3),tex:['\\frac12\\int_{-\\pi/3}^{\\pi/3}\\left[(4\\cos\\theta)^2-2^2\\right]d\\theta'],say:'每條射線在 r = 2 進入、在 r = 4 cos θ 離開。小塊是兩個扇形的差。'},
+ q16:{v:[[-2.6,2.6],[-.6,3.3]],S:[{a:PI/6,b:5*PI/6,o:u=>3*sin(u),i:u=>1+sin(u)}],D:[[u=>3*sin(u),0,PI,1],[u=>1+sin(u),0,2*PI]],A:PI,tex:['\\frac12\\int_{\\pi/6}^{5\\pi/6}\\left[(3\\sin\\theta)^2-(1+\\sin\\theta)^2\\right]d\\theta'],say:'圓在外、心臟線在內，外平方減內平方。'},
+ m6:{v:[[-1,2.3],[-1.4,1.4]],S:[{a:0,b:PI/2,o:sin,i:z},{a:PI/2,b:PI,o:u=>1+cos(u),i:z}],D:[[sin,0,PI,1],[u=>1+cos(u),0,2*PI]],A:PI/2-1,tex:['\\frac12\\int_0^{\\pi/2}\\sin^2\\theta\\,d\\theta','+\\frac12\\int_{\\pi/2}^{\\pi}(1+\\cos\\theta)^2d\\theta'],say:'取 a = 1。θ = π/2 時較近的曲線從圓換成心臟線。'}};
+const simp=(f,a,b,n=240)=>{if(b<=a)return 0;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};
+const K=CG.calc.polar_area={R,at:(k,u)=>{const S=R[k].S;return S.find(s=>u<=s.b+1e-12)||S[S.length-1]},area:(k,u=1e9)=>R[k].S.reduce((s,p)=>s+simp(v=>(p.o(v)**2-p.i(v)**2)/2,p.a,Math.min(u,p.b)),0),
+ sum:(k,n,u)=>{const S=R[k].S,a=S[0].a,h=((u===undefined?S[S.length-1].b:u)-a)/n;let s=0;for(let j=0;j<n;j++){const m=a+(j+.5)*h,p=K.at(k,m);s+=(p.o(m)**2-p.i(m)**2)*h/2}return s}};
+const{C,fmt,range}=CG,pf=v=>{const s=fmt(v,2);return s==='0'?'0':(s==='1'?'':s)+'π'},I='polar_area-',P=(r,t)=>[r*cos(t),r*sin(t)];let k='petal',n=8,t=.6,g;
+/* 刻度數字重畫在最上層，曲線不會蓋住 */
+const up=p=>{const b=p.svg.querySelector&&p.svg.querySelector('g');if(b&&b.querySelectorAll)b.querySelectorAll('text').forEach(e=>{const c=e.cloneNode(true);c.setAttribute('paint-order','stroke');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',4);p.top.appendChild(c)})};
+const eq=(x,y,w)=>{const q=(y[1]-y[0])/(x[1]-x[0]);return typeof innerWidth!=='undefined'&&innerWidth<600?(378*q+52)*w/430/1.12:Math.round((w-52)*q+52)};
+function mk(){const o=R[k];g=CG.plot(I+'g',{x:o.v[0],y:o.v[1],w:580,h:eq(...o.v,580),label:'極座標面積與扇形'});CG.$(I+'e').innerHTML=o.tex.map(s=>`<div>$\\displaystyle ${s}$</div>`).join('');CG.typeset(CG.$(I+'e'));draw()}
+function draw(){const o=R[k],S=o.S,a=S[0].a,b=S[S.length-1].b,u=a+(b-a)*t,h=(u-a)/n,W=o.v[0][1]-o.v[0][0];g.clear();up(g);
+ for(let j=0;j<n;j++){const p=a+j*h,q=p+h;if(h<1e-9)break;const m=p+h/2,s=K.at(k,m),x=range(p,q,16);g.area([...x.map(v=>P(s.o(m),v)),...x.reverse().map(v=>P(s.i(m),v))],{color:j%2?'#b9cbee':'#f2d59a',opacity:1})}
+ for(const[f,p,q,c]of o.D)g.line(range(p,q,500).map(v=>P(f(v),v)),{color:c?C.green:C.blue});
+ const s=K.at(k,u),r=s.o(u),i=s.i(u);g.seg(0,0,...P(W*.62,u),{color:C.muted,width:1.5,dash:'5 4'});g.seg(...P(i,u),...P(r,u),{color:C.red,width:5});g.dot(...P(r,u));if(i>0)g.dot(...P(i,u),{color:C.purple});
+ CG.tiles(I+'t',[['射線角度 θ',`${pf(u/PI)}`],['紅色線段的 r',`${fmt(i,2)} 到 ${fmt(r,2)}`],[`${n} 個扇形的總和`,fmt(K.sum(k,n,u))],['掃到目前的精確值',fmt(K.area(k,u))],['題目要的面積',fmt(o.A)]]);
+ CG.$(I+'s').textContent=(k==='all'&&u>PI+1e-6?'已經超過 π，正在重掃掃過的花瓣。':r<-1e-9?'現在 r 是負的，紅色線段在射線的反方向。':'')+o.say}
+CG.select(I+'c','區域',[['例題 1：玫瑰線的一瓣','petal'],['一瓣，上下限錯寫成 0 到 π/3','bad'],['玫瑰線，θ 從 0 到 2π','all'],['例題 2：蚶線的內圈','inn'],['例題 2：內圈與外圈之間','gap'],['例題 3：圓與心臟線的共同部分','com'],['2026 小考一 8(c)：兩圓之間','moon'],['2024 小考一 6：圓內、心臟線外','q16'],['2024 期中 6：共同部分','m6']],v=>{k=v;mk()});
+CG.slider(I+'c',{label:'掃到哪裡',min:0,max:1,step:.005,value:.6,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});CG.slider(I+'c',{label:'扇形個數 n',min:3,max:60,step:1,value:8,fmt:v=>fmt(v,0),on:v=>{n=v;draw()}});mk()})()</script>

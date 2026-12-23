@@ -13,11 +13,11 @@
 | logs_exp | 5.1–5.5 | 未開始 |
 | inverse_trig | 5.6–5.9 | 未開始 |
 | applications | 7.1–7.4 | 未開始 |
-| techniques | 8.1–8.3 | 未開始 |
+| techniques | 8.1–8.3 | 完成 |
 | techniques2 | 8.4–8.6、8.8 | 未開始 |
 | series | 9.1–9.6 選讀 | 未開始 |
 | power_series | 9.7–9.10 | 未開始 |
-| polar | 10.2–10.5 | 未開始 |
+| polar | 10.2–10.5 | 完成 |
 | vectors | 11.6–12.2 | 完成 |
 | partial | 13.1–13.4 | 完成 |
 | gradient | 13.5–13.7 | 完成 |

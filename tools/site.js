@@ -71,10 +71,11 @@ document.addEventListener('DOMContentLoaded',()=>{const nav=CG.$('floatNav');if(
  new IntersectionObserver(([e])=>nav.classList.toggle('at-hero',e.isIntersecting),{rootMargin:'-35% 0px 0px 0px'}).observe(document.querySelector('.hero'))});
 /* 印出來時把折疊的解答全部打開 */
 addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
-/* 算式比欄寬時先縮小（最多到 65%），還放不下才留給捲軸 */
+/* 算式比欄寬時先縮小（最多到 56%），還放不下才留給捲軸，並在右緣加陰影提示 */
 (()=>{const fit=()=>{for(const m of document.querySelectorAll('main mjx-container')){const b=m.closest('.st-do,.math,.ex-q,.quiz-opt,.info-box,p,li');if(!b||!b.clientWidth||m.closest('.x-scroll,svg'))continue;
   m.dataset.fs??=parseFloat(m.style.fontSize)||100;m.style.fontSize=m.dataset.fs+'%';const c=getComputedStyle(b),w=b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),r=m.firstElementChild?.getBoundingClientRect().width||0;
-  if(r>w+1)m.style.fontSize=m.dataset.fs*Math.max(.65,(w-2)/r)+'%'}};
+  if(r>w+1)m.style.fontSize=m.dataset.fs*Math.max(.56,(w-2)/r)+'%';more(m)}};
+ const more=m=>{const q=()=>m.classList.toggle('m-more',(m.firstElementChild?.getBoundingClientRect().right||0)-m.getBoundingClientRect().right>4);q();if(!m.dataset.sc){m.dataset.sc=1;m.addEventListener('scroll',q,{passive:true})}};
  let t;const soon=()=>{clearTimeout(t);t=setTimeout(fit,60)};let w=innerWidth;
  const go=()=>window.MathJax?.startup?.promise?MathJax.startup.promise.then(fit):setTimeout(go,150);addEventListener('load',go);
  addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;soon()}});document.addEventListener('toggle',soon,true);document.addEventListener('click',e=>e.target.closest('.ct-btn,[data-st],summary')&&soon())})();

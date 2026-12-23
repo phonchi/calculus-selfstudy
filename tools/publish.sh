@@ -10,7 +10,7 @@ q.write_text(s)
 P
 D=$($PY -c "import json;print(*[p for p in json.load(open('tools/published.json')) if p!='index'],'index')")
 $PY tools/build.py $D; $PY tools/check.py $D; pids=()
-for p in "$@"; do $PY checks/${p}_check.py | tail -1 & pids+=($!); node checks/${p}_widgets.js | tail -1 & pids+=($!); done; for i in "${pids[@]}"; do wait $i; done
+for p in "$@"; do $PY checks/${p}_check.py | tail -1 & pids+=($!); node checks/${p}_widgets.js | tail -1 & pids+=($!); done; node tools/mobile_check.js "$@" & pids+=($!); for i in "${pids[@]}"; do wait $i; done
 for p in "$@"; do for f in content/$p.md content/hero/$p.svg content/hero/gen_$p.py data/timecodes/$p.json checks/${p}_check.py checks/${p}_widgets.js; do [ -e $f ] && git add $f; done; git add content/widgets/${p}_*.html; done
 for p in $D; do git add $p.html; done; git add -u tools; git add tools/*.py tools/*.js tools/*.css tools/*.sh; git add tools/published.json tools/publish.sh PROGRESS.md README.md data content/index.md .gitignore
 git diff --cached --name-only --diff-filter=d | grep -v publish.sh | xargs -r grep -lsE 'steve2003121|/home/phonchi/[a-z]*_exam' && { echo '含敏感字樣，停止'; exit 1; }

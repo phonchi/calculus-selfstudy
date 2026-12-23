@@ -278,6 +278,7 @@ table.mini{border-collapse:collapse;width:100%;font:500 .84rem 'JetBrains Mono',
 .x-scroll .cmp-table td:first-child,.x-scroll .cmp-table th:first-child{min-width:5em}
 @media(max-width:600px){.x-scroll .cmp-table td,.x-scroll .cmp-table th{min-width:4.2em}}
 @media(max-width:768px){.float-nav{padding:3px}.float-nav a:not(.fn-top){display:none}.float-nav .fn-top{margin:0;padding:6px 9px;border-top:0}}
+mjx-container.m-more{box-shadow:inset -16px 0 10px -10px rgba(44,62,107,.38);border-radius:4px}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body><script>/* 共用程式庫 CG：互動元件只用這裡的函式（用法見 tools/AUTHORING.md）。計算寫成純函式掛在 CG.calc，node 可直接測。 */
 const CG=(()=>{
 const C={ink:'#1a1a2e',blue:'#2c3e7a',red:'#c0392b',green:'#1a6b4a',amber:'#a86b07',gold:'#f39c12',purple:'#8e44ad',muted:'#6d685d',line:'#e8e2d6',sky:'#2980b9'};
@@ -351,10 +352,11 @@ document.addEventListener('DOMContentLoaded',()=>{const nav=CG.$('floatNav');if(
  new IntersectionObserver(([e])=>nav.classList.toggle('at-hero',e.isIntersecting),{rootMargin:'-35% 0px 0px 0px'}).observe(document.querySelector('.hero'))});
 /* 印出來時把折疊的解答全部打開 */
 addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
-/* 算式比欄寬時先縮小（最多到 65%），還放不下才留給捲軸 */
+/* 算式比欄寬時先縮小（最多到 56%），還放不下才留給捲軸，並在右緣加陰影提示 */
 (()=>{const fit=()=>{for(const m of document.querySelectorAll('main mjx-container')){const b=m.closest('.st-do,.math,.ex-q,.quiz-opt,.info-box,p,li');if(!b||!b.clientWidth||m.closest('.x-scroll,svg'))continue;
   m.dataset.fs??=parseFloat(m.style.fontSize)||100;m.style.fontSize=m.dataset.fs+'%';const c=getComputedStyle(b),w=b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),r=m.firstElementChild?.getBoundingClientRect().width||0;
-  if(r>w+1)m.style.fontSize=m.dataset.fs*Math.max(.65,(w-2)/r)+'%'}};
+  if(r>w+1)m.style.fontSize=m.dataset.fs*Math.max(.56,(w-2)/r)+'%';more(m)}};
+ const more=m=>{const q=()=>m.classList.toggle('m-more',(m.firstElementChild?.getBoundingClientRect().right||0)-m.getBoundingClientRect().right>4);q();if(!m.dataset.sc){m.dataset.sc=1;m.addEventListener('scroll',q,{passive:true})}};
  let t;const soon=()=>{clearTimeout(t);t=setTimeout(fit,60)};let w=innerWidth;
  const go=()=>window.MathJax?.startup?.promise?MathJax.startup.promise.then(fit):setTimeout(go,150);addEventListener('load',go);
  addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;soon()}});document.addEventListener('toggle',soon,true);document.addEventListener('click',e=>e.target.closest('.ct-btn,[data-st],summary')&&soon())})();
@@ -427,7 +429,7 @@ return{scene,tools}})();
 <figure data-fig="ex2" style="margin:0"><div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:1rem 0"><div style="flex:1 1 240px;max-width:340px;text-align:center"><svg viewBox="0 0 300 300" role="img" aria-label="鉛直切片：1 ≤ y ≤ x，x 從 1 到 2" style="width:100%;max-width:340px;background:#fff;border:1px solid #e8e2d6;border-radius:8px"><path d="M136.0 164.0L229.3 164.0L229.3 70.7Z" fill="#dfe7f5"/><path d="M24.0 257.3H276.0M42.7 276.0V24.0" stroke="#77716a" fill="none"/><path d="M42.7 257.3L266.7 33.3" stroke="#2c3e7a" stroke-width="2.4" fill="none"/><path d="M136.0 164.0L229.3 164.0L229.3 70.7L136.0 164.0" stroke="#2c3e7a" stroke-width="2.4" fill="none"/><path d="M192.0 164.0L192.0 108.0" stroke="#c0392b" stroke-width="7" fill="none" opacity=".85"/><text x="136" y="273" font-size="12" font-weight="600" fill="#6d685d" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">1</text><text x="229" y="273" font-size="12" font-weight="600" fill="#6d685d" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">2</text><text x="37" y="168" font-size="12" font-weight="600" fill="#6d685d" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">1</text><text x="37" y="75" font-size="12" font-weight="600" fill="#6d685d" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">2</text><text x="240" y="41" font-size="13" font-weight="600" fill="#2c3e7a" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">y = x</text><text x="183" y="182" font-size="13" font-weight="600" fill="#2c3e7a" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">y = 1</text><text x="284" y="251" font-size="13" font-weight="600" fill="#1a1a2e" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">x</text><text x="50" y="30" font-size="13" font-weight="600" fill="#1a1a2e" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="4">y</text></svg><div style="font-size:.88rem;color:#55504a;margin-top:.3rem">鉛直切片：1 ≤ y ≤ x，x 從 1 到 2</div></div></div></figure>
 <p>固定一個 $x$，紅色切片從下邊界 $y=1$ 走到上邊界 $y=x$。這就是內層的上下限。</p>
 </div><div class="ct-panel" id="t1-p2" role="tabpanel" aria-labelledby="t1-b2"><p><strong>換次序驗算。</strong> 同一個三角形也可以寫成 $1\le y\le2$、$y\le x\le2$：
-<div class="math">$$\int_1^2\int_y^2(2xy+3y^2)\,dx\,dy=\int_1^2\left[x^2y+3xy^2\right]_{x=y}^{x=2}dy=\int_1^2(4y+6y^2-4y^3)\,dy$$</div>
+<div class="math">$$\begin{aligned}\int_1^2\int_y^2(2xy+3y^2)\,dx\,dy&amp;=\int_1^2\left[x^2y+3xy^2\right]_{x=y}^{x=2}dy\\&amp;=\int_1^2(4y+6y^2-4y^3)\,dy\end{aligned}$$</div>
 <div class="math">$$=\left[2y^2+2y^3-y^4\right]_1^2=(8+16-16)-(2+2-1)=5$$</div>
 相同。</p>
 <p><strong>常見錯法。</strong> 把 $y$ 的上下限代進 $x$：$xy^2+y^3$ 裡的 $x$ 也換成 $1$，得到 $2x^3-2$。這樣外層積分是 $\frac{11}2$，不是 $5$。在括號右下角寫明 $y=1$、$y=x$ 可以避免。</p>
@@ -783,7 +785,7 @@ $x$ 和 $y$ 對調時 $f$ 變號，所以先對 $x$ 積分會得到 $-\frac\pi4$
 <p>立體像一片斜放的凸透鏡。在「拿刀切立體」互動裡選例題 5 可以轉著看。</p>
 <p>在圓心 $\left(0,\frac12\right)$，上面是 $\frac34$，下面是 $\frac12$，厚度 $\frac14$，是最厚的地方。</p>
 </div><div class="ct-panel" id="t10-p2" role="tabpanel" aria-labelledby="t10-b2"><p><strong>用極座標驗算（14.3）。</strong> 圓 $x^2+y^2=y$ 是 $r=\sin\theta$，$0\le\theta\le\pi$：
-<div class="math">$$V=\int_0^\pi\int_0^{\sin\theta}(r\sin\theta-r^2)\,r\,dr\,d\theta=\int_0^\pi\left(\frac{\sin^4\theta}3-\frac{\sin^4\theta}4\right)d\theta=\frac1{12}\cdot\frac{3\pi}8=\frac\pi{32}$$</div></p>
+<div class="math">$$\begin{aligned}V&amp;=\int_0^\pi\int_0^{\sin\theta}(r\sin\theta-r^2)\,r\,dr\,d\theta\\&amp;=\int_0^\pi\left(\frac{\sin^4\theta}3-\frac{\sin^4\theta}4\right)d\theta\\&amp;=\frac1{12}\cdot\frac{3\pi}8\\&amp;=\frac\pi{32}\end{aligned}$$</div></p>
 <p><strong>常見錯法一。</strong> 用拋物面和 $xy$ 平面的交線 $x^2+y^2=1$ 當區域。$z=0$ 不是這個立體的底，區域要由兩個曲面的交線決定。</p>
 <p><strong>常見錯法二。</strong> 沒有檢查誰在上面。若寫成平面減拋物面，會得到 $-\frac\pi{32}$。</p>
 </div></div></details></div><h3>函數的平均值</h3>
