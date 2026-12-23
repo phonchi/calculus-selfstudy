@@ -1,0 +1,16 @@
+<div id="series_integral-c"></div><div class="viz-grid"><div id="series_integral-g"></div><div><div id="series_integral-b"></div><div id="series_integral-t"></div></div></div><div class="status" id="series_integral-s" aria-live="polite"></div>
+<script>(()=>{
+const sum=(p,N)=>{let s=0;for(let n=1;n<=N;n++)s+=n**-p;return s},int=(p,b)=>Math.abs(p-1)<1e-9?Math.log(b):(b**(1-p)-1)/(1-p),low=(p,N)=>int(p,N+1),up=(p,N)=>1+int(p,N),total=p=>p>1+1e-9?1/(p-1):Infinity;
+CG.calc.series_integral={sum,int,low,up,total};
+const{C,fmt}=CG,I='series_integral-';let p=1,N=6,m='R';
+function draw(){const X=13,g=CG.plot(I+'g',{x:[0,X],y:[0,1.18],label:'長方形與曲線下面積',ny:5,nx:12}),f=x=>x**-p;
+ const cv=CG.range(1,m==='R'?N+1:Math.max(N,1.0001),160).map(x=>[x,f(x)]);
+ const rect=(a,h,first)=>{const q=[[a,0],[a,h],[a+1,h],[a+1,0]];g.area(q,{color:first?'#ece7dc':'#f8dfae',opacity:1});return q};const Q=[];
+ for(let n=1;n<=N;n++)Q.push(rect(m==='R'?n:n-1,f(n),m==='L'&&n===1));
+ g.area([[cv[0][0],0],...cv,[cv[cv.length-1][0],0]],{color:C.blue,opacity:.2});Q.forEach(q=>g.line([...q,q[0]],{color:C.amber,width:1.6}));g.fn(f,{from:.8});
+ g.text(1.55,1.06,`f(x) = 1/x${Math.abs(p-1)<1e-9?'':'^'+fmt(p,2)}`,{color:C.blue,dx:10});
+ for(let n=1;n<=Math.min(N,3);n++)if(f(n)>.13)g.text((m==='R'?n:n-1)+.5,f(n)/2,'a'+'₁₂₃'[n-1],{anchor:'middle',dy:5,color:C.amber});
+ const T=total(p);CG.tiles(I+'t',[['長方形總和 S<sub>N</sub>',fmt(sum(p,N),4)],m==='R'?['曲線下 1 到 N+1',fmt(low(p,N),4)]:['a₁ + 曲線下 1 到 N',fmt(up(p,N),4)],['1 到 ∞ 的積分',T===Infinity?'無限大':fmt(T,3)],['級數',T===Infinity?'發散':'收斂']]);
+ CG.$(I+'s').innerHTML=(m==='R'?`長方形蓋過曲線：S<sub>N</sub> ≥ ${fmt(low(p,N),4)}。`:`第 2 個起的長方形都在曲線下：S<sub>N</sub> ≤ 1 + ${fmt(int(p,N),4)}。`)+(T===Infinity?(m==='R'?' 積分會到無限大，<b>S<sub>N</sub> 被往上推，也到無限大，發散。</b>':' 這個上界本身會到無限大，擋不住 S<sub>N</sub>。要證明發散，請改用「放在右邊」。'):(m==='L'?` 不管 N 多大，S<sub>N</sub> 都不超過 1 + ${fmt(T,3)} = ${fmt(1+T,3)}，<b>有上界，收斂。</b>`:` 這個下界最多到 ${fmt(T,3)}，不能證明收斂。要證明收斂，請改用「放在左邊」。`))}
+const pick=CG.choice(I+'c',[['放在右邊 [n, n+1]','R'],['放在左邊 [n−1, n]','L']],v=>{m=v;draw()});
+CG.slider(I+'b',{label:'次方 p',min:.5,max:3,step:.1,value:1,fmt:v=>fmt(v,1),on:v=>{p=+v.toFixed(2);draw()}});CG.slider(I+'b',{label:'項數 N',min:1,max:12,step:1,value:N,fmt:v=>fmt(v,0),on:v=>{N=v;draw()}});pick(0)})()</script>

@@ -1,0 +1,15 @@
+<div id="series_ratio-c"></div><div class="viz-grid"><div id="series_ratio-g"></div><div><div id="series_ratio-b"></div><div id="series_ratio-t"></div></div></div><div class="status" id="series_ratio-s" aria-live="polite"></div>
+<script>(()=>{
+const LF=[0];for(let i=1;i<80;i++)LF[i]=LF[i-1]+Math.log(i);const l=Math.log;
+/* g(n) = ln|aₙ|，避免溢位；L 是比值（也是 n 次方根）的極限；v 是用定理證明的結論 */
+const F={'2ⁿ/n!':{g:n=>n*l(2)-LF[n],L:0,v:'收斂',y:3},'n²2ⁿ⁺¹/3ⁿ':{g:n=>2*l(n)+(n+1)*l(2)-n*l(3),L:2/3,v:'收斂',y:3},'nⁿ/n!':{g:n=>n*l(n)-LF[n],L:Math.E,v:'發散',y:3.2},'n!/10ⁿ':{g:n=>LF[n]-n*l(10),L:Infinity,v:'發散',y:4.4},
+ '((n+1)/(2n+1))ⁿ':{g:n=>n*l((n+1)/(2*n+1)),L:.5,v:'收斂',y:2},'1/n':{g:n=>-l(n),L:1,v:'發散',y:2,why:'調和級數 p = 1，發散'},'1/n²':{g:n=>-2*l(n),L:1,v:'收斂',y:2,why:'p 級數 p = 2，收斂'},'(−1)ⁿ√n/(n+1)':{g:n=>l(n)/2-l(n+1),L:1,v:'條件收斂',y:2,why:'要用交錯級數檢定，條件收斂'}};
+const ratio=(k,n)=>Math.exp(F[k].g(n+1)-F[k].g(n)),root=(k,n)=>Math.exp(F[k].g(n)/n),verdict=L=>L<1?'收斂':L>1?'發散':'無法判定';CG.calc.series_ratio={F,ratio,root,verdict};
+const{C,fmt}=CG,I='series_ratio-',X=40,num=v=>v<1e-4||v>=1e5?v.toExponential(2).replace('-','−').replace('+',''):fmt(v,4);let k='2ⁿ/n!',m='q',n=5;
+function draw(){const o=F[k],q=m==='q'?ratio:root,p=CG.plot(I+'g',{x:[-2.5,X+1],y:[0,o.y+.12],label:'比值或 n 次方根的走勢',xname:'n',yname:m==='q'?'相鄰兩項的比值':'n 次方根',nx:8});
+ p.hline(1,{color:C.red,dash:'8 5',width:2.2});if(Number.isFinite(o.L)&&o.L!==1)p.hline(o.L,{color:C.green,width:2.4});
+ for(let i=1;i<=X;i++){const v=q(k,i);if(v<=o.y)p.dot(i,v,{r:i===n?7:4,color:i===n?C.amber:C.blue})}
+ p.text(X+1,1,o.L===1?'分界 1 = 極限':'分界 1',{anchor:'end',dy:-7,color:C.red});if(Number.isFinite(o.L)&&o.L!==1)p.text(X+1,o.L,'極限 '+fmt(o.L,3),{anchor:'end',dy:o.L===0?-24:o.L<1?18:-8,color:C.green});
+ const v=q(k,n);CG.tiles(I+'t',[['n',n],['|aₙ|',num(Math.exp(o.g(n)))],[m==='q'?'|aₙ₊₁/aₙ|':'|aₙ| 的 n 次方根',fmt(v,4)],['極限 L',o.L===Infinity?'無限大':fmt(o.L,3)],['檢定的結論',verdict(o.L)]]);
+ CG.$(I+'s').innerHTML=o.L===1?`<b>L = 1，這個檢定沒有結論。</b>${o.why}。`:`L ${o.L<1?'小於 1，級數絕對收斂。':'大於 1，級數發散。'}`+(v<1!==o.L<1?` 在 n = ${n} 這裡${m==='q'?'比值':'方根'}${v<1?'還小於':'還不小於'} 1，但決定結論的是極限。`:'')}
+CG.select(I+'c','通項 aₙ',Object.keys(F).map(t=>[t,t]),t=>{k=t;draw()});CG.choice(I+'c',[['看相鄰兩項的比值','q'],['改看 n 次方根','r']],v=>{m=v;draw()})(0);CG.slider(I+'b',{label:'看第 n 項',min:1,max:X,step:1,value:n,fmt:v=>'n = '+v,on:v=>{n=v;draw()}})})()</script>

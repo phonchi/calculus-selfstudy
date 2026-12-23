@@ -1,0 +1,10 @@
+<div class="viz-grid"><div id="series_rearrange-g"></div><div><div id="series_rearrange-c"></div><div id="series_rearrange-t"></div></div></div><div class="status" id="series_rearrange-s" aria-live="polite"></div>
+<script>(()=>{
+/* 貪婪排法：和不超過目標就加下一個正項，否則加下一個負項 */
+const run=(T,N)=>{let s=0,p=0,q=0;const P=[],U=[];for(let i=1;i<=N;i++){let t;if(s<=T){p++;t=1/(2*p-1)}else{q++;t=-1/(2*q)}s+=t;P.push([i,s]);U.push(t)}return{P,U,s,p,q}};CG.calc.series_rearrange={run};
+const{C,fmt}=CG,I='series_rearrange-';let T=.35,N=60;
+const name=t=>t>0?'+1/'+Math.round(1/t):'−1/'+Math.round(-1/t);
+function draw(){const r=run(T,N),Y=r.P.map(a=>a[1]),g=CG.plot(I+'g',{x:[-N*.06,N*1.05],y:[Math.min(-.3,...Y)-.1,Math.max(1.1,...Y)+.15],label:'重排後的部分和',xname:'項數',yname:'部分和',nx:6});g.hline(T,{color:C.green,width:2.4});g.hline(Math.LN2,{color:C.muted,dash:'5 5',width:1.6});g.line(r.P,{color:'#9fb0d6',width:1.6});r.P.forEach((a,i)=>g.dot(...a,{r:N>120?2.6:3.8,color:r.U[i]>0?C.blue:C.red}));
+ g.text(N*1.05,T,'目標',{anchor:'end',dy:T>Math.LN2?-8:18,color:C.green});if(Math.abs(T-Math.LN2)>.12)g.text(N*1.05,Math.LN2,'原順序的和 ln 2',{anchor:'end',dy:T>Math.LN2?18:-8,color:C.muted});
+ CG.tiles(I+'t',[['目前的和',fmt(r.s,4)],['和目標差',fmt(Math.abs(r.s-T),4)],['用掉的正項',r.p],['用掉的負項',r.q]]);CG.$(I+'s').innerHTML=`前 12 項的順序：${r.U.slice(0,12).map(name).join(' ')} ⋯　每次超過目標的幅度不大於剛加的那一項，而各項趨近 0，所以部分和收斂到目標。`}
+CG.slider(I+'c',{label:'目標',min:-1,max:1.6,step:.05,value:T,fmt:v=>fmt(v,2),on:v=>{T=v;draw()}});CG.slider(I+'c',{label:'項數',min:12,max:300,step:1,value:N,fmt:v=>fmt(v,0),on:v=>{N=v;draw()}});draw()})()</script>

@@ -1,0 +1,22 @@
+<div id="series_eps-c"></div><div class="viz-grid"><div id="series_eps-g"></div><div><div id="series_eps-b"></div><div id="series_eps-t"></div></div></div><div class="status" id="series_eps-s" aria-live="polite"></div>
+<script>(()=>{
+const F={'n/(1 − 2n)':{f:n=>n/(1-2*n),L:-.5,Ln:'−1/2',y:[-1.15,.05],e:[.01,.4,.01,.1],M:3},
+ 'n²/(2ⁿ − 1)':{f:n=>n*n/(2**n-1),L:0,Ln:'0',y:[-.5,1.5],e:[.02,.4,.02,.2],M:4},
+ '(1 + 1/n)ⁿ':{f:n=>(1+1/n)**n,L:Math.E,Ln:'e ≈ 2.718',y:[1.9,3.2],e:[.03,.4,.01,.1],M:5},
+ '鋼件溫度 25 + 60(0.8)ⁿ':{f:n=>25+60*.8**n,L:25,Ln:'25',y:[10,76],e:[.5,12,.5,5],M:6},
+ '3 + (−1)ⁿ，猜 L = 3':{f:n=>3+(-1)**n,L:3,Ln:'3',y:[1,5],e:[.1,1.8,.1,1.5],M:10}};
+const osc=k=>k[0]==='3';
+/* 最小的 M：最後一個不在帶子裡的 n；振盪數列在 ε ≤ 1 時沒有 M */
+const best=(k,e)=>{const o=F[k];if(osc(k))return e>1+1e-9?0:Infinity;for(let n=2000;n>0;n--)if(Math.abs(o.f(n)-o.L)>=e-1e-9)return n;return 0};
+CG.calc.series_eps={F,best};
+const{C,fmt}=CG,I='series_eps-',W=60;let k,e,M,sM;
+function draw(){const o=F[k],p=CG.plot(I+'g',{x:[-4,W+2],y:o.y,label:'數列的點與 ε 帶',xname:'n',yname:'aₙ',nx:6});let bad=0;
+ p.band({y:[o.L-e,o.L+e]},{color:C.green,opacity:.16});p.hline(o.L,{color:C.green,dash:'7 5'});p.vline(M+.5,{color:C.amber,width:2.4});
+ for(let n=1;n<=W;n++){const v=o.f(n),out=Math.abs(v-o.L)>=e-1e-9,b=n>M&&out;if(b)bad++;p.dot(n,v,{r:b?5:4,color:n<=M?'#a9a294':b?C.red:C.blue})}
+ p.text(W+2,o.L+e,'L + ε',{anchor:'end',dy:-5,color:C.green});p.text(W+2,o.L-e,'L − ε',{anchor:'end',dy:16,color:C.green});p.text(M+.5,o.y[0],'M = '+M,{dx:M>45?-6:6,anchor:M>45?'end':'start',dy:-26,color:C.amber});
+ const m=best(k,e),ok=M>=m;CG.tiles(I+'t',[['候選極限 L',o.Ln],['ε',fmt(e,2)],['n > M 但跑出帶子（前 60 項）',bad],['最小可用的 M',m===Infinity?'沒有':m]]);
+ CG.$(I+'s').innerHTML=m===Infinity?'<b>怎麼選 M 都不行。</b>每一點離 3 的距離都是 1，不小於 ε。只要有一個 ε 失敗，3 就不是極限。':osc(k)?'<b>這個 ε 剛好成立，但還不夠。</b>定義要求每一個 ε 都做得到。把 ε 調到 1 以下看看。':ok?`<b>這個 M 可以。</b>n > ${M} 的每一項都在帶子裡，更大的 M 也都可以。`:`<b>M 太小。</b>M 右邊還有項跑出帶子，至少要 M = ${m}。`}
+CG.select(I+'c','數列',Object.keys(F).map(n=>[n,n]),n=>pick(n));
+function pick(n){k=n;const o=F[k];e=o.e[3];M=o.M;const b=I+'b';CG.$(b).innerHTML='';CG.slider(b,{label:'ε',min:o.e[0],max:o.e[1],step:o.e[2],value:e,fmt:v=>fmt(v,2),on:v=>{e=v;draw()}});sM=CG.slider(b,{label:'選 M',min:0,max:W,step:1,value:M,fmt:v=>fmt(v,0),on:v=>{M=v;draw()}});
+ CG.button(b,'找出最小的 M',()=>{const m=best(k,e);if(m<=W){M=m;sM.set(m)}draw()});draw()}
+pick(Object.keys(F)[0])})()</script>

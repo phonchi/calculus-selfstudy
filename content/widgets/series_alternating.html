@@ -1,0 +1,15 @@
+<div id="series_alternating-c"></div><div class="viz-grid"><div id="series_alternating-g"></div><div><div id="series_alternating-b"></div><div id="series_alternating-t"></div></div></div><div class="status" id="series_alternating-s" aria-live="polite"></div>
+<script>(()=>{
+const fac=n=>n<2?1:n*fac(n-1);
+/* a(n)：去掉符號後的大小；S：已知的和，發散為 null */
+const F={'aₙ = 1/n':{a:n=>1/n,S:Math.LN2,Sn:'ln 2',y:[0,1.15]},'aₙ = 1/n!':{a:n=>1/fac(n),S:1-1/Math.E,Sn:'1 − 1/e',y:[0,1.15]},'aₙ = 1/√n':{a:n=>1/Math.sqrt(n),S:.6048986434216304,Sn:'≈ 0.605',y:[0,1.15]},
+ '方波 4/((2n−1)π)':{a:n=>4/Math.PI/(2*n-1),S:1,Sn:'1',y:[0,1.45]},'aₙ = (n+1)/n':{a:n=>(n+1)/n,S:null,why:'大小一直遞減，但是趨近 1，不是 0。部分和在兩個高度之間來回，區間縮不到 0，發散。',y:[0,2.2]},
+ '例題 3b':{a:n=>n%2?4/(n+1):2/n,S:null,why:'大小趨近 0，但是沒有一直遞減。每一組淨增加 1/k，部分和跟著調和級數往上，發散。',y:[0,5]}};
+const S=(k,N)=>{let s=0;for(let n=1;n<=N;n++)s+=(n%2?1:-1)*F[k].a(n);return s};CG.calc.series_alternating={F,S};
+const{C,fmt}=CG,I='series_alternating-',X=30;let k='aₙ = 1/n',N=5;
+function draw(){const o=F[k],p=CG.plot(I+'g',{x:[-2,X+2],y:o.y,label:'部分和左右夾擠',xname:'N',yname:'部分和 S',nx:8}),v=S(k,N),w=S(k,N+1),lo=Math.min(v,w),hi=Math.max(v,w);
+ p.band({y:[lo,hi]},{color:C.gold,opacity:.32});if(o.S!=null)p.hline(o.S,{color:C.green,width:2.4});const P=[];for(let n=1;n<=N+1;n++)P.push([n,S(k,n)]);p.line(P,{color:'#9fb0d6',width:1.6});P.forEach(([x,y],i)=>p.dot(x,y,{r:i>=N-1?6:4,color:i>=N-1?C.red:C.blue}));
+ if(o.S!=null)p.text(X+2,o.S,'和 '+o.Sn,{anchor:'end',dy:-8,color:C.green});const r=(x,y,t)=>p.text(x,y,t,{dx:10,dy:y>=(lo+hi)/2?-8:18,color:C.red});r(N,v,'第 '+N+' 個');
+ const nx=o.a(N+1);CG.tiles(I+'t',[['S<sub>N</sub>',fmt(v,5)],['S<sub>N+1</sub>',fmt(w,5)],['下一項 a<sub>N+1</sub>',nx<1e-5?nx.toExponential(1).replace('-','−'):fmt(nx,5)],['實際誤差 |S − S<sub>N</sub>|',o.S==null?'沒有和':Math.abs(o.S-v)<1e-5?Math.abs(o.S-v).toExponential(1).replace('-','−'):fmt(Math.abs(o.S-v),5)]]);
+ CG.$(I+'s').innerHTML=o.S==null?`<b>不能用交錯級數檢定。</b>${o.why}`:`第 ${N} 項是${N%2?'正':'負'}的，S<sub>N</sub> ${N%2?'偏大':'偏小'}。和在黃色區間裡，<b>誤差不超過下一項。</b>`}
+CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;draw()})(0);CG.slider(I+'b',{label:'加到第 N 項',min:1,max:X-1,step:1,value:N,fmt:v=>'N = '+v,on:v=>{N=v;draw()}})})()</script>

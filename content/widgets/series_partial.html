@@ -1,0 +1,15 @@
+<div id="series_partial-c"></div><div class="viz-two"><div id="series_partial-a"></div><div id="series_partial-b"></div></div><div id="series_partial-t"></div><div class="status" id="series_partial-s" aria-live="polite"></div>
+<script>(()=>{
+const F={'Σ 1/n':{f:n=>1/n,S:Infinity,z:1,say:'通項趨近 0，但是再加 N 項永遠至少多 0.5。部分和沒有上界，級數發散。'},
+ 'Σ 1/n²':{f:n=>1/n/n,S:Math.PI**2/6,z:1,say:'通項趨近 0，而且小得夠快。再加 N 項幾乎沒有增加，級數收斂到 π²/6 ≈ 1.645。'},
+ 'Σ 1/2ⁿ':{f:n=>.5**n,S:1,z:1,say:'幾何級數，公比 1/2。部分和是 1 − 1/2ᴺ，收斂到 1。'},
+ 'Σ 1/(n(n+1))':{f:n=>1/n/(n+1),S:1,z:1,say:'裂項相消，部分和是 1 − 1/(N + 1)，收斂到 1。'},
+ 'Σ n/(n+1)':{f:n=>n/(n+1),S:Infinity,z:0,say:'通項趨近 1，不是 0。每次都大約加 1，第 n 項檢定：發散。'}};
+const K=15,cache={};const sums=k=>{if(cache[k])return cache[k];const A=new Float64Array(2**(K+1)+1);let s=0;for(let n=1;n<A.length;n++){s+=F[k].f(n);A[n]=s}return cache[k]=A};
+CG.calc.series_partial={F,sums};
+const{C,fmt}=CG,I='series_partial-',big=v=>v>=1000?String(Math.round(v)):fmt(v,4);let k='Σ 1/n',e=4;
+function draw(){const o=F[k],N=2**e,A=sums(k),idx=[...new Set(Array.from({length:Math.min(N,48)},(_,i)=>Math.round(1+(N-1)*i/Math.max(1,Math.min(N,48)-1))))],xt=[0,N/4,N/2,3*N/4,N],x=[0,N*1.06],xf=v=>String(v);
+ const p=CG.plot(I+'a',{x,y:[0,1.15],w:460,h:360,xticks:xt,xfmt:xf,label:'通項',xname:'n',yname:'通項 aₙ',ny:4});idx.forEach(n=>{p.seg(n,0,n,o.f(n),{color:'#b9c4e2',width:2});p.dot(n,o.f(n),{r:4,color:C.blue})});
+ const top=Math.max(1.15,Number.isFinite(o.S)?o.S*1.2:0,A[N]*1.15),q=CG.plot(I+'b',{x,y:[0,top],w:460,h:360,xticks:xt,xfmt:xf,label:'部分和',xname:'N',yname:'部分和 S',ny:4});if(Number.isFinite(o.S))q.hline(o.S,{color:C.green,dash:'7 5'});q.line(idx.map(n=>[n,A[n]]),{color:'#e2b8b2',width:1.6});idx.forEach(n=>q.dot(n,A[n],{r:4,color:C.red}));
+ CG.tiles(I+'t',[['N',N],['第 N 項 a<sub>N</sub>',fmt(o.f(N),6)],['部分和 S<sub>N</sub>',big(A[N])],['再加 N 項會多',big(A[2*N]-A[N])],['級數',Number.isFinite(o.S)?'收斂':'發散']]);CG.$(I+'s').textContent=o.say}
+CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;draw()})(0);CG.slider(I+'c',{label:'加到第 N 項',min:2,max:K,step:1,value:e,fmt:v=>'N = '+2**v,on:v=>{e=v;draw()}})})()</script>
