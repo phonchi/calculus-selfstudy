@@ -1,0 +1,166 @@
+{
+  "video": "QdUnol5aHd4",
+  "deck": "ch7",
+  "step": 5,
+  "segments": [
+    {
+      "page": 35,
+      "start": 0,
+      "end": 2,
+      "score": 0.827
+    },
+    {
+      "page": null,
+      "start": 2,
+      "end": 35,
+      "score": 0.701
+    },
+    {
+      "page": 36,
+      "start": 35,
+      "end": 105,
+      "score": 0.894
+    },
+    {
+      "page": null,
+      "start": 105,
+      "end": 110,
+      "score": 0.0
+    },
+    {
+      "page": 37,
+      "start": 110,
+      "end": 179,
+      "score": 0.675
+    },
+    {
+      "page": 36,
+      "start": 179,
+      "end": 237,
+      "score": 0.907
+    },
+    {
+      "page": 37,
+      "start": 237,
+      "end": 308,
+      "score": 0.678
+    },
+    {
+      "page": 36,
+      "start": 308,
+      "end": 375,
+      "score": 0.907
+    },
+    {
+      "page": null,
+      "start": 375,
+      "end": 376,
+      "score": 0.0
+    },
+    {
+      "page": 38,
+      "start": 376,
+      "end": 569,
+      "score": 0.897
+    },
+    {
+      "page": 39,
+      "start": 569,
+      "end": 616,
+      "score": 0.744
+    },
+    {
+      "page": 40,
+      "start": 616,
+      "end": 732,
+      "score": 0.899
+    },
+    {
+      "page": null,
+      "start": 732,
+      "end": 846,
+      "score": 0.708
+    },
+    {
+      "page": 42,
+      "start": 846,
+      "end": 884,
+      "score": 0.856
+    },
+    {
+      "page": null,
+      "start": 884,
+      "end": 1008,
+      "score": 0.892
+    },
+    {
+      "page": 42,
+      "start": 1008,
+      "end": 1019,
+      "score": 0.851
+    },
+    {
+      "page": 43,
+      "start": 1019,
+      "end": 1047,
+      "score": 0.92
+    },
+    {
+      "page": 44,
+      "start": 1047,
+      "end": 1086,
+      "score": 0.79
+    },
+    {
+      "page": 43,
+      "start": 1086,
+      "end": 1345,
+      "score": 0.909
+    },
+    {
+      "page": 45,
+      "start": 1345,
+      "end": 1361,
+      "score": 0.866
+    },
+    {
+      "page": 46,
+      "start": 1361,
+      "end": 1492,
+      "score": 0.881
+    },
+    {
+      "page": 25,
+      "start": 1492,
+      "end": 1514,
+      "score": 0.916
+    },
+    {
+      "page": 48,
+      "start": 1514,
+      "end": 1566,
+      "score": 0.805
+    },
+    {
+      "page": 25,
+      "start": 1566,
+      "end": 1664,
+      "score": 0.913
+    }
+  ],
+  "first": {
+    "35": 0,
+    "36": 35,
+    "37": 110,
+    "38": 376,
+    "39": 569,
+    "40": 616,
+    "42": 846,
+    "43": 1019,
+    "44": 1047,
+    "45": 1345,
+    "46": 1361,
+    "25": 1492,
+    "48": 1514
+  }
+}

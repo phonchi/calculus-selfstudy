@@ -1,0 +1,43 @@
+<div id="surface_int_gym-c"></div><p id="surface_int_gym-q" style="font-weight:700;margin:.5rem 0"></p><div class="viz-grid"><canvas id="surface_int_gym-v"></canvas><div id="surface_int_gym-o"></div></div><div id="surface_int_gym-t"></div><div class="status" id="surface_int_gym-s" aria-live="polite"></div><div id="surface_int_gym-b"></div>
+<script>(()=>{
+const PI=Math.PI,{cos,sin,sqrt}=Math,L=(a,b,t)=>a+(b-a)*t;
+/* 每個選項 [式子, 範圍, f(s,t)（s,t 在 0 到 1）, 回饋, 是否正解]；on：曲面方程式 */
+const B=(r,U,V)=>(s,t)=>r(L(...U,s),L(...V,t)),T=2*PI,sp=(u,v)=>[2*sin(u)*cos(v),2*sin(u)*sin(v),2*cos(u)],cx=(u,v)=>[u,2*cos(v),2*sin(v)],co=(u,v)=>[u*cos(v),u*sin(v),u],rv=(u,v)=>[u,sqrt(u)*cos(v),sqrt(u)*sin(v)],pl=(u,v)=>[u,v,6-2*u-2*v];
+const K=CG.calc.surface_int_gym={Q:[
+ {n:'球面',q:'整個球面 x² + y² + z² = 4，每一點只蓋一次',k:1.5,on:p=>p[0]**2+p[1]**2+p[2]**2-4,O:[
+  ['⟨2 sin u cos v, 2 sin u sin v, 2 cos u⟩','0 ≤ u ≤ 2π，0 ≤ v ≤ 2π',B(sp,[0,T],[0,T]),'圖看起來一樣，可是整個球面被蓋了兩次，面積會算成兩倍。u 是從北極往下量的角度，到 π 就到南極了。'],
+  ['⟨2 sin u cos v, 2 sin u sin v, 2 cos u⟩','0 ≤ u ≤ π/2，0 ≤ v ≤ 2π',B(sp,[0,PI/2],[0,T]),'u 只走到赤道，少了下半球。'],
+  ['⟨2 sin u cos v, 2 sin u sin v, 2 cos u⟩','0 ≤ u ≤ π，0 ≤ v ≤ 2π',B(sp,[0,PI],[0,T]),'對。u 從北極走到南極，v 繞一圈，除了接縫和兩極，每一點剛好一次。',1],
+  ['⟨2 sin u cos v, 2 sin u sin v, 2 cos u⟩','0 ≤ u ≤ π，0 ≤ v ≤ π',B(sp,[0,PI],[0,PI]),'v 只繞半圈，只有 y ≥ 0 的那一半。']]},
+ {n:'橫躺的圓柱',q:'圓柱 y² + z² = 4，0 ≤ x ≤ 3',k:1.05,on:p=>p[1]**2+p[2]**2-4,O:[
+  ['⟨u, 2 cos v, 2 sin v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 2π',B(cx,[0,3],[0,T]),'對。方程式裡沒有 x，所以 x 自由，讓 x = u；y、z 走半徑 2 的圓。',1],
+  ['⟨2 cos v, 2 sin v, u⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 2π',B((u,v)=>[2*cos(v),2*sin(v),u],[0,3],[0,T]),'這是直立的圓柱 x² + y² = 4。方程式缺哪個字母，圓柱就沿那個軸延伸。'],
+  ['⟨u, u cos v, u sin v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 2π',B((u,v)=>[u,u*cos(v),u*sin(v)],[0,3],[0,T]),'半徑跟著 u 變大，這是圓錐。圓柱的半徑要固定。'],
+  ['⟨u, 2 cos v, 2 sin v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ π',B(cx,[0,3],[0,PI]),'v 只走半圈，sin v ≥ 0，只有 z ≥ 0 的上半邊。']]},
+ {n:'圓錐',q:'圓錐 z = √(x² + y²)，0 ≤ z ≤ 3',k:1.05,on:p=>p[2]-Math.hypot(p[0],p[1]),O:[
+  ['⟨u cos v, u sin v, u²⟩','0 ≤ u ≤ √3，0 ≤ v ≤ 2π',B((u,v)=>[u*cos(v),u*sin(v),u*u],[0,sqrt(3)],[0,T]),'z = u² = x² + y²，這是拋物面。圓錐的高度等於半徑，不是半徑的平方。'],
+  ['⟨u cos v, u sin v, u⟩','−3 ≤ u ≤ 3，0 ≤ v ≤ 2π',B(co,[-3,3],[0,T]),'u 走到負的，多出一個倒過來的圓錐。z = √(x² + y²) 不會是負的。'],
+  ['⟨3 cos v, 3 sin v, u⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 2π',B((u,v)=>[3*cos(v),3*sin(v),u],[0,3],[0,T]),'每個高度的半徑都是 3，這是圓柱。'],
+  ['⟨u cos v, u sin v, u⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 2π',B(co,[0,3],[0,T]),'對。√(x² + y²) = √(u²) = u，因為 u ≥ 0。',1]]},
+ {n:'旋轉曲面',q:'y = √x（0 ≤ x ≤ 3）繞 x 軸旋轉一圈',k:1.15,on:p=>p[1]**2+p[2]**2-p[0],O:[
+  ['⟨u cos v, √u, u sin v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 2π',B((u,v)=>[u*cos(v),sqrt(u),u*sin(v)],[0,3],[0,T]),'這裡 y = √u 沒有轉動，x 和 z 在轉，所以是繞 y 軸。'],
+  ['⟨u, √u cos v, √u sin v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 2π',B(rv,[0,3],[0,T]),'對。x 沿著旋轉軸不動，y、z 在半徑 f(u) = √u 的圓上。',1],
+  ['⟨u, √u, v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 2',B((u,v)=>[u,sqrt(u),v],[0,3],[0,2]),'這是把曲線往 z 方向平移，掃出一片直立的薄板，沒有旋轉。'],
+  ['⟨u, cos v, sin v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 2π',B((u,v)=>[u,cos(v),sin(v)],[0,3],[0,T]),'半徑固定是 1，成了圓柱。半徑要隨 u 改變，等於 √u。']]},
+ {n:'拋物面',q:'拋物面 z = 4 − x² − y² 在 xy 平面上方的部分',k:.95,on:p=>p[2]-4+p[0]**2+p[1]**2,O:[
+  ['⟨u, v, 4 − u² − v²⟩','−2 ≤ u ≤ 2，−2 ≤ v ≤ 2',B((u,v)=>[u,v,4-u*u-v*v],[-2,2],[-2,2]),'式子對，範圍錯。底下的區域是圓盤，不是正方形。四個角落會掉到 xy 平面下面。'],
+  ['⟨u cos v, u sin v, 4 − u⟩','0 ≤ u ≤ 2，0 ≤ v ≤ 2π',B((u,v)=>[u*cos(v),u*sin(v),4-u],[0,2],[0,T]),'x² + y² = u²，所以高度是 4 − u²。寫成 4 − u 變成圓錐。'],
+  ['⟨u cos v, u sin v, 4 − u²⟩','0 ≤ u ≤ 2，0 ≤ v ≤ 2π',B((u,v)=>[u*cos(v),u*sin(v),4-u*u],[0,2],[0,T]),'對。邊界 z = 0 給 u = 2。用極座標當參數，圓盤就變成矩形的參數範圍。',1],
+  ['⟨u, v, 4 − u² − v²⟩','0 ≤ u ≤ √2，0 ≤ v ≤ √2',B((u,v)=>[u,v,4-u*u-v*v],[0,sqrt(2)],[0,sqrt(2)]),'只蓋到第一象限裡的一塊正方形。']]},
+ {n:'斜平面',q:'平面 2x + 2y + z = 6 在第一卦限的三角形',k:.8,on:p=>2*p[0]+2*p[1]+p[2]-6,O:[
+  ['⟨u, v, 6 − 2u − 2v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 3 − u',(s,t)=>pl(3*s,t*(3-3*s)),'對。z ≥ 0 要求 u + v ≤ 3，所以 v 的上限跟著 u 變。',1],
+  ['⟨u, v, 6 − 2u − 2v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 3',B(pl,[0,3],[0,3]),'範圍是正方形，u + v > 3 的那一半掉到 z < 0。'],
+  ['⟨u, v, 6 + 2u + 2v⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 3 − u',(s,t)=>[3*s,t*(3-3*s),6+6*s+2*t*(3-3*s)],'移項忘了變號。代回 2x + 2y + z 得 6 + 4u + 4v，不是 6。'],
+  ['⟨u, v, 0⟩','0 ≤ u ≤ 3，0 ≤ v ≤ 3 − u',(s,t)=>[3*s,t*(3-3*s),0],'這是三角形在 xy 平面上的影子，不是斜平面本身。']]}],
+ area(f,n=240){let A=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=f(i/n,j/n),b=f((i+1)/n,j/n),c=f((i+1)/n,(j+1)/n),d=f(i/n,(j+1)/n),p=c.map((x,k)=>x-a[k]),q=d.map((x,k)=>x-b[k]);A+=.5*Math.hypot(p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0])}return A}};
+const{fmt}=CG,G='surface_int_gym-';let i=0,c=-1,BT=[];
+const sc=CG3.scene(G+'v',{axis:4,axisZ:4.6,neg:.3,radius:14.5,phi:1.12,theta:.7,center:[.2,.2,1],grid:0},A=>{const Q=K.Q[i],m=Q.k,w=f=>(s,t)=>f(s,t).map(x=>x*m),R=w(Q.O.find(o=>o[4])[2]);
+ if(c>=0){const o=Q.O[c];A.param(w(o[2]),[0,1],[0,1],o[4]?0x63b98f:0xe9b45c,.78,60,72)}
+ for(let k=0;k<=10;k++){A.curve(CG.range(0,1,60).map(t=>R(k/10,t)),0x2c3e7a,.016);A.curve(CG.range(0,1,60).map(t=>R(t,k/10)),0x2c3e7a,.016)}});
+function draw(){const Q=K.Q[i],o=Q.O[c],R=Q.O.find(x=>x[4]);BT.forEach((b,j)=>{b.classList.toggle('on',j===c);b.setAttribute('aria-pressed',j===c)});CG.tiles(G+'t',[['目標曲面的面積',fmt(K.area(R[2]),2)],['你選的參數式算出的面積',o?fmt(K.area(o[2]),2):'—']]);CG.$(G+'s').textContent=o?(o[4]?'正確。':'還不對。')+o[3]:'藍色線框是目標曲面。選一組參數式，把它畫上去看看有沒有剛好蓋住。';sc.redraw()}
+CG.choice(G+'c',K.Q.map((q,j)=>[q.n,j]),j=>{i=j;c=-1;const Q=K.Q[i];CG.$(G+'q').textContent='目標：'+Q.q;const O=CG.$(G+'o');O.innerHTML='';BT=Q.O.map((o,k)=>{const b=CG.button(O,'',()=>{c=k;draw()});b.style.cssText='display:block;width:100%;text-align:left;margin:.35rem 0;white-space:normal;line-height:1.55;height:auto';b.innerHTML=`${o[0]}<br><small>${o[1]}</small>`;return b});draw()})(0);CG3.tools(G+'b',sc)})()</script>

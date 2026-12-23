@@ -1,0 +1,202 @@
+{
+  "video": "nk8hnWehEdQ",
+  "deck": "ch7",
+  "step": 5,
+  "segments": [
+    {
+      "page": null,
+      "start": 0,
+      "end": 5,
+      "score": 0.0
+    },
+    {
+      "page": 1,
+      "start": 5,
+      "end": 62,
+      "score": 0.852
+    },
+    {
+      "page": 2,
+      "start": 62,
+      "end": 90,
+      "score": 0.847
+    },
+    {
+      "page": null,
+      "start": 90,
+      "end": 91,
+      "score": 0.0
+    },
+    {
+      "page": 43,
+      "start": 91,
+      "end": 105,
+      "score": 0.817
+    },
+    {
+      "page": 4,
+      "start": 105,
+      "end": 142,
+      "score": 0.896
+    },
+    {
+      "page": 5,
+      "start": 142,
+      "end": 214,
+      "score": 0.883
+    },
+    {
+      "page": null,
+      "start": 214,
+      "end": 220,
+      "score": 0.0
+    },
+    {
+      "page": 6,
+      "start": 220,
+      "end": 279,
+      "score": 0.894
+    },
+    {
+      "page": null,
+      "start": 279,
+      "end": 310,
+      "score": 0.642
+    },
+    {
+      "page": 56,
+      "start": 310,
+      "end": 326,
+      "score": 0.619
+    },
+    {
+      "page": null,
+      "start": 326,
+      "end": 336,
+      "score": 0.266
+    },
+    {
+      "page": 37,
+      "start": 336,
+      "end": 413,
+      "score": 0.54
+    },
+    {
+      "page": null,
+      "start": 413,
+      "end": 460,
+      "score": 0.0
+    },
+    {
+      "page": 9,
+      "start": 460,
+      "end": 502,
+      "score": 0.635
+    },
+    {
+      "page": null,
+      "start": 502,
+      "end": 512,
+      "score": 0.0
+    },
+    {
+      "page": 9,
+      "start": 512,
+      "end": 544,
+      "score": 0.858
+    },
+    {
+      "page": 10,
+      "start": 544,
+      "end": 692,
+      "score": 0.913
+    },
+    {
+      "page": 11,
+      "start": 692,
+      "end": 709,
+      "score": 0.713
+    },
+    {
+      "page": null,
+      "start": 709,
+      "end": 1099,
+      "score": 0.898
+    },
+    {
+      "page": 43,
+      "start": 1099,
+      "end": 1430,
+      "score": 0.866
+    },
+    {
+      "page": 15,
+      "start": 1430,
+      "end": 1435,
+      "score": 0.766
+    },
+    {
+      "page": 43,
+      "start": 1435,
+      "end": 1455,
+      "score": 0.838
+    },
+    {
+      "page": 15,
+      "start": 1455,
+      "end": 1591,
+      "score": 0.754
+    },
+    {
+      "page": null,
+      "start": 1591,
+      "end": 1917,
+      "score": 0.905
+    },
+    {
+      "page": 18,
+      "start": 1917,
+      "end": 2016,
+      "score": 0.877
+    },
+    {
+      "page": null,
+      "start": 2016,
+      "end": 2252,
+      "score": 0.187
+    },
+    {
+      "page": 18,
+      "start": 2252,
+      "end": 2334,
+      "score": 0.87
+    },
+    {
+      "page": null,
+      "start": 2334,
+      "end": 2400,
+      "score": 0.174
+    },
+    {
+      "page": 18,
+      "start": 2400,
+      "end": 2441,
+      "score": 0.865
+    }
+  ],
+  "first": {
+    "1": 5,
+    "2": 62,
+    "43": 91,
+    "4": 105,
+    "5": 142,
+    "6": 220,
+    "56": 310,
+    "37": 336,
+    "9": 460,
+    "10": 544,
+    "11": 692,
+    "15": 1430,
+    "18": 1917
+  }
+}

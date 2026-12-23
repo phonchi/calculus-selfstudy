@@ -1,0 +1,18 @@
+<div id="surface_int_flux-c"></div><canvas id="surface_int_flux-v" style="aspect-ratio:16/9;min-height:300px"></canvas><div id="surface_int_flux-t"></div><div class="status" id="surface_int_flux-s" aria-live="polite"></div><div id="surface_int_flux-b"></div>
+<script>(()=>{
+const{cos,sin,PI}=Math;
+/* 半徑 2 的曲面 f(s,t)，整個繞 y 軸轉 a；cells 回傳每一格的中心、N dS（用中心差商的外積）*/
+const K=CG.calc.surface_int_flux={S:{disk:{n:'圓盤',f:(s,t)=>[2*s*cos(2*PI*t),2*s*sin(2*PI*t),0],a:4*PI,m:7},hemi:{n:'上半球面（沒有底）',f:(s,t)=>[2*sin(PI*s/2)*cos(2*PI*t),2*sin(PI*s/2)*sin(2*PI*t),2*cos(PI*s/2)],a:8*PI,m:9},sph:{n:'整個球面',f:(s,t)=>[2*sin(PI*s)*cos(2*PI*t),2*sin(PI*s)*sin(2*PI*t),2*cos(PI*s)],a:16*PI,m:14}},
+ F:{up:{n:'等速往上 ⟨0,0,1⟩',v:()=>[0,0,1]},rad:{n:'向外散 ½⟨x,y,z⟩',v:(x,y,z)=>[x/2,y/2,z/2]},rot:{n:'繞 z 軸轉 ½⟨−y,x,0⟩',v:(x,y)=>[-y/2,x/2,0]},src:{n:'越高越快 ⟨0,0,z⟩',v:(x,y,z)=>[0,0,z]}},
+ rot:([x,y,z],a)=>[x*cos(a)+z*sin(a),y,z*cos(a)-x*sin(a)],
+ cells(S,a,n,m){const o=[],f=(s,t)=>K.rot(S.f(s,t),a),e=1e-4;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const s=(i+.5)/n,t=(j+.5)/m,p=f(s+e,t),q=f(s-e,t),u=f(s,t+e),w=f(s,t-e),x=p.map((v,k)=>(v-q[k])/2/e),y=u.map((v,k)=>(v-w[k])/2/e);o.push({c:f(s,t),i,j,N:[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]].map(v=>v/n/m)})}return o},
+ flux(s,g,a,d=1,n=120,m=120){let P=0,M=0;for(const{c,N}of K.cells(K.S[s],a,n,m)){const v=K.F[g].v(...c),q=d*(v[0]*N[0]+v[1]*N[1]+v[2]*N[2]);q>0?P+=q:M+=q}return{P,M,t:P+M}}};
+const{fmt}=CG,G='surface_int_flux-';let s='disk',g='up',a=PI/6,d=1;const pi=v=>{const k=v/PI;return Math.abs(k)<.004?'0':fmt(k,2)+'π'};
+const sc=CG3.scene(G+'v',{axis:3.4,axisZ:3,neg:.75,zmin:-2.6,radius:10,phi:1.18,theta:.95,center:[0,0,.1],grid:0},A=>{const S=K.S[s],n=S.m,m=24,H={1:[[],[]],0:[[],[]],'-1':[[],[]]},g0=s==='sph'?0:a,f=(x,y)=>K.rot(S.f(x,y),g0),ce=K.cells(S,g0,n,m);
+ for(const o of ce){const v=K.F[g].v(...o.c),l=Math.hypot(...o.N),q=d*(v[0]*o.N[0]+v[1]*o.N[1]+v[2]*o.N[2])/l,h=H[Math.abs(q)<.02?0:Math.sign(q)],b=h[0].length/3;for(const[x,y]of[[0,0],[1,0],[1,1],[0,1]])h[0].push(...f((o.i+x)/n,(o.j+y)/m));h[1].push(b,b+1,b+2,b,b+2,b+3)}
+ for(const[k,c]of[[1,0x7cc9a3],[0,0xcfc9ba],[-1,0xe8968a]])if(H[k][0].length)A.mesh(...H[k],c,1);
+ for(let i=0;i<=n;i++)A.line(CG.range(0,1,60).map(t=>f(i/n,t)),0x8a8474);for(let j=0;j<m;j+=2)A.line(CG.range(0,1,30).map(t=>f(t,j/m)),0x8a8474);
+ const R=s==='disk'?[[1,0],[4,3]]:s==='hemi'?[[1,1],[4,0],[7,2]]:[[1,1],[4,0],[7,2],[10,0],[12,2]];for(const[i,e]of R)for(let j=e;j<m;j+=i<2||i>11?8:4){const o=ce[i*m+j],l=Math.hypot(...o.N),v=K.F[g].v(...o.c),L=Math.hypot(...v);if(L>.05){const h=.95;A.arrow(o.c.map((x,k)=>x-v[k]*h*.0),o.c.map((x,k)=>x+v[k]*h),0x2c3e7a,.026)}if(j%8===e%8)A.arrow(o.c,o.c.map((x,k)=>x+d*o.N[k]/l*.8),0xa86b07,.03)}});
+function draw(){const r=K.flux(s,g,a,d);CG.tiles(G+'t',[['順著 N 穿過（綠）',pi(r.P)],['逆著 N 穿過（紅）',pi(r.M)],['淨通量 ∬ F·N dS',pi(r.t)],['曲面面積（不變）',pi(K.S[s].a)]]);
+ CG.$(G+'s').textContent=(Math.abs(r.t)<.01?(r.P<.01?'F 處處和曲面平行，沒有任何東西穿過去，通量是 0。':'進去多少就出來多少，正負抵消，淨通量是 0。'):r.t>0?'順著 N 穿過去的比較多，通量是正的。':'逆著 N 穿過去的比較多，通量是負的。')+(g==='up'&&s==='disk'?` 圓盤轉了 ${fmt(a*180/PI,0)}°，通量是 4π·cos ${fmt(a*180/PI,0)}°${d<0?' 再加負號':''}。`:s==='sph'&&d<0?' 封閉曲面習慣取朝外的 N，現在朝內，所以和一般的答案差一個負號。':'')+' 藍箭頭是 F，黃箭頭是 N。';sc.redraw()}
+CG.choice(G+'c',Object.entries(K.S).map(([k,v])=>[v.n,k]),v=>{s=v;draw()})(0);CG.choice(G+'c',Object.entries(K.F).map(([k,v])=>[v.n,k]),v=>{g=v;draw()})(0);CG.slider(G+'c',{label:'曲面傾斜角',min:0,max:180,step:5,value:30,fmt:v=>fmt(v,0)+'°',on:v=>{a=v*PI/180;draw()}});CG.choice(G+'c',[['N 取原來的方向',1],['N 反過來',-1]],v=>{d=v;draw()})(0);CG3.tools(G+'b',sc)})()</script>

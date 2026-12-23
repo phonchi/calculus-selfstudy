@@ -663,9 +663,8 @@
   {
    "id": "pxWFy7zJozA",
    "title": "微積分1128 - 5.1 The natural log function: differentiation",
-   "dur": 3457,
-   "start": 0,
-   "untimed": true
+   "dur": 3456,
+   "start": 0
   }
  ],
  "5.2": [
@@ -673,24 +672,22 @@
    "id": "k25b2vLrHYA",
    "title": "微積分1128 - 5.2 The natural log function: integration",
    "dur": 2539,
-   "start": 0,
-   "untimed": true
+   "start": 0
   }
  ],
  "5.3": [
   {
    "id": "CJFei2gV4HI",
    "title": "微積分1128 - 5.3 Inverse functions (part 1)",
-   "dur": 1372,
-   "start": 0,
-   "untimed": true
+   "dur": 1371,
+   "start": 0
   },
   {
    "id": "n-1mI3Zzsso",
    "title": "5.3 Inverse function and its derivative",
    "dur": 2795,
    "start": 0,
-   "untimed": true
+   "term": "2024 秋"
   }
  ],
  "5.4": [
@@ -699,23 +696,22 @@
    "title": "5.4 Exponential functions: Differentiation and integration",
    "dur": 2653,
    "start": 0,
-   "untimed": true
+   "term": "2024 秋"
   }
  ],
  "5.5": [
   {
    "id": "mqHFjz9v6Vc",
    "title": "5.5 Base other than e and applications",
-   "dur": 2796,
+   "dur": 2795,
    "start": 0,
-   "untimed": true
+   "term": "2024 秋"
   },
   {
    "id": "k7oop9pAN1c",
    "title": "微積分1205 - 5.5 Base other than e and applications, Indeterminate forms and L'Hopital's rule",
    "dur": 2877,
-   "start": 0,
-   "untimed": true
+   "start": 0
   }
  ],
  "5.6": [
@@ -723,24 +719,21 @@
    "id": "k7oop9pAN1c",
    "title": "微積分1205 - 5.5 Base other than e and applications, Indeterminate forms and L'Hopital's rule",
    "dur": 2877,
-   "start": 0,
-   "untimed": true
+   "start": 1704
   },
   {
    "id": "bV8VYMikkbo",
    "title": "微積分1212 - L'Hopital's Rule (part2)",
-   "dur": 1741,
-   "start": 0,
-   "untimed": true
+   "dur": 1740,
+   "start": 0
   }
  ],
  "5.7": [
   {
    "id": "oMs50pV8S3M",
    "title": "微積分1212 - Inverse trigonometric functions: differentiation",
-   "dur": 2197,
-   "start": 0,
-   "untimed": true
+   "dur": 2196,
+   "start": 0
   }
  ],
  "5.8": [
@@ -748,8 +741,7 @@
    "id": "GDlArIRvGjg",
    "title": "微積分1212 - Inverse trigonometric functions: integration",
    "dur": 2636,
-   "start": 0,
-   "untimed": true
+   "start": 0
   }
  ],
  "7.1": [
@@ -757,8 +749,7 @@
    "id": "JnVWx5SLvZM",
    "title": "微積分1212 - Area of a region between two curves",
    "dur": 1283,
-   "start": 0,
-   "untimed": true
+   "start": 174
   },
   {
    "id": "nk8hnWehEdQ",

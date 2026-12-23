@@ -72,3 +72,15 @@ xGRxjUqKdMA|微積分1121 - 4.3 Definite Integrals|2631|20251121|unlisted|True
 K3kIuzwl-Dk|微積分1121 - 4.5 Integration by substitution|2904|20251121|unlisted|True
 pxWFy7zJozA|微積分1128 - 5.1 The natural log function: differentiation|3456|20251128|unlisted|True
 k25b2vLrHYA|微積分1128 - 5.2 The natural log function: integration|2539|20251128|unlisted|True
+CJFei2gV4HI|微積分1128 - 5.3 Inverse functions (part 1)|1371|20251128|unlisted|True
+n-1mI3Zzsso|5.3 Inverse function and its derivative|2795|20241122|unlisted|True
+Z5EGTsGgXyo|5.4 Exponential functions: Differentiation and integration|2653|20241129|unlisted|True
+mqHFjz9v6Vc|5.5 Base other than e and applications|2795|20241129|unlisted|True
+k7oop9pAN1c|微積分1205 - 5.5 Base other than e and applications, Indeterminate forms and L'Hopital's rule|2877|20251205|unlisted|True
+bV8VYMikkbo|微積分1212 - L'Hopital's Rule (part2)|1740|20251212|unlisted|True
+oMs50pV8S3M|微積分1212 - Inverse trigonometric functions: differentiation|2196|20251212|unlisted|True
+GDlArIRvGjg|微積分1212 - Inverse trigonometric functions: integration|2636|20251212|unlisted|True
+JnVWx5SLvZM|微積分1212 - Area of a region between two curves|1283|20251212|unlisted|True
+nk8hnWehEdQ|7.1 Area of a region between two curves|2441|20241206|unlisted|True
+3VRmclMHOhE|7.2 Volume: The Disk Method|2468|20241213|unlisted|True
+QdUnol5aHd4|7.3 Volume: The Shell Method|1663|20241213|unlisted|True

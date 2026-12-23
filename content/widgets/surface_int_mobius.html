@@ -1,0 +1,12 @@
+<div id="surface_int_mobius-c"></div><canvas id="surface_int_mobius-v" style="aspect-ratio:16/9;min-height:300px"></canvas><div id="surface_int_mobius-t"></div><div class="status" id="surface_int_mobius-s" aria-live="polite"></div><div id="surface_int_mobius-b"></div>
+<script>(()=>{
+const{cos,sin,PI}=Math,R=2.6;
+/* w：帶子的寬度方向；k=0 圓柱帶，k=.5 莫比烏斯帶（繞一圈翻半圈）。n：中心線上連續變化的單位法向量 */
+const K=CG.calc.surface_int_mobius={r:(k,u,v)=>k?[(R+v*cos(u*k))*cos(u),(R+v*cos(u*k))*sin(u),v*sin(u*k)]:[R*cos(u),R*sin(u),v],
+ n:(k,u)=>k?[sin(u*k)*cos(u),sin(u*k)*sin(u),-cos(u*k)].map(x=>-x):[cos(u),sin(u),0]};
+const{fmt}=CG,G='surface_int_mobius-';let k=.5,t=.6;
+const sc=CG3.scene(G+'v',{axis:.01,neg:0,radius:9.4,phi:1.3,theta:-.3,center:[0,0,400],grid:0},A=>{A.g.position.z=400;A.param((u,v)=>K.r(k,u,v),[0,2*PI],[-.85,.85],0xa9c4ef,1,120,10);for(const v of[-.85,.85])A.curve(CG.range(0,2*PI,140).map(u=>K.r(k,u,v)),0x2c3e7a,.03);for(let i=0;i<24;i++)A.line([-.85,.85].map(v=>K.r(k,i*PI/12,v)),0x7f9bcb);
+ const u=2*PI*t,ar=(u,c,w)=>{const p=K.r(k,u,0),n=K.n(k,u);A.arrow(p,p.map((x,i)=>x+1.25*n[i]),c,w)};if(u>.02)A.curve(CG.range(0,Math.min(u,2*PI),90).map(x=>K.r(k,x,0)),0xa86b07,.05);for(let x=PI/6;x<u-.12&&x<2*PI-.05;x+=PI/6)ar(x,0xd9b26a,.022);ar(0,0x1a6b4a,.05);if(u>.02)ar(u,0xc0392b,.05);A.label('起點的 N',K.r(k,0,0).map((x,i)=>x+1.6*K.n(k,0)[i]),0x1a6b4a,.4)});
+function draw(){const u=2*PI*t,a=K.n(k,0),b=K.n(k,u),q=a[0]*b[0]+a[1]*b[1]+a[2]*b[2];CG.tiles(G+'t',[['走了幾圈',fmt(t,2)],['現在的 N 和起點的 N 夾角',fmt(Math.acos(Math.max(-1,Math.min(1,q)))*180/PI,0)+'°'],['可不可以定向',k?'不可以':'可以']]);
+ CG.$(G+'s').textContent=t>.995?(k?'回到同一點，紅色的 N 和綠色的 N 剛好相反。N 一路都連續變化，卻接不回來，所以莫比烏斯帶不能定向，也不能談穿過它的通量。':'回到同一點，N 也回到原來的方向。整條帶子可以選定一側，這就是可定向。'):'把滑桿拉到最右邊，讓法向量貼著帶子走完一圈，看它回來時指哪裡。';sc.redraw()}
+CG.choice(G+'c',[['莫比烏斯帶',.5],['圓柱帶',0]],v=>{k=v;draw()})(0);CG.slider(G+'c',{label:'沿中心線走',min:0,max:1,step:.005,value:.6,fmt:v=>fmt(v*100,0)+'%',on:v=>{t=v;draw()}});CG3.tools(G+'b',sc)})()</script>

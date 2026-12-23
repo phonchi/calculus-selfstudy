@@ -1,0 +1,19 @@
+<div id="surface_int_choose-c"></div><p id="surface_int_choose-q" style="font-weight:700;margin:.6rem 0;line-height:1.8"></p><div id="surface_int_choose-o"></div><div class="status" id="surface_int_choose-s" aria-live="polite"></div>
+<script>(()=>{
+const T={dir:'直接參數化',ftl:'線積分基本定理',gr:'格林定理',div:'散度定理',st:'斯托克斯定理'};
+/* a：最合適的工具；w：每個工具的回饋 */
+const K=CG.calc.surface_int_choose={T,Q:[
+{q:'∮ F·dr，F = ⟨y³, x³+3xy²⟩，C 是平面上逆時針的圓 x² + y² = 9。',a:'gr',w:{gr:'平面、封閉、F 處處有定義。∂N/∂x − ∂M/∂y = 3x²，換成圓盤上的二重積分。',dir:'做得出來，但要積 sin、cos 的四次方。封閉的平面曲線先想格林。',ftl:'∂N/∂x − ∂M/∂y = 3x² 不是 0，沒有位勢函數。',div:'散度定理的左邊是曲面積分，這題是線積分。',st:'不算錯，平面上的斯托克斯就是格林。直接叫格林定理就好。'}},
+{q:'∬ F·N dS，F = ⟨2x³, 2y³, 2z³⟩，S 是整個球面 x² + y² + z² = 4，N 朝外。',a:'div',w:{div:'曲面封閉，F 處處有定義，div F = 6(x² + y² + z²)，用球座標很快。',dir:'可以，但要在球面上積四次方。封閉曲面先算 div F 看看。',ftl:'這是曲面積分，沒有起點和終點。',gr:'格林定理處理平面曲線。',st:'斯托克斯要的是 curl F 的通量，而且曲面要有邊界。這裡是 F 的通量，球面沒有邊界。'}},
+{q:'∫ F·dr，F = ⟨eˣ cos y, −eˣ sin y, 2⟩，C 從 (0, π/2, 1) 到 (1, π, 3)，形狀沒有給。',a:'ftl',w:{ftl:'curl F = 0，位勢函數是 eˣ cos y + 2z，終點減起點。',dir:'題目沒有給曲線的式子。先檢查 F 是不是保守場。',gr:'曲線在空間中，也不封閉。',div:'這是線積分，不是曲面積分。',st:'C 不封閉，沒有圍成曲面。'}},
+{q:'∮ F·dr，F = ⟨−y², z, x⟩，C 是平面 2x + 2y + z = 6 在第一卦限的三角形邊界。',a:'st',w:{st:'空間中的封閉曲線，三段折線換成一塊三角形平面上的積分。',dir:'可以，但要分三段參數化。這正好拿來驗算。',ftl:'curl F = ⟨−1, −1, 2y⟩，不是零向量，沒有位勢函數。',gr:'三角形不在 xy 平面上，要用它的空間版本。',div:'散度定理處理封閉曲面，這裡是封閉曲線。'}},
+{q:'∬ (x + z) dS，S 是圓柱 y² + z² = 9 在第一卦限、0 ≤ x ≤ 4 的部分。',a:'dir',w:{dir:'被積函數是純量，後面是 dS，不是 N dS。寫參數式，乘上 ‖r_u×r_v‖。',ftl:'沒有向量場，也沒有曲線。',gr:'沒有線積分。',div:'散度定理的左邊是 F·N dS，這裡沒有向量場，曲面也不封閉。',st:'沒有旋度，也沒有邊界的線積分。'}},
+{q:'∬ F·N dS，F = r/‖r‖³，S 是球面 x² + y² + z² = a²，N 朝外。',a:'dir',w:{dir:'球面上 F·N = 1/a² 是常數，乘上面積 4πa²，得 4π。',div:'F 在原點沒有定義，原點在球裡面。硬算 div F = 0 會得到錯的 0。',ftl:'這是曲面積分，不是線積分。',gr:'格林定理處理平面曲線。',st:'球面沒有邊界，而且這裡不是旋度的通量。'}},
+{q:'∬ F·N dS，F = ⟨2z, x, y²⟩，S 是拋物面 z = 4 − x² − y² 在 z ≥ 0 的部分，N 向上。沒有底面。',a:'div',w:{div:'S 不封閉，先補上底面圓盤。總通量是 ∭ div F dV = 0，再扣掉底面的 −4π，得 4π。',dir:'做得到，算式是 ∬ (4xz + 2xy + y²) dA。因為 div F = 0，補底面更快。',ftl:'這是曲面積分。',gr:'格林定理處理平面曲線。',st:'題目問 F 的通量，不是 curl F 的通量。要先找到 G 使 curl G = F 才能用。'}},
+{q:'∫ ρ ds，求一條螺旋彈簧的質量，線密度 ρ(x, y, z) 已知。',a:'dir',w:{dir:'純量的線積分沒有定理可以走捷徑。代參數式，乘上 ‖r′(t)‖。',ftl:'基本定理處理 ∇f·dr，這裡是 ρ ds。',gr:'沒有向量場，曲線也不是平面封閉曲線。',div:'這是線積分。',st:'沒有向量場，曲線也不封閉。'}},
+{q:'∬ (curl F)·N dS，S 是一頂形狀複雜的帽子，邊界是 xy 平面上的單位圓，F 處處有連續偏導數。',a:'st',w:{st:'換成沿單位圓的 ∮ F·dr，或把帽子換成平的圓盤，答案都一樣。',dir:'帽子的式子很複雜。通量是旋度的，只和邊界有關。',ftl:'要先換成線積分；而且 F 不一定是保守場。',gr:'先用斯托克斯把帽子換成平面圓盤，才輪到格林。',div:'補上圓盤也能用（div curl F = 0），不過直接用斯托克斯少一步。'}},
+{q:'∫ F·dr，F = ⟨x² − y, x + e^(y²)⟩，C 是上半單位圓，從 (1, 0) 到 (−1, 0)。',a:'gr',w:{gr:'補上直徑就封閉。∂N/∂x − ∂M/∂y = 2，乘半圓面積得 π，再扣掉直徑那一段 2/3。',dir:'會碰到 e^(sin² t) cos t，沒有初等反導函數。',ftl:'∂N/∂x − ∂M/∂y = 2，不是保守場。',div:'這是平面上的線積分。',st:'曲線在平面上，用格林就好。別忘了它不封閉，要先補邊。'}}]};
+const G='surface_int_choose-',ok=new Set;let i=0,B={};
+function show(k){const Q=K.Q[i];for(const t in B)B[t].classList.toggle('on',t===k);if(k===Q.a)ok.add(i);CG.$(G+'s').textContent=k?(k===Q.a?'對。':'換一個想法。')+Q.w[k]+`　（答對 ${ok.size} / ${K.Q.length} 題）`:'先看三件事：是線積分還是曲面積分？封閉嗎？F 在裡面處處有定義嗎？'}
+function go(j){i=(j+K.Q.length)%K.Q.length;CG.$(G+'q').textContent=`第 ${i+1} 題　${K.Q[i].q}`;show()}
+for(const t in T)B[t]=CG.button(G+'o',T[t],()=>show(t));CG.$(G+'o').className='controls';CG.button(G+'c','上一題',()=>go(i-1));CG.button(G+'c','下一題',()=>go(i+1),1);CG.$(G+'c').className='controls';go(0)})()</script>

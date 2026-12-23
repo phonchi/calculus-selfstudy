@@ -581,19 +581,19 @@ CG.choice(I+'c',[['例題 6：⟨2xy, x² − y⟩','a'],['例題 8：三個變�
 </div></details><div class="viz-panel" id="w-line_int_spin"><div class="viz-head"><span class="viz-tag">互動</span><h4>小水車與小圓</h4></div><div id="line_int_spin-c"></div><div class="viz-grid"><div id="line_int_spin-g"></div><div><div id="line_int_spin-m"></div><div id="line_int_spin-t"></div></div></div><div class="status" id="line_int_spin-s" aria-live="polite"></div>
 <script>(()=>{
 const S={rot:{F:(x,y)=>[-y,x],c:()=>2,d:()=>0,k:.2},rad:{F:(x,y)=>[x,y],c:()=>0,d:()=>2,k:.2},shear:{F:(x,y)=>[y,0],c:()=>-1,d:()=>0,k:.24},sad:{F:(x,y)=>[x,-y],c:()=>0,d:()=>0,k:.2},quad:{F:(x,y)=>[x*x/2,x*y/2],c:(x,y)=>y/2,d:(x,y)=>1.5*x,k:.12},vor:{F:(x,y)=>{const r=x*x+y*y;return[-y/r,x/r]},c:(x,y)=>x*x+y*y<1e-9?NaN:0,d:(x,y)=>x*x+y*y<1e-9?NaN:0,k:.5,hole:1}};
-/* circ 環流 ∮F·T ds；flux 流出量 ∮F·N ds；bad 圓剛好壓到原點 */
+/* circ 環流量 ∮F·T ds；flux 流出量 ∮F·N ds；bad 圓剛好壓到原點 */
 const loop=(F,p,h,q,n=720)=>{let s=0;for(let i=0;i<n;i++){const a=2*Math.PI*(i+.5)/n,c=Math.cos(a),e=Math.sin(a),v=F(p[0]+h*c,p[1]+h*e);s+=q?v[0]*c+v[1]*e:-v[0]*e+v[1]*c}return s*2*Math.PI*h/n};
 const K=CG.calc.line_int_spin={S,circ:(k,p,h)=>loop(S[k].F,p,h,0),flux:(k,p,h)=>loop(S[k].F,p,h,1),bad:(k,p,h)=>!!S[k].hole&&Math.abs(Math.hypot(...p)-h)<.05};
 const{C,fmt,range}=CG,X=[-3,3],Y=[-2.2,2.2],eqH=(x,y,w)=>{const a=(y[1]-y[0])/(x[1]-x[0]);return innerWidth<600?((430-52)*a+52)*w/430/1.12:(w-52)*a+52};
-let k='rot',p=[1.2,.6],h=.6,t=.5,m='c';const g=CG.plot('line_int_spin-g',{x:X,y:Y,w:560,h:eqH(X,Y,560),label:'小圓上的環流與流出量'});
+let k='rot',p=[1.2,.6],h=.6,t=.5,m='c';const g=CG.plot('line_int_spin-g',{x:X,y:Y,w:560,h:eqH(X,Y,560),label:'小圓上的環流量與流出量'});
 function draw(){const s=S[k],bad=K.bad(k,p,h),A=Math.PI*h*h,ci=bad?NaN:K.circ(k,p,h),fl=bad?NaN:K.flux(k,p,h),w=bad?0:ci/(2*A),th=w*t,at=a=>[p[0]+h*Math.cos(a),p[1]+h*Math.sin(a)],inside=s.hole&&Math.hypot(...p)<h;g.clear();
  for(const x of range(-2.7,2.7,10))for(const y of range(-1.95,1.95,7)){const v=s.F(x,y),n=Math.hypot(...v);if(!(n>1e-9)||s.hole&&Math.hypot(x,y)<.3)continue;const z=Math.min(s.k,.5/n);g.arrow(x,y,x+v[0]*z,y+v[1]*z,{color:'#b4bfdb',width:1.5})}
  g.area(range(0,2*Math.PI,90).map(at),{color:'#fff3d6',opacity:1});g.line(range(0,2*Math.PI,90).map(at),{color:C.amber,width:2.4});
  for(let i=0;i<4;i++){const a=th+i*Math.PI/2;g.line([p,[p[0]+.82*h*Math.cos(a),p[1]+.82*h*Math.sin(a)]],{color:i?'#55504a':C.purple,width:i?4:6})}g.dot(...p,{color:C.ink,r:4});
  if(!bad)for(let i=0;i<16;i++){const a=2*Math.PI*i/16,c=Math.cos(a),e=Math.sin(a),q=at(a),v=s.F(...q),z=m==='c'?-v[0]*e+v[1]*c:v[0]*c+v[1]*e;if(Math.abs(z)<1e-6)continue;const L=Math.sign(z)*Math.min(.75,Math.abs(z)*.32+.1),d=m==='c'?[-e,c]:[c,e];g.arrow(q[0],q[1],q[0]+d[0]*L,q[1]+d[1]*L,{color:z>0?C.green:C.red,width:2.6})}
  if(s.hole)g.dot(0,0,{color:C.red,hollow:1,r:5});
- CG.tiles('line_int_spin-t',m==='c'?[['環流 ∮ F·T ds',fmt(ci,3)],['環流 ÷ 圓面積',fmt(ci/A,3)],['圓心的 ∂N/∂x − ∂M/∂y',fmt(s.c(...p),3)],['水車轉速（弧度／秒）',bad?'無定義':fmt(w,3)]]:[['流出量 ∮ F·N ds',fmt(fl,3)],['流出量 ÷ 圓面積',fmt(fl/A,3)],['圓心的 div F',fmt(s.d(...p),3)]]);
- CG.$('line_int_spin-s').textContent=bad?'圓剛好壓到原點，那裡 F 沒有定義，積分算不出來。把圓移開或改變半徑。':m==='c'?(inside?`圓蓋住了原點。環流是 ${fmt(ci,3)}，也就是 2π，可是原點以外每一點的旋度都是 0。15.4 節會解釋。`:Math.abs(w)<1e-6?(k==='vor'?'流體繞著原點轉圈，但水車不自轉：外側較慢，內側較快，一推一拉剛好抵消。旋度是 0。':'綠色和紅色的切向分量剛好抵消，水車不轉，旋度是 0。'):(k==='shear'?'流線是直的，水車卻會轉：上半部比下半部快，把水車推成順時針。旋度是 −1。':`水車${w>0?'逆':'順'}時針轉，轉速是旋度的一半。`)):(inside||Math.abs(fl)<1e-6?'流進去的和流出來的一樣多，散度是 0。':fl>0?'流出比流入多，這裡像有水源，散度是正的。':'流入比流出多，這裡像有排水孔，散度是負的。')}
+ CG.tiles('line_int_spin-t',m==='c'?[['環流量 ∮ F·T ds',fmt(ci,3)],['環流量 ÷ 圓面積',fmt(ci/A,3)],['圓心的 ∂N/∂x − ∂M/∂y',fmt(s.c(...p),3)],['水車轉速（弧度／秒）',bad?'無定義':fmt(w,3)]]:[['流出量 ∮ F·N ds',fmt(fl,3)],['流出量 ÷ 圓面積',fmt(fl/A,3)],['圓心的 div F',fmt(s.d(...p),3)]]);
+ CG.$('line_int_spin-s').textContent=bad?'圓剛好壓到原點，那裡 F 沒有定義，積分算不出來。把圓移開或改變半徑。':m==='c'?(inside?`圓蓋住了原點。環流量是 ${fmt(ci,3)}，也就是 2π，可是原點以外每一點的旋度都是 0。15.4 節會解釋。`:Math.abs(w)<1e-6?(k==='vor'?'流體繞著原點轉圈，但水車不自轉：外側較慢，內側較快，一推一拉剛好抵消。旋度是 0。':'綠色和紅色的切向分量剛好抵消，水車不轉，旋度是 0。'):(k==='shear'?'流線是直的，水車卻會轉：上半部比下半部快，把水車推成順時針。旋度是 −1。':`水車${w>0?'逆':'順'}時針轉，轉速是旋度的一半。`)):(inside||Math.abs(fl)<1e-6?'流進去的和流出來的一樣多，散度是 0。':fl>0?'流出比流入多，這裡像有水源，散度是正的。':'流入比流出多，這裡像有排水孔，散度是負的。')}
 g.onpoint((x,y)=>{p=[Math.max(-2.6,Math.min(2.6,x)),Math.max(-1.9,Math.min(1.9,y))];draw()});const c='line_int_spin-c';
 CG.select(c,'流速場',[['剛體旋轉 F = −y i + x j','rot'],['向外流 F = x i + y j','rad'],['剪流 F = y i','shear'],['擠壓 F = x i − y j','sad'],['不均勻 F = (x²/2) i + (xy/2) j','quad'],['渦流 F = (−y i + x j)/(x² + y²)','vor']],v=>{k=v;draw()});
 CG.slider(c,{label:'圓的半徑',min:.15,max:1,step:.05,value:.6,fmt:v=>fmt(v,2),on:v=>{h=v;draw()}});CG.slider(c,{label:'時間（秒）',min:0,max:4,step:.05,value:.5,fmt:v=>fmt(v,2),on:v=>{t=v;draw()}});CG.choice('line_int_spin-m',[['看旋度','c'],['看散度','d']],v=>{m=v;draw()})(0)})()</script>
@@ -602,10 +602,10 @@ CG.slider(c,{label:'圓的半徑',min:.15,max:1,step:.05,value:.6,fmt:v=>fmt(v,2
 <li>選「剛體旋轉」。水車會轉，轉速是旋度的一半。</li>
 <li>選「剪流」。流線是直的，水車仍然順時針轉。</li>
 <li>切到「看散度」，選「向外流」。箭頭全部往外，流出比流入多。</li>
-<li>選「不均勻」，把半徑縮小。「環流 ÷ 圓面積」會靠近圓心的旋度。</li>
+<li>選「不均勻」，把半徑縮小。「環流量 ÷ 圓面積」會靠近圓心的旋度。</li>
 <li>選「渦流」，把圓移離原點。水繞著原點轉，水車卻不自轉。</li>
 </ol>
-</div></div><p>把水車放在很小的圓裡，沿著圓一圈把「切線方向的速度」加總，叫做<strong>環流</strong>。環流除以圓的面積，圓越縮越小，極限就是旋度在 $z$ 方向的分量 $\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}$。剛體旋轉 $\mathbf v=\langle-\omega y,\omega x\rangle$ 的值是 $\omega-(-\omega)=2\omega$，所以旋度是角速度的兩倍。</p>
+</div></div><p>把水車放在很小的圓裡，沿著圓一圈把「切線方向的速度」加總，叫做<strong>環流量</strong>。環流量除以圓的面積，圓越縮越小，極限就是旋度在 $z$ 方向的分量 $\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}$。剛體旋轉 $\mathbf v=\langle-\omega y,\omega x\rangle$ 的值是 $\omega-(-\omega)=2\omega$，所以旋度是角速度的兩倍。</p>
 <p>空間中可以繞任何方向轉，所以旋度是一個向量，方向是轉軸，用右手定則決定。</p>
 <div class="thm-box def"><div class="thm-label">定義 15.4（旋度 Curl）</div><p>$\mathbf F(x,y,z)=M\,\mathbf i+N\,\mathbf j+P\,\mathbf k$ 的旋度是
 <div class="math">$$\begin{aligned}\operatorname{curl}\mathbf F&amp;=\nabla\times\mathbf F\\&amp;=\left(\frac{\partial P}{\partial y}-\frac{\partial N}{\partial z}\right)\mathbf i-\left(\frac{\partial P}{\partial x}-\frac{\partial M}{\partial z}\right)\mathbf j\\&amp;\quad+\left(\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right)\mathbf k\end{aligned}$$</div>
@@ -919,7 +919,7 @@ const c='line_int_work-c';CG.select(c,'力場與路徑',[['重力 F = −j，翻
 <tr>
 <td>典型用途</td>
 <td>長度、質量、簾幕面積</td>
-<td>功、環流</td>
+<td>功、環流量</td>
 </tr>
 </tbody>
 </table></div></div><p>反方向的曲線記作 $-C$。切向量由 $\mathbf T$ 變成 $-\mathbf T$，所以
@@ -1120,8 +1120,8 @@ CG.choice(c,[['y = x',1],['x = y²',.5],['y = x³',3],['先右再上','rd'],['�
 <li><strong>$M$、$N$ 在整個 $R$ 裡都要好。</strong> 不只在邊界上。裡面只要有一點沒定義，就不能直接用。</li>
 <li><strong>順序。</strong> 是 $\frac{\partial N}{\partial x}$ 減 $\frac{\partial M}{\partial y}$，$dy$ 的係數對 $x$ 微分在前面。</li>
 </ul>
-<details class="reveal predict"><summary><span class="rv-tag">先猜猜看</span><span class="rv-t">把一塊正方形切成 $9$ 個小正方形，每格都逆時針走一圈，九個環流全部加起來。內部的邊會怎樣？</span><span class="rv-hint">先想好答案再打開</span></summary><div class="rv-body"><p>每一條內部的邊都屬於左右或上下兩格，兩格走的方向相反，加起來是 $0$。最後只剩最外圈。所以「所有小格的環流總和」等於「沿外框走一圈」。</p>
-</div></details><div class="viz-panel" id="w-line_int_green"><div class="viz-head"><span class="viz-tag">互動</span><h4>小格環流相加，只剩外框</h4></div><div id="line_int_green-c"></div><div class="viz-grid"><div id="line_int_green-g"></div><div><div id="line_int_green-d"></div><div id="line_int_green-t"></div></div></div><div class="status" id="line_int_green-s" aria-live="polite"></div>
+<details class="reveal predict"><summary><span class="rv-tag">先猜猜看</span><span class="rv-t">把一塊正方形切成 $9$ 個小正方形，每格都逆時針走一圈，九個環流量全部加起來。內部的邊會怎樣？</span><span class="rv-hint">先想好答案再打開</span></summary><div class="rv-body"><p>每一條內部的邊都屬於左右或上下兩格，兩格走的方向相反，加起來是 $0$。最後只剩最外圈。所以「所有小格的環流量總和」等於「沿外框走一圈」。</p>
+</div></details><div class="viz-panel" id="w-line_int_green"><div class="viz-head"><span class="viz-tag">互動</span><h4>小格環流量相加，只剩外框</h4></div><div id="line_int_green-c"></div><div class="viz-grid"><div id="line_int_green-g"></div><div><div id="line_int_green-d"></div><div id="line_int_green-t"></div></div></div><div class="status" id="line_int_green-s" aria-live="polite"></div>
 <script>(()=>{
 const S={e1:{F:(x,y)=>[y**3,x**3+3*x*y*y],q:x=>3*x*x},rot:{F:(x,y)=>[-y,x],q:()=>2},con:{F:(x,y)=>[y**3,3*x*y*y],q:()=>0}},A=2,GX=[-Math.sqrt(.6),0,Math.sqrt(.6)],GW=[5/9,8/9,5/9];
 /* 正方形 [0,2]² 切成 n×n；edge 有方向的線段積分；cells 由下往上逐列取 m 格，hole 時跳過中間那格 */
@@ -1131,17 +1131,17 @@ const key=(a,b)=>[a,b].map(p=>p.map(v=>Math.round(v*1e4)).join()).join('|');
 const split=(n,L)=>{const M=new Map();for(const c of L)for(const e of rim(n,c))M.set(key(...e),e);const out=[],cut=[];for(const e of M.values())(M.has(key(e[1],e[0]))?cut:out).push(e);return{out,cut}};
 const K=CG.calc.line_int_green={S,cells,split,circ:(k,n,c)=>rim(n,c).reduce((s,e)=>s+edge(k,...e),0),out:(k,n,L)=>split(n,L).out.reduce((s,e)=>s+edge(k,...e),0),dbl(k,n,L){const h=A/n;return L.reduce((s,[i])=>s+GX.reduce((u,g,a)=>u+GW[a]/2*S[k].q((i+(g+1)/2)*h),0)*h*h,0)}};
 const{C,fmt}=CG,X=[-.18,2.2],eqH=(x,y,w)=>{const a=(y[1]-y[0])/(x[1]-x[0]);return innerWidth<600?((430-52)*a+52)*w/430/1.12:(w-52)*a+52};let k='e1',n=3,f=.45,hole=false;
-const g=CG.plot('line_int_green-g',{x:X,y:X,w:520,h:Math.min(520,eqH(X,X,520)),xticks:[1,2],yticks:[1,2],label:'小格環流相加，內部的邊互相抵消'});
+const g=CG.plot('line_int_green-g',{x:X,y:X,w:520,h:Math.min(520,eqH(X,X,520)),xticks:[1,2],yticks:[1,2],label:'小格環流量相加，內部的邊互相抵消'});
 function draw(){const all=cells(n,1e9,hole).length,m=Math.max(1,Math.round(f*all)),L=cells(n,m,hole),{out,cut}=split(n,L),h=A/n,s=L.reduce((u,c)=>u+K.circ(k,n,c),0),W=K.out(k,n,L);g.clear();
  for(const[i,j]of L){g.area([[i*h,j*h],[i*h+h,j*h],[i*h+h,j*h+h],[i*h,j*h+h]],{color:'#e4ebf8',opacity:1});const v=K.circ(k,n,[i,j]);if(n<6)g.text((i+.5)*h,(j+.5)*h,fmt(v,n>3?2:3),{anchor:'middle',dy:5,size:n>3?13:15,color:C.blue})}
  for(let i=0;i<=n;i++){g.seg(0,i*h,A,i*h,{color:'#cfc8ba',width:1});g.seg(i*h,0,i*h,A,{color:'#cfc8ba',width:1})}
  const ar=([a,b],o,off)=>{const d=[(b[0]-a[0])/h,(b[1]-a[1])/h],N=[-d[1]*off,d[0]*off],P=w=>[a[0]+(b[0]-a[0])*w+N[0],a[1]+(b[1]-a[1])*w+N[1]];g.arrow(...P(.2),...P(.8),o)};
  for(const e of cut)ar(e,{color:'#c08a83',width:1.6},.028);for(const[a,b]of out){g.seg(...a,...b,{color:C.red,width:4});ar([a,b],{color:C.red,width:4},0)}
- CG.tiles('line_int_green-t',[['已放上的格子',`${m} / ${all}`],['小格環流相加',fmt(s,4)],['只走紅色外邊界',fmt(W,4)],['∬(∂N/∂x − ∂M/∂y) dA',fmt(K.dbl(k,n,L),4)],['抵消的內部邊',cut.length/2]]);
+ CG.tiles('line_int_green-t',[['已放上的格子',`${m} / ${all}`],['小格環流量相加',fmt(s,4)],['只走紅色外邊界',fmt(W,4)],['∬(∂N/∂x − ∂M/∂y) dA',fmt(K.dbl(k,n,L),4)],['抵消的內部邊',cut.length/2]]);
  CG.$('line_int_green-s').textContent=(cut.length?`${cut.length/2} 條共用邊各走了兩次，方向相反，加起來是 0。剩下紅色外框。`:'只有一格，還沒有共用邊。把格子一個一個放上去。')+(hole&&n>2&&n%2&&m>=all?'中間挖掉一格，內框也是邊界，而且是順時針。沿著紅線走，區域永遠在左手邊。':k==='con'?'這個場的 ∂N/∂x = ∂M/∂y，每一格都是 0，整圈也是 0。':'')}
 const c='line_int_green-c';CG.select(c,'向量場',[['15.4 例題 1：⟨y³, x³ + 3xy²⟩','e1'],['旋轉場 ⟨−y, x⟩','rot'],['15.4 例題 3：⟨y³, 3xy²⟩','con']],v=>{k=v;draw()});CG.slider(c,{label:'每邊切幾格',min:1,max:7,step:1,value:3,fmt:v=>fmt(v,0),on:v=>{n=Math.round(v);draw()}});CG.slider(c,{label:'放上幾格',min:0,max:1,step:.02,value:.45,fmt:v=>fmt(100*v,0)+'%',on:v=>{f=v;draw()}});
 CG.choice('line_int_green-d',[['完整正方形',0],['挖掉正中間一格',1]],v=>{hole=!!v;if(hole&&!(n>2&&n%2)){n=3}draw()})(0)})()</script>
-<div class="viz-cap"><p>每格中間的數字是那一格的環流。紅線是還沒抵消的邊，淡褐色的成對箭頭是抵消掉的共用邊。</p>
+<div class="viz-cap"><p>每格中間的數字是那一格的環流量。紅線是還沒抵消的邊，淡褐色的成對箭頭是抵消掉的共用邊。</p>
 <ol>
 <li>把「放上幾格」從最小慢慢拉到最大，看紅線怎麼變成外框。</li>
 <li>比較右邊三個數：小格相加、外邊界、二重積分。任何時候都相等。</li>
@@ -1149,7 +1149,7 @@ CG.choice('line_int_green-d',[['完整正方形',0],['挖掉正中間一格',1]]
 <li>選「例題 3」的場。每一格都是 $0$。</li>
 <li>按「挖掉正中間一格」並放滿。內框也出現紅線，而且是<strong>順時針</strong>。</li>
 </ol>
-</div></div><p>小格很小時，一格的環流大約是 $\left(\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right)\Delta A$，這就是 15.1 節水車量到的旋度。全部加起來變成二重積分，內部的邊抵消變成外框的線積分。定理的兩邊就是這樣來的。</p>
+</div></div><p>小格很小時，一格的環流量大約是 $\left(\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right)\Delta A$，這就是 15.1 節水車量到的旋度。全部加起來變成二重積分，內部的邊抵消變成外框的線積分。定理的兩邊就是這樣來的。</p>
 <div class="thm-box proof"><div class="thm-label">證明 上下夾住的區域，$M$ 的那一半</div><p>設 $R$ 是 $a\le x\le b$、$g_1(x)\le y\le g_2(x)$。邊界逆時針走：下緣由左到右，上緣由右到左，兩側鉛直邊 $dx=0$。所以
 <div class="math">$$\begin{aligned}\int_CM\,dx&amp;=\int_a^bM(x,g_1(x))\,dx-\int_a^bM(x,g_2(x))\,dx\\&amp;=-\int_a^b\left[M(x,y)\right]_{y=g_1(x)}^{y=g_2(x)}dx\\&amp;=-\int_a^b\int_{g_1(x)}^{g_2(x)}\frac{\partial M}{\partial y}\,dy\,dx=-\iint_R\frac{\partial M}{\partial y}\,dA\end{aligned}$$</div>
 負號來自「上緣是由右往左走」。左右夾住的區域，同樣可得 $\int_CN\,dy=\iint_R\frac{\partial N}{\partial x}\,dA$。相加就是定理。比較複雜的區域切成幾塊這種形狀，共用邊抵消。</p>
@@ -1251,7 +1251,7 @@ CG.choice(w,[['逆時針一圈',1],['逆時針兩圈',2],['順時針一圈',-1]]
 <li><strong>有洞不代表一定不保守。</strong> $\frac{x\,\mathbf i+y\,\mathbf j}{x^2+y^2}$ 在原點也沒有定義，但 $f=\frac12\ln(x^2+y^2)$ 在原點以外處處可用，所以它保守。有洞只表示「偏導數相等」這個檢定不夠用，要改用別的方法。</li>
 <li><strong>換一塊沒有洞的區域就沒事。</strong> 上面的場限制在右半平面 $x\gt0$，就是保守的。</li>
 </ul>
-<details class="reveal supp"><summary><span class="rv-tag">講義補充</span><span class="rv-t">有洞的區域也能用格林定理</span></summary><div class="rv-body"><p>區域有洞時，邊界有兩條：外圈 $C_1$ 和內圈 $C_2$。只要兩條都讓區域在左手邊，定理依然成立。外圈逆時針，<strong>內圈順時針</strong>。互動「小格環流」挖掉中間一格，看到的就是這件事。</p>
+<details class="reveal supp"><summary><span class="rv-tag">講義補充</span><span class="rv-t">有洞的區域也能用格林定理</span></summary><div class="rv-body"><p>區域有洞時，邊界有兩條：外圈 $C_1$ 和內圈 $C_2$。只要兩條都讓區域在左手邊，定理依然成立。外圈逆時針，<strong>內圈順時針</strong>。互動「小格環流量」挖掉中間一格，看到的就是這件事。</p>
 <p>如果兩圈都改成逆時針來寫，而且 $\frac{\partial N}{\partial x}=\frac{\partial M}{\partial y}$，就得到
 <div class="math">$$\oint_{C_1}\mathbf F\cdot d\mathbf r=\oint_{C_2}\mathbf F\cdot d\mathbf r$$</div>
 所以任何逆時針繞原點一圈的簡單封閉曲線，不管多怪，上面那個場的積分都是 $2\pi$。把怪曲線換成小圓來算就好。</p>
@@ -1260,7 +1260,7 @@ CG.choice(w,[['逆時針一圈',1],['逆時針兩圈',2],['順時針一圈',-1]]
 <div class="math">$$(\operatorname{curl}\mathbf F)\cdot\mathbf k=\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}$$</div></p>
 <p><strong>第一種：切線方向。</strong>
 <div class="math">$$\int_C\mathbf F\cdot d\mathbf r=\iint_R(\operatorname{curl}\mathbf F)\cdot\mathbf k\,dA$$</div>
-沿邊界的環流，等於裡面所有小水車的旋度加總。搬到空間中的曲面，就是 15.8 節的斯托克斯定理。</p>
+沿邊界的環流量，等於裡面所有小水車的旋度加總。搬到空間中的曲面，就是 15.8 節的斯托克斯定理。</p>
 <p><strong>第二種：法線方向。</strong> 用弧長 $s$ 當參數，$\mathbf T=x&#x27;(s)\,\mathbf i+y&#x27;(s)\,\mathbf j$。逆時針走時區域在左邊，所以朝外的單位法向量在右邊，把 $\mathbf T$ 順時針轉 $90^\circ$：
 <div class="math">$$\mathbf n_{\text{外}}=y&#x27;(s)\,\mathbf i-x&#x27;(s)\,\mathbf j$$</div></p>
 <div class="thm-box proof"><div class="thm-label">證明 換一組 $M$、$N$，再用一次格林定理</div><div class="math">$$\begin{aligned}\int_C\mathbf F\cdot\mathbf n_{\text{外}}\,ds&amp;=\int_C\left(M\frac{dy}{ds}-N\frac{dx}{ds}\right)ds\\&amp;=\int_C-N\,dx+M\,dy\end{aligned}$$</div><p>現在 $dx$ 的係數是 $-N$，$dy$ 的係數是 $M$。套格林定理：
@@ -1414,5 +1414,5 @@ CG.choice(w,[['逆時針一圈',1],['逆時針兩圈',2],['順時針一圈',-1]]
 </table></div></section>
 <section id="cards"><h2>詞彙卡</h2><p>正面是概念或問題，背面是一句話答案。</p>
 <div class="fc-controls"><button type="button" data-fc="shuffle">洗牌</button><button type="button" data-fc="all">全部翻面</button><button type="button" data-fc="none">全部翻回</button></div><div class="fc-grid"><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>向量場 vector field</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>每一點都指定一個向量的函數</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>保守向量場 conservative vector field</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>有 $f$ 使 $\mathbf F=\nabla f$</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>位勢函數 potential function</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>滿足 $\nabla f=\mathbf F$ 的 $f$，差一個常數</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>平面保守場檢定</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\frac{\partial N}{\partial x}=\frac{\partial M}{\partial y}$，且區域單連通</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>旋度 curl</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\nabla\times\mathbf F$，小水車轉速的兩倍，是向量</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>散度 divergence</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\nabla\cdot\mathbf F$，流出比流入多多少，是數</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>求 $f$ 時為什麼加 $g(y)$？</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>只含 $y$ 的函數，對 $x$ 微分都是 $0$</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>$ds$ 是什麼？</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\lVert\mathbf r&#x27;(t)\rVert\,dt$，長度，恆正</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>$d\mathbf r$ 是什麼？</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\mathbf r&#x27;(t)\,dt$，位移，有方向</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>反方向走，哪個變號？</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\int\mathbf F\cdot d\mathbf r$ 變號，$\int f\,ds$ 不變</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>線段的參數式</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\mathbf r=P+t(Q-P)$，$0\le t\le1$</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>功 work</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\int_C\mathbf F\cdot\mathbf T\,ds=\int_C\mathbf F\cdot d\mathbf r$</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>線積分基本定理</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\int_C\nabla f\cdot d\mathbf r=f(\text{終點})-f(\text{起點})$</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>路徑無關 independent of path</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>端點固定，走哪條路積分都一樣</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>單連通 simply connected</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>一整塊而且沒有洞</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>格林定理 Green's theorem</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\oint M\,dx+N\,dy=\iint_R(N_x-M_y)\,dA$</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>正向是哪個方向？</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>走的時候區域在左手邊，外圈是逆時針</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>用線積分求面積</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$\frac12\oint x\,dy-y\,dx$</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>不封閉怎麼用格林定理？</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>補一條邊，算完再扣掉那條邊</span></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><span>$\frac{\langle-y,x\rangle}{x^2+y^2}$ 繞原點一圈</span><span class="fc-hint">點一下翻面</span></span><span class="fc-face fc-back" aria-hidden="true"><span>$2\pi$，因為原點是洞</span></span></span></button></div></section>
-<nav class="chapter-nav" aria-label="前後章"><a class="prev" href="triple_int.html"><div class="nav-dir">← 上一頁</div><div class="nav-title">曲面面積、三重積分與變數變換</div></a><a class="home" href="index.html"><div class="nav-title">課程地圖</div></a><span></span></nav></main>
+<nav class="chapter-nav" aria-label="前後章"><a class="prev" href="triple_int.html"><div class="nav-dir">← 上一頁</div><div class="nav-title">曲面面積、三重積分與變數變換</div></a><a class="home" href="index.html"><div class="nav-title">課程地圖</div></a><a class="next" href="surface_int.html"><div class="nav-dir">下一頁 →</div><div class="nav-title">曲面積分、散度定理與斯托克斯定理</div></a></nav></main>
 <footer>微積分互動自學網站・內容依鍾思齊老師微積分課程講義編寫・例題出處標示於各題</footer></body></html>

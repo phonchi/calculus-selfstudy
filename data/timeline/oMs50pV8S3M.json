@@ -1,0 +1,134 @@
+{
+  "video": "oMs50pV8S3M",
+  "deck": "ch5",
+  "step": 5,
+  "segments": [
+    {
+      "page": 100,
+      "start": 0,
+      "end": 4,
+      "score": 0.93
+    },
+    {
+      "page": 101,
+      "start": 4,
+      "end": 62,
+      "score": 0.87
+    },
+    {
+      "page": null,
+      "start": 62,
+      "end": 182,
+      "score": 0.0
+    },
+    {
+      "page": 103,
+      "start": 182,
+      "end": 375,
+      "score": 0.96
+    },
+    {
+      "page": null,
+      "start": 375,
+      "end": 466,
+      "score": 0.0
+    },
+    {
+      "page": 104,
+      "start": 466,
+      "end": 504,
+      "score": 0.845
+    },
+    {
+      "page": 105,
+      "start": 504,
+      "end": 640,
+      "score": 0.961
+    },
+    {
+      "page": 126,
+      "start": 640,
+      "end": 649,
+      "score": 0.674
+    },
+    {
+      "page": 101,
+      "start": 649,
+      "end": 732,
+      "score": 0.705
+    },
+    {
+      "page": 107,
+      "start": 732,
+      "end": 758,
+      "score": 0.82
+    },
+    {
+      "page": 108,
+      "start": 758,
+      "end": 1195,
+      "score": 0.963
+    },
+    {
+      "page": null,
+      "start": 1195,
+      "end": 1196,
+      "score": 0.0
+    },
+    {
+      "page": 110,
+      "start": 1196,
+      "end": 1325,
+      "score": 0.943
+    },
+    {
+      "page": null,
+      "start": 1325,
+      "end": 1326,
+      "score": 0.0
+    },
+    {
+      "page": 104,
+      "start": 1326,
+      "end": 1343,
+      "score": 0.94
+    },
+    {
+      "page": 110,
+      "start": 1343,
+      "end": 1719,
+      "score": 0.858
+    },
+    {
+      "page": 111,
+      "start": 1719,
+      "end": 1899,
+      "score": 0.965
+    },
+    {
+      "page": 112,
+      "start": 1899,
+      "end": 2063,
+      "score": 0.963
+    },
+    {
+      "page": null,
+      "start": 2063,
+      "end": 2197,
+      "score": 0.0
+    }
+  ],
+  "first": {
+    "100": 0,
+    "101": 4,
+    "103": 182,
+    "104": 466,
+    "105": 504,
+    "126": 640,
+    "107": 732,
+    "108": 758,
+    "110": 1196,
+    "111": 1719,
+    "112": 1899
+  }
+}

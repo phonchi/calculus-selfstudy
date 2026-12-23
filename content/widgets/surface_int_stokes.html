@@ -1,0 +1,17 @@
+<div id="surface_int_stokes-c"></div><canvas id="surface_int_stokes-v" style="aspect-ratio:16/9;min-height:320px"></canvas><div id="surface_int_stokes-t"></div><div class="status" id="surface_int_stokes-s" aria-live="polite"></div><div id="surface_int_stokes-b"></div>
+<script>(()=>{
+const{cos,sin,PI,sqrt}=Math;
+/* 曲面 z = h(1 − r²/4)，邊界永遠是 xy 平面上半徑 2 的圓。d = 1：N 向上、C 逆時針；d = −1：兩個都反過來 */
+const K=CG.calc.surface_int_stokes={F:{par:{n:'⟨2z, x, y²⟩（例題 2）',v:(x,y,z)=>[2*z,x,y*y],c:(x,y)=>[2*y,2,1]},rot:{n:'⟨−y, x, z⟩',v:(x,y,z)=>[-y,x,z],c:()=>[0,0,2]},con:{n:'⟨x, y, z⟩（保守場）',v:(x,y,z)=>[x,y,z],c:()=>[0,0,0]}},
+ int(h,g,n=60,m=60){let s=0;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const r=2*(i+.5)/n,t=2*PI*(j+.5)/m,x=r*cos(t),y=r*sin(t);s+=g(x,y,h*(1-r*r/4),[h*x/2,h*y/2,1])*r*2/n*2*PI/m}return s},
+ dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],curl:(f,h,d=1)=>d*K.int(h,(x,y,z,N)=>K.dot(K.F[f].c(x,y,z),N)),flux:(f,h,d=1)=>d*K.int(h,(x,y,z,N)=>K.dot(K.F[f].v(x,y,z),N)),area:h=>Math.abs(h)<1e-9?4*PI:PI*8/(3*h*h)*((1+h*h)**1.5-1),
+ line(f,d=1,n=360){let s=0;for(let i=0;i<n;i++){const t=2*PI*(i+.5)/n,v=K.F[f].v(2*cos(t),2*sin(t),0);s+=(-v[0]*2*sin(t)+v[1]*2*cos(t))*2*PI/n}return d*s}};
+const{fmt}=CG,G='surface_int_stokes-';let f='par',h=2.6,d=1;const pi=v=>{const k=v/PI;return Math.abs(k)<.004?'0':fmt(k,2)+'π'};
+const sc=CG3.scene(G+'v',{axis:3.4,axisZ:4,neg:.75,zmin:-3.2,radius:12.4,phi:1.16,theta:.8,center:[0,0,.35],grid:0},A=>{const n=9,m=32,q=(r,t)=>[r*cos(t),r*sin(t),h*(1-r*r/4)],H={1:[[],[]],0:[[],[]],'-1':[[],[]]};
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++){const r=2*(i+.5)/n,t=2*PI*(j+.5)/m,x=r*cos(t),y=r*sin(t),v=d*K.dot(K.F[f].c(x,y,0),[h*x/2,h*y/2,1]),o=H[Math.abs(v)<1e-9?0:Math.sign(v)],b=o[0].length/3;for(const[a,c]of[[0,0],[1,0],[1,1],[0,1]])o[0].push(...q(2*(i+a)/n,2*PI*(j+c)/m));o[1].push(b,b+1,b+2,b,b+2,b+3)}
+ for(const[k,c]of[[1,0x8fd0b0],[0,0xcfc9ba],[-1,0xeda398]])if(H[k][0].length)A.mesh(...H[k],c,1);for(let i=1;i<n;i+=2)A.line(CG.range(0,2*PI,80).map(t=>q(2*i/n,t)),0x8a8474);for(let j=0;j<m;j+=4)A.line(CG.range(0,2,30).map(r=>q(r,2*PI*j/m)),0x8a8474);
+ A.curve(CG.range(0,2*PI,120).map(t=>[2*cos(t),2*sin(t),0]),0xc0392b,.05);for(let j=0;j<6;j++){const t=PI/3*j+.35,p=[2*cos(t),2*sin(t),0],u=[-sin(t)*d,cos(t)*d,0];A.arrow(p.map((x,i)=>x-.02*u[i]),p.map((x,i)=>x+.5*u[i]),0xc0392b,.06)}
+ for(const[r,t]of[[0,0],[1.15,.8],[1.15,2.9],[1.15,5]]){const p=q(r,t),N=[h*p[0]/2,h*p[1]/2,1],l=Math.hypot(...N);A.arrow(p,p.map((x,i)=>x+d*1.05*N[i]/l),0xa86b07,.036)}{const p=q(1.15,2.9),N=[h*p[0]/2,h*p[1]/2,1],l=Math.hypot(...N);A.label('N',p.map((x,i)=>x+d*1.35*N[i]/l),0xa86b07,.44)}A.label('C',[2.35*cos(.1),2.35*sin(.1),-.15],0xc0392b,.44)});
+function draw(){const c=K.curl(f,h,d);CG.tiles(G+'t',[['邊界的 ∮ F·dr',pi(K.line(f,d))],['曲面的 ∬ (curl F)·N dS',pi(c)],['曲面面積',fmt(K.area(h),2)],['對照：∬ F·N dS',pi(K.flux(f,h,d))]]);
+ CG.$(G+'s').textContent=(f==='con'?'curl F 是零向量，不管曲面怎麼鼓，兩邊都是 0。':Math.abs(h)<.05?'曲面壓平成圓盤，這時候就是格林定理。':h>0?'曲面往上鼓，面積變了，前兩格仍然相等。':'曲面往下凹，邊界沒變，前兩格仍然相等。')+(f==='rot'?' 第四格會跟著曲面改變：F 自己的通量不是只由邊界決定。':f==='par'?' 這個 F 的散度剛好是 0，所以第四格也不變。換成 ⟨−y, x, z⟩ 再比一次。':'')+(d>0?' N 向上，從上往下看 C 是逆時針。':' N 向下，C 也要反過來走，兩邊一起變號。');sc.redraw()}
+CG.choice(G+'c',Object.entries(K.F).map(([k,v])=>[v.n,k]),v=>{f=v;draw()})(0);CG.slider(G+'c',{label:'曲面鼓起的高度 h',min:-3,max:3.5,step:.1,value:2.6,fmt:v=>fmt(v,1),on:v=>{h=v;draw()}});CG.choice(G+'c',[['N 向上',1],['N 向下',-1]],v=>{d=v;draw()})(0);CG3.tools(G+'b',sc)})()</script>

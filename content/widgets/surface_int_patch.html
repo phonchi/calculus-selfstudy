@@ -1,0 +1,20 @@
+<div id="surface_int_patch-c"></div><div class="viz-two"><canvas id="surface_int_patch-v"></canvas><canvas id="surface_int_patch-z"></canvas></div><div id="surface_int_patch-t"></div><div class="status" id="surface_int_patch-s" aria-live="polite"></div><div id="surface_int_patch-b"></div>
+<script>(()=>{
+const M=CG.calc.surface_int_map,PI=Math.PI;
+/* R：滑桿範圍（u、v 加上最大的步長仍在參數區域內）*/
+const K=CG.calc.surface_int_patch={R:{sph:{u:[0,2.5],v:[0,5.6],u0:1},cyl:{u:[0,5.6],v:[0,3.4],u0:.6},cone:{u:[0,2.4],v:[0,5.6],u0:1.4},par:{u:[-1.5,.9],v:[-1.5,.9],u0:.5}},
+ say:{sph:'‖r_u×r_v‖ = sin u',cyl:'‖r_u×r_v‖ = 3',cone:'‖r_u×r_v‖ = √2 u',par:'‖r_u×r_v‖ = √(1+4u²+4v²)'},
+ one(id,u,v,h){const S=M.S[id],n=M.cross(S.ru(u,v),S.rv(u,v)),k=Math.hypot(...n);return{n,k,T:k*h*h,a:M.area(S,u,u+h,v,v+h,30)}}};
+const{fmt}=CG,W='surface_int_patch-c',dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],un=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},add=(p,q,k)=>p.map((x,i)=>x+q[i]*k);let id='sph',u=1,v=1.7,h=.35,sg=1,su,sv;
+const sc=CG3.scene('surface_int_patch-v',{axis:3.7,axisZ:4.7,neg:0,radius:12.5,phi:1.05,theta:.7,center:[0,0,1.1],grid:0},A=>{const S=M.S[id],m=S.k,q=(a,b)=>S.r(a,b).map(x=>x*m);A.param(q,S.U,S.V,0xa9c4ef,id==='par'?1:.62,48,64);for(let i=0;i<=8;i++){A.line(CG.range(...S.V,70).map(t=>q(S.U[0]+(S.U[1]-S.U[0])*i/8,t)),0x7f9bcb);A.line(CG.range(...S.U,60).map(t=>q(t,S.V[0]+(S.V[1]-S.V[0])*i/8)),0x7f9bcb)}
+ const n=M.cross(S.ru(u,v),S.rv(u,v)),k=Math.hypot(...n),p=q(u,v);const e=k>1e-6?n.map(x=>x/k*.02):[0,0,0];for(const s of[1,-1])A.param((a,b)=>add(q(a,b),e,s),[u,u+h],[v,v+h],0xc0392b,1,10,10);
+ if(k>1e-6){const L=1.5;A.arrow(p,add(p,n,sg*L/k),0xa86b07,.05);const t=add(p,n,sg*(L+.3)/k);A.label(sg>0?'r_u×r_v':'r_v×r_u',t,0xa86b07,.44)}else A.dot(p,0xc0392b,.14)});
+/* 右圖：以切平面為水平面的放大圖 */
+const zo=CG3.scene('surface_int_patch-z',{axis:.01,neg:0,radius:7.4,phi:.98,theta:-1.05,center:[.9,.9,400.25],grid:0},A=>{A.g.position.z=400;const S=M.S[id],a=S.ru(u,v),b=S.rv(u,v),n=M.cross(a,b),k=Math.hypot(...n);if(k<1e-3){A.label('r_u × r_v = 0，張不出平行四邊形',[.9,.9,.6],0xc0392b,.4);return}
+ const e1=un(a),e3=un(n),e2=M.cross(e3,e1),m=2.3/(h*Math.max(Math.hypot(...a),Math.hypot(...b))),o=S.r(u,v),L=d=>[dot(d,e1)*m,dot(d,e2)*m,dot(d,e3)*m],F=(s,t)=>L(S.r(u+s*h,v+t*h).map((x,i)=>x-o[i])),T=(s,t)=>{const w=L(add(a.map(x=>x*s*h),b,t*h));w[2]+=.01;return w};
+ A.param(T,[0,1],[0,1],0x8fd0b0,.55,1,1);A.param(F,[0,1],[0,1],0xe58a7d,1,16,16);const r=CG.range(0,1,16);for(const x of[0,1]){A.curve(r.map(t=>F(t,x)),0xc0392b,.018);A.curve(r.map(t=>F(x,t)),0xc0392b,.018);A.curve(r.map(t=>T(t,x)),0x1a6b4a,.016);A.curve(r.map(t=>T(x,t)),0x1a6b4a,.016)}
+ const U=T(1,0),V=T(0,1);A.arrow([0,0,.01],U,0x1a6b4a,.04);A.arrow([0,0,.01],V,0x2c3e7a,.04);A.label('r_u Δu',[U[0]+.1,U[1]-.28,U[2]+.1],0x1a6b4a,.34);A.label('r_v Δv',[V[0]-.1,V[1]+.28,V[2]+.15],0x2c3e7a,.34);A.arrow([0,0,.01],[0,0,sg*1.3],0xa86b07,.04)});
+function draw(){const S=M.S[id],o=K.one(id,u,v,h),n=o.n.map(x=>x*sg);CG.tiles('surface_int_patch-t',[[sg>0?'r_u × r_v':'r_v × r_u',`⟨${n.map(x=>fmt(x,2)).join(', ')}⟩`],['長度 ‖r_u × r_v‖',fmt(o.k,4)],['平行四邊形 ÷ ΔuΔv',fmt(o.T/h/h,4)],['曲面小塊 ÷ ΔuΔv',fmt(o.a/h/h,4)]]);
+ CG.$('surface_int_patch-s').textContent=(id==='cone'&&o.k<1e-6?'這裡是圓錐頂點，r_u×r_v = 0。頂點是尖的，沒有切平面，圓錐在這裡不平滑。':id==='sph'&&o.k<1e-6?'這裡是北極，r_u×r_v = 0。球面在北極明明很平滑，問題出在這組參數：整條 u = 0 都擠到同一點。':`這個曲面 ${K.say[id]}。小塊和平行四邊形的面積差 ${fmt(Math.abs(o.a-o.T)/o.a*100,2)}%，Δu、Δv 越小越接近。`)+(sg<0?' 外積次序對調，方向相反，長度不變。':'');sc.redraw();zo.redraw()}
+const pk=CG.choice(W,[['單位球面','sph'],['圓柱','cyl'],['圓錐','cone'],['拋物面','par']],k=>{id=k;const R=K.R[k];u=R.u0;v=k==='par'?.7:1.7;if(su){su.min=R.u[0];su.max=R.u[1];su.set(u);sv.min=R.v[0];sv.max=R.v[1];sv.set(v);draw()}});pk(0);
+su=CG.slider(W,{label:'u',min:0,max:2.5,value:1,fmt:x=>fmt(x,2),on:x=>{u=x;draw()}});sv=CG.slider(W,{label:'v',min:0,max:5.6,value:1.7,fmt:x=>fmt(x,2),on:x=>{v=x;draw()}});CG.slider(W,{label:'步長 Δu = Δv',min:.05,max:.6,value:.35,fmt:x=>fmt(x,2),on:x=>{h=x;draw()}});CG.choice(W,[['r_u × r_v',1],['r_v × r_u',-1]],x=>{sg=x;draw()})(0);CG3.tools('surface_int_patch-b',sc)})()</script>
