@@ -350,6 +350,13 @@ document.addEventListener('DOMContentLoaded',()=>{const nav=CG.$('floatNav');if(
  new IntersectionObserver(([e])=>nav.classList.toggle('at-hero',e.isIntersecting),{rootMargin:'-35% 0px 0px 0px'}).observe(document.querySelector('.hero'))});
 /* 印出來時把折疊的解答全部打開 */
 addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+/* 算式比欄寬時先縮小（最多到 65%），還放不下才留給捲軸 */
+(()=>{const fit=()=>{for(const m of document.querySelectorAll('main mjx-container')){const b=m.closest('.st-do,.math,.ex-q,.quiz-opt,.info-box,p,li');if(!b||!b.clientWidth||m.closest('.x-scroll,svg'))continue;
+  m.dataset.fs??=parseFloat(m.style.fontSize)||100;m.style.fontSize=m.dataset.fs+'%';const c=getComputedStyle(b),w=b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),r=m.firstElementChild?.getBoundingClientRect().width||0;
+  if(r>w+1)m.style.fontSize=m.dataset.fs*Math.max(.65,(w-2)/r)+'%'}};
+ let t;const soon=()=>{clearTimeout(t);t=setTimeout(fit,60)};let w=innerWidth;
+ const go=()=>window.MathJax?.startup?.promise?MathJax.startup.promise.then(fit):setTimeout(go,150);addEventListener('load',go);
+ addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;soon()}});document.addEventListener('toggle',soon,true);document.addEventListener('click',e=>e.target.closest('.ct-btn,[data-st],summary')&&soon())})();
 </script>
 <header class="hero has-art" id="top" style="--hero-a:#2c3e7a;--hero-b:#1a6b4a"><div class="hero-grid"></div><div class="hero-content"><div class="hero-kicker">微積分 1　1.1–1.5</div><h1>極限與連續</h1><p class="subtitle">函數靠近一點時會發生什麼事：從圖表猜答案，到用定理算出答案</p><div class="big-formula">x 靠近 c，但不等於 c　⇒　f(x) 靠近 L</div></div><svg class="hero-art" viewBox="0 0 480 330" role="img" aria-label="曲線缺一個點，左右兩側的點都靠近 (1, 3)">
 <rect x="40" y="148.3" width="400" height="58.0" fill="#2ecc71" opacity=".18"/><rect x="257.9" y="24" width="60.7" height="276" fill="#f5b041" opacity=".16"/>
