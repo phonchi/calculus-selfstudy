@@ -1,0 +1,109 @@
+[
+ {
+  "kind": "theorem",
+  "sec": "8.6",
+  "n": "8.3",
+  "title": "The Trapezoidal Rule",
+  "page": 77,
+  "pages": [
+   77
+  ],
+  "statement": "Let $f$ be continuous on $[a, b]$. The Trapezoidal Rule for approximating $\\int_a^b f(x)\\,dx$ is given by $\\int_a^b f(x)\\,dx \\approx \\frac{b-a}{2n}[f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n)]$. Moreover, as $n \\to \\infty$, the right hand side approaches $\\int_a^b f(x)\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.6",
+  "n": "1",
+  "title": "Approximation with the Trapezoidal Rule",
+  "page": 78,
+  "pages": [
+   78,
+   79
+  ],
+  "statement": "Use the Trapezoidal Rule to approximate $\\int_0^\\pi \\sin x\\,dx$. Compare the results for $n = 4$ and $n = 8$, as shown in Figure 6.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 6: trapezoidal approximations for $\\sin x$, $0\\le x\\le\\pi$, with four and eight subintervals",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "8.6",
+  "n": "8.4",
+  "title": "Integral of $p(x) = Ax^2 + Bx + C$",
+  "page": 81,
+  "pages": [
+   81
+  ],
+  "statement": "If $p(x) = Ax^2 + Bx + C$, then $\\int_a^b p(x)\\,dx = \\left(\\frac{b-a}{6}\\right)\\left[p(a) + 4p\\left(\\frac{a+b}{2}\\right) + p(b)\\right]$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "8.6",
+  "n": "8.5",
+  "title": "Simpson's Rule",
+  "page": 85,
+  "pages": [
+   85
+  ],
+  "statement": "Let $f$ be continuous on $[a, b]$ and let $n$ be an even integer. The Simpson's Rule for approximating $\\int_a^b f(x)\\,dx$ is $\\int_a^b f(x)\\,dx \\approx \\frac{b-a}{3n}[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \\cdots + 4f(x_{n-1}) + f(x_n)]$. Moreover, as $n \\to \\infty$, the right-hand side approaches $\\int_a^b f(x)\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.6",
+  "n": "2",
+  "title": "Approximation with Simpson's Rule",
+  "page": 86,
+  "pages": [
+   86
+  ],
+  "statement": "Use Simpson's Rule to approximate $\\int_0^\\pi \\sin x\\,dx$. Compare the results for $n = 4$ and $n = 8$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "8.6",
+  "n": "8.6",
+  "title": "Errors in the Trapezoidal Rule and Simpson's Rule",
+  "page": 88,
+  "pages": [
+   88
+  ],
+  "statement": "If $f$ has a continuous second derivative on $[a, b]$, then the error $E$ in approximating $\\int_a^b f(x)\\,dx$ by the Trapezoidal Rule is $|E| \\le \\frac{(b-a)^3}{12n^2}\\left[\\max |f''(x)|\\right], \\quad a \\le x \\le b$. Moreover, if $f$ has a continuous fourth derivative on $[a, b]$, then the error $E$ is approximating $\\int_a^b f(x)\\,dx$ by Simpson's Rule is $|E| \\le \\frac{(b-a)^5}{180n^4}\\left[\\max |f^{(4)}(x)|\\right], \\quad a \\le x \\le b$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "第二段「the error $E$ is approximating」應為 in approximating。"
+ },
+ {
+  "kind": "example",
+  "sec": "8.6",
+  "n": "3",
+  "title": "The approximate error in the Trapezoidal Rule",
+  "page": 89,
+  "pages": [
+   89,
+   90
+  ],
+  "statement": "Determine a value of $n$ such that the Trapezoidal Rule will approximate the value of $\\int_0^1 \\sqrt{1+x^2}\\,dx$ with an error that is less than or equal to 0.01.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ }
+]

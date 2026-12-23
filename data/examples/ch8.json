@@ -1,0 +1,696 @@
+[
+ {
+  "kind": "example",
+  "sec": "8.1",
+  "n": "1",
+  "title": "A comparison of three similar integrals",
+  "page": 5,
+  "pages": [
+   5
+  ],
+  "statement": "Find each integral. a. $\\int \\frac{4}{x^2+9}\\,dx$ b. $\\int \\frac{4x}{x^2+9}\\,dx$ c. $\\int \\frac{4x^2}{x^2+9}\\,dx$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.1",
+  "n": "2",
+  "title": "Using two basic rules to solve a single integral",
+  "page": 6,
+  "pages": [
+   6,
+   7
+  ],
+  "statement": "Evaluate $\\int_0^1 \\frac{x+3}{\\sqrt{4-x^2}}\\,dx$.",
+  "parts": 1,
+  "answer": "Figure 1 caption: The area of the region is approximately 1.839.",
+  "fig": "Figure 1: shaded region under $y=\\frac{x+3}{\\sqrt{4-x^2}}$ on $[0,1]$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.1",
+  "n": "3",
+  "title": "A substitution involving $a^2 - u^2$",
+  "page": 8,
+  "pages": [
+   8
+  ],
+  "statement": "Find $\\int \\frac{x^2}{\\sqrt{16-x^6}}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.1",
+  "n": "4",
+  "title": "A disguised form of the Log Rule",
+  "page": 9,
+  "pages": [
+   9
+  ],
+  "statement": "Find $\\int \\frac{1}{1+e^x}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.1",
+  "n": "5",
+  "title": "A disguised form of the Power Rule",
+  "page": 10,
+  "pages": [
+   10
+  ],
+  "statement": "Find $\\int (\\cot x) \\ln(\\sin x)\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.1",
+  "n": "6",
+  "title": "Using trigonometric identities",
+  "page": 11,
+  "pages": [
+   11
+  ],
+  "statement": "Find $\\int \\tan^2 2x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "8.2",
+  "n": "8.1",
+  "title": "Integration by Parts",
+  "page": 15,
+  "pages": [
+   15
+  ],
+  "statement": "If $u$ and $v$ are functions of $x$ and have continuous derivatives, then $\\int u\\,dv = uv - \\int v\\,du = uv - \\int vu'\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "同頁有 Guidelines for integration by parts 方框，文字有誤植：「Trying letting $u$ be the portion of the integrated」應為「Try letting … of the integrand」；「portion of the integration rule」語意亦不通。"
+ },
+ {
+  "kind": "example",
+  "sec": "8.2",
+  "n": "1",
+  "title": "Integration by parts",
+  "page": 16,
+  "pages": [
+   16
+  ],
+  "statement": "Find $\\int xe^x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.2",
+  "n": "2",
+  "title": "Integration by parts",
+  "page": 17,
+  "pages": [
+   17
+  ],
+  "statement": "Find $\\int x^2 \\ln x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.2",
+  "n": "3",
+  "title": "An integrand with a single term",
+  "page": 18,
+  "pages": [
+   18
+  ],
+  "statement": "Evaluate $\\int \\ln x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.2",
+  "n": "4",
+  "title": "An integrand with a single term",
+  "page": 19,
+  "pages": [
+   19,
+   20
+  ],
+  "statement": "Evaluate $\\int_0^1 \\sin^{-1} x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Shaded region under $y=\\arcsin x$ on $[0,1]$, endpoint $\\left(1,\\frac{\\pi}{2}\\right)$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.2",
+  "n": "5",
+  "title": "Repeated use of integration by parts",
+  "page": 21,
+  "pages": [
+   21,
+   22
+  ],
+  "statement": "Find $\\int x^2 \\sin x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.2",
+  "n": "6",
+  "title": "Integration by parts",
+  "page": 23,
+  "pages": [
+   23,
+   24
+  ],
+  "statement": "Find $\\int \\sec^3 x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.3",
+  "n": "1",
+  "title": "Power of sine is odd and positive",
+  "page": 30,
+  "pages": [
+   30
+  ],
+  "statement": "Find $\\int \\sin^3 x \\cos^4 x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.3",
+  "n": "2",
+  "title": "Power of cosine is odd and positive",
+  "page": 31,
+  "pages": [
+   31,
+   32
+  ],
+  "statement": "Find $\\int_{\\pi/6}^{\\pi/3} \\frac{\\cos^3 x}{\\sqrt{\\sin x}}\\,dx$, as shown in Figure 2.",
+  "parts": 1,
+  "answer": "Figure 2 caption: The area of the region is approximately 0.239.",
+  "fig": "Figure 2: shaded region under $y=\\frac{\\cos^3 x}{\\sqrt{\\sin x}}$ from $\\frac{\\pi}{6}$ to $\\frac{\\pi}{3}$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.3",
+  "n": "3",
+  "title": "Power of cosine is even and nonnegative",
+  "page": 33,
+  "pages": [
+   33
+  ],
+  "statement": "Find $\\int \\cos^4 x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.3",
+  "n": "4",
+  "title": "Power of tangent is odd and positive",
+  "page": 38,
+  "pages": [
+   38
+  ],
+  "statement": "Find $\\int \\frac{\\tan^3 x}{\\sqrt{\\sec x}}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.3",
+  "n": "5",
+  "title": "Power of secant is even and positive",
+  "page": 39,
+  "pages": [
+   39
+  ],
+  "statement": "Find $\\int \\sec^4 3x \\tan^3 3x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.3",
+  "n": "6",
+  "title": "Power of tangent is even",
+  "page": 40,
+  "pages": [
+   40,
+   41
+  ],
+  "statement": "Evaluate $\\int_0^{\\pi/4} \\tan^4 x\\,dx$.",
+  "parts": 1,
+  "answer": "Figure 3 caption: The area of the region is approximately 0.119.",
+  "fig": "Figure 3: shaded region under $y=\\tan^4 x$ on $\\left[0,\\frac{\\pi}{4}\\right]$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.3",
+  "n": "7",
+  "title": "Converting to sines and cosines",
+  "page": 42,
+  "pages": [
+   42
+  ],
+  "statement": "Find $\\int \\frac{\\sec x}{\\tan^2 x}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.3",
+  "n": "8",
+  "title": "Using Product-to-Sum Identities",
+  "page": 44,
+  "pages": [
+   44
+  ],
+  "statement": "Find $\\int \\sin 5x \\cos 4x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.4",
+  "n": "1",
+  "title": "Trigonometric substitution: $u = a \\sin\\theta$",
+  "page": 48,
+  "pages": [
+   48,
+   49
+  ],
+  "statement": "Find $\\int \\frac{dx}{x^2\\sqrt{9-x^2}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.4",
+  "n": "2",
+  "title": "Trigonometric substitution: $u = a \\tan\\theta$",
+  "page": 50,
+  "pages": [
+   50
+  ],
+  "statement": "Find $\\int \\frac{dx}{\\sqrt{4x^2+1}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.4",
+  "n": "3",
+  "title": "Trigonometric substitution: rational powers",
+  "page": 51,
+  "pages": [
+   51
+  ],
+  "statement": "Find $\\int \\frac{dx}{(x^2+1)^{3/2}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.4",
+  "n": "4",
+  "title": "Converting the limits of integration",
+  "page": 52,
+  "pages": [
+   52,
+   53
+  ],
+  "statement": "Evaluate $\\int_{\\sqrt{3}}^{2} \\frac{\\sqrt{x^2-3}}{x}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "8.4",
+  "n": "8.2",
+  "title": "Special integration formulas ($a > 0$) (Exercise 65)",
+  "page": 54,
+  "pages": [
+   54
+  ],
+  "statement": "1. $\\int \\sqrt{a^2-u^2}\\,du = \\frac{1}{2}\\left(a^2 \\arcsin\\frac{u}{a} + u\\sqrt{a^2-u^2}\\right) + C$ 2. $\\int \\sqrt{u^2-a^2}\\,du = \\frac{1}{2}\\left(u\\sqrt{u^2-a^2} - a^2 \\ln\\left|u+\\sqrt{u^2-a^2}\\right|\\right) + C, \\quad u > a$ 3. $\\int \\sqrt{u^2+a^2}\\,du = \\frac{1}{2}\\left(u\\sqrt{u^2+a^2} + a^2 \\ln\\left|u+\\sqrt{u^2+a^2}\\right|\\right) + C$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.5",
+  "n": "1",
+  "title": "Distinct linear factors",
+  "page": 61,
+  "pages": [
+   61,
+   62
+  ],
+  "statement": "Write the partial fraction decomposition for $\\frac{1}{x^2-5x+6}$.",
+  "parts": 1,
+  "answer": "$\\frac{1}{x^2-5x+6} = \\frac{1}{x-3} - \\frac{1}{x-2}$ (printed earlier, on page 58)",
+  "fig": null,
+  "note": "作答頁空白；分解結果印在第 58 頁的引言中。"
+ },
+ {
+  "kind": "example",
+  "sec": "8.5",
+  "n": "2",
+  "title": "Repeated linear factors",
+  "page": 63,
+  "pages": [
+   63,
+   64
+  ],
+  "statement": "Find $\\int \\frac{5x^2+20x+6}{x^3+2x^2+x}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.5",
+  "n": "3",
+  "title": "Distinct linear and quadratic factors",
+  "page": 65,
+  "pages": [
+   65,
+   66,
+   67
+  ],
+  "statement": "Find $\\int \\frac{2x^3-4x-8}{(x^2-x)(x^2+4)}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.5",
+  "n": "4",
+  "title": "Repeated quadratic factors",
+  "page": 68,
+  "pages": [
+   68,
+   69
+  ],
+  "statement": "Find $\\int \\frac{8x^3+13x}{(x^2+2)^2}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "8.8",
+  "n": "8.1",
+  "title": "Improper integrals with infinite integration limits",
+  "page": 74,
+  "pages": [
+   74,
+   75
+  ],
+  "statement": "1. If $f$ is continuous on the interval $[a, \\infty)$, then $\\int_a^\\infty f(x)\\,dx = \\lim_{b\\to\\infty} \\int_a^b f(x)\\,dx$. 2. If $f$ is continuous on the interval $(-\\infty, b]$, then $\\int_{-\\infty}^b f(x)\\,dx = \\lim_{a\\to-\\infty} \\int_a^b f(x)\\,dx$. 3. If $f$ is continuous on the interval $(-\\infty, \\infty)$, then $\\int_{-\\infty}^\\infty f(x)\\,dx = \\int_{-\\infty}^c f(x)\\,dx + \\int_c^\\infty f(x)\\,dx$ where $c$ is any real number. In the above first two cases, the improper integral converges if the limit exists-otherwise, the improper integral diverges. In the third case, the improper integral on the left diverges if either of the improper integral on the right diverges.",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "最後兩句（收斂／發散）印在第 75 頁方框外；「either of the improper integral」應為 integrals。"
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "1",
+  "title": "An improper integral that diverges",
+  "page": 75,
+  "pages": [
+   75
+  ],
+  "statement": "Evaluate $\\int_1^\\infty \\frac{dx}{x}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "2",
+  "title": "Improper integrals that converge",
+  "page": 76,
+  "pages": [
+   76,
+   77
+  ],
+  "statement": "Evaluate each improper integral. a. $\\int_0^\\infty e^{-x}\\,dx$ b. $\\int_0^\\infty \\frac{1}{x^2+1}\\,dx$",
+  "parts": 2,
+  "answer": "Figure captions: (a) The area of the unbounded region is 1. (b) The area of the unbounded region is $\\pi/2$.",
+  "fig": "(a) unbounded region under $y=e^{-x}$; (b) unbounded region under $y=\\frac{1}{x^2+1}$, both for $x\\ge 0$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "3",
+  "title": "Using L'Hôpital's Rule with an improper integral",
+  "page": 78,
+  "pages": [
+   78,
+   79
+  ],
+  "statement": "Evaluate $\\int_1^\\infty (1-x)e^{-x}\\,dx$.",
+  "parts": 1,
+  "answer": "Figure 6 caption: The area of the unbounded region is $1/e$.",
+  "fig": "Figure 6: unbounded region between $y=(1-x)e^{-x}$ and the $x$-axis for $x\\ge1$, lying below the axis",
+  "note": "圖說給的是面積 $1/e$；曲線在 $x$ 軸下方，積分值本身為負（$-1/e$）。"
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "4",
+  "title": "Infinite upper and lower limits of integration",
+  "page": 80,
+  "pages": [
+   80,
+   81
+  ],
+  "statement": "Evaluate $\\int_{-\\infty}^\\infty \\frac{e^x}{1+e^{2x}}\\,dx$.",
+  "parts": 1,
+  "answer": "Figure 7 caption: The area of the unbounded region is $\\pi/2$.",
+  "fig": "Figure 7: unbounded region under $y=\\frac{e^x}{1+e^{2x}}$",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "8.8",
+  "n": "8.2",
+  "title": "Improper integrals with infinite discontinuities",
+  "page": 82,
+  "pages": [
+   82,
+   83
+  ],
+  "statement": "1. If $f$ is continuous on the interval $[a, b)$ and has an infinite discontinuity at $b$, then $\\int_a^b f(x)\\,dx = \\lim_{c\\to b^-} \\int_a^c f(x)\\,dx$. 2. If $f$ is continuous on the interval $(a, b]$ and has an infinite discontinuity at $a$, then $\\int_a^b f(x)\\,dx = \\lim_{c\\to a^+} \\int_c^b f(x)\\,dx$. 3. If $f$ is continuous on the interval $[a, b]$, except for some $c$ in $(a, b)$ at which $f$ has an infinite discontinuity, then $\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$. In the above first two cases, the improper integral converges if the limit exists-otherwise, the improper integral diverges. In the third case, the improper integral on the left diverges if either of the improper integral on the right diverges.",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "最後兩句（收斂／發散）印在第 83 頁方框外；「either of the improper integral」應為 integrals。"
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "6",
+  "title": "An improper integral with an infinite discontinuity",
+  "page": 83,
+  "pages": [
+   83
+  ],
+  "statement": "Evaluate $\\int_0^1 \\frac{dx}{\\sqrt[3]{x}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "7",
+  "title": "An improper integrals that diverges",
+  "page": 84,
+  "pages": [
+   84
+  ],
+  "statement": "Evaluate $\\int_0^2 \\frac{dx}{x^3}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "標題「An improper integrals」應為 An improper integral。"
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "8",
+  "title": "An improper integrals with an interior discontinuity",
+  "page": 85,
+  "pages": [
+   85
+  ],
+  "statement": "Evaluate $\\int_{-1}^2 \\frac{dx}{x^3}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "標題「An improper integrals」應為 An improper integral。"
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "9",
+  "title": "A doubly improper integral",
+  "page": 86,
+  "pages": [
+   86
+  ],
+  "statement": "Evaluate $\\int_0^\\infty \\frac{1}{\\sqrt{x}(x+1)}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "8.8",
+  "n": "8.7",
+  "title": "A special type of improper integral",
+  "page": 87,
+  "pages": [
+   87
+  ],
+  "statement": "$\\int_1^\\infty \\frac{dx}{x^p} = \\begin{cases} \\frac{1}{p-1}, & \\text{if } p > 1 \\\\ \\text{diverges}, & \\text{if } p \\le 1 \\end{cases}$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "10",
+  "title": "An application involving a solid of revolution",
+  "page": 88,
+  "pages": [
+   88,
+   89
+  ],
+  "statement": "The solid formed by revolving (about the $x$-axis) the unbounded region lying between the graph of $f(x) = 1/x$ and the $x$-axis ($x \\ge 1$) is called Gabriel's Horn. (See Figure 8.) Show that this solid has a finite volume and an infinite surface area.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 8: Gabriel's Horn, which has a finite volume and an infinite surface area",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "8.8",
+  "n": "8.8",
+  "title": "Comparison Test for Improper Integrals",
+  "page": 90,
+  "pages": [
+   90
+  ],
+  "statement": "Suppose the function $f$ and $g$ are continuous and $0 \\le g(x) \\le f(x)$ on the interval $[a, \\infty)$. It can be shown that if $\\int_a^\\infty f(x)\\,dx$ converges, then $\\int_a^\\infty g(x)\\,dx$ also converges, and if $\\int_a^\\infty g(x)\\,dx$ diverges, then $\\int_a^\\infty f(x)\\,dx$ also diverges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "「the function $f$ and $g$」應為 functions。"
+ },
+ {
+  "kind": "theorem",
+  "sec": "8.8",
+  "n": "8.9",
+  "title": "Limit Comparison Test for Improper Integrals",
+  "page": 90,
+  "pages": [
+   90
+  ],
+  "statement": "Suppose the function $f$ and $g$ are continuous and $0 < g(x)$ and $0 < f(x)$ on the interval $[a, \\infty)$. If $\\lim_{x\\to\\infty} \\frac{f(x)}{g(x)} = L$ for some finite $L > 0$, then $\\int_a^\\infty f(x)\\,dx$ and $\\int_a^\\infty g(x)\\,dx$ either both converge or both diverge.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "「the function $f$ and $g$」應為 functions。"
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "11",
+  "title": "Comparison Test for Improper Integrals",
+  "page": 91,
+  "pages": [
+   91
+  ],
+  "statement": "Determine whether $\\int_1^\\infty e^{-x^2}\\,dx$ converges of diverges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "「converges of diverges」應為 converges or diverges。"
+ }
+]

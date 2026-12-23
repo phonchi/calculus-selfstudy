@@ -1,0 +1,93 @@
+[
+ {
+  "kind": "example",
+  "sec": "11.6",
+  "n": "2",
+  "title": "Sketching a quadric surface",
+  "page": 12,
+  "pages": [
+   12,
+   13
+  ],
+  "statement": "Classify and sketch the surface given by $4x^2-3y^2+12z^2+12=0$.",
+  "parts": 1,
+  "answer": "Hyperboloid of two sheets with the $y$-axis as its axis: $\\frac{y^2}{4}-\\frac{x^2}{3}-\\frac{z^2}{1}=1$",
+  "fig": "圖 3：沿 y 軸張開的雙葉雙曲面，標出 xy 與 yz 兩條雙曲線截痕",
+  "note": "今年 11.6 標為 Optional，只留 Example 1",
+  "year": "2022 春",
+  "worked": "Write the equation in standard form: $4x^2-3y^2+12z^2+12=0$, $\\frac{x^2}{-3}+\\frac{y^2}{4}-z^2-1=0$, $\\frac{y^2}{4}-\\frac{x^2}{3}-\\frac{z^2}{1}=1$. The surface is a hyperboloid of two sheets with the $y$-axis as its axis. To sketch it, find the traces in the coordinate planes: $xy$-trace ($z=0$): $\\frac{y^2}{4}-\\frac{x^2}{3}=1$, hyperbola; $xz$-trace ($y=0$): $\\frac{x^2}{3}+\\frac{z^2}{1}=-1$, no trace; $yz$-trace ($x=0$): $\\frac{y^2}{4}-\\frac{z^2}{1}=1$, hyperbola."
+ },
+ {
+  "kind": "example",
+  "sec": "11.6",
+  "n": "3",
+  "title": "Sketching a quadric surface",
+  "page": 14,
+  "pages": [
+   14,
+   15
+  ],
+  "statement": "Classify and sketch the surface given by $x-y^2-4z^2=0$.",
+  "parts": 1,
+  "answer": "Elliptic paraboloid $x=y^2+4z^2$ with the $x$-axis as its axis",
+  "fig": "圖 4：沿正 x 軸張開的橢圓拋物面，標出兩條拋物線截痕與 x=4 的橢圓截痕",
+  "note": "今年 11.6 標為 Optional，只留 Example 1",
+  "year": "2022 春",
+  "worked": "Because $x$ is raised only to the first power, the surface is a paraboloid. Its axis is the $x$-axis, and in standard form the equation is $x=y^2+4z^2$. Some convenient traces: $xy$-trace ($z=0$): $x=y^2$, parabola; $xz$-trace ($y=0$): $x=4z^2$, parabola; parallel to $yz$-plane ($x=4$): $\\frac{y^2}{4}+\\frac{z^2}{1}=1$, ellipse. The surface is an elliptic paraboloid."
+ },
+ {
+  "kind": "example",
+  "sec": "11.6",
+  "n": "4",
+  "title": "A quadric surface not centered at the origin",
+  "page": 15,
+  "pages": [
+   15,
+   16
+  ],
+  "statement": "Classify and sketch the surface given by $x^2+2y^2+z^2-4x+4y-2z+3=0$.",
+  "parts": 1,
+  "answer": "Ellipsoid centered at $(2,-1,1)$: $\\frac{(x-2)^2}{4}+\\frac{(y+1)^2}{2}+\\frac{(z-1)^2}{4}=1$",
+  "fig": "第 16 頁：中心在 (2,-1,1) 的橢球面",
+  "note": "今年 11.6 標為 Optional，只留 Example 1",
+  "year": "2022 春",
+  "worked": "Complete the square for each variable: $(x^2-4x+\\ )+2(y^2+2y+\\ )+(z^2-2z+\\ )=-3$, so $(x^2-4x+4)+2(y^2+2y+1)+(z^2-2z+1)=-3+4+2+1$, that is, $(x-2)^2+2(y+1)^2+(z-1)^2=4$, or $\\frac{(x-2)^2}{4}+\\frac{(y+1)^2}{2}+\\frac{(z-1)^2}{4}=1$. From this equation, the quadric surface is an ellipsoid centered at $(2,-1,1)$."
+ },
+ {
+  "kind": "example",
+  "sec": "11.6",
+  "n": "5",
+  "title": "Finding an equation for a surface of revolution",
+  "page": 19,
+  "pages": [
+   19,
+   20
+  ],
+  "statement": "Find an equation for the surface of revolution formed by revolving (a) the graph of $y=1/z$ about the $z$-axis and (b) the graph of $9x^2=y^3$ about the $y$-axis.",
+  "parts": 2,
+  "answer": "a. $x^2+y^2=\\left(\\frac1z\\right)^2$; b. $x^2+z^2=\\frac19y^3$",
+  "fig": "圖 5（只畫 b 小題）：以 9x^2=y^3 為母線繞 y 軸的喇叭形旋轉面",
+  "note": "今年 11.6 標為 Optional，只留 Example 1",
+  "year": "2022 春",
+  "worked": "a. Revolving the graph of $y=\\frac1z$ (radius function) about the $z$-axis gives $x^2+y^2=[r(z)]^2$, so $x^2+y^2=\\left(\\frac1z\\right)^2$. b. Solve $9x^2=y^3$ for $x$ in terms of $y$ to obtain $x=\\frac13y^{3/2}=r(y)$ (radius function). So the equation is $x^2+z^2=[r(y)]^2$, $x^2+z^2=\\left(\\frac13y^{3/2}\\right)^2$, $x^2+z^2=\\frac19y^3$."
+ },
+ {
+  "kind": "example",
+  "sec": "11.6",
+  "n": "6",
+  "title": "Finding a generating curve for a surface of revolution",
+  "page": 20,
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "statement": "Find a generating curve and the axis of revolution for the surface given by $x^2+3y^2+z^2=9$.",
+  "parts": 1,
+  "answer": "The axis of revolution is the $y$-axis; a generating curve is the semiellipse $x=\\sqrt{9-3y^2}$ (not unique; $z=\\sqrt{9-3y^2}$ also works)",
+  "fig": "圖 6：繞 y 軸的橢球面，標出 xy 平面與 yz 平面上的兩條母線",
+  "note": "今年 11.6 標為 Optional，只留 Example 1",
+  "year": "2022 春",
+  "worked": "The equation has one of the forms $x^2+y^2=[r(z)]^2$ (revolved about $z$-axis), $y^2+z^2=[r(x)]^2$ (revolved about $x$-axis), $x^2+z^2=[r(y)]^2$ (revolved about $y$-axis). Because the coefficients of $x^2$ and $z^2$ are equal, choose the third form and write $x^2+z^2=9-3y^2$. The $y$-axis is the axis of revolution. A generating curve can be chosen from either trace: $x^2=9-3y^2$ (trace in $xy$-plane) or $z^2=9-3y^2$ (trace in $yz$-plane). For example, using the first trace, the generating curve is the semiellipse $x=\\sqrt{9-3y^2}$."
+ }
+]

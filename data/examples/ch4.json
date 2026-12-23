@@ -1,0 +1,825 @@
+[
+ {
+  "kind": "definition",
+  "sec": "4.1",
+  "n": "4.1",
+  "title": "Antiderivative",
+  "page": 4,
+  "pages": [
+   4
+  ],
+  "statement": "A function $F$ is an antiderivative of $f$ on an interval $I$ if $F'(x)=f(x)$ for all $x$ in $I$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.1",
+  "n": "4.1",
+  "title": "Representation of antiderivatives",
+  "page": 5,
+  "pages": [
+   5
+  ],
+  "statement": "If $F$ is an antiderivative of $f$ on an interval $I$, then $G$ is an antiderivative of $f$ on the interval $I$ if and only if $G$ is of the form $G(x)=F(x)+C$, for all $x$ in $I$ where $C$ is a constant.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "4.1",
+  "n": "1",
+  "title": "Solving a differential equation",
+  "page": 7,
+  "pages": [
+   7,
+   8
+  ],
+  "statement": "Find the general solution of the differential equation $\\frac{dy}{dx}=2$.",
+  "parts": 1,
+  "answer": "(Figure 1 caption) $y'=2$: $y=2x+C$, $C=-1,0,2$.",
+  "fig": "Figure 1：y=2x+C 的三條平行線",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.1",
+  "n": "2",
+  "title": "Applying the basic integration rules",
+  "page": 12,
+  "pages": [
+   12
+  ],
+  "statement": "Describe the antiderivatives of $3x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.1",
+  "n": "3",
+  "title": "Rewriting before integrating",
+  "page": 13,
+  "pages": [
+   13
+  ],
+  "statement": "Original Integral (rewrite, integrate, simplify): a. $\\int\\frac{1}{x^3}\\,dx$ b. $\\int\\sqrt x\\,dx$ c. $\\int2\\sin x\\,dx$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "原為 Original Integral / Rewrite / Integrate / Simplify 表，後三欄留白"
+ },
+ {
+  "kind": "example",
+  "sec": "4.1",
+  "n": "4",
+  "title": "Integrating polynomial functions",
+  "page": 13,
+  "pages": [
+   13
+  ],
+  "statement": "a. $\\int dx$ b. $\\int(x+2)\\,dx$ c. $\\int(3x^4-5x^2+x)\\,dx$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.1",
+  "n": "5",
+  "title": "Rewriting before integrating",
+  "page": 14,
+  "pages": [
+   14
+  ],
+  "statement": "$\\int\\frac{x+1}{\\sqrt x}\\,dx$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.1",
+  "n": "6",
+  "title": "Rewriting before integrating",
+  "page": 14,
+  "pages": [
+   14
+  ],
+  "statement": "$\\int\\frac{\\sin x}{\\cos^2x}\\,dx$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "4.2",
+  "n": "4.2",
+  "title": "Sigma notation",
+  "page": 16,
+  "pages": [
+   16
+  ],
+  "statement": "The sum of $n$ terms $a_1,a_2,a_3,\\ldots,a_n$ is written as $\\sum_{i=1}^na_i=a_1+a_2+a_3+\\cdots+a_n$ where $i$ is the index of summation, $a_i$ is the $i$th term of the sum, and the upper and lower bounds of summation are $n$ and 1.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.2",
+  "n": "1",
+  "title": "Examples of sigma notation",
+  "page": 17,
+  "pages": [
+   17
+  ],
+  "statement": "a. $\\sum_{i=1}^6i=1+2+3+4+5+6$ b. $\\sum_{i=0}^5(i+1)=1+2+3+4+5+6$ c. $\\sum_{j=3}^7j^2=3^2+4^2+5^2+6^2+7^2$ d. $\\sum_{j=1}^5\\frac{1}{\\sqrt j}=\\frac{1}{\\sqrt1}+\\frac{1}{\\sqrt2}+\\frac{1}{\\sqrt3}+\\frac{1}{\\sqrt4}+\\frac{1}{\\sqrt5}$ e. $\\sum_{k=1}^n\\frac1n(k^2+1)=\\frac1n(1^2+1)+\\frac1n(2^2+1)+\\cdots+\\frac1n(n^2+1)$ f. $\\sum_{i=1}^nf(x_i)\\Delta x=f(x_1)\\Delta x+f(x_2)\\Delta x+\\cdots+f(x_n)\\Delta x$",
+  "parts": 6,
+  "answer": null,
+  "fig": null,
+  "note": "說明型例題，結果已含於 statement"
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.2",
+  "n": "4.2",
+  "title": "Summation formulas",
+  "page": 18,
+  "pages": [
+   18
+  ],
+  "statement": "1. $\\sum_{i=1}^nc=cn$, $c$ is constant 2. $\\sum_{i=1}^ni=\\frac{n(n+1)}{2}$ 3. $\\sum_{i=1}^ni^2=\\frac{n(n+1)(2n+1)}{6}$ 4. $\\sum_{i=1}^ni^3=\\left(\\sum_{i=1}^ni\\right)^2=\\frac{n^2(n+1)^2}{4}$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "4.2",
+  "n": "2",
+  "title": "Evaluating a sum",
+  "page": 19,
+  "pages": [
+   19,
+   20
+  ],
+  "statement": "Evaluate $\\sum_{i=1}^n\\frac{i+1}{n^2}$ for $n=10$, 100, 1000 and 10000.",
+  "parts": 4,
+  "answer": "Table: $\\sum_{i=1}^n\\frac{i+1}{n^2}=\\frac{n+3}{2n}$; $n=10$: $0.65000$; $n=100$: $0.51500$; $n=1000$: $0.50150$; $n=10000$: $0.50015$",
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.2",
+  "n": "3",
+  "title": "Approximating the area of a plane region",
+  "page": 23,
+  "pages": [
+   23,
+   24
+  ],
+  "statement": "Use the five rectangles below to find two approximations of the area of the region lying between the graph of $f(x)=-x^2+5$ and the $x$-axis between $x=0$ and $x=2$.",
+  "parts": 2,
+  "answer": null,
+  "fig": "兩張圖：五個內接（右端點）與五個外接（左端點）矩形，分點 2/5, 4/5, 6/5, 8/5, 10/5",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.2",
+  "n": "4",
+  "title": "Finding upper and lower sums for a region",
+  "page": 29,
+  "pages": [
+   29,
+   30,
+   31
+  ],
+  "statement": "Find the upper and lower sums for the region bounded by the graph of $f(x)=x^2$ and the $x$-axis between $x=0$ and $x=2$.",
+  "parts": 2,
+  "answer": "Using the right endpoints, the upper sum is $S(n)=\\sum_{i=1}^nf(M_i)\\Delta x=\\sum_{i=1}^nf\\left(\\frac{2i}{n}\\right)\\left(\\frac2n\\right)=\\sum_{i=1}^n\\left(\\frac{2i}{n}\\right)^2\\left(\\frac2n\\right)=\\sum_{i=1}^n\\left(\\frac{8}{n^3}\\right)i^2=\\frac{8}{n^3}\\left[\\frac{n(n+1)(2n+1)}{6}\\right]=\\frac{4}{3n^3}(2n^3+3n^2+n)=\\frac83+\\frac4n+\\frac{4}{3n^2}$.",
+  "fig": "(a) 內接矩形；(b) 外接矩形",
+  "note": "只印上和；下和（p.30）留白"
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.2",
+  "n": "4.3",
+  "title": "Limits of the lower and upper sums",
+  "page": 32,
+  "pages": [
+   32
+  ],
+  "statement": "Let $f$ be continuous and nonnegative on the interval $[a,b]$. The limits as $n\\to\\infty$ of both the lower and upper sums exist and are equal to each other. That is, $\\lim_{n\\to\\infty}s(n)=\\lim_{n\\to\\infty}\\sum_{i=1}^nf(m_i)\\Delta x=\\lim_{n\\to\\infty}\\sum_{i=1}^nf(M_i)\\Delta x=\\lim_{n\\to\\infty}S(n)$ where $\\Delta x=(b-a)/n$ and $f(m_i)$ and $f(M_i)$ are the minimum and maximum values of $f$ on the subinterval.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "4.2",
+  "n": "4.3",
+  "title": "The area of a region in the plane",
+  "page": 33,
+  "pages": [
+   33
+  ],
+  "statement": "Let $f$ be continuous and nonnegative on the interval $[a,b]$. The area of the region bounded by the graph of $f$, the $x$-axis, and the vertical lines $x=a$ and $x=b$ is $\\text{Area}=\\lim_{n\\to\\infty}\\sum_{i=1}^nf(c_i)\\Delta x,\\quad x_{i-1}\\le c_i\\le x_i$ where $\\Delta x=(b-a)/n$.",
+  "parts": null,
+  "answer": null,
+  "fig": "曲線下區域與高 f(c_i) 的代表矩形",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.2",
+  "n": "5",
+  "title": "Finding area by the limit definition",
+  "page": 34,
+  "pages": [
+   34,
+   35
+  ],
+  "statement": "Find the area of the region bounded by the graph $f(x)=x^3$, the $x$-axis, and the vertical lines $x=0$ and $x=1$ as shown below.",
+  "parts": 1,
+  "answer": null,
+  "fig": "f(x)=x^3 在 [0,1] 下的區域，標出 (0,0)、(1,1)",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "4.3",
+  "n": "4.4",
+  "title": "Riemann sum",
+  "page": 38,
+  "pages": [
+   38
+  ],
+  "statement": "Let $f$ be defined on the closed interval $[a,b]$, and let $\\Delta$ be a partition of $[a,b]$ given by $a=x_0<x_1<x_2<\\cdots<x_{n-1}<x_n=b$ where $\\Delta x_i$ is the width of the $i$th subinterval. If $c_i$ is any point in the $i$th subinterval $[x_{i-1},x_i]$, then the sum $\\sum_{i=1}^nf(c_i)\\Delta x_i,\\quad x_{i-1}\\le c_i\\le x_i$ is called a Riemann sum of $f$ for the partition $\\Delta$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.37）Figure 9：不等寬分割",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "4.3",
+  "n": "4.5",
+  "title": "Definite integral",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "statement": "If $f$ is defined on the closed interval $[a,b]$ and the limit of Riemann sums over partitions $\\Delta$ $\\lim_{\\|\\Delta\\|\\to0}\\sum_{i=1}^nf(c_i)\\Delta x_i$ exists (as described above), then $f$ is said to be integrable on $[a,b]$ and the limit is denoted by $\\lim_{\\|\\Delta\\|\\to0}\\sum_{i=1}^nf(c_i)\\Delta x_i=\\int_a^bf(x)\\,dx$. The limit is called the definite integral of $f$ from $a$ to $b$. The number $a$ is the lower limit of integration, and the number $b$ is the upper limit of integration.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.3",
+  "n": "4.4",
+  "title": "Continuity implies integrability",
+  "page": 42,
+  "pages": [
+   42
+  ],
+  "statement": "If a function $f$ is continuous on the closed interval $[a,b]$, then $f$ is integrable on $[a,b]$. That is, $\\int_a^bf(x)\\,dx$ exists.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.3",
+  "n": "2",
+  "title": "Evaluating a definite integral as a limit",
+  "page": 43,
+  "pages": [
+   43,
+   44
+  ],
+  "statement": "Evaluate the definite integral $\\int_{-2}^12x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "f(x)=2x 在 [-2,1] 的黎曼和圖",
+  "note": "p.44 只說明積分值為負、不代表面積，未印數值"
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.3",
+  "n": "4.5",
+  "title": "The definite integral as the area of a region",
+  "page": 45,
+  "pages": [
+   45
+  ],
+  "statement": "If $f$ is continuous and nonnegative on the closed interval $[a,b]$, then the area of the region bounded by the graph of $f$, the $x$-axis, and the vertical lines $x=a$ and $x=b$ is given by (See Figure 10) $\\text{Area}=\\int_a^bf(x)\\,dx$.",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 10：曲線下區域",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.3",
+  "n": "3",
+  "title": "Areas of common geometric figures",
+  "page": 47,
+  "pages": [
+   47,
+   48,
+   49
+  ],
+  "statement": "Sketch the region corresponding to each definite integral. Then evaluate each integral using a geometric formula. a. $\\int_1^34\\,dx$ b. $\\int_0^3(x+2)\\,dx$ c. $\\int_{-2}^2\\sqrt{4-x^2}\\,dx$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "4.3",
+  "n": "4.6",
+  "title": "Two special definite integrals",
+  "page": 51,
+  "pages": [
+   51
+  ],
+  "statement": "1. If $f$ is defined at $x=a$, then we define $\\int_a^af(x)\\,dx=0$. 2. If $f$ is integrable on $[a,b]$, then we define $\\int_b^af(x)\\,dx=-\\int_a^bf(x)\\,dx$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.3",
+  "n": "4",
+  "title": "Evaluating definite integrals",
+  "page": 51,
+  "pages": [
+   51
+  ],
+  "statement": "Evaluate each definite integral. a. $\\int_\\pi^\\pi\\sin x\\,dx$ b. $\\int_3^0(x+2)\\,dx$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.3",
+  "n": "4.6",
+  "title": "Additive interval property",
+  "page": 53,
+  "pages": [
+   53
+  ],
+  "statement": "If $f$ is integrable on the three closed intervals determined by $a$, $b$, and $c$, then $\\int_a^bf(x)\\,dx=\\int_a^cf(x)\\,dx+\\int_c^bf(x)\\,dx$. See Figure 11",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.52）Figure 11：在 x=c 分成兩區",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.3",
+  "n": "5",
+  "title": "Using the additive interval property",
+  "page": 54,
+  "pages": [
+   54
+  ],
+  "statement": "$\\int_{-1}^1|x|\\,dx$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.3",
+  "n": "4.7",
+  "title": "Properties of definite integrals",
+  "page": 54,
+  "pages": [
+   54
+  ],
+  "statement": "If $f$ and $g$ are integrable on $[a,b]$ and $k$ is a constant, then the functions $kf$ and $f\\pm g$ are integrable on $[a,b]$, and 1. $\\int_a^bkf(x)\\,dx=k\\int_a^bf(x)\\,dx$. 2. $\\int_a^b[f(x)\\pm g(x)]\\,dx=\\int_a^bf(x)\\,dx\\pm\\int_a^bg(x)\\,dx$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.3",
+  "n": "6",
+  "title": "Evaluation of a definite integral",
+  "page": 55,
+  "pages": [
+   55
+  ],
+  "statement": "Evaluate $\\int_1^3(-x^2+4x-3)\\,dx$ using each of the following values. $\\int_1^3x^2\\,dx=\\frac{26}{3},\\quad\\int_1^3x\\,dx=4,\\quad\\int_1^3dx=2$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.3",
+  "n": "4.8",
+  "title": "Preservation of inequality",
+  "page": 57,
+  "pages": [
+   57
+  ],
+  "statement": "1. If $f$ is integrable and nonnegative on the closed interval $[a,b]$, then $0\\le\\int_a^bf(x)\\,dx$. 2. If $f$ and $g$ are integrable on the closed interval $[a,b]$ and $f(x)\\le g(x)$ for every $x$ in $[a,b]$, then $\\int_a^bf(x)\\,dx\\le\\int_a^bg(x)\\,dx$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.56）Figure 12：f≤g 的面積比較",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.4",
+  "n": "4.9",
+  "title": "The Fundamental Theorem of Calculus",
+  "page": 62,
+  "pages": [
+   62
+  ],
+  "statement": "If a function $f$ is continuous on the closed interval $[a,b]$ and $F$ is an antiderivative of $f$ on the interval $[a,b]$, then $\\int_a^bf(x)\\,dx=F(b)-F(a)$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.61）Figure 14：A(x+h)-A(x)≈f(x)·h",
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "4.4",
+  "n": "1",
+  "title": "Evaluating a definite integral",
+  "page": 64,
+  "pages": [
+   64
+  ],
+  "statement": "Evaluate each definite integral. a. $\\int_1^2(x^2-3)\\,dx$ b. $\\int_1^43\\sqrt x\\,dx$ c. $\\int_0^{\\pi/4}\\sec^2x\\,dx$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.4",
+  "n": "2",
+  "title": "Definite integral involving absolute value",
+  "page": 65,
+  "pages": [
+   65
+  ],
+  "statement": "Evaluate $\\int_0^2|2x-1|\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.4",
+  "n": "3",
+  "title": "Using the Fundamental Theorem to find area",
+  "page": 66,
+  "pages": [
+   66
+  ],
+  "statement": "Find the area of the region bounded by the graph of $y=2x^2-3x+2$, the $x$-axis, and the vertical lines $x=0$ and $x=2$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.4",
+  "n": "4.10",
+  "title": "Mean Value Theorem for Integrals",
+  "page": 68,
+  "pages": [
+   68
+  ],
+  "statement": "If $f$ is continuous on the closed interval $[a,b]$, then there exists a number $c$ in the closed interval $[a,b]$ such that $\\int_a^bf(x)\\,dx=f(c)(b-a)$.",
+  "parts": null,
+  "answer": null,
+  "fig": "內接、均值、外接三種矩形的比較",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "4.4",
+  "n": "4.7",
+  "title": "The average value of a function on an interval",
+  "page": 69,
+  "pages": [
+   69,
+   71
+  ],
+  "statement": "If $f$ is integrable on the closed interval $[a,b]$, then the average value of $f$ on the interval is $\\frac{1}{b-a}\\int_a^bf(x)\\,dx$. See Figure 16",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.71）Figure 16：平均值高度的矩形",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.4",
+  "n": "4",
+  "title": "Finding the average value of a function",
+  "page": 71,
+  "pages": [
+   71
+  ],
+  "statement": "Find the average value of $f(x)=3x^2-2x$ on the interval $[1,4]$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.4",
+  "n": "6",
+  "title": "The definite integral as a function",
+  "page": 73,
+  "pages": [
+   73,
+   74
+  ],
+  "statement": "Evaluate the function $F(x)=\\int_0^x\\cos t\\,dt$ at $x=0,\\pi/6,\\pi/4,\\pi/3$ and $\\pi/2$.",
+  "parts": 5,
+  "answer": "$F(x)=\\sin x$; (Figure 17 labels) $F(0)=0$, $F(\\frac{\\pi}{6})=\\frac12$, $F(\\frac{\\pi}{4})=\\frac{\\sqrt2}{2}$, $F(\\frac{\\pi}{3})=\\frac{\\sqrt3}{2}$, $F(\\frac{\\pi}{2})=1$",
+  "fig": "Figure 17：f(t)=cos t 從 0 累積到 x 的五張面積圖",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.4",
+  "n": "4.11",
+  "title": "The Second Fundamental Theorem of Calculus",
+  "page": 76,
+  "pages": [
+   76,
+   77
+  ],
+  "statement": "If $f$ is continuous on an open interval $I$ containing $a$, then, for every $x$ in the interval, $\\frac{d}{dx}\\left[\\int_a^xf(t)\\,dt\\right]=f(x)$.",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 18：$f(x)\\Delta x\\approx\\int_x^{x+\\Delta x}f(t)\\,dt$",
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "4.4",
+  "n": "7",
+  "title": "Using the Second Fundamental Theorem of Calculus",
+  "page": 78,
+  "pages": [
+   78
+  ],
+  "statement": "Evaluate $\\frac{d}{dx}\\left[\\int_0^x\\sqrt{t^2+1}\\,dt\\right]$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.4",
+  "n": "8",
+  "title": "Using the Second Fundamental Theorem of Calculus",
+  "page": 79,
+  "pages": [
+   79
+  ],
+  "statement": "Find the derivative $F(x)=\\int_{\\pi/2}^{x^3}\\cos t\\,dt$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "漏字：Find the derivative of"
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.5",
+  "n": "4.12",
+  "title": "Antidifferentiation of a composite function",
+  "page": 82,
+  "pages": [
+   82
+  ],
+  "statement": "Let $g$ be a function whose range is an interval $I$, and let $f$ be a function that is continuous on $I$. If $g$ is differentiable on its domain and $F$ is an antiderivative of $f$ on $I$, then $\\int f(g(x))g'(x)\\,dx=F(g(x))+C$. Letting $u=g(x)$ gives $du=g'(x)\\,dx$ and $\\int f(u)\\,du=F(u)+C$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.83）標出 outside / inside function 與 derivative of inside function",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "1",
+  "title": "Recognizing the $f(g(x))g'(x)$ pattern",
+  "page": 84,
+  "pages": [
+   84
+  ],
+  "statement": "Find $\\int(x^2+1)^2(2x)\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "2",
+  "title": "Recognizing the $f(g(x))g'(x)$ pattern",
+  "page": 85,
+  "pages": [
+   85
+  ],
+  "statement": "Find $\\int5\\cos5x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "3",
+  "title": "Multiplying and dividing by a constant",
+  "page": 87,
+  "pages": [
+   87
+  ],
+  "statement": "Find $\\int x(x^2+1)^2\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "4",
+  "title": "Change of variables",
+  "page": 89,
+  "pages": [
+   89
+  ],
+  "statement": "Find $\\int\\sqrt{2x-1}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "6",
+  "title": "Change of variables",
+  "page": 90,
+  "pages": [
+   90
+  ],
+  "statement": "Find $\\int\\sin^23x\\cos3x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.5",
+  "n": "4.13",
+  "title": "The General Power Rule for Integration",
+  "page": 92,
+  "pages": [
+   92
+  ],
+  "statement": "If $g$ is a differentiable function of $x$, then $\\int[g(x)]^ng'(x)\\,dx=\\frac{[g(x)]^{n+1}}{n+1}+C,\\quad n\\ne-1$. Equivalently, if $u=g(x)$, then $\\int u^n\\,du=\\frac{u^{n+1}}{n+1}+C,\\quad n\\ne-1$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "7",
+  "title": "Substitution and the General Power Rule",
+  "page": 93,
+  "pages": [
+   93
+  ],
+  "statement": "a. $\\int3(3x-1)^4\\,dx$ b. $\\int(2x+1)(x^2+x)\\,dx$ c. $\\int3x^2\\sqrt{x^3-2}\\,dx$ d. $\\int\\frac{-4x}{(1-2x^2)^2}\\,dx$ e. $\\int\\cos^2x\\sin x\\,dx$",
+  "parts": 5,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.5",
+  "n": "4.14",
+  "title": "Change of variables for definite integrals",
+  "page": 94,
+  "pages": [
+   94
+  ],
+  "statement": "If the function $u=g(x)$ has a continuous derivative on the closed interval $[a,b]$ and $f$ is continuous on the range of $g$, then $\\int_a^bf(g(x))g'(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "8",
+  "title": "Change of variables",
+  "page": 95,
+  "pages": [
+   95
+  ],
+  "statement": "Evaluate $\\int_0^1x(x^2+1)^3\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "9",
+  "title": "Change of variables",
+  "page": 96,
+  "pages": [
+   96
+  ],
+  "statement": "Evaluate $\\int_1^5\\frac{x}{\\sqrt{2x-1}}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "4.5",
+  "n": "4.15",
+  "title": "Integration of even and odd functions",
+  "page": 98,
+  "pages": [
+   98
+  ],
+  "statement": "Let $f$ be integrable on the closed interval $[-a,a]$. 1. If $f$ is an even function, then $\\int_{-a}^af(x)\\,dx=2\\int_0^af(x)\\,dx$. 2. If $f$ is an odd function, then $\\int_{-a}^af(x)\\,dx=0$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.97）(a) 偶函數、(b) 奇函數的面積圖",
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "10",
+  "title": "Integration of an odd function",
+  "page": 99,
+  "pages": [
+   99,
+   100
+  ],
+  "statement": "Evaluate $\\int_{-\\pi/2}^{\\pi/2}(\\sin^3x\\cos x+\\sin x\\cos x)\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 20：奇函數 f(x)=sin^3x cos x+sin x cos x，兩側面積相等",
+  "note": "p.100 說明兩區面積相等、正負相消，未印數值"
+ }
+]

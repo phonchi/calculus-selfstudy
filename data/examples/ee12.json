@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "example",
+  "sec": "12.2",
+  "n": "3",
+  "title": "Finding intervals on which a curve is smooth",
+  "page": 29,
+  "pages": [
+   29,
+   30
+  ],
+  "statement": "Find the intervals on which the epicycloid $C$ given by $\\mathbf r(t)=(5\\cos t-\\cos5t)\\,\\mathbf i+(5\\sin t-\\sin5t)\\,\\mathbf j$, $0\\le t\\le2\\pi$ is smooth.",
+  "parts": 1,
+  "answer": "$C$ is smooth in the intervals $\\left(0,\\frac{\\pi}{2}\\right)$, $\\left(\\frac{\\pi}{2},\\pi\\right)$, $\\left(\\pi,\\frac{3\\pi}{2}\\right)$, and $\\left(\\frac{3\\pi}{2},2\\pi\\right)$",
+  "fig": "圖 9：四個尖點落在座標軸上的外擺線，標出 t=0, π/2, π, 3π/2, 2π",
+  "note": "疑似筆誤：第 30 頁圖 9 圖說 “where it in intersects the axes” 多了 in",
+  "year": "2022 春",
+  "worked": "The derivative is $\\mathbf r'(t)=(-5\\sin t+5\\sin5t)\\,\\mathbf i+(5\\cos t-5\\cos5t)\\,\\mathbf j$. In $[0,2\\pi]$, the only values of $t$ for which $\\mathbf r'(t)=0\\,\\mathbf i+0\\,\\mathbf j$ are $t=0,\\ \\pi/2,\\ \\pi,\\ 3\\pi/2$, and $2\\pi$. Therefore $C$ is smooth in the intervals $\\left(0,\\frac{\\pi}{2}\\right)$, $\\left(\\frac{\\pi}{2},\\pi\\right)$, $\\left(\\pi,\\frac{3\\pi}{2}\\right)$, and $\\left(\\frac{3\\pi}{2},2\\pi\\right)$. The curve is not smooth at points where it makes abrupt changes in direction; such points are called cusps or nodes."
+ },
+ {
+  "kind": "example",
+  "sec": "12.2",
+  "n": "7",
+  "title": "The antiderivative of a vector-valued function",
+  "page": 38,
+  "pages": [
+   38,
+   39
+  ],
+  "statement": "Find the antiderivative of $\\mathbf r'(t)=\\cos2t\\,\\mathbf i-2\\sin t\\,\\mathbf j+\\frac{1}{1+t^2}\\,\\mathbf k$ that satisfies the initial condition $\\mathbf r(0)=3\\,\\mathbf i-2\\,\\mathbf j+\\mathbf k$.",
+  "parts": 1,
+  "answer": "$\\mathbf r(t)=\\left(\\frac12\\sin2t+3\\right)\\mathbf i+(2\\cos t-4)\\,\\mathbf j+(\\arctan t+1)\\,\\mathbf k$",
+  "fig": null,
+  "note": null,
+  "year": "2022 春",
+  "worked": "Integrate component by component: $\\mathbf r(t)=\\int\\mathbf r'(t)\\,dt=\\left(\\int\\cos2t\\,dt\\right)\\mathbf i+\\left(\\int-2\\sin t\\,dt\\right)\\mathbf j+\\left(\\int\\frac{1}{1+t^2}\\,dt\\right)\\mathbf k=\\left(\\frac12\\sin2t+C_1\\right)\\mathbf i+(2\\cos t+C_2)\\,\\mathbf j+(\\arctan t+C_3)\\,\\mathbf k$. Letting $t=0$ and using $\\mathbf r(0)=3\\,\\mathbf i-2\\,\\mathbf j+\\mathbf k$, $\\mathbf r(0)=(0+C_1)\\,\\mathbf i+(2+C_2)\\,\\mathbf j+(0+C_3)\\,\\mathbf k=3\\,\\mathbf i+(-2)\\,\\mathbf j+\\mathbf k$. Equating components gives $C_1=3$, $2+C_2=-2$, and $C_3=1$. So $\\mathbf r(t)=\\left(\\frac12\\sin2t+3\\right)\\mathbf i+(2\\cos t-4)\\,\\mathbf j+(\\arctan t+1)\\,\\mathbf k$."
+ }
+]

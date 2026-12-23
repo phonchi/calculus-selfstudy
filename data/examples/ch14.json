@@ -1,0 +1,601 @@
+[
+ {
+  "kind": "example",
+  "sec": "14.1",
+  "n": "2",
+  "title": "The integral of an integral",
+  "page": 6,
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "statement": "Evaluate $\\int_1^2\\left[\\int_1^x (2xy+3y^2)\\,dy\\right]dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "p.8 圖 1：積分區域 R，1≤x≤2、1≤y≤x 的三角形",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "14.1",
+  "n": "14.1",
+  "title": "Area of a region in the plane",
+  "page": 12,
+  "pages": [
+   12
+  ],
+  "statement": "1. If $R$ is defined by $a\\le x\\le b$ and $g_1(x)\\le y\\le g_2(x)$, where $g_1$ and $g_2$ are continuous on $[a,b]$, then the area of $R$ is given by $A=\\int_a^b\\int_{g_1(x)}^{g_2(x)}dy\\,dx$. Figure 2(a) (vertically simple) 2. If $R$ is defined by $c\\le y\\le d$ and $h_1(y)\\le x\\le h_2(y)$, where $h_1$ and $h_2$ are continuous on $[c,d]$, then the area of $R$ is given by $A=\\int_c^d\\int_{h_1(y)}^{h_2(y)}dx\\,dy$. Figure 2(b) (horizontally simple)",
+  "parts": 2,
+  "answer": null,
+  "fig": "定義引用 p.9 圖 2：垂直簡單與水平簡單區域",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.1",
+  "n": "4",
+  "title": "Finding area by an iterated integral",
+  "page": 13,
+  "pages": [
+   13,
+   14
+  ],
+  "statement": "Use an iterated integral to find the area of the region bounded by the graphs of $f(x)=\\sin x$, $g(x)=\\cos x$ between $x=\\pi/4$ and $x=5\\pi/4$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 3：sin x 與 cos x 在 π/4 到 5π/4 之間所圍區域；圖說寫出 Area of $R=\\int_{\\pi/4}^{5\\pi/4}\\int_{\\cos x}^{\\sin x}dy\\,dx$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.1",
+  "n": "5",
+  "title": "Comparing different orders of integration",
+  "page": 15,
+  "pages": [
+   15,
+   16
+  ],
+  "statement": "Sketch the region whose area is represented by the integral $\\int_0^2\\int_{y^2}^4 dx\\,dy$. Then find another iterated integral using the order $dy\\,dx$ to represent the same area and show that both integrals yield the same value.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 4：同一區域的兩種切法，左為 $0\\le y\\le2,\\ y^2\\le x\\le4$，右為 $0\\le x\\le4,\\ 0\\le y\\le\\sqrt{x}$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.1",
+  "n": "6",
+  "title": "An area represented by two iterated integrals",
+  "page": 17,
+  "pages": [
+   17,
+   18
+  ],
+  "statement": "Find the area of the region $R$ that lies below the parabola $y=4x-x^2$ (Parabola forms upper boundary) above the $x$-axis, and above the line $y=-3x+6$. (Line and $x$-axis form lower boundary)",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 5：區域在 x=2 分成 $R_1,R_2$；圖內寫出 Area $=\\int_1^2\\int_{-3x+6}^{4x-x^2}dy\\,dx+\\int_2^4\\int_0^{4x-x^2}dy\\,dx$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.2",
+  "n": "1",
+  "title": "Approximating the volume of a solid",
+  "page": 24,
+  "pages": [
+   24,
+   25
+  ],
+  "statement": "Approximate the volume of the solid lying between the paraboloid $f(x,y)=1-\\frac12x^2-\\frac12y^2$ and the square region $R$ given by $0\\le x\\le1$, $0\\le y\\le1$. Use a partition made up of squares whose sides have a length of $\\frac14$.",
+  "parts": 1,
+  "answer": "For this partition, it is convenient to choose the centers of the subregions as the points at which to evaluate $f(x,y)$: $(\\frac18,\\frac18),(\\frac18,\\frac38),\\dots,(\\frac78,\\frac78)$. Because the area of each square is $\\Delta A_i=1/16$, you can approximate the volume by the sum $\\sum_{i=1}^{16}f(x_i,y_i)\\Delta A_i=\\sum_{i=1}^{16}\\left[1-\\frac12x_i^2-\\frac12y_i^2\\right]\\left[\\frac1{16}\\right]\\approx0.672$. The exact volume of the solid is $2/3$.",
+  "fig": "圖 8：以 16 個矩形柱近似拋物面下的體積",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "14.2",
+  "n": "14.2",
+  "title": "Double integral",
+  "page": 27,
+  "pages": [
+   27
+  ],
+  "statement": "If $f$ defined on a closed, bounded region $R$ in the $xy$-plane, then the double integral of $f$ over $R$ is given by $\\iint_R f(x,y)\\,dA=\\lim_{\\|\\Delta\\|\\to0}\\sum_{i=1}^n f(x_i,y_i)\\Delta A_i$ provided the limit exists. If the limit exists, then $f$ is integrable over $R$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "「If f defined on」漏字，應為「If f is defined on」"
+ },
+ {
+  "kind": "theorem",
+  "sec": "14.2",
+  "n": "14.1",
+  "title": "Properties of double integrals",
+  "page": 31,
+  "pages": [
+   31
+  ],
+  "statement": "Let $f$ and $g$ be continuous over a closed, bounded plane region $R$, and let $c$ be a constant. 1. $\\iint_R cf(x,y)\\,dA=c\\iint_R f(x,y)\\,dA$ 2. $\\iint_R[f(x,y)\\pm g(x,y)]\\,dA=\\iint_R f(x,y)\\,dA\\pm\\iint_R g(x,y)\\,dA$ 3. $\\iint_R f(x,y)\\,dA\\ge0$, if $f(x,y)\\ge0$ 4. $\\iint_R f(x,y)\\,dA\\ge\\iint_R g(x,y)\\,dA$, if $f(x,y)\\ge g(x,y)$ 5. $\\iint_R f(x,y)\\,dA=\\iint_{R_1}f(x,y)\\,dA+\\iint_{R_2}f(x,y)\\,dA$, where $R$ is the union of two nonoverlapping subregions $R_1$ and $R_2$. 6. If $R=[a,b]\\times[c,d]$ and $f(x,y)=g(x)h(y)$ for continuous $g$ on $[a,b]$ and $h$ on $[c,d]$, then $\\iint_R f(x,y)\\,dA=\\left(\\int_a^b g(x)\\,dx\\right)\\left(\\int_c^d h(y)\\,dy\\right)$.",
+  "parts": 6,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "14.2",
+  "n": "14.2",
+  "title": "Fubini’s Theorem",
+  "page": 36,
+  "pages": [
+   36
+  ],
+  "statement": "Let $f$ be continuous on a plane region $R$. 1. If $R$ is defined by $a\\le x\\le b$ and $g_1(x)\\le y\\le g_2(x)$, where $g_1$ and $g_2$ are continuous on $[a,b]$, then $\\iint_R f(x,y)\\,dA=\\int_a^b\\int_{g_1(x)}^{g_2(x)}f(x,y)\\,dy\\,dx$. 2. If $R$ is defined by $c\\le y\\le d$ and $h_1(y)\\le x\\le h_2(y)$, where $h_1$ and $h_2$ are continuous on $[c,d]$, then $\\iint_R f(x,y)\\,dA=\\int_c^d\\int_{h_1(y)}^{h_2(y)}f(x,y)\\,dx\\,dy$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.2",
+  "n": "2",
+  "title": "Evaluating a double integral as an iterated integral",
+  "page": 37,
+  "pages": [
+   37
+  ],
+  "statement": "Evaluate $\\iint_R\\left(1-\\frac12x^2-\\frac12y^2\\right)dA$ where $R$ is the region given by $0\\le x\\le1$, $0\\le y\\le1$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.2",
+  "n": "3",
+  "title": "Finding volume by a double integral",
+  "page": 38,
+  "pages": [
+   38,
+   39,
+   40,
+   41,
+   42
+  ],
+  "statement": "Find the volume of the solid region bounded by the paraboloid $z=4-x^2-2y^2$ and the $xy$-plane, as shown in Figure 13(a).",
+  "parts": 1,
+  "answer": "This plane region is both vertically and horizontally simple, so the order $dy\\,dx$ is appropriate. Variable bounds for $y$: $-\\sqrt{\\frac{4-x^2}{2}}\\le y\\le\\sqrt{\\frac{4-x^2}{2}}$. Constant bounds for $x$: $-2\\le x\\le2$. $V=\\int_{-2}^2\\int_{-\\sqrt{(4-x^2)/2}}^{\\sqrt{(4-x^2)/2}}(4-x^2-2y^2)\\,dy\\,dx=\\int_{-2}^2\\left[(4-x^2)y-\\frac{2y^3}{3}\\right]_{-\\sqrt{(4-x^2)/2}}^{\\sqrt{(4-x^2)/2}}dx=\\frac{4}{3\\sqrt2}\\int_{-2}^2(4-x^2)^{3/2}\\,dx=\\frac{4}{3\\sqrt2}\\int_{-\\pi/2}^{\\pi/2}16\\cos^4\\theta\\,d\\theta=\\frac{64}{3\\sqrt2}(2)\\int_0^{\\pi/2}\\cos^4\\theta\\,d\\theta=\\frac{128}{3\\sqrt2}\\left(\\frac{3\\pi}{16}\\right)=4\\sqrt2\\pi$. (Set $x=2\\sin\\theta$, $dx=2\\cos\\theta\\,d\\theta$, $4-x^2=4\\cos^2\\theta$; $\\int_0^{\\pi/2}\\cos^4\\theta\\,d\\theta=\\frac18\\left[3\\theta+2\\sin2\\theta+\\frac14\\sin4\\theta\\right]_0^{\\pi/2}=\\frac{3\\pi}{16}$.)",
+  "fig": "圖 13：(a) 拋物面立體；(b) 底面橢圓區域與積分上下限",
+  "note": "p.40 為三角代換說明，p.41 為 cos^4 積分補充計算"
+ },
+ {
+  "kind": "example",
+  "sec": "14.2",
+  "n": "4",
+  "title": "Comparing different orders of integration",
+  "page": 43,
+  "pages": [
+   43,
+   44
+  ],
+  "statement": "Find the volume of the solid region $R$ bounded by the surface $f(x,y)=e^{-x^2}$ (Surface) and the planes $z=0$, $y=0$, $y=x$, and $x=1$, as shown in Figure 14.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 14：立體；圖 15：底面三角形的 dy dx 與 dx dy 兩種切法",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.2",
+  "n": "5",
+  "title": "Volume of a region bounded by two surfaces",
+  "page": 45,
+  "pages": [
+   45,
+   46,
+   47
+  ],
+  "statement": "Find the volume of the solid region $R$ bounded above by the paraboloid $z=1-x^2-y^2$ and below by the plane $z=1-y$, as shown in Figure 16.",
+  "parts": 1,
+  "answer": "Because the volume of $R$ is the difference between the volume under the paraboloid and the volume under the plane, you have Volume $=\\int_0^1\\int_{-\\sqrt{y-y^2}}^{\\sqrt{y-y^2}}(1-x^2-y^2)\\,dx\\,dy-\\int_0^1\\int_{-\\sqrt{y-y^2}}^{\\sqrt{y-y^2}}(1-y)\\,dx\\,dy=\\int_0^1\\int_{-\\sqrt{y-y^2}}^{\\sqrt{y-y^2}}(y-y^2-x^2)\\,dx\\,dy=\\int_0^1\\left[(y-y^2)x-\\frac{x^3}{3}\\right]_{-\\sqrt{y-y^2}}^{\\sqrt{y-y^2}}dy=\\frac43\\int_0^1(y-y^2)^{3/2}\\,dy=\\left(\\frac43\\right)\\left(\\frac18\\right)\\int_0^1[1-(2y-1)^2]^{3/2}\\,dy=\\frac16\\int_{-\\pi/2}^{\\pi/2}\\frac{\\cos^4\\theta}{2}\\,d\\theta=\\frac16\\int_0^{\\pi/2}\\cos^4\\theta\\,d\\theta=\\left(\\frac16\\right)\\left(\\frac{3\\pi}{16}\\right)=\\frac{\\pi}{32}$. (Set $2y-1=\\sin\\theta$, $dy=\\frac{\\cos\\theta}{2}\\,d\\theta$.)",
+  "fig": "圖 16：拋物面與平面相交的立體，及其在 xy 平面的圓形投影",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.3",
+  "n": "1",
+  "title": "Using polar coordinates to describe a region",
+  "page": 49,
+  "pages": [
+   49,
+   50
+  ],
+  "statement": "Use polar coordinates to describe each region",
+  "parts": 3,
+  "answer": null,
+  "fig": "題目靠圖給定：(a) A quarter circle with radius 2（第一象限）；(b) Region R consists of all points between concentric circles of radii 1 and 3；(c) Region R is a cardioid（圖上未標方程式）",
+  "note": "三個區域只以子圖 (a)(b)(c) 呈現，題目框內沒有列出"
+ },
+ {
+  "kind": "theorem",
+  "sec": "14.3",
+  "n": "14.3",
+  "title": "Change of variables to polar form",
+  "page": 56,
+  "pages": [
+   56
+  ],
+  "statement": "Let $R$ be a plane region consisting of all points $(x,y)=(r\\cos\\theta,r\\sin\\theta)$ satisfying the conditions $0\\le g_1(\\theta)\\le r\\le g_2(\\theta)$, $\\alpha\\le\\theta\\le\\beta$, where $0\\le(\\beta-\\alpha)\\le2\\pi$. If $g_1$ and $g_2$ are continuous on $[\\alpha,\\beta]$ and $f$ is continuous on $R$, then $\\iint_R f(x,y)\\,dA=\\int_\\alpha^\\beta\\int_{g_1(\\theta)}^{g_2(\\theta)}f(r\\cos\\theta,r\\sin\\theta)\\,r\\,dr\\,d\\theta$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "講義把 0 ≤ 與 2π 標成紅字強調"
+ },
+ {
+  "kind": "example",
+  "sec": "14.3",
+  "n": "2",
+  "title": "Evaluating a double polar integral",
+  "page": 58,
+  "pages": [
+   58,
+   59
+  ],
+  "statement": "Let $R$ be the annular region lying between the two circles $x^2+y^2=1$ and $x^2+y^2=5$. Evaluate the integral $\\iint_R(x^2+y)\\,dA$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 22：環形區域，$1\\le r\\le\\sqrt5,\\ 0\\le\\theta\\le2\\pi$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.3",
+  "n": "3",
+  "title": "Change of variables to polar coordinates",
+  "page": 60,
+  "pages": [
+   60,
+   61
+  ],
+  "statement": "Use polar coordinates to find the volume of the solid region bounded above by the hemisphere $z=\\sqrt{16-x^2-y^2}$ (Hemisphere forms upper surface) and below with the circular region $R$ given by $x^2+y^2\\le4$ (Circular region forms lower surface)",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 23：半球面下、半徑 2 圓柱內的立體",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.3",
+  "n": "4",
+  "title": "Finding areas of polar regions",
+  "page": 62,
+  "pages": [
+   62,
+   63
+  ],
+  "statement": "Use a double integral to find the area enclosed by the graph of $r=3\\cos3\\theta$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 24：三瓣玫瑰線，標出一瓣 $-\\pi/6\\le\\theta\\le\\pi/6,\\ 0\\le r\\le3\\cos3\\theta$",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "14.5",
+  "n": "14.3",
+  "title": "Surface area",
+  "page": 68,
+  "pages": [
+   68
+  ],
+  "statement": "If $f$ and its partial derivatives are continuous on the closed region $R$ in the $xy$-plane, then the area of the surface $S$ given by $z=f(x,y)$ over $R$ is defined as Surface area $=\\iint_R dS=\\iint_R\\sqrt{1+[f_x(x,y)]^2+[f_y(x,y)]^2}\\,dA$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.5",
+  "n": "1",
+  "title": "The surface area of a plane region",
+  "page": 70,
+  "pages": [
+   70,
+   71
+  ],
+  "statement": "Find the surface area of the portion of the plane $z=2-x-y$ that lies above the circle $x^2+y^2\\le1$ in the first quadrant, as shown in Figure 26.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 26：平面 z=2−x−y 在第一象限四分之一圓盤上方的部分",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.5",
+  "n": "2",
+  "title": "Finding surface area",
+  "page": 72,
+  "pages": [
+   72,
+   73,
+   74,
+   75
+  ],
+  "statement": "Find the area of the portion of the surface $f(x,y)=1-x^2+y$ that lies above the triangular region with vertices $(1,0,0)$, $(0,-1,0)$, and $(0,1,0)$, as shown in Figure 27(a).",
+  "parts": 1,
+  "answer": "In Figure 27(b), you can see that the bounds for $R$ are $0\\le x\\le1$ and $x-1\\le y\\le1-x$. So, the integral becomes $S=\\int_0^1\\int_{x-1}^{1-x}\\sqrt{2+4x^2}\\,dy\\,dx=\\int_0^1 y\\sqrt{2+4x^2}\\Big]_{x-1}^{1-x}dx=\\int_0^1\\left[(1-x)\\sqrt{2+4x^2}-(x-1)\\sqrt{2+4x^2}\\right]dx=\\int_0^1\\left(2\\sqrt{2+4x^2}-2x\\sqrt{2+4x^2}\\right)dx=\\left[x\\sqrt{2+4x^2}+\\ln(\\sqrt2x+\\sqrt{1+2x^2})-\\frac{(2+4x^2)^{3/2}}{6}\\right]_0^1=\\sqrt6+\\ln(\\sqrt2+\\sqrt3)-\\sqrt6-\\ln\\sqrt1+\\frac13\\sqrt2\\approx1.618$.",
+  "fig": "圖 27：(a) 曲面；(b) xy 平面上的三角形區域",
+  "note": "p.74、75 為 ∫√(2+4x²)dx 與 ∫sec³θ dθ 的補充推導"
+ },
+ {
+  "kind": "example",
+  "sec": "14.5",
+  "n": "3",
+  "title": "Change of variables to polar coordinate",
+  "page": 76,
+  "pages": [
+   76,
+   77
+  ],
+  "statement": "Find the surface area of the paraboloid $z=1+x^2+y^2$ that lies above the unit circle, as shown in Figure 28.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 28：拋物面 z=1+x²+y² 與底面單位圓盤",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.5",
+  "n": "4",
+  "title": "Change of variables to polar coordinate",
+  "page": 78,
+  "pages": [
+   78,
+   79,
+   80
+  ],
+  "statement": "Find the surface area of the portion of the hemisphere $f(x,y)=\\sqrt{25-x^2-y^2}$ that lies above the region $R$ bounded by the circle $x^2+y^2\\le9$, as shown in Figure 29.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 29：半徑 5 的半球面在半徑 3 圓盤上方的部分",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "14.6",
+  "n": "14.4",
+  "title": "Triple integral",
+  "page": 84,
+  "pages": [
+   84
+  ],
+  "statement": "If $f$ is continuous over a bounded solid region $Q$, then the triple integral of $f$ over $Q$ is defined as $\\iiint_Q f(x,y,z)\\,dV=\\lim_{\\|\\Delta\\|\\to0}\\sum_{i=1}^n f(x_i,y_i,z_i)\\Delta V_i$ provided the limit exists. The volume of the solid region $Q$ is given by Volume of $Q=\\iiint_Q dV$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "14.6",
+  "n": "14.4",
+  "title": "Evaluation by iterated integrals",
+  "page": 85,
+  "pages": [
+   85
+  ],
+  "statement": "Let $f$ be continuous on a solid region $Q$ defined by $a\\le x\\le b$, $h_1(x)\\le y\\le h_2(x)$, $g_1(x,y)\\le z\\le g_2(x,y)$ where $h_1$, $h_2$, $g_1$, and $g_2$ are continuous functions. Then, $\\iiint_Q f(x,y,z)\\,dV=\\int_a^b\\int_{h_1(x)}^{h_2(x)}\\int_{g_1(x,y)}^{g_2(x,y)}f(x,y,z)\\,dz\\,dy\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "同頁框外另列三重積分的三條性質（常數倍、加減、區域可加），無編號"
+ },
+ {
+  "kind": "example",
+  "sec": "14.6",
+  "n": "1",
+  "title": "Evaluating a triple iterated integral",
+  "page": 86,
+  "pages": [
+   86,
+   87,
+   88
+  ],
+  "statement": "Evaluate the triple iterated integral $\\int_0^2\\int_0^x\\int_0^{x+y}e^x(y+2z)\\,dz\\,dy\\,dx$.",
+  "parts": 1,
+  "answer": "For the first integration, hold $x$ and $y$ constant and integrate with respect to $z$. $\\int_0^2\\int_0^x\\int_0^{x+y}e^x(y+2z)\\,dz\\,dy\\,dx=\\int_0^2\\int_0^x e^x(yz+z^2)\\Big|_0^{x+y}dy\\,dx=\\int_0^2\\int_0^x e^x(x^2+3xy+2y^2)\\,dy\\,dx$. For the second integration, hold $x$ constant and integrate with respect to $y$. $=\\int_0^2 e^x\\left(x^2y+\\frac{3xy^2}{2}+\\frac{2y^3}{3}\\right)\\Big|_0^x dx=\\frac{19}{6}\\int_0^2x^3e^x\\,dx$. Finally, integrate with respect to $x$. $\\frac{19}{6}\\int_0^2x^3e^x\\,dx=\\frac{19}{6}e^x(x^3-3x^2+6x-6)\\Big|_0^2=19\\left(\\frac{e^2}{3}+1\\right)\\approx65.797$",
+  "fig": null,
+  "note": "p.88 為 ∫x³eˣdx 分部積分的補充推導"
+ },
+ {
+  "kind": "example",
+  "sec": "14.6",
+  "n": "2",
+  "title": "Using a triple integral to find volume",
+  "page": 91,
+  "pages": [
+   91,
+   92,
+   93,
+   94
+  ],
+  "statement": "Find the volume of the ellipsoid given by $4x^2+4y^2+z^2=16$.",
+  "parts": 1,
+  "answer": "From the order $dz\\,dy\\,dx$, you first determine the bounds for $z$: $0\\le z\\le2\\sqrt{4-x^2-y^2}$. In Figure 32(b), you can see that the boundaries for $x$ and $y$ are $0\\le x\\le2$ and $0\\le y\\le\\sqrt{4-x^2}$, so the volume of the ellipsoid is $V=\\iiint_Q dV=8\\int_0^2\\int_0^{\\sqrt{4-x^2}}\\int_0^{2\\sqrt{4-x^2-y^2}}dz\\,dy\\,dx=8\\int_0^2\\int_0^{\\sqrt{4-x^2}}z\\Big|_0^{2\\sqrt{4-x^2-y^2}}dy\\,dx=16\\int_0^2\\int_0^{\\sqrt{4-x^2}}\\sqrt{(4-x^2)-y^2}\\,dy\\,dx=8\\int_0^2\\left[y\\sqrt{4-x^2-y^2}+(4-x^2)\\sin^{-1}\\left(\\frac{y}{\\sqrt{4-x^2}}\\right)\\right]_0^{\\sqrt{4-x^2}}dx=8\\int_0^2[0+(4-x^2)\\sin^{-1}(1)-0-0]\\,dx=8\\int_0^2(4-x^2)\\left(\\frac\\pi2\\right)dx=4\\pi\\left[4x-\\frac{x^3}{3}\\right]_0^2=\\frac{64\\pi}{3}$.",
+  "fig": "圖 32：橢球與第一象限四分之一圓投影",
+  "note": "p.93 為內層積分以 y=√A sinθ 代換的補充推導"
+ },
+ {
+  "kind": "example",
+  "sec": "14.6",
+  "n": "3",
+  "title": "Changing the order of integration",
+  "page": 95,
+  "pages": [
+   95,
+   96,
+   97
+  ],
+  "statement": "Evaluate $\\int_0^{\\sqrt{\\pi/2}}\\int_x^{\\sqrt{\\pi/2}}\\int_1^3\\sin(y^2)\\,dz\\,dy\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 33：立體 Q，$0\\le x\\le\\sqrt{\\pi/2},\\ x\\le y\\le\\sqrt{\\pi/2},\\ 1\\le z\\le3$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.6",
+  "n": "4",
+  "title": "Determining the limits of integration",
+  "page": 98,
+  "pages": [
+   98,
+   99,
+   100,
+   101
+  ],
+  "statement": "Set up a triple integral for the volume of each solid region. a. The region in the first octant bounded above by the cylinder $z=1-y^2$ and lying between the vertical planes $x+y=1$ and $x+y=3$. b. The upper hemisphere given by $z=\\sqrt{1-x^2-y^2}$. c. The region bounded below by the paraboloid $z=x^2+y^2$ and above by the sphere $x^2+y^2+z^2=6$.",
+  "parts": 3,
+  "answer": null,
+  "fig": "圖 34：三個立體，圖下各自標出積分上下限",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.7",
+  "n": "1",
+  "title": "Finding volume in cylindrical coordinates",
+  "page": 107,
+  "pages": [
+   107,
+   108,
+   109
+  ],
+  "statement": "Find the volume of the solid region $Q$ cut from the sphere $x^2+y^2+z^2=4$ by the cylinder $r=2\\sin\\theta$, as shown in Figure 37.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 37：球與圓柱 r=2sinθ 相截",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.7",
+  "n": "2",
+  "title": "Finding volume in spherical coordinates",
+  "page": 114,
+  "pages": [
+   114,
+   115
+  ],
+  "statement": "Find the volume of the solid region $Q$ bounded below by the upper nappe of the cone $z^2=x^2+y^2$ and above by the sphere $x^2+y^2+z^2=9$, as shown in Figure 40.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 40：上半圓錐與半徑 3 的球",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "14.8",
+  "n": "14.5",
+  "title": "Jacobian",
+  "page": 118,
+  "pages": [
+   118
+  ],
+  "statement": "If $x=g(u,v)$ and $y=h(u,v)$, then the Jacobian of $x$ and $y$ with respect to $u$ and $v$, denoted by $\\partial(x,y)/\\partial(u,v)$, is $\\frac{\\partial(x,y)}{\\partial(u,v)}=\\begin{vmatrix}\\frac{\\partial x}{\\partial u}&\\frac{\\partial x}{\\partial v}\\\\\\frac{\\partial y}{\\partial u}&\\frac{\\partial y}{\\partial v}\\end{vmatrix}=\\frac{\\partial x}{\\partial u}\\frac{\\partial y}{\\partial v}-\\frac{\\partial y}{\\partial u}\\frac{\\partial x}{\\partial v}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.8",
+  "n": "1",
+  "title": "The Jacobian for rectangular-to-polar conversion",
+  "page": 119,
+  "pages": [
+   119
+  ],
+  "statement": "Find the Jacobian for the change of variables defined by $x=r\\cos\\theta$ and $y=r\\sin\\theta$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "14.8",
+  "n": "2",
+  "title": "Finding a change of variables to simplify a region",
+  "page": 122,
+  "pages": [
+   122,
+   123,
+   124
+  ],
+  "statement": "Let $R$ be the region bounded by the lines $x-2y=0$, $x-2y=-4$, $x+y=4$, and $x+y=1$ as shown in Figure 42. Find a transformation $T$ from a region $S$ to $R$ such that $S$ is a rectangular region (with sides parallel to the $u$- or $v$-axis).",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 42：平行四邊形 R，頂點 $(\\frac23,\\frac13),(\\frac83,\\frac43),(\\frac43,\\frac83),(-\\frac23,\\frac53)$",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "14.8",
+  "n": "14.5",
+  "title": "Change of variables for double integrals",
+  "page": 125,
+  "pages": [
+   125,
+   126
+  ],
+  "statement": "Let $R$ be a vertically or horizontally simple region in the $xy$-plane, and let $S$ be a vertically or horizontally simple region in the $uv$-plane. Let $T$ from $S$ to $R$ be given by $T(u,v)=(x,y)=(g(u,v),h(u,v))$, where $g$ and $h$ have continuous first partial derivatives. Assume that $T$ is one-to-one except possibly on the boundary of $S$. If $f$ is continuous on $R$, and $\\partial(x,y)/\\partial(u,v)$ is nonzero on $S$, then $\\iint_R f(x,y)\\,dx\\,dy=\\iint_S f(g(u,v),h(u,v))\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right|du\\,dv$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "p.126 為空白頁（應是留作證明）"
+ },
+ {
+  "kind": "example",
+  "sec": "14.8",
+  "n": "3",
+  "title": "Using a change of variables to simplify a region",
+  "page": 127,
+  "pages": [
+   127,
+   128,
+   129
+  ],
+  "statement": "Let $R$ be the region bounded by the lines $x-2y=0$, $x-2y=-4$, $x+y=4$, and $x+y=1$ as shown in below. Evaluate the double integral $\\iint_R3xy\\,dA$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 43：xy 平面的 R 與 uv 平面的矩形 S（$1\\le u\\le4,\\ -4\\le v\\le0$）",
+  "note": "「as shown in below」文法筆誤，應為 as shown below"
+ },
+ {
+  "kind": "example",
+  "sec": "14.8",
+  "n": "4",
+  "title": "Using a change of variables to simplify an integrand",
+  "page": 130,
+  "pages": [
+   130,
+   131,
+   132
+  ],
+  "statement": "Let $R$ be the region bounded by the square with vertices $(0,1)$, $(1,2)$, $(2,1)$, and $(1,0)$. Evaluate the integral $\\iint_R(x+y)^2\\sin^2(x-y)\\,dA$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ }
+]

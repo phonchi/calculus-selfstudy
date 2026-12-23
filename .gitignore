@@ -1,0 +1,12 @@
+sources/
+transcripts/
+tools/test-runs/
+__pycache__/
+.venv/
+node_modules/
+*:Zone.Identifier
+handoffs/
+# 內部勘誤與工作稿：只給老師，不公開
+data/errata.md
+data/exam_notes.json
+data/past_examples_candidates.json

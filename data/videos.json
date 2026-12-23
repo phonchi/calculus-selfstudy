@@ -1,0 +1,94 @@
+{
+ "1.1": [
+  {
+   "id": "jPD-tRlznbY",
+   "title": "微積分0912 - Introduction and finding limits graphically and numerically",
+   "dur": 2869,
+   "start": 29
+  }
+ ],
+ "1.2": [
+  {
+   "id": "jPD-tRlznbY",
+   "title": "微積分0912 - Introduction and finding limits graphically and numerically",
+   "dur": 2869,
+   "start": 952
+  }
+ ],
+ "1.3": [
+  {
+   "id": "8H6F0WUrl7I",
+   "title": "微積分0912 - Evaluating limits analytically",
+   "dur": 2806,
+   "start": 0
+  }
+ ],
+ "1.4": [
+  {
+   "id": "DKCEBVPemO4",
+   "title": "微積分0919 - 1.4 Continuity and one-sided limits",
+   "dur": 2656,
+   "start": 185
+  },
+  {
+   "id": "e5I2oRCRkNs",
+   "title": "微積分0919 - 1.4 One-sided limits and 1.5 Infinite limit",
+   "dur": 2885,
+   "start": 0
+  }
+ ],
+ "1.5": [
+  {
+   "id": "e5I2oRCRkNs",
+   "title": "微積分0919 - 1.4 One-sided limits and 1.5 Infinite limit",
+   "dur": 2885,
+   "start": 1774
+  },
+  {
+   "id": "9k6DGN5bBhs",
+   "title": "微積分0919 -  1.5 Infinite limit and 2.1 The derivative and the tangent line problem",
+   "dur": 2735,
+   "start": 0
+  }
+ ],
+ "13.1": [
+  {
+   "id": "Zok-DFo1ZgM",
+   "title": "微積分0508 - 13.1 Introduction to functions of several variables",
+   "dur": 2463,
+   "start": 132
+  }
+ ],
+ "13.2": [
+  {
+   "id": "YGWY7C0cvpE",
+   "title": "微積分0508 - 13.2 Limits and continuity",
+   "dur": 2306,
+   "start": 12
+  }
+ ],
+ "13.3": [
+  {
+   "id": "5BqmLXAl7eU",
+   "title": "微積分0502 - Partial Derivatives",
+   "dur": 1521,
+   "start": 1,
+   "year": "2025 春"
+  },
+  {
+   "id": "8gFXyJJv7v0",
+   "title": "微積分0509 - Partial derivatives (Part 2)",
+   "dur": 673,
+   "start": 74,
+   "year": "2025 春"
+  }
+ ],
+ "13.4": [
+  {
+   "id": "iI6JqPkAw_E",
+   "title": "微積分0515 - 13.4 Differentials",
+   "dur": 2705,
+   "start": 31
+  }
+ ]
+}

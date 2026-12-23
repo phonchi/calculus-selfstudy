@@ -1,0 +1,875 @@
+[
+ {
+  "kind": "definition",
+  "sec": "P.0",
+  "n": "u1",
+  "title": "Set",
+  "page": 2,
+  "pages": [
+   2
+  ],
+  "statement": "A set is a collection of objects.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；講義印作 Sec. 0.0 Notations，課本無對應節，暫以 P.0 表示"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.0",
+  "n": "u2",
+  "title": "Intervals",
+  "page": 5,
+  "pages": [
+   5
+  ],
+  "statement": "Let $-\\infty<a<b<\\infty$ be real numbers. (1) $(a,b)=\\{x\\in\\mathbb{R}\\mid a<x<b\\}$: The open interval with end points $a,b$. (2) $(a,b]=\\{x\\in\\mathbb{R}\\mid a<x\\le b\\}$: The half-open interval with end points $a,b$. (3) $[a,b)=\\{x\\in\\mathbb{R}\\mid a\\le x<b\\}$: The semi-open interval with end points $a,b$. (4) $[a,b]=\\{x\\in\\mathbb{R}\\mid a\\le x\\le b\\}$: The closed interval with end points $a,b$. (5) $(a,\\infty)=\\{x\\in\\mathbb{R}\\mid a<x\\}$. (6) $[a,\\infty)=\\{x\\in\\mathbb{R}\\mid a\\le x\\}$. (7) $(-\\infty,a)=\\{x\\in\\mathbb{R}\\mid x<a\\}$. (8) $(-\\infty,a]=\\{x\\in\\mathbb{R}\\mid x\\le a\\}$. (9) $\\mathbb{R}=(-\\infty,\\infty)$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；講義印作 Sec. 0.0 Notations，課本無對應節，暫以 P.0 表示"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.1",
+  "n": "u1",
+  "title": "The Cartesian Plane (The rectangular coordinate system)",
+  "page": 6,
+  "pages": [
+   6
+  ],
+  "statement": "A plane used to graphically represent order pairs of real numbers, formed by two real number lines intersecting at right angles.",
+  "parts": null,
+  "answer": null,
+  "fig": "直角坐標平面：原點 O、點 (a,b) 與四個象限",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；order pairs 疑為 ordered pairs"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.1",
+  "n": "u2",
+  "title": "The Distance Formula",
+  "page": 7,
+  "pages": [
+   7
+  ],
+  "statement": "The distance between the points $(x_1,y_1)$ and $(x_2,y_2)$ in the plane is $d=\\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$.",
+  "parts": null,
+  "answer": null,
+  "fig": "兩點連線 d 與水平、垂直邊 |x_2-x_1|、|y_2-y_1| 構成的直角三角形",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.1",
+  "n": "u3",
+  "title": "The Midpoint Formula",
+  "page": 8,
+  "pages": [
+   8
+  ],
+  "statement": "The midpoint of the segment jointing the points $(x_1,y_1)$ and $(x_2,y_2)$ is $\\text{Midpoint}=\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2}\\right)$.",
+  "parts": null,
+  "answer": null,
+  "fig": "端點 (9,3) 與 (-5,-3)，中點 (2,0)",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；jointing 疑為 joining"
+ },
+ {
+  "kind": "example",
+  "sec": "P.1",
+  "n": "u1",
+  "title": "Graph of Equations",
+  "page": 9,
+  "pages": [
+   9
+  ],
+  "statement": "Sketch the graph of the equation $y=3-0.5x$.",
+  "parts": 1,
+  "answer": "Table of values: $x=-4,-2,0,2,4$; $y=5,4,3,2,1$. (Construct a table of values; plot these points; connect the points.)",
+  "fig": "直線 y=3-0.5x，標出 (0,3)",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.1",
+  "n": "u2",
+  "title": "Exercise: graph of a parabola",
+  "page": 10,
+  "pages": [
+   10
+  ],
+  "statement": "Sketch the graph of $y=x^2-2$",
+  "parts": 1,
+  "answer": "Table of values: $x=-2,-1,0,1,2$; $y=2,-1,-2,-1,2$.",
+  "fig": "拋物線，標出 (-2,2)、(-1,-1)、(0,-2)、(1,-1)、(2,2)",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；講義方框標題是 Exercise 而非 Example，附完整解答故一併收錄"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.1",
+  "n": "u4",
+  "title": "Intercepts of a Graph",
+  "page": 11,
+  "pages": [
+   11,
+   12
+  ],
+  "statement": "1. The $x$-intercept of a line $L$ is $a$ (or $(a,0)$) if $L$ intersects $x$-axis at $(a,0)$. 2. The $y$-intercept of a line $L$ is $b$ (or $(0,b)$) if $L$ intersects $y$-axis at $(0,b)$.",
+  "parts": null,
+  "answer": null,
+  "fig": "四張圖：無 x 截距一個 y 截距；三個 x 截距一個 y 截距；一個 x 截距兩個 y 截距；無截距",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.1",
+  "n": "u3",
+  "title": "Finding intercepts",
+  "page": 13,
+  "pages": [
+   13
+  ],
+  "statement": "Find the $x$- and $y$-intercepts of the graph of $y=x^3-4x$.",
+  "parts": 1,
+  "answer": "Let $y=0$. Then $0=x^3-4x=x(x+2)(x-2)\\Rightarrow x=0,2,-2$: three $x$-intercepts $(0,0)$, $(-2,0)$, and $(2,0)$. Let $x=0$: one $y$-intercept $(0,0)$.",
+  "fig": "y=x^3-4x 的圖形，標出三個 x 截距",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.1",
+  "n": "u5",
+  "title": "Symmetry of a Graph",
+  "page": 14,
+  "pages": [
+   14
+  ],
+  "statement": "(1) A graph is symmetric to $y$-axis if $(-x,y)$ is on the graph whenever $(x,y)$ is on the graph. (2) A graph is symmetric to $x$-axis if $(x,-y)$ is on the graph whenever $(x,y)$ is on the graph. (3) A graph is symmetric to the origin if $(-x,-y)$ is on the graph whenever $(x,y)$ is on the graph.",
+  "parts": null,
+  "answer": null,
+  "fig": "三張圖：對稱於 y 軸、x 軸、原點",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.1",
+  "n": "u4",
+  "title": "Testing for symmetry",
+  "page": 15,
+  "pages": [
+   15
+  ],
+  "statement": "Test the graph $y=x^3-3x$ for symmetry with respect to (a) the $y$-axis; (b) the origin.",
+  "parts": 2,
+  "answer": "(a) Test whether the point $(-x,y)$ is on the graph: $y=(-x)^3-3(-x)=-x^3+3x$ is not an equivalent equation. (a) Test whether the point $(-x,-y)$ is on the graph: $-y=(-x)^3-3(-x)$ which implies $y=x^3-3x$, is an equivalent equation.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；講義解答兩小題都標成 (a)，第二個應為 (b)，answer 照印"
+ },
+ {
+  "kind": "example",
+  "sec": "P.1",
+  "n": "1",
+  "title": "Points of Intersection",
+  "page": 16,
+  "pages": [
+   16
+  ],
+  "statement": "Show the graphs of $y=x^2-3$ and $y=x-1$ have two points of intersections $(2,1)$ and $(-1,-2)$",
+  "parts": 1,
+  "answer": "$y=x^2-3=x-1\\Rightarrow x^2-x-2=0\\Rightarrow(x-2)(x+1)=0\\Rightarrow x=2$ or $-1\\Rightarrow(x,y)=(2,1)$ or $(-1,-2)$",
+  "fig": "拋物線 y=x^2-3 與直線 y=x-1 相交於兩點",
+  "note": "講義印作 Example (1)"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.2",
+  "n": "u1",
+  "title": "The slope of a line",
+  "page": 17,
+  "pages": [
+   17
+  ],
+  "statement": "The “slope” of the line passing through the points $(x_1,y_1)$ and $(x_2,y_2)$ is $m=\\frac{y_2-y_1}{x_2-x_1}\\equiv\\frac{\\Delta y}{\\Delta x}$ where $x_1\\ne x_2$. Here, $\\Delta x=x_2-x_1$ and $\\Delta y=y_2-y_1$ denote the horizontal and vertical changes respectively.",
+  "parts": null,
+  "answer": null,
+  "fig": "過兩點的直線，標出 y_2-y_1 與 x_2-x_1",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.2",
+  "n": "1",
+  "title": "Slope of a line",
+  "page": 19,
+  "pages": [
+   19
+  ],
+  "statement": "Find the slope of the line which passes through $(-1,1)$ and $(5,3)$.",
+  "parts": 1,
+  "answer": "$m=\\frac{y_2-y_1}{x_2-x_1}=\\frac{3-1}{5-(-1)}=\\frac13$.",
+  "fig": null,
+  "note": "講義 p.19「Examples」清單的第 1 題"
+ },
+ {
+  "kind": "example",
+  "sec": "P.2",
+  "n": "2",
+  "title": "Slope of a line",
+  "page": 19,
+  "pages": [
+   19
+  ],
+  "statement": "Find the slope of the line which passes through $(-2,5)$ and $(3,5)$.",
+  "parts": 1,
+  "answer": "$m=\\frac{y_2-y_1}{x_2-x_1}=\\frac{5-5}{3-(-2)}=0$.",
+  "fig": null,
+  "note": "講義 p.19「Examples」清單的第 2 題"
+ },
+ {
+  "kind": "example",
+  "sec": "P.2",
+  "n": "3",
+  "title": "Linear extrapolation and interpolation",
+  "page": 19,
+  "pages": [
+   19,
+   20
+  ],
+  "statement": "Assume that $(1,-3),(3,5),(5,b),(a,1)$ lie on the same line. Find $a,b$.",
+  "parts": 1,
+  "answer": "$\\frac{b-5}{5-3}=\\frac{5-(-3)}{3-1}=4\\Rightarrow b=13$ (linear extrapolation). $\\frac{1-(-3)}{a-1}=\\frac{5-(-3)}{3-1}=4\\Rightarrow a=2$ (linear interpolation).",
+  "fig": "內分點（interpolated point）與外分點（extrapolated point）示意圖",
+  "note": "講義 p.19「Examples」清單的第 3 題"
+ },
+ {
+  "kind": "example",
+  "sec": "P.2",
+  "n": "u1",
+  "title": "Point-slope form",
+  "page": 24,
+  "pages": [
+   24
+  ],
+  "statement": "Find equation of the line that passes through $(1,3)$ and has slope $m=2$.",
+  "parts": 1,
+  "answer": "$2=m=\\frac{y-3}{x-1}$. $\\therefore y-3=2(x-1)\\Rightarrow y=2(x-1)+3$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.2",
+  "n": "u2",
+  "title": "Two-point form",
+  "page": 24,
+  "pages": [
+   24
+  ],
+  "statement": "Find an equation of the line passing through $(1,5)$ and $(-3,7)$, and its corresponding slope-intercept form.",
+  "parts": 1,
+  "answer": "$y-5=\\left(\\frac{7-5}{-3-1}\\right)(x-1)=-\\frac12(x-1)$. The slope-intercept form is $y=-\\frac12x+\\frac{11}{2}$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.2",
+  "n": "u3",
+  "title": "Slope-intercept form",
+  "page": 24,
+  "pages": [
+   24
+  ],
+  "statement": "Find an equation of the line that has slope 3 and $y$-intercept $-4$.",
+  "parts": 1,
+  "answer": "$y=3x+(-4)$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.2",
+  "n": "u4",
+  "title": "Parallel and Perpendicular",
+  "page": 27,
+  "pages": [
+   27
+  ],
+  "statement": "Find equations of the lines that pass through the point $(2,-1)$ and is (a) parallel to and (b) perpendicular to the line $3x-y=-1$.",
+  "parts": 2,
+  "answer": "(a) Let the equation be $3x-y=d$. $\\therefore d=3\\cdot2-(-1)=7$. (b) Let the equation be $x+3y=d$. $\\therefore d=2+3\\cdot(-1)=-1$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u1",
+  "title": "Functions",
+  "page": 28,
+  "pages": [
+   28
+  ],
+  "statement": "Input ($x\\in X$) $\\Rightarrow$ Function $\\Rightarrow$ Output ($y\\in Y$). A function can be though of as a machine that inputs values of the independent variable and outputs values of the dependent variable.",
+  "parts": null,
+  "answer": null,
+  "fig": "輸入→函數→輸出的方塊圖",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；though of 應為 thought of"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u1",
+  "title": "Independent and dependent variables",
+  "page": 28,
+  "pages": [
+   28
+  ],
+  "statement": "$y=2+8x-3x^2$; independent variable (自變數): $x$; dependent variable (應變數): $y$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；說明型例題，無提問"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u2",
+  "title": "Function (correspondence)",
+  "page": 29,
+  "pages": [
+   29
+  ],
+  "statement": "A function is a correspondence between a first set $X$, called the domain, and a second set $Y$, called the codomain, such that each member of the domain corresponds to exactly one member in the codomain.",
+  "parts": null,
+  "answer": null,
+  "fig": "定義域 X 到對應域 Y 的箭頭圖",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u3",
+  "title": "Function notation",
+  "page": 30,
+  "pages": [
+   30
+  ],
+  "statement": "$f:X\\to Y,\\quad y=f(x)$, where $f$ is the name of the function and $f(x)$ is the function notation.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；講義以箭頭圖說標示 the name of the function / function notation，此處改寫成一句"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u2",
+  "title": "Function notation",
+  "page": 30,
+  "pages": [
+   30
+  ],
+  "statement": "$y=\\frac{1-x}{2}\\Rightarrow$ we write $f(x)=\\frac{1-x}{2}$. As $x=3$, $f(3)=\\frac{1-3}{2}=-1$. The value $f(x)$ is called a function value.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；說明型例題，結果已含於 statement"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u3",
+  "title": "Evaluating a function",
+  "page": 31,
+  "pages": [
+   31
+  ],
+  "statement": "Let $f(x)=x^2-2x$. Find the value of the function at $x=2$ and evaluate the expressions $f(x+\\Delta x)$ and $\\frac{f(x+\\Delta x)-f(x)}{\\Delta x}$.",
+  "parts": 3,
+  "answer": "$f(2)=2^2-2\\cdot2=0$. $f(x+\\Delta x)=(x+\\Delta x)^2-2(x+\\Delta x)=x^2+2x\\Delta x+(\\Delta x)^2-2x-2\\Delta x$. $\\frac{f(x+\\Delta x)-f(x)}{\\Delta x}=\\frac{x^2+2x\\Delta x+(\\Delta x)^2-2x-2\\Delta x-(x^2-2x)}{\\Delta x}=\\frac{2x\\Delta x+(\\Delta x)^2-2\\Delta x}{\\Delta x}=2x+\\Delta x-2$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u4",
+  "title": "Function, domain, codomain, and range",
+  "page": 32,
+  "pages": [
+   32
+  ],
+  "statement": "Let $X,Y$ be two nonempty sets. $f$ is function from $X$ to $Y$ ($f:X\\longmapsto Y$) if $f$ assigns exactly one element $y$ in $Y$ to each element $x$ in $X$. In this case, we write $y=f(x)$. (read as “$f$ of $x$”) $D(f)=X$: domain of $f$ — The set of all values of the independent variables. $Y$: codomain of $f$. $R(f)=f(X)\\equiv\\{y\\in Y\\mid\\exists x\\in X\\text{ s.t. }y=f(x)\\}\\subseteq Y$: range (image) of $f$ — The set of all values taken on the independent variables.",
+  "parts": null,
+  "answer": null,
+  "fig": "定義域、對應域、值域的集合圖",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；值域說明的 independent variables 疑應為 dependent variable"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u4",
+  "title": "Domain and range",
+  "page": 33,
+  "pages": [
+   33,
+   34
+  ],
+  "statement": "Find the domain and range of each function. a. $y=f(x)=\\sqrt{x-1}$ b. $y=f(x)=\\begin{cases}1-x,&x<1\\\\\\sqrt{x-1},&x\\ge1\\end{cases}$",
+  "parts": 2,
+  "answer": "a. Need $x-1\\ge0$! $\\therefore$ The domain is $[1,\\infty)$. The range is $[0,\\infty)$. b. The domain is $\\mathbb{R}$. The range is $[0,\\infty)$.",
+  "fig": "（p.34）分段函數 b 的圖形，標出定義域與值域",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u5",
+  "title": "Piecewise-defined function",
+  "page": 34,
+  "pages": [
+   34
+  ],
+  "statement": "A piecewise-defined function is a function that is defined by two or more equations, each over a specified domain.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u5",
+  "title": "Deciding whether y is a function of x",
+  "page": 35,
+  "pages": [
+   35
+  ],
+  "statement": "Decide whether $y$ is a function of $x$: (a) $x^2+y=1$; (b) $x+y^2=1$; (c) $x^2+y^2=1$; (d) $x^2y+xy=1$;",
+  "parts": 4,
+  "answer": "$\\forall x\\in$ domain, $\\exists!\\,y$ s.t. $y=f(x)$. (a) $\\because y=1-x^2$. $\\therefore y$ is a function of $x$. (b) $\\because y=\\pm\\sqrt{1-x}$, not unique!! $\\therefore y$ is not a function of $x$. (c) $\\because y=\\pm\\sqrt{1-x^2}$, not unique!! $\\therefore y$ is not a function of $x$. (d) $\\because y=\\frac{1}{x^2+x}$. $\\therefore y$ is a function of $x$. (if $x\\ne0$!!) i.e.: $D(f)=\\mathbb{R}-\\{0\\}$ if we put $y=f(x)$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；(d) 的定義域有誤：y=1/(x^2+x) 在 x=-1 也無定義，應為 $\\mathbb{R}-\\{0,-1\\}$"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u6",
+  "title": "Vertical line test",
+  "page": 37,
+  "pages": [
+   37
+  ],
+  "statement": "Decide whether $x+y^2=1$ represents $y$ as a function of $x$.",
+  "parts": 1,
+  "answer": "No, some values of $x$ determine two values of $y$.",
+  "fig": "拋物線 x+y^2=1 與鉛直線交於兩點",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u7",
+  "title": "Vertical line test from graphs",
+  "page": 38,
+  "pages": [
+   38
+  ],
+  "statement": "Decide whether each graph represents $y$ as a function of $x$.",
+  "parts": 3,
+  "answer": "(a) Yes! (b) No! (c) Yes!",
+  "fig": "(a) 三次型曲線；(b) 橢圓；(c) 開口向下拋物線；下排加畫鉛直線檢驗",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；題目依賴圖"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u6",
+  "title": "1−1 (one-to-one)",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "statement": "Let $f:X\\longmapsto Y$ be a function. $f$ is said to be one-to-one ($1-1$) if for all $y\\in f(X)$, there exists exactly one $x\\in X$ such that $y=f(x)$. Or equivalently, if $f(x_1)=f(x_2)$, then $x_1=x_2$. Or equivalently, if $x_1\\ne x_2$, then $f(x_1)\\ne f(x_2)$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u8",
+  "title": "One-to-one mapping diagrams",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "statement": "Figure: 1-1; Figure: NOT 1-1",
+  "parts": 2,
+  "answer": null,
+  "fig": "兩張箭頭圖：1→A、2→B、3→D（1-1）；1→A、2→A、3→D（NOT 1-1）",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；純圖例，statement 為圖說"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u9",
+  "title": "Deciding whether a function is one-to-one",
+  "page": 42,
+  "pages": [
+   42
+  ],
+  "statement": "Decide whether the following functions are $1-1$: (a) $f(x)=2x-3$; (b) $f(x)=x^2+1$.",
+  "parts": 2,
+  "answer": "(a) We need to check: if $f(x_1)=f(x_2)$, then $x_1=x_2$. Let $f(x_1)=f(x_2)$. $\\therefore2x_1-3=2x_2-3\\Rightarrow x_1=x_2$. $\\therefore f$ is $1-1$. (b) $\\because f(-1)=(-1)^2+1=2$ & $f(1)=1^2+1=2$ but $1\\ne-1$. $\\therefore f$ is not $1-1$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u10",
+  "title": "Horizontal line test",
+  "page": 43,
+  "pages": [
+   43
+  ],
+  "statement": "Figure: 1-1; Figure: NOT 1-1",
+  "parts": 2,
+  "answer": null,
+  "fig": "兩張函數圖搭配水平線：遞減曲線（1-1）；開口向下拋物線（NOT 1-1）",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；純圖例，statement 為圖說；同頁方框標題印作 Horizon Line Test，應為 Horizontal"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u11",
+  "title": "Polynomial and rational functions",
+  "page": 44,
+  "pages": [
+   44
+  ],
+  "statement": "(1) $f(x)=a_nx^n+a_{n-1}x^{n-1}+\\cdots+a_1x+a_0$ ($a_n\\ne0$) is a polynomial function. $n$ is a nonnegative integer and is called the degree of the polynomial function $f$, which is denoted by $n=\\deg f(x)$. (2) Let $p(x),q(x)$ be polynomials functions with $q(x)\\ne0$. Then $f(x)=\\frac{p(x)}{q(x)}$ is called a rational function.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；說明型例題，無提問"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u7",
+  "title": "Algebraic and transcendental functions",
+  "page": 44,
+  "pages": [
+   44
+  ],
+  "statement": "$f(x)$ is called an algebraic function if it can be expressed as a finite number of sums, differences, multiples, quotients and radicals involving $x^n$ (ex: $\\sqrt{x},\\cdots$). Otherwise, it is called transcendental. (ex: $\\sin x,\\cos x,\\cdots$)",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u12",
+  "title": "Combinations of functions",
+  "page": 45,
+  "pages": [
+   45
+  ],
+  "statement": "Let $f(x)=x-1$ and $g(x)=x^2$. Then $h(x)=f(x)-g(x)=-x^2+x-1$ and $k(x)=f(g(x))=g(x)-1=x^2-1$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Input→g→f→Output 的合成方塊圖",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；說明型例題，結果已含於 statement"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u8",
+  "title": "Composite function",
+  "page": 46,
+  "pages": [
+   46
+  ],
+  "statement": "Let $g:X\\to Y$ ($y=g(x)$) and $f:W\\to Z$ ($z=f(w)$) be two functions such that $R(g)\\subseteq D(f)$. Then, the composite function of $f$ and $g$ is defined by $f\\circ g:X\\to Z$ s.t. $z=(f\\circ g)(x)=f(g(x))$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u13",
+  "title": "Composite functions and their domains",
+  "page": 47,
+  "pages": [
+   47
+  ],
+  "statement": "Let $f(x)=3x+4$ and let $g(x)=\\sqrt{x^2-1}$. Find (a) $D(f\\circ g)$ and $(f\\circ g)(x)$. (b) $D(g\\circ f)$ and $(g\\circ f)(x)$.",
+  "parts": 2,
+  "answer": "$D(f)=\\mathbb{R}$, $R(f)=\\mathbb{R}$ and $D(g)=(-\\infty,-1]\\cup[1,\\infty)$, $R(g)=[0,\\infty)$. (a) $\\because g(X)=R(g)\\subseteq D(f)\\Rightarrow f\\circ g$ is defined on $X$. $\\therefore D(f\\circ g)=D(g)=(-\\infty,-1]\\cup[1,\\infty)$ and $(f\\circ g)(x)=f(g(x))=3g(x)+4=3\\sqrt{x^2-1}+4$. (b) $\\because R(f)\\not\\subseteq D(g)$, we need to find $A\\subseteq X$ s.t. $f(A)\\subseteq D(g)$. That is, find $x$ s.t. $3x+4\\ge1$ or $3x+4\\le-1$. $\\therefore D(g\\circ f)=A=(-\\infty,-5/3]\\cup[-1,\\infty)$ and $(g\\circ f)(x)=g(f(x))=\\sqrt{f(x)^2-1}=\\sqrt{9x^2+24x+15}$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u9",
+  "title": "Odd and Even Functions",
+  "page": 48,
+  "pages": [
+   48
+  ],
+  "statement": "A function $y=f(x)$ is called even (偶函數) if $f(-x)=f(x)$. A function $y=f(x)$ is called odd (奇函數) if $f(-x)=-f(x)$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u14",
+  "title": "Even, odd, or neither",
+  "page": 49,
+  "pages": [
+   49
+  ],
+  "statement": "Determine whether each function is even, odd, or neither. (1) $f(x)=x^2$. (2) $f(x)=x^3$. (3) $f(x)=x^3+x^2$.",
+  "parts": 3,
+  "answer": "(1) $\\because f(-x)=(-x)^2=x^2=f(x)$. $\\therefore f(x)$ is an even function. (2) $\\because f(-x)=(-x)^3=-x^3=-f(x)$. $\\therefore f(x)$ is an odd function. (3) $\\because f(-x)=(-x)^3+(-x)^2=-x^3+x^2\\Rightarrow f(-x)\\ne f(x)$ and $f(-x)\\ne-f(x)$. $\\therefore f(x)$ is neither even nor odd.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.3",
+  "n": "u10",
+  "title": "Inverse function",
+  "page": 50,
+  "pages": [
+   50
+  ],
+  "statement": "Let $f:X\\mapsto Y$ be a function. Then $f$ has an inverse if there exists a function $g:f(X)\\mapsto X$ s.t. $f(g(y))=y,\\ \\forall y\\in f(X)$ & $g(f(x))=x,\\ \\forall x\\in X$. In this case, $g$ is called the inverse function of $f$ and is denoted by $f^{-1}$.",
+  "parts": null,
+  "answer": null,
+  "fig": "X 與 f(X) 之間的 f、g 箭頭圖",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；反函數在課本屬 5.3 節"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u15",
+  "title": "A function without an inverse",
+  "page": 52,
+  "pages": [
+   52
+  ],
+  "statement": "Show that the function $f(x)=x^2-1$ has no inverse function.",
+  "parts": 1,
+  "answer": "$\\because f(2)=3=f(-2)\\Rightarrow f$ is not $1-1\\Rightarrow f$ has no inverse.",
+  "fig": "拋物線 f(x)=x^2-1 與水平線 y=3 交於 (-2,3)、(2,3)",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；與 p.55 同題，解法不同"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u16",
+  "title": "Finding an inverse function (linear)",
+  "page": 53,
+  "pages": [
+   53
+  ],
+  "statement": "Find the inverse of $f(x)=2x-3$",
+  "parts": 1,
+  "answer": "Let $y=f^{-1}(x)$ be the inverse of $f$. $\\therefore f(y)=f(f^{-1}(x))=x\\Rightarrow2y-3=x\\Rightarrow y=\\frac{x+3}{2}$. $\\because R(f)=\\mathbb{R}$. $\\therefore f^{-1}(x)=y=\\frac{x+3}{2},\\ \\forall x\\in D(f^{-1})=R(f)=\\mathbb{R}$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u17",
+  "title": "Finding an inverse function (radical)",
+  "page": 54,
+  "pages": [
+   54
+  ],
+  "statement": "Find the inverse function of $f(x)=\\sqrt{2x-3}$",
+  "parts": 1,
+  "answer": "Let $y=f^{-1}(x)$ be the inverse function of $f$. $\\therefore f(y)=f(f^{-1}(x))=x\\Rightarrow\\sqrt{2y-3}=x\\Rightarrow y=\\frac{x^2+3}{2}$. $\\because R(f)=[0,\\infty)$. $\\therefore f^{-1}(x)=y=\\frac{x^2+3}{2},\\ \\forall x\\in D(f^{-1})=R(f)=[0,\\infty)$.",
+  "fig": "f 與 f^{-1} 對稱於 y=x",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；與 ch5 5.3 節 Example 3 同題"
+ },
+ {
+  "kind": "example",
+  "sec": "P.3",
+  "n": "u18",
+  "title": "A function without a inverse function",
+  "page": 55,
+  "pages": [
+   55
+  ],
+  "statement": "Show that the function $f(x)=x^2-1$ has no inverse function.",
+  "parts": 1,
+  "answer": "$\\because f(y)=x\\Rightarrow y^2-1=x\\Rightarrow y=\\pm\\sqrt{x+1}$. $\\therefore y$ can not be defined as a function of $x\\Rightarrow f$ has no inverse.",
+  "fig": "拋物線 f(x)=x^2-1 與水平線 y=3 交於 (-2,3)、(2,3)",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；與 p.52 同題，解法不同"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.4",
+  "n": "u1",
+  "title": "Angles and Degree Measure",
+  "page": 56,
+  "pages": [
+   56
+  ],
+  "statement": "(1) An angle has three parts: an initial side, a terminal side, and a vertex. (2) An angle is in standard position when its initial side coincides with the positive $x$-axis and its vertex is at the origin. (3) Positive angles are measured counterclockwise beginning with the initial side. Negative angles are measured clockwise. (4) Angles having the same initial and terminal sides are called coterminal.",
+  "parts": null,
+  "answer": null,
+  "fig": "角的始邊、終邊、頂點；標準位置角",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.4",
+  "n": "u1",
+  "title": "Coterminal angles",
+  "page": 57,
+  "pages": [
+   57
+  ],
+  "statement": "(1) $750^\\circ$ and $30^\\circ$ are coterminal. ($\\because750^\\circ=30^\\circ+2\\cdot360^\\circ$). (2) $-120^\\circ$ and $600^\\circ$ are coterminal. ($\\because-120^\\circ=600^\\circ+(-2)\\cdot360^\\circ$).",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；說明型例題，結果已含於 statement"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.4",
+  "n": "u2",
+  "title": "Radian measure",
+  "page": 58,
+  "pages": [
+   58
+  ],
+  "statement": "Let $\\theta$ be the central angle of a circular sector of radius 1. The radian measure of $\\theta$ is defined to be the length of the arc of the sector (扇形) of radius 1.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.4",
+  "n": "u2",
+  "title": "Degrees and radians",
+  "page": 58,
+  "pages": [
+   58
+  ],
+  "statement": "(1) $135^\\circ=\\frac{3\\pi}{4}$ (radians); $-90^\\circ=-\\frac{\\pi}{2}$. (2) $\\frac{11\\pi}{6}=330^\\circ$; $-\\frac{5\\pi}{4}=-225^\\circ$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；說明型例題，結果已含於 statement"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.4",
+  "n": "u3",
+  "title": "The Trigonometric Functions (right triangle definition)",
+  "page": 59,
+  "pages": [
+   59
+  ],
+  "statement": "Right triangle definition $\\left(0<\\theta<\\frac{\\pi}{2}\\right)$: $\\sin\\theta=\\frac{\\text{opp}}{\\text{hyp}}$; $\\cos\\theta=\\frac{\\text{adj}}{\\text{hyp}}$; $\\tan\\theta=\\frac{\\text{opp}}{\\text{adj}}$; $\\cot\\theta=\\frac{\\text{adj}}{\\text{opp}}$; $\\sec\\theta=\\frac{\\text{hyp}}{\\text{adj}}$; $\\sin\\theta=\\frac{\\text{hyp}}{\\text{opp}}$.",
+  "parts": null,
+  "answer": null,
+  "fig": "直角三角形：hypotenuse、opposite、adjacent",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；最後一式講義印作 $\\sin\\theta$，應為 $\\csc\\theta=\\frac{\\text{hyp}}{\\text{opp}}$；statement 照印"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.4",
+  "n": "u4",
+  "title": "The Trigonometric Functions (circular function definition)",
+  "page": 60,
+  "pages": [
+   60
+  ],
+  "statement": "Circular function definition: $\\sin\\theta=\\frac{y}{r}$; $\\cos\\theta=\\frac{x}{r}$; $\\tan\\theta=\\frac{y}{x}$; $\\cot\\theta=\\frac{x}{y}$; $\\sec\\theta=\\frac{r}{x}$; $\\csc\\theta=\\frac{r}{y}$.",
+  "parts": null,
+  "answer": null,
+  "fig": "半徑 $r=\\sqrt{x^2+y^2}$ 的圓上一點 (x,y) 與角 θ",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "example",
+  "sec": "P.4",
+  "n": "u3",
+  "title": "Trigonometric values",
+  "page": 64,
+  "pages": [
+   64
+  ],
+  "statement": "(1) Let $(1,-\\sqrt3)$ be a point on the terminal side of $\\theta$. $\\therefore r=\\sqrt{1^2+(-\\sqrt3)^2}=2\\Rightarrow\\sin\\theta=-\\frac{\\sqrt3}{2},\\ \\cos\\theta=\\frac12,\\ \\tan\\theta=-\\sqrt3$. (2) Table of $\\sin\\theta,\\cos\\theta,\\tan\\theta$: $0\\,(0^\\circ)$: $0,1,0$; $\\frac{\\pi}{6}\\,(30^\\circ)$: $\\frac12,\\frac{\\sqrt3}{2},\\frac{1}{\\sqrt3}$; $\\frac{\\pi}{4}\\,(45^\\circ)$: $\\frac{\\sqrt2}{2},\\frac{\\sqrt2}{2},1$; $\\frac{\\pi}{3}\\,(60^\\circ)$: $\\frac{\\sqrt3}{2},\\frac12,\\sqrt3$; $\\frac{\\pi}{2}\\,(90^\\circ)$: $1,0,$ undefined; $\\pi\\,(180^\\circ)$: $0,-1,0$; $\\frac{3\\pi}{2}\\,(270^\\circ)$: $-1,0,$ undefined.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；說明型例題，結果已含於 statement；(2) 原為表格"
+ },
+ {
+  "kind": "example",
+  "sec": "P.4",
+  "n": "u4",
+  "title": "Using reduction and sum formulas",
+  "page": 65,
+  "pages": [
+   65
+  ],
+  "statement": "(1) $\\sin\\frac{4\\pi}{3}=\\sin\\left(\\pi+\\frac{\\pi}{3}\\right)=-\\sin\\frac{\\pi}{3}=-\\sqrt3$. $\\cos\\frac{5\\pi}{6}=\\cos\\left(\\pi-\\frac{\\pi}{6}\\right)=-\\cos\\frac{\\pi}{6}=-\\frac{\\sqrt3}{2}$. $\\tan\\frac{7\\pi}{4}=\\tan\\left(2\\pi-\\frac{\\pi}{4}\\right)=\\tan\\left(-\\frac{\\pi}{4}\\right)=-\\tan\\frac{\\pi}{4}=-1$. (2) $\\sin15^\\circ=\\sin(45^\\circ-30^\\circ)=\\sin\\frac{\\pi}{4}\\cos\\frac{\\pi}{6}-\\cos\\frac{\\pi}{4}\\sin\\frac{\\pi}{6}=\\frac{\\sqrt6-\\sqrt2}{4}$. $\\tan\\frac{5\\pi}{12}=\\tan\\left(\\frac{\\pi}{4}+\\frac{\\pi}{6}\\right)=\\frac{\\tan\\frac{\\pi}{4}+\\tan\\frac{\\pi}{6}}{1-\\tan\\frac{\\pi}{4}\\tan\\frac{\\pi}{6}}=\\frac{1+\\frac{1}{\\sqrt3}}{1-\\frac{1}{\\sqrt3}}=2+\\sqrt3$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加；$\\sin\\frac{4\\pi}{3}$ 講義印 $-\\sqrt3$，應為 $-\\frac{\\sqrt3}{2}$，statement 照印；說明型例題，結果已含於 statement"
+ },
+ {
+  "kind": "example",
+  "sec": "P.4",
+  "n": "u5",
+  "title": "Solving trigonometric equations",
+  "page": 66,
+  "pages": [
+   66
+  ],
+  "statement": "(1) Find $\\theta$ such that $\\sin\\theta=\\frac12$. (2) Let $0\\le\\theta<2\\pi$. Solve $\\cos2\\theta=2-3\\sin\\theta$.",
+  "parts": 2,
+  "answer": "(1) $\\theta=\\frac{\\pi}{6}+2k\\pi$ or $\\frac{5\\pi}{6}+2k\\pi$, where $k\\in\\mathbb{Z}$. (2) $\\because1-2\\sin^2\\theta=2-3\\sin\\theta\\Rightarrow2\\sin^2\\theta-3\\sin\\theta+1=0$. $\\therefore\\sin\\theta=\\frac12$ or $1\\Rightarrow\\theta=\\frac{\\pi}{6},\\frac{5\\pi}{6},\\frac{\\pi}{2}$.",
+  "fig": null,
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ },
+ {
+  "kind": "definition",
+  "sec": "P.4",
+  "n": "u5",
+  "title": "Periodic function",
+  "page": 67,
+  "pages": [
+   67
+  ],
+  "statement": "A function $f(x)$ is called a periodic function if there exists $p>0$ such that $f(x+p)=f(x)$, for all $x\\in D(f)$. In this case, the minimum of those positive $p$'s is called the period of $f$.",
+  "parts": null,
+  "answer": null,
+  "fig": "y=sin x 的圖形，標出振幅 1、週期 2π、值域 -1≤y≤1",
+  "note": "講義未印編號，n 為本節同類條目的流水號（u 開頭）；方框未印標題者，title 為整理者依頁標題或內容所加"
+ }
+]

@@ -1,0 +1,900 @@
+[
+ {
+  "kind": "definition",
+  "sec": "3.1",
+  "n": "3.1",
+  "title": "Extrema",
+  "page": 4,
+  "pages": [
+   4
+  ],
+  "statement": "Let $f$ be defined on an interval $I$ containing $c$. 1. $f(c)$ is the minimum of $f$ on $I$ if $f(c)\\le f(x)$ for all $x$ in $I$. 2. $f(c)$ is the maximum of $f$ on $I$ if $f(c)\\ge f(x)$ for all $x$ in $I$. The minimum and maximum of a function on an interval are the extrema of the function on the interval. The minimum and maximum of a function on an interval are also called the absolute minimum and absolute maximum, or the global minimum and global maximum, on the interval.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.5）Figure 1：極值可能在內點或端點，也可能不存在",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.1",
+  "n": "3.1",
+  "title": "The Extreme Value Theorem",
+  "page": 6,
+  "pages": [
+   6
+  ],
+  "statement": "If $f$ is continuous on a closed interval $[a,b]$, then $f$ has both a minimum and a maximum on the interval.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "3.1",
+  "n": "3.2",
+  "title": "Relative extrema",
+  "page": 6,
+  "pages": [
+   6
+  ],
+  "statement": "1. If there is an open interval containing $c$ on which $f(c)$ is a maximum, then $f(c)$ is called a relative maximum of $f$, or you can say that $f$ has a relative maximum at $(c,f(c))$. 2. If there is an open interval containing $c$ on which $f(c)$ is a minimum, then $f(c)$ is called a relative minimum of $f$, or you can say that $f$ has a relative minimum at $(c,f(c))$. Relative maximum and relative minimum are sometimes called local maximum and local minimum, respectively.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.7）f(x)=x^3-3x^2 的 hill (0,0) 與 valley (2,-4)",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.1",
+  "n": "1",
+  "title": "The value of the derivative at relative extrema",
+  "page": 8,
+  "pages": [
+   8,
+   9
+  ],
+  "statement": "Find the value of the derivative at each relative extremum shown in Figure 2.",
+  "parts": 3,
+  "answer": null,
+  "fig": "Figure 2：(a) $f(x)=\\frac{9(x^2-3)}{x^3}$，相對極大 (3,2)；(b) $f(x)=|x|$，相對極小 (0,0)；(c) $f(x)=\\sin x$，相對極大 $(\\frac{\\pi}{2},1)$、相對極小 $(\\frac{3\\pi}{2},-1)$",
+  "note": "題目依賴圖中函數"
+ },
+ {
+  "kind": "definition",
+  "sec": "3.1",
+  "n": "3.3",
+  "title": "Critical number",
+  "page": 11,
+  "pages": [
+   11
+  ],
+  "statement": "Let $f$ be defined at $c$. If $f'(c)=0$ or if $f$ is not differentiable at $c$, then $c$ is a critical number of $f$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.10）Figure 3：f'(c) 不存在與 f'(c)=0 兩種臨界數",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.1",
+  "n": "3.2",
+  "title": "Relative extrema occur only at critical numbers",
+  "page": 11,
+  "pages": [
+   11
+  ],
+  "statement": "If $f$ has a relative minimum or relative maximum at $x=c$, then $c$ is a critical number of $f$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.1",
+  "n": "3",
+  "title": "Finding extrema on a closed interval",
+  "page": 13,
+  "pages": [
+   13
+  ],
+  "statement": "Find the extrema of $f(x)=2x-3x^{2/3}$ on the interval $[-1,3]$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.1",
+  "n": "4",
+  "title": "Finding extrema on a closed interval",
+  "page": 14,
+  "pages": [
+   14
+  ],
+  "statement": "Find the extrema of $f(x)=2\\sin x-\\cos2x$ on the interval $[0,2\\pi]$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.2",
+  "n": "3.3",
+  "title": "Rolle's Theorem",
+  "page": 17,
+  "pages": [
+   17
+  ],
+  "statement": "Let $f$ be continuous on the closed interval $[a,b]$ and differentiable on the open interval $(a,b)$. If $f(a)=f(b)$ then there is at least one number $c$ in $(a,b)$ such that $f'(c)=0$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.18）可微與不可微兩種情形",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.2",
+  "n": "2",
+  "title": "Illustrating Rolle's Theorem",
+  "page": 19,
+  "pages": [
+   19,
+   20
+  ],
+  "statement": "Let $f(x)=x^4-2x^2$. Find all values of $c$ in the interval $(-2,2)$ such that $f'(c)=0$.",
+  "parts": 1,
+  "answer": "(Figure 5 labels) $f'(-1)=0$, $f'(0)=0$, $f'(1)=0$",
+  "fig": "Figure 5：f(x)=x^4-2x^2，f(-2)=f(2)=8，三處水平切線",
+  "note": "答案取自圖上標示，解題過程留白"
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.2",
+  "n": "3.4",
+  "title": "The Mean Value Theorem",
+  "page": 21,
+  "pages": [
+   21
+  ],
+  "statement": "If $f$ is continuous on the closed interval $[a,b]$ and differentiable on the open interval $(a,b)$, then there exists a number $c$ in $(a,b)$ such that $f'(c)=\\frac{f(b)-f(a)}{b-a}$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.22）平行於割線的切線",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.2",
+  "n": "3",
+  "title": "Finding a tangent line",
+  "page": 23,
+  "pages": [
+   23,
+   24
+  ],
+  "statement": "Given $f(x)=5-(4/x)$, find all values of $c$ in the open interval $(1,4)$ such that $f'(c)=\\frac{f(4)-f(1)}{4-1}$.",
+  "parts": 1,
+  "answer": "(Figure 6 caption) The tangent line at $(2,3)$ is parallel to the secant line through $(1,1)$ and $(4,4)$.",
+  "fig": "Figure 6：f(x)=5-4/x 的割線與 (2,3) 處切線",
+  "note": "答案取自圖說，解題過程留白"
+ },
+ {
+  "kind": "definition",
+  "sec": "3.3",
+  "n": "3.4",
+  "title": "Increasing and decreasing functions",
+  "page": 26,
+  "pages": [
+   26
+  ],
+  "statement": "A function $f$ is increasing on an interval if for any two numbers $x_1$ and $x_2$ in the interval, $x_1<x_2$ implies $f(x_1)<f(x_2)$. A function $f$ is decreasing on an interval if for any two numbers $x_1$ and $x_2$ in the interval, $x_1<x_2$ implies $f(x_1)>f(x_2)$.",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 7：遞減、常數、遞增三段",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.3",
+  "n": "3.5",
+  "title": "Test for increasing and decreasing functions",
+  "page": 27,
+  "pages": [
+   27
+  ],
+  "statement": "Let $f$ be a function that is continuous on the closed interval $[a,b]$ and differentiable on the open interval $(a,b)$. (1) If $f'(x)>0$ for all $x$ in $(a,b)$, then $f$ is increasing on $[a,b]$. (2) If $f'(x)<0$ for all $x$ in $(a,b)$, then $f$ is decreasing on $[a,b]$. (3) If $f'(x)=0$ for all $x$ in $(a,b)$, then $f$ is constant on $[a,b]$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.3",
+  "n": "1",
+  "title": "Intervals on which $f$ is increasing or decreasing",
+  "page": 28,
+  "pages": [
+   28,
+   29
+  ],
+  "statement": "Find the open intervals on which $f(x)=x^3-\\frac32x^2$ is increasing or decreasing.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 8：f 的圖形，標出 (0,0)、(1,-1/2)，以及 Increasing / Decreasing / Increasing 三段",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.3",
+  "n": "3.6",
+  "title": "The First Derivative Test",
+  "page": 33,
+  "pages": [
+   33,
+   34
+  ],
+  "statement": "Let $c$ a critical number of a function $f$ that is continuous on an open interval $I$ containing $c$. If $f$ is differentiable on the interval, except possibly at $c$, then $f(c)$ can be classified as follows. (1) If $f'(x)$ changes from negative to positive at $c$, then $f$ has a relative minimum at $(c,f(c))$. (2) If $f'(x)$ changes from positive to negative at $c$, then $f$ has a relative maximum at $(c,f(c))$. (3) If $f'(x)$ is positive on both sides of $c$ or negative on both sides of $c$, then $f$ is neither a relative minimum nor a relative maximum.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.34）四種 f' 變號情形",
+  "note": "漏字：Let c a → Let c be a；(3) 的 f is neither 應為 f(c) is neither"
+ },
+ {
+  "kind": "example",
+  "sec": "3.3",
+  "n": "2",
+  "title": "Applying the First Derivative Test",
+  "page": 35,
+  "pages": [
+   35,
+   36
+  ],
+  "statement": "Find the relative extrema of the function $f(x)=\\frac12x-\\sin x$ in the interval $(0,2\\pi)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 11：f 的圖形，標出相對極小與相對極大（極大在 5π/3）",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.3",
+  "n": "3",
+  "title": "Applying the First Derivative Test",
+  "page": 37,
+  "pages": [
+   37,
+   38
+  ],
+  "statement": "Find the relative extrema of $f(x)=(x^2-4)^{2/3}$.",
+  "parts": 1,
+  "answer": "(Figure 12 labels) relative minimum $(-2,0)$ and $(2,0)$; relative maximum $(0,\\sqrt[3]{16})$",
+  "fig": "Figure 12：f 的圖形與三個相對極值點",
+  "note": "答案取自圖上標示，解題過程留白"
+ },
+ {
+  "kind": "example",
+  "sec": "3.3",
+  "n": "4",
+  "title": "Applying the First Derivative Test",
+  "page": 39,
+  "pages": [
+   39,
+   40
+  ],
+  "statement": "Find the relative extrema of $f(x)=\\frac{x^4+1}{x^2}$.",
+  "parts": 1,
+  "answer": "(Figure 13 labels) relative minimum $(-1,2)$ and $(1,2)$",
+  "fig": "Figure 13：f 的圖形與兩個相對極小點",
+  "note": "答案取自圖上標示，解題過程留白"
+ },
+ {
+  "kind": "definition",
+  "sec": "3.4",
+  "n": "3.5",
+  "title": "Concavity",
+  "page": 42,
+  "pages": [
+   42,
+   43
+  ],
+  "statement": "Let $f$ be differentiable on an open interval $I$. The graph of $f$ is concave upward on $I$ if $f'$ is increasing on the interval and concave downward on $I$ if $f'$ is decreasing on the interval.",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 14：上凹在切線上方、下凹在切線下方",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.4",
+  "n": "3.7",
+  "title": "Test for concavity",
+  "page": 43,
+  "pages": [
+   43
+  ],
+  "statement": "Let $f$ be a function whose second derivative exists on an open interval $I$. (1) If $f''(x)>0$ for all $x$ in $I$, then the graph of $f$ is concave upward on $I$. (2) If $f''(x)<0$ for all $x$ in $I$, then the graph of $f$ is concave downward on $I$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.4",
+  "n": "1",
+  "title": "Determining concavity",
+  "page": 44,
+  "pages": [
+   44,
+   45
+  ],
+  "statement": "Determine the open intervals on which the graph of $f(x)=\\frac{6}{x^2+3}$ is concave upward or downward.",
+  "parts": 1,
+  "answer": null,
+  "fig": "f(x)=6/(x^2+3) 的圖形，x=±1 有虛線，由左至右標 f''>0 concave upward、f''<0 concave downward、f''>0 concave upward",
+  "note": "圖上標出 concave upward / downward 區段，未印區間答案"
+ },
+ {
+  "kind": "example",
+  "sec": "3.4",
+  "n": "2",
+  "title": "Determining concavity",
+  "page": 46,
+  "pages": [
+   46,
+   47
+  ],
+  "statement": "Determine the open intervals on which the graph of $f(x)=\\frac{x^2+1}{x^2-4}$ is concave upward or concave downward.",
+  "parts": 1,
+  "answer": null,
+  "fig": "f(x)=(x^2+1)/(x^2-4) 的圖形，x=±2 有虛線，由左至右標 concave upward、downward、upward",
+  "note": "圖上標出 concave upward / downward 區段，未印區間答案"
+ },
+ {
+  "kind": "definition",
+  "sec": "3.4",
+  "n": "3.6",
+  "title": "Point of inflection",
+  "page": 48,
+  "pages": [
+   48
+  ],
+  "statement": "Let $f$ be a function that is continuous on an open interval and let $c$ be a point in the interval. If the graph of $f$ has a tangent line at this point $(c,f(c))$, then this point is a point of inflection of the graph of $f$ if the concavity of $f$ changes from upward to downward (or downward to upward) at the point.",
+  "parts": null,
+  "answer": null,
+  "fig": "三種反曲點",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.4",
+  "n": "3.8",
+  "title": "Points of inflection",
+  "page": 49,
+  "pages": [
+   49
+  ],
+  "statement": "If $(c,f(c))$ is a point of inflection of the graph of $f$, then either $f''(c)=0$ or $f''$ does not exist at $x=c$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.4",
+  "n": "3",
+  "title": "Finding points of inflection",
+  "page": 49,
+  "pages": [
+   49,
+   50
+  ],
+  "statement": "Determine the points of inflection and discuss the concavity of the graph of $f(x)=x^4-4x^3$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "f(x)=x^4-4x^3 的圖形，標出兩個反曲點（x=0、x=2）與 concave upward / downward / upward",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.4",
+  "n": "3.9",
+  "title": "The Second Derivative Test",
+  "page": 51,
+  "pages": [
+   51
+  ],
+  "statement": "Let $f$ be a function such that $f'(c)=0$ and the second derivative of $f$ exists on an open interval containing $c$. (1) If $f''(c)>0$, then $f$ has a relative minimum at $(c,f(c))$. (2) If $f''(c)<0$, then $f$ has a relative maximum at $(c,f(c))$. If $f''(c)=0$, the test fails. That is, $f$ may have a relative maximum, a relative minimum, or neither. In such cases, you can use the First Derivative Test.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.4",
+  "n": "4",
+  "title": "Using the Second Derivative Test",
+  "page": 52,
+  "pages": [
+   52,
+   53
+  ],
+  "statement": "Find the relative extrema for $f(x)=-3x^5+5x^3$.",
+  "parts": 1,
+  "answer": "(figure labels) relative maximum $(1,2)$; relative minimum $(-1,-2)$",
+  "fig": "f(x)=-3x^5+5x^3 的圖形，另標出 (0,0)",
+  "note": "答案取自圖上標示，解題過程留白"
+ },
+ {
+  "kind": "definition",
+  "sec": "3.5",
+  "n": "3.7",
+  "title": "Limits at infinity",
+  "page": 57,
+  "pages": [
+   57
+  ],
+  "statement": "Let $L$ be a real number. (1) The statement $\\lim_{x\\to\\infty}f(x)=L$ means that for each $\\epsilon>0$ there exists an $M>0$ such that $|f(x)-L|<\\epsilon$ whenever $x>M$. (2) The statement $\\lim_{x\\to-\\infty}f(x)=L$ means that for each $\\epsilon>0$ there exists an $N<0$ such that $|f(x)-L|<\\epsilon$ whenever $x<N$.",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 16：x>M 時 f 落在 L±ε 之間",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "3.5",
+  "n": "3.8",
+  "title": "Horizontal asymptote",
+  "page": 58,
+  "pages": [
+   58
+  ],
+  "statement": "The line $y=L$ is a horizontal asymptote of the graph of $f$ if $\\lim_{x\\to-\\infty}f(x)=L$ or $\\lim_{x\\to\\infty}f(x)=L$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.5",
+  "n": "3.10",
+  "title": "Limits at infinity",
+  "page": 59,
+  "pages": [
+   59
+  ],
+  "statement": "If $r$ is a positive rational number and $c$ is any real number, then $\\lim_{x\\to\\infty}\\frac{c}{x^r}=0$. Furthermore, if $x^r$ is defined when $x<0$, then $\\lim_{x\\to-\\infty}\\frac{c}{x^r}=0$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.5",
+  "n": "1",
+  "title": "Finding a limit at infinity",
+  "page": 60,
+  "pages": [
+   60
+  ],
+  "statement": "Find the limit: $\\lim_{x\\to\\infty}\\left(5-\\frac{2}{x^2}\\right)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.5",
+  "n": "2",
+  "title": "Finding a limit at infinity",
+  "page": 61,
+  "pages": [
+   61
+  ],
+  "statement": "Find the limit: $\\lim_{x\\to\\infty}\\frac{2x-1}{x+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.5",
+  "n": "3",
+  "title": "A comparison of three rational functions",
+  "page": 62,
+  "pages": [
+   62
+  ],
+  "statement": "Find each limit. a. $\\lim_{x\\to\\infty}\\frac{2x+5}{3x^2+1}$ b. $\\lim_{x\\to\\infty}\\frac{2x^2+5}{3x^2+1}$ c. $\\lim_{x\\to\\infty}\\frac{2x^3+5}{3x^2+1}$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.5",
+  "n": "4",
+  "title": "A function with two horizontal asymptotes",
+  "page": 64,
+  "pages": [
+   64,
+   65
+  ],
+  "statement": "Find each limit. a. $\\lim_{x\\to\\infty}\\frac{3x-2}{\\sqrt{2x^2+1}}$ b. $\\lim_{x\\to-\\infty}\\frac{3x-2}{\\sqrt{2x^2+1}}$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.5",
+  "n": "5",
+  "title": "Limits involving trigonometric functions",
+  "page": 66,
+  "pages": [
+   66
+  ],
+  "statement": "Find each limit. a. $\\lim_{x\\to\\infty}\\sin x$ b. $\\lim_{x\\to\\infty}\\frac{\\sin x}{x}$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "3.5",
+  "n": "3.9",
+  "title": "Infinite limits at infinity",
+  "page": 67,
+  "pages": [
+   67
+  ],
+  "statement": "(1) The statement $\\lim_{x\\to\\infty}f(x)=\\infty$ means that for each positive number $M$, there is a corresponding number $N>0$ such that $f(x)>M$ whenever $x>N$. (2) The statement $\\lim_{x\\to\\infty}f(x)=-\\infty$ means that for each negative number $M$, there is a corresponding number $N>0$ such that $f(x)<M$ whenever $x>N$. Similar definitions can be given for the statements $\\lim_{x\\to-\\infty}f(x)=\\infty$ and $\\lim_{x\\to-\\infty}f(x)=-\\infty$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.5",
+  "n": "7",
+  "title": "Finding infinite limits at infinity",
+  "page": 68,
+  "pages": [
+   68
+  ],
+  "statement": "Find each limit. a. $\\lim_{x\\to\\infty}x^3$ b. $\\lim_{x\\to-\\infty}x^3$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.5",
+  "n": "8",
+  "title": "Finding infinite limits at infinity",
+  "page": 69,
+  "pages": [
+   69
+  ],
+  "statement": "Find each limit. a. $\\lim_{x\\to\\infty}\\frac{2x^2-4x}{x+1}$ b. $\\lim_{x\\to-\\infty}\\frac{2x^2-4x}{x+1}$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.6",
+  "n": "2",
+  "title": "Sketching the graph of a rational function",
+  "page": 75,
+  "pages": [
+   75,
+   76,
+   77
+  ],
+  "statement": "Analyze and sketch the graph of $f(x)=\\frac{x^2-2x+4}{x-2}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "3.6",
+  "n": "3.10",
+  "title": "Slant asymptote",
+  "page": 78,
+  "pages": [
+   78
+  ],
+  "statement": "The line $y=mx+b$ is a slant asymptote of the graph of $f$ if $\\lim_{x\\to\\infty}[f(x)-(mx+b)]=0$ or $\\lim_{x\\to-\\infty}[f(x)-(mx+b)]=0$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "3.6",
+  "n": "3.11",
+  "title": "Slant asymptote",
+  "page": 78,
+  "pages": [
+   78
+  ],
+  "statement": "The line $y=mx+b$ is a slant asymptote of the graph of $f$ if $m=\\lim_{x\\to\\infty}\\frac{f(x)}{x},\\ b=\\lim_{x\\to\\infty}[f(x)-mx]$ or $m=\\lim_{x\\to-\\infty}\\frac{f(x)}{x},\\ b=\\lim_{x\\to-\\infty}[f(x)-mx]$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.6",
+  "n": "3",
+  "title": "Sketching the graph of a radical function",
+  "page": 79,
+  "pages": [
+   79,
+   80
+  ],
+  "statement": "Analyze and sketch the graph of $f(x)=\\frac{x}{\\sqrt{x^2+2}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.6",
+  "n": "6",
+  "title": "Sketching the graph of a trigonometric function",
+  "page": 81,
+  "pages": [
+   81,
+   82,
+   83
+  ],
+  "statement": "Analyze and sketch the graph of $f(x)=\\frac{\\cos x}{1+\\sin x}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.7",
+  "n": "1",
+  "title": "Finding maximum volume",
+  "page": 85,
+  "pages": [
+   85,
+   86,
+   87
+  ],
+  "statement": "A manufacturer wants to design an open box having a square base and a surface area of 108 square centimeters, as shown in Figure 18. What dimensions will produce a box with maximum volume?",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 18：正方形底開口盒，底邊 x、高 h，表面積 $S=x^2+4xh=108$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.7",
+  "n": "2",
+  "title": "Finding minimum distance",
+  "page": 89,
+  "pages": [
+   89,
+   90
+  ],
+  "statement": "Which points on the graph of $y=4-x^2$ are closest to the point $(0,2)$?",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 19：拋物線 y=4-x^2 與點 (0,2)，要最小化的距離 $d=\\sqrt{(x-0)^2+(y-2)^2}$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.7",
+  "n": "5",
+  "title": "An endpoint maximum",
+  "page": 91,
+  "pages": [
+   91,
+   92
+  ],
+  "statement": "Four meters of wire is to be used to form a square and a circle. How much of the wire should be used for the square and how much should be used for the circle to enclose the maximum total area?",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.8",
+  "n": "1",
+  "title": "Using Newton's Method",
+  "page": 98,
+  "pages": [
+   98
+  ],
+  "statement": "Calculate three iterations of Newton's Method to approximate a zero of $f(x)=x^2-2$. Use $x_1=1$ as the initial guess.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.8",
+  "n": "2",
+  "title": "Using Newton's Method",
+  "page": 99,
+  "pages": [
+   99,
+   100
+  ],
+  "statement": "Use Newton's Method to approximate the zeros of $f(x)=2x^3+x^2-x+1$. Continue the iterations until two successive approximations differ by less than 0.0001.",
+  "parts": 1,
+  "answer": "Table ($n$: $x_n$, $f(x_n)$, $f'(x_n)$, $\\frac{f(x_n)}{f'(x_n)}$, $x_n-\\frac{f(x_n)}{f'(x_n)}$): 1: $-1.20000$, $0.18400$, $5.24000$, $0.03511$, $-1.23511$; 2: $-1.23511$, $-0.00771$, $5.68276$, $-0.00136$, $-1.23375$; 3: $-1.23375$, $0.00001$, $5.66533$, $0.00000$, $-1.23375$; 4: $-1.23375$.",
+  "fig": "f(x)=2x^3+x^2-x+1 的圖形，零點在 -2 與 -1 之間",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.8",
+  "n": "3",
+  "title": "An example in which Newton's Method fails",
+  "page": 102,
+  "pages": [
+   102,
+   103
+  ],
+  "statement": "The function $f(x)=x^{1/3}$ is not differentiable at $x=0$. Show that Newton's Method fails to converge using $x_1=0.1$.",
+  "parts": 1,
+  "answer": "Table ($n$: $x_n$, $f(x_n)$, $f'(x_n)$, $\\frac{f(x_n)}{f'(x_n)}$, $x_n-\\frac{f(x_n)}{f'(x_n)}$): 1: $0.10000$, $0.46416$, $1.54720$, $0.30000$, $-0.20000$; 2: $-0.20000$, $-0.58480$, $0.97467$, $-0.60000$, $0.40000$; 3: $0.40000$, $0.73681$, $0.61401$, $1.20000$, $-0.80000$; 4: $-0.80000$, $-0.92832$, $0.38680$, $-2.40000$, $1.60000$.",
+  "fig": "f(x)=x^{1/3} 的圖形，x_1 到 x_5 逐步遠離 0",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.9",
+  "n": "1",
+  "title": "Using a tangent line approximation",
+  "page": 108,
+  "pages": [
+   108,
+   109
+  ],
+  "statement": "Find the tangent line approximation of $f(x)=1+\\sin x$ at the point $(0,1)$. Then use a table to compare the $y$-values of the linear function with those of $f(x)$ on an open interval containing $x=0$.",
+  "parts": 2,
+  "answer": "Table: $x=-0.5,-0.1,-0.01,0,0.01,0.1,0.5$; $f(x)=1+\\sin x$: $0.521,0.9002,0.9900002,1,1.0099998,1.0998,1.479$; $y=1+x$: $0.5,0.9,0.99,1,1.01,1.1,1.5$",
+  "fig": "Figure 20：f(x)=1+sin x 與 (0,1) 處切線",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "3.9",
+  "n": "3.11",
+  "title": "Differentials",
+  "page": 112,
+  "pages": [
+   112
+  ],
+  "statement": "Let $y=f(x)$ represent a function that is differentiable on an open interval containing $x$. The differential of $x$ (denoted by $dx$) is any nonzero real number. The differential of $y$ (denoted by $dy$) is $dy=f'(x)\\,dx$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.110）Figure 21：Δy 與 f'(c)Δx 的比較",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.9",
+  "n": "2",
+  "title": "Comparing $\\Delta y$ and $dy$",
+  "page": 113,
+  "pages": [
+   113,
+   114
+  ],
+  "statement": "Let $y=x^2$. Find $dy$ when $x=1$ and $dx=0.01$. Compare this value with $\\Delta y$ for $x=1$ and $\\Delta x=0.01$.",
+  "parts": 2,
+  "answer": "Table: $x=0.5,0.9,0.99,1,1.01,1.1,1.5$; $f(x)=x^2$: $0.25,0.81,0.9801,1,1.0201,1.21,2.25$; $y=2x-1$: $0,0.8,0.98,1,1.02,1.2,2$",
+  "fig": "Figure 22：y=x^2 與切線 y=2x-1，標出 Δy 與 dy",
+  "note": "只印對照表，dy 與 Δy 的計算留白"
+ },
+ {
+  "kind": "definition",
+  "sec": "3.9",
+  "n": "3.12",
+  "title": "Differential formula",
+  "page": 115,
+  "pages": [
+   115
+  ],
+  "statement": "Let $u$ and $v$ be differentiable functions of $x$. Constant multiple: $d[cu]=c\\,du$; Sum or difference: $d[u\\pm v]=du\\pm dv$; Product: $d[uv]=u\\,dv+v\\,du$; Quotient: $d\\left[\\frac uv\\right]=\\frac{v\\,du-u\\,dv}{v^2}$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "3.9",
+  "n": "4",
+  "title": "Finding differentials",
+  "page": 116,
+  "pages": [
+   116
+  ],
+  "statement": "Function (find the derivative and the differential): a. $y=x^2$ b. $y=\\sqrt x$ c. $y=2\\sin x$ d. $y=x\\cos x$ e. $y=\\frac1x$",
+  "parts": 5,
+  "answer": null,
+  "fig": null,
+  "note": "原為 Function / Derivative / Differential 表，後兩欄留白；括號內指示為整理者所加"
+ },
+ {
+  "kind": "example",
+  "sec": "3.9",
+  "n": "5",
+  "title": "Finding the differential of a composite function",
+  "page": 117,
+  "pages": [
+   117
+  ],
+  "statement": "$y=f(x)=\\sin3x$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "指示句只在標題"
+ },
+ {
+  "kind": "example",
+  "sec": "3.9",
+  "n": "6",
+  "title": "Finding the differential of a composite function",
+  "page": 117,
+  "pages": [
+   117
+  ],
+  "statement": "$y=f(x)=(x^2+1)^{1/2}$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "指示句只在標題"
+ },
+ {
+  "kind": "example",
+  "sec": "3.9",
+  "n": "7",
+  "title": "Approximating function values",
+  "page": 119,
+  "pages": [
+   119,
+   120
+  ],
+  "statement": "Use differentials to approximate $\\sqrt{16.5}$.",
+  "parts": 1,
+  "answer": "(Figure 23 caption) $\\sqrt x\\approx x/8+2$",
+  "fig": "Figure 23：$f(x)=\\sqrt x$ 與 (16,4) 處切線 $g(x)=\\frac18x+2$",
+  "note": "數值答案留白"
+ }
+]

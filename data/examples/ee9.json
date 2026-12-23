@@ -1,0 +1,70 @@
+[
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "6",
+  "title": "Finding the nth term of a sequence",
+  "page": 19,
+  "pages": [
+   19
+  ],
+  "statement": "Find a sequence $\\{a_n\\}$ whose first five terms are $\\frac21,\\ \\frac43,\\ \\frac85,\\ \\frac{16}7,\\ \\frac{32}9,\\ \\dots$ and then determine whether the particular sequence you have chosen converges or diverges.",
+  "parts": 1,
+  "answer": "$a_n=\\frac{2^n}{2n-1}$; the sequence diverges",
+  "fig": null,
+  "note": "ch9_2025 第 19 頁同編號的題目是倒數數列 $\\frac12,\\frac34,\\frac58,\\frac7{16},\\frac9{32},\\dots$，斂散結論相反，可並列對照",
+  "year": "2022 春",
+  "worked": "The numerators are successive powers of $2$, and the denominators form the sequence of positive odd integers. By comparing $a_n$ with $n$, the pattern is $\\frac{2^1}{1},\\frac{2^2}{3},\\frac{2^3}{5},\\frac{2^4}{7},\\frac{2^5}{9},\\dots,\\frac{2^n}{2n-1}$. Using L'Hôpital's Rule to evaluate the limit of $f(x)=\\frac{2^x}{2x-1}$, $\\lim_{x\\to\\infty}\\frac{2^x}{2x-1}=\\lim_{x\\to\\infty}\\frac{2^x(\\ln2)}{2}=\\infty\\implies\\lim_{n\\to\\infty}\\frac{2^n}{2n-1}=\\infty$. So the sequence diverges."
+ },
+ {
+  "kind": "example",
+  "sec": "9.8",
+  "n": "2",
+  "title": "Finding the radius of convergence",
+  "page": 120,
+  "pages": [
+   120
+  ],
+  "statement": "Find the radius of convergence of $\\sum_{n=0}^{\\infty}n!x^n$.",
+  "parts": 1,
+  "answer": "$R=0$",
+  "fig": null,
+  "note": "今年 ch9.pdf 的 9.8 沒有此題（也沒有收斂半徑定理）；ch9_2025.pdf 第 119 頁有同一題目",
+  "year": "2022 春",
+  "worked": "For $x=0$, you obtain $f(0)=\\sum_{n=0}^{\\infty}n!0^n=1+0+0+\\cdots=1$. For any fixed value of $x$ such that $|x|>0$, let $u_n=n!x^n$. Then $\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}}{u_n}\\right|=\\lim_{n\\to\\infty}\\left|\\frac{(n+1)!x^{n+1}}{n!x^n}\\right|=|x|\\lim_{n\\to\\infty}(n+1)=\\infty$. Therefore, by the Ratio Test, the series diverges for $|x|>0$ and converges only at its center, $0$. So the radius of convergence is $R=0$."
+ },
+ {
+  "kind": "example",
+  "sec": "9.8",
+  "n": "3",
+  "title": "Finding the radius of convergence",
+  "page": 121,
+  "pages": [
+   121
+  ],
+  "statement": "Find the radius of convergence of $\\sum_{n=0}^{\\infty}3(x-2)^n$.",
+  "parts": 1,
+  "answer": "$R=1$",
+  "fig": null,
+  "note": "今年 ch9.pdf 的 9.8 沒有此題（也沒有收斂半徑定理）；ch9_2025.pdf 第 120 頁有同一題目",
+  "year": "2022 春",
+  "worked": "For $x\\ne2$, let $u_n=3(x-2)^n$. Then $\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}}{u_n}\\right|=\\lim_{n\\to\\infty}\\left|\\frac{3(x-2)^{n+1}}{3(x-2)^n}\\right|=\\lim_{n\\to\\infty}|x-2|=|x-2|$. By the Ratio Test, the series converges if $|x-2|<1$ and diverges if $|x-2|>1$. Therefore, the radius of convergence of the series is $R=1$."
+ },
+ {
+  "kind": "example",
+  "sec": "9.8",
+  "n": "4",
+  "title": "Finding the radius of convergence",
+  "page": 122,
+  "pages": [
+   122
+  ],
+  "statement": "Find the radius of convergence of $\\sum_{n=0}^{\\infty}\\frac{(-1)^nx^{2n+1}}{(2n+1)!}$.",
+  "parts": 1,
+  "answer": "$R=\\infty$",
+  "fig": null,
+  "note": "今年 ch9.pdf 的 9.8 沒有此題（也沒有收斂半徑定理）；ch9_2025.pdf 第 121 頁有同一題目",
+  "year": "2022 春",
+  "worked": "Let $u_n=(-1)^nx^{2n+1}/(2n+1)!$. Then $\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}}{u_n}\\right|=\\lim_{n\\to\\infty}\\left|\\frac{(-1)^{n+1}x^{2n+3}/(2n+3)!}{(-1)^nx^{2n+1}/(2n+1)!}\\right|=\\lim_{n\\to\\infty}\\frac{x^2}{(2n+3)(2n+2)}$. For any fixed value of $x$, this limit is $0$. So, by the Ratio Test, the series converges for all $x$. Therefore, the radius of convergence is $R=\\infty$."
+ }
+]

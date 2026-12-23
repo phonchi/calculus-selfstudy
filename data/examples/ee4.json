@@ -1,0 +1,109 @@
+[
+ {
+  "kind": "example",
+  "sec": "4.1",
+  "n": "7",
+  "title": "Rewriting before integrating",
+  "page": 14,
+  "pages": [
+   14
+  ],
+  "statement": "a. $\\int\\frac{2}{\\sqrt{x}}\\,dx$ b. $\\int(t^2+1)^2\\,dt$ c. $\\int\\frac{x^3+3}{x^2}\\,dx$ d. $\\int\\sqrt[3]{x}(x-4)\\,dx$",
+  "parts": 4,
+  "answer": "a. $4x^{1/2}+C$ b. $\\frac{1}{5}t^5+\\frac{2}{3}t^3+t+C$ c. $\\frac{1}{2}x^2-\\frac{3}{x}+C$ d. $\\frac{3}{7}x^{7/3}-3x^{4/3}+C$",
+  "fig": null,
+  "note": "講義是四欄表格（Original Integral／Rewrite／Integrate／Simplify），沒有題目敘述句。",
+  "year": "2021 秋",
+  "worked": "a. $2\\int x^{-1/2}\\,dx=2\\left(\\frac{x^{1/2}}{1/2}\\right)+C=4x^{1/2}+C$. b. $\\int(t^4+2t^2+1)\\,dt=\\frac{t^5}{5}+2\\left(\\frac{t^3}{3}\\right)+t+C$. c. $\\int(x+3x^{-2})\\,dx=\\frac{x^2}{2}+3\\left(\\frac{x^{-1}}{-1}\\right)+C=\\frac{1}{2}x^2-\\frac{3}{x}+C$. d. $\\int(x^{4/3}-4x^{1/3})\\,dx=\\frac{x^{7/3}}{7/3}-4\\left(\\frac{x^{4/3}}{4/3}\\right)+C=\\frac{3}{7}x^{7/3}-3x^{4/3}+C$."
+ },
+ {
+  "kind": "example",
+  "sec": "4.1",
+  "n": "8",
+  "title": "Finding a particular solution",
+  "page": 18,
+  "pages": [
+   18,
+   19
+  ],
+  "statement": "Find the general solution of $F'(x)=\\frac{1}{x^2},\\ x>0$ and find the particular solution that satisfies the initial condition $F(1)=0$.",
+  "parts": 1,
+  "answer": "General solution $F(x)=-\\frac{1}{x}+C,\\ x>0$; particular solution $F(x)=-\\frac{1}{x}+1,\\ x>0$",
+  "fig": "Figure 3：F(x)=-1/x+C 的曲線族（C=-3 到 4），標出通過 (1,0) 的 C=1 特解",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "Integrate: $F(x)=\\int\\frac{1}{x^2}\\,dx=\\int x^{-2}\\,dx=\\frac{x^{-1}}{-1}+C=-\\frac{1}{x}+C,\\ x>0$. Using the initial condition $F(1)=0$: $F(1)=-\\frac{1}{1}+C=0\\Rightarrow C=1$. So $F(x)=-\\frac{1}{x}+1,\\ x>0$."
+ },
+ {
+  "kind": "example",
+  "sec": "4.2",
+  "n": "6",
+  "title": "Finding area by the limit definition",
+  "page": 41,
+  "pages": [
+   41,
+   42
+  ],
+  "statement": "Find the area of the region bounded by the graph of $f(x)=4-x^2$, the $x$-axis, and the vertical lines $x=1$ and $x=2$, as shown in Figure 14.",
+  "parts": 1,
+  "answer": "$\\frac{5}{3}$",
+  "fig": "Figure 14：f(x)=4-x^2 在 x=1 到 x=2 之間的區域與一個代表矩形",
+  "note": "p.42 有一處把 $\\lim_{n\\to\\infty}$ 的箭頭重複印成 $n\\to\\to\\infty$。",
+  "year": "2021 秋",
+  "worked": "$f$ is continuous and nonnegative on $[1,2]$; partition into $n$ subintervals, each of width $\\Delta x=1/n$. Choosing the right endpoint $c_i=a+i\\Delta x=1+\\frac{i}{n}$: Area $=\\lim_{n\\to\\infty}\\sum_{i=1}^n f(c_i)\\Delta x=\\lim_{n\\to\\infty}\\sum_{i=1}^n\\left(3-\\frac{2i}{n}-\\frac{i^2}{n^2}\\right)\\left(\\frac{1}{n}\\right)=\\lim_{n\\to\\infty}\\left(\\frac{1}{n}\\sum_{i=1}^n 3-\\frac{2}{n^2}\\sum_{i=1}^n i-\\frac{1}{n^3}\\sum_{i=1}^n i^2\\right)=\\lim_{n\\to\\infty}\\left[3-\\left(1+\\frac{1}{n}\\right)-\\left(\\frac{1}{3}+\\frac{1}{2n}+\\frac{1}{6n^2}\\right)\\right]=3-1-\\frac{1}{3}=\\frac{5}{3}$."
+ },
+ {
+  "kind": "example",
+  "sec": "4.4",
+  "n": "9",
+  "title": "Using the Net Change Theorem",
+  "page": 90,
+  "pages": [
+   90,
+   91
+  ],
+  "statement": "A chemical flows into a storage tank at a rate of $180+3t$ liters per minute, where $0\\le t\\le 60$. Find the amount of the chemical that flows into the tank during the first 20 minutes.",
+  "parts": 1,
+  "answer": "4200 liters",
+  "fig": null,
+  "note": null,
+  "year": "2021 秋",
+  "worked": "Let $c(t)$ be the amount of the chemical in the tank at time $t$. Then $c'(t)$ represents the rate at which the chemical flows into the tank at time $t$. During the first 20 minutes: $\\int_0^{20}c'(t)\\,dt=\\int_0^{20}(180+3t)\\,dt=\\left[180t+\\frac{3}{2}t^2\\right]_0^{20}=3600+600=4200$."
+ },
+ {
+  "kind": "example",
+  "sec": "4.4",
+  "n": "10",
+  "title": "Solving a particle motion problem",
+  "page": 93,
+  "pages": [
+   93,
+   94,
+   95
+  ],
+  "statement": "A particle is moving along a line so that its velocity is $v(t)=t^3-10t^2+29t-20$ meters per second at time $t$. a. What is the displacement of the particle on the time interval $1\\le t\\le 5$? b. What is the total distance traveled by the particle on the time interval $1\\le t\\le 5$?",
+  "parts": 2,
+  "answer": "a. $\\frac{32}{3}$ meters to the right b. $\\frac{71}{6}$ meters",
+  "fig": "Figure 36（p.95）：v(t) 在 1 到 5 之間的圖，[1,4] 在橫軸上方、[4,5] 在下方；p.92 的 Figure 35 另有位移與路程的面積示意 A1、A2、A3",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "a. Displacement $=\\int_1^5 v(t)\\,dt=\\int_1^5(t^3-10t^2+29t-20)\\,dt=\\left[\\frac{t^4}{4}-\\frac{10}{3}t^3+\\frac{29}{2}t^2-20t\\right]_1^5=\\frac{25}{12}-\\left(-\\frac{103}{12}\\right)=\\frac{128}{12}=\\frac{32}{3}$. b. Calculate $\\int_1^5|v(t)|\\,dt$. $v(t)=(t-1)(t-4)(t-5)$, so $v(t)\\ge 0$ on $[1,4]$ and $v(t)\\le 0$ on $[4,5]$. $\\int_1^5|v(t)|\\,dt=\\int_1^4 v(t)\\,dt-\\int_4^5 v(t)\\,dt=\\left[\\frac{t^4}{4}-\\frac{10}{3}t^3+\\frac{29}{2}t^2-20t\\right]_1^4-\\left[\\frac{t^4}{4}-\\frac{10}{3}t^3+\\frac{29}{2}t^2-20t\\right]_4^5=\\frac{45}{4}-\\left(-\\frac{7}{12}\\right)=\\frac{71}{6}$ meters."
+ },
+ {
+  "kind": "example",
+  "sec": "4.5",
+  "n": "5",
+  "title": "Change of variables",
+  "page": 105,
+  "pages": [
+   105
+  ],
+  "statement": "Find $\\int x\\sqrt{2x-1}\\,dx$.",
+  "parts": 1,
+  "answer": "$\\frac{1}{10}(2x-1)^{5/2}+\\frac{1}{6}(2x-1)^{3/2}+C$",
+  "fig": null,
+  "note": null,
+  "year": "2021 秋",
+  "worked": "Let $u=2x-1$ and obtain $dx=du/2$. Because the integrand contains a factor of $x$, you must also solve for $x$ in terms of $u$: $u=2x-1\\Rightarrow x=(u+1)/2$. $\\int x\\sqrt{2x-1}\\,dx=\\int\\left(\\frac{u+1}{2}\\right)u^{1/2}\\left(\\frac{du}{2}\\right)=\\frac{1}{4}\\int(u^{3/2}+u^{1/2})\\,du=\\frac{1}{4}\\left(\\frac{u^{5/2}}{5/2}+\\frac{u^{3/2}}{3/2}\\right)+C=\\frac{1}{10}(2x-1)^{5/2}+\\frac{1}{6}(2x-1)^{3/2}+C$."
+ }
+]

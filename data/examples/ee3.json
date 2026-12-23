@@ -1,0 +1,112 @@
+[
+ {
+  "kind": "example",
+  "sec": "3.1",
+  "n": "2",
+  "title": "Finding extrema on a closed interval",
+  "page": 13,
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "statement": "Find the extrema of $f(x)=3x^4-4x^3$ on the interval $[-1,2]$.",
+  "parts": 1,
+  "answer": "maximum $f(2)=16$, minimum $f(1)=-1$",
+  "fig": "Figure 5：f(x)=3x^4-4x^3 在 [-1,2] 的圖，標出 (-1,7)、(0,0)、(1,-1) Minimum、(2,16) Maximum",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "$f'(x)=12x^3-12x^2$. Set $12x^3-12x^2=0$, $12x^2(x-1)=0$, $x=0,1$. Because $f'$ is defined for all $x$, these are the only critical numbers. Evaluate: $f(-1)=7$ (left endpoint), $f(0)=0$, $f(1)=-1$ (minimum), $f(2)=16$ (right endpoint, maximum). Note that the critical number $x=0$ does not yield a relative minimum or a relative maximum, so the converse of Theorem 3.2 is not true: the critical numbers of a function need not produce relative extrema."
+ },
+ {
+  "kind": "example",
+  "sec": "3.2",
+  "n": "1",
+  "title": "Illustrating Rolle's Theorem",
+  "page": 24,
+  "pages": [
+   24,
+   25
+  ],
+  "statement": "Find the two $x$-intercepts of $f(x)=x^2-3x+2$ and show that $f'(x)=0$ at some point between the two $x$-intercepts.",
+  "parts": 1,
+  "answer": "$x$-intercepts $x=1,\\,2$; $f'(x)=0$ when $x=\\frac{3}{2}$, which lies in $(1,2)$.",
+  "fig": "Figure 9：拋物線 f(x)=x^2-3x+2，標出 (1,0)、(2,0) 與 f'(3/2)=0 的水平切線",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "$f$ is differentiable on the entire real line. Setting $f(x)=0$ produces $x^2-3x+2=0$, $(x-1)(x-2)=0$. So, $f(1)=f(2)=0$, and from Rolle's Theorem there exists at least one $c$ in $(1,2)$ such that $f'(c)=0$. Solve $f'(x)=2x-3=0$: $f'(x)=0$ when $x=\\frac{3}{2}$, which lies in the open interval $(1,2)$."
+ },
+ {
+  "kind": "example",
+  "sec": "3.5",
+  "n": "6",
+  "title": "Oxygen level in a pond",
+  "page": 78,
+  "pages": [
+   78,
+   79
+  ],
+  "statement": "Suppose that $f(t)$ measures the level of oxygen in a pond, where $f(t)=1$ is the normal (unpolluted) level and the time $t$ is measured in weeks. When $t=0$, organic waste is dumped into the pond, and as the waste material oxidizes, the level of oxygen in the pond is $f(t)=\\frac{t^2-t+1}{t^2+1}$. What percent of the normal level of oxygen exists in the pond after 1 week? After 2 weeks? After 10 weeks? What is the limit as $t$ approaches infinity?",
+  "parts": 4,
+  "answer": "$f(1)=50\\%$, $f(2)=60\\%$, $f(10)\\approx 90.1\\%$, $\\lim_{t\\to\\infty}f(t)=1=100\\%$",
+  "fig": "Figure 32：含氧量 f(t) 對週數的曲線，標出 (1,0.5)、(2,0.6)、(10,0.9) 與漸近線 1.00",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "$f(1)=\\frac{1^2-1+1}{1^2+1}=\\frac{1}{2}=50\\%$; $f(2)=\\frac{2^2-2+1}{2^2+1}=\\frac{3}{5}=60\\%$; $f(10)=\\frac{10^2-10+1}{10^2+1}=\\frac{91}{101}\\approx 90.1\\%$. To find the limit as $t$ approaches infinity, divide the numerator and the denominator by $t^2$: $\\lim_{t\\to\\infty}\\frac{t^2-t+1}{t^2+1}=\\lim_{t\\to\\infty}\\frac{1-(1/t)+(1/t^2)}{1+(1/t^2)}=\\frac{1-0+0}{1+0}=1=100\\%$."
+ },
+ {
+  "kind": "example",
+  "sec": "3.6",
+  "n": "1",
+  "title": "Sketching the graph of a rational function",
+  "page": 89,
+  "pages": [
+   89,
+   90,
+   91
+  ],
+  "statement": "Analyze and sketch the graph of $f(x)=\\frac{2(x^2-9)}{x^2-4}$.",
+  "parts": 1,
+  "answer": "Relative minimum $\\left(0,\\frac{9}{2}\\right)$; $x$-intercepts $(\\pm 3,0)$; vertical asymptotes $x=\\pm 2$; horizontal asymptote $y=2$; no points of inflection.",
+  "fig": "Figure 36：f(x)=2(x^2-9)/(x^2-4) 的圖，含兩條垂直漸近線、水平漸近線 y=2 與相對極小點 (0,9/2)",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "Domain: all real numbers except $x=\\pm 2$. Range: $(-\\infty,2)\\cup\\left[\\frac{9}{2},\\infty\\right)$. $x$-intercepts $(-3,0),(3,0)$; $y$-intercept $\\left(0,\\frac{9}{2}\\right)$. Vertical asymptotes $x=-2,\\ x=2$; horizontal asymptote $y=2$. Symmetry with respect to $y$-axis. $f'(x)=\\frac{20x}{(x^2-4)^2}$, $f''(x)=\\frac{-20(3x^2+4)}{(x^2-4)^3}$. Critical number $x=0$; possible points of inflection: none. Test intervals $(-\\infty,-2),(-2,0),(0,2),(2,\\infty)$: on $(-\\infty,-2)$ $f'<0,f''<0$ decreasing, concave downward; on $(-2,0)$ $f'<0,f''>0$ decreasing, concave upward; at $x=0$ $f=\\frac{9}{2},f'=0,f''>0$ relative minimum; on $(0,2)$ $f'>0,f''>0$ increasing, concave upward; on $(2,\\infty)$ $f'>0,f''<0$ increasing, concave downward."
+ },
+ {
+  "kind": "example",
+  "sec": "3.6",
+  "n": "4",
+  "title": "Sketching the graph of a radical function",
+  "page": 98,
+  "pages": [
+   98,
+   99
+  ],
+  "statement": "Analyze and sketch the graph of $f(x)=2x^{5/3}-5x^{4/3}$.",
+  "parts": 1,
+  "answer": "Relative maximum $(0,0)$; relative minimum $(8,-16)$; point of inflection $(1,-3)$; intercepts $(0,0)$ and $\\left(\\frac{125}{8},0\\right)$; no asymptotes.",
+  "fig": "Figure 40：f(x)=2x^{5/3}-5x^{4/3} 的圖，標出 (0,0)、(1,-3)、(8,-16)、(125/8,0)",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "$f'(x)=\\frac{10}{3}x^{1/3}(x^{1/3}-2)$, $f''(x)=\\frac{20(x^{1/3}-1)}{9x^{2/3}}$. Two intercepts: $(0,0)$ and $\\left(\\frac{125}{8},0\\right)$. No horizontal or vertical asymptotes. Two critical numbers ($x=0$ and $x=8$) and two possible points of inflection ($x=0$ and $x=1$). Domain: all real numbers. Table: $(-\\infty,0)$ $f'>0,f''<0$ increasing, concave downward; $x=0$: $f=0,f'=0,f''$ undefined, relative maximum; $(0,1)$ $f'<0,f''<0$ decreasing, concave downward; $x=1$: $f=-3,f'<0,f''=0$ point of inflection; $(1,8)$ $f'<0,f''>0$ decreasing, concave upward; $x=8$: $f=-16,f'=0,f''>0$ relative minimum; $(8,\\infty)$ $f'>0,f''>0$ increasing, concave upward."
+ },
+ {
+  "kind": "example",
+  "sec": "3.6",
+  "n": "5",
+  "title": "Sketching the graph of a polynomial function",
+  "page": 100,
+  "pages": [
+   100,
+   101
+  ],
+  "statement": "Analyze and sketch the graph of $f(x)=x^4-12x^3+48x^2-64x$.",
+  "parts": 1,
+  "answer": "Relative minimum $(1,-27)$; points of inflection $(2,-16)$ and $(4,0)$; intercepts $(0,0),(4,0)$; no asymptotes.",
+  "fig": "p.101 兩張圖：標出 (0,0)、(1,-27)、(2,-16)、(4,0) 的手繪式圖，以及 Maple 產生的圖",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "Factor: $f(x)=x^4-12x^3+48x^2-64x=x(x-4)^3$. Domain: all real numbers; range $[-27,\\infty)$; $x$-intercepts $(0,0),(4,0)$; $y$-intercept $(0,0)$; no asymptotes; no symmetry; end behavior $\\lim_{x\\to-\\infty}f(x)=\\infty$, $\\lim_{x\\to\\infty}f(x)=\\infty$. $f'(x)=4(x-1)(x-4)^2$, $f''(x)=12(x-4)(x-2)$. Critical numbers $x=1,\\ x=4$; possible points of inflection $x=2,\\ x=4$; test intervals $(-\\infty,1),(1,2),(2,4),(4,\\infty)$. Table: $(-\\infty,1)$ decreasing, concave upward; $x=1$: $f=-27$ relative minimum; $(1,2)$ increasing, concave upward; $x=2$: $f=-16$ point of inflection; $(2,4)$ increasing, concave downward; $x=4$: $f=0,f'=0,f''=0$ point of inflection; $(4,\\infty)$ increasing, concave upward."
+ }
+]

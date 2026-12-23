@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "example",
+  "sec": "8.4",
+  "n": "5",
+  "title": "Finding arc length",
+  "page": 57,
+  "pages": [
+   57,
+   58
+  ],
+  "statement": "Find the arc length of the graph of $f(x)=\\frac12x^2$ from $x=0$ to $x=1$ (see Figure 7).",
+  "parts": 1,
+  "answer": "$\\frac12\\left[\\sqrt2+\\ln(\\sqrt2+1)\\right]\\approx1.148$",
+  "fig": "圖 7：拋物線 f(x)=x^2/2，粗線標出 (0,0) 到 (1,1/2) 的弧",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "Refer to the arc length formula and let $x=\\tan\\theta$. Then $s=\\int_0^1\\sqrt{1+[f'(x)]^2}\\,dx=\\int_0^1\\sqrt{1+x^2}\\,dx=\\int_0^{\\pi/4}\\sec^3\\theta\\,d\\theta=\\frac12\\left[\\sec\\theta\\tan\\theta+\\ln|\\sec\\theta+\\tan\\theta|\\right]_0^{\\pi/4}=\\frac12\\left[\\sqrt2+\\ln(\\sqrt2+1)\\right]\\approx1.148$."
+ },
+ {
+  "kind": "example",
+  "sec": "8.8",
+  "n": "10",
+  "title": "An application involving arc length",
+  "page": 91,
+  "pages": [
+   91,
+   92
+  ],
+  "statement": "Use the formula for arc length to show that the circumference of the circle $x^2+y^2=1$ is $2\\pi$.",
+  "parts": 1,
+  "answer": "The quarter circle has length $s=\\frac{\\pi}{2}$, so the circumference is $4s=2\\pi$",
+  "fig": "圖 15：單位圓，粗線標出第一象限的四分之一圓 y=√(1-x^2)，0≤x≤1",
+  "note": "此題在 8.8 為 Example 10，今年同節的 Example 10 是另一題（Gabriel's Horn，往年編為 Example 11）",
+  "year": "2021 秋",
+  "worked": "Consider the quarter circle $y=\\sqrt{1-x^2}$, where $0\\le x\\le1$. The function $y$ is differentiable for any $x$ in this interval except $x=1$, so the arc length is given by the improper integral $s=\\int_0^1\\sqrt{1+(y')^2}\\,dx=\\int_0^1\\sqrt{1+\\left(\\frac{-x}{\\sqrt{1-x^2}}\\right)^2}\\,dx=\\int_0^1\\frac{1}{\\sqrt{1-x^2}}\\,dx$. This integral is improper because it has an infinite discontinuity at $x=1$, so $s=\\lim_{b\\to1^-}\\left[\\sin^{-1}x\\right]_0^b=\\frac{\\pi}{2}-0=\\frac{\\pi}{2}$. Multiplying by $4$, the circumference of the circle is $4s=2\\pi$."
+ }
+]

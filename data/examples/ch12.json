@@ -1,0 +1,279 @@
+[
+ {
+  "kind": "definition",
+  "sec": "12.1",
+  "n": "12.1",
+  "title": "Vector-valued function",
+  "page": 5,
+  "pages": [
+   5
+  ],
+  "statement": "A function of the form $\\mathbf{r}(t)=f(t)\\,\\mathbf{i}+g(t)\\,\\mathbf{j}\\quad\\text{(Plane)}$ or $\\mathbf{r}(t)=f(t)\\,\\mathbf{i}+g(t)\\,\\mathbf{j}+h(t)\\,\\mathbf{k}\\quad\\text{(Space)}$ is a vector-valued function, where the component functions $f$, $g$, and $h$ are real-valued functions of the parameter $t$. Vector-valued functions are sometimes denoted as $\\mathbf{r}(t)=\\langle f(t),g(t)\\rangle$ or $\\mathbf{r}(t)=\\langle f(t),g(t),h(t)\\rangle$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "12.1",
+  "n": "1",
+  "title": "Sketching a plane curve",
+  "page": 9,
+  "pages": [
+   9,
+   10
+  ],
+  "statement": "Sketch the plane curve represented by the vector-valued function $\\mathbf{r}(t)=2\\cos t\\,\\mathbf{i}-3\\sin t\\,\\mathbf{j}$, $0\\le t\\le 2\\pi$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 2（p.10）：橢圓；圖說寫明 $t$ 由 0 增至 $2\\pi$ 時順時針描繪。",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "12.1",
+  "n": "2",
+  "title": "Sketching a space curve",
+  "page": 11,
+  "pages": [
+   11,
+   12
+  ],
+  "statement": "Sketch the space curve represented by the vector-valued function $\\mathbf{r}(t)=4\\cos t\\,\\mathbf{i}+4\\sin t\\,\\mathbf{j}+t\\,\\mathbf{k}$, $0\\le t\\le 4\\pi$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 3（p.12）：圓柱 $x^2+y^2=16$ 上由 $(4,0,0)$ 到 $(4,0,4\\pi)$ 的螺旋線，繞兩圈。",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "12.1",
+  "n": "3",
+  "title": "Representing a graph by a vector-valued function",
+  "page": 13,
+  "pages": [
+   13
+  ],
+  "statement": "Represent the parabola given by $y=x^2+1$ by a vector-valued function.",
+  "parts": 1,
+  "answer": null,
+  "fig": "p.13（無編號）：拋物線 $y=x^2+1$，標示 $t=-2,-1,0,1,2$ 的點與方向。",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "12.1",
+  "n": "4",
+  "title": "Representing a graph by a vector-valued function",
+  "page": 14,
+  "pages": [
+   14,
+   15
+  ],
+  "statement": "Sketch the space curve $C$ represented by the intersection of the semiellipsoid $\\frac{x^2}{12}+\\frac{y^2}{24}+\\frac{z^2}{4}=1$, $z\\ge 0$ and the parabolic cylinder $y=x^2$. Then, find a vector-valued function to represent the graph.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 4（p.15）：半橢球面與拋物柱面的交線 $C$，圖中標示 $x=t$, $y=t^2$, $z=\\sqrt{\\frac{(6+t^2)(4-t^2)}{6}}$。",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "12.1",
+  "n": "12.2",
+  "title": "The limit of a vector-valued function",
+  "page": 17,
+  "pages": [
+   17,
+   18
+  ],
+  "statement": "1. If $\\mathbf{r}$ is a vector-valued function such that $\\mathbf{r}(t)=f(t)\\,\\mathbf{i}+g(t)\\,\\mathbf{j}$, then $\\lim_{t\\to a}\\mathbf{r}(t)=\\left[\\lim_{t\\to a}f(t)\\right]\\mathbf{i}+\\left[\\lim_{t\\to a}g(t)\\right]\\mathbf{j}\\quad\\text{Plane}$ provided $f$ and $g$ have limits as $t\\to a$. 2. If $\\mathbf{r}$ is a vector-valued function such that $\\mathbf{r}(t)=f(t)\\,\\mathbf{i}+g(t)\\,\\mathbf{j}+h(t)\\,\\mathbf{k}$, then $\\lim_{t\\to a}\\mathbf{r}(t)=\\left[\\lim_{t\\to a}f(t)\\right]\\mathbf{i}+\\left[\\lim_{t\\to a}g(t)\\right]\\mathbf{j}+\\left[\\lim_{t\\to a}h(t)\\right]\\mathbf{k}\\quad\\text{Space}$ provided $f$, $g$, and $h$ have limits as $t\\to a$.",
+  "parts": 2,
+  "answer": null,
+  "fig": "Figure 5（p.18）：$t\\to a$ 時 $\\mathbf{r}(t)$ 趨近 $\\mathbf{L}$。",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "12.1",
+  "n": "12.3",
+  "title": "Continuity of a vector-valued function",
+  "page": 19,
+  "pages": [
+   19
+  ],
+  "statement": "A vector-valued function $\\mathbf{r}$ is continuous at a point given by $t=a$ if the limit of $\\mathbf{r}(t)$ exists as $t\\to a$ and $\\lim_{t\\to a}\\mathbf{r}(t)=\\mathbf{r}(a)$. A vector-valued function $\\mathbf{r}$ is continuous on an interval $I$ if it is continuous at every point in the interval.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "12.1",
+  "n": "5",
+  "title": "Continuity of vector-valued functions",
+  "page": 20,
+  "pages": [
+   20
+  ],
+  "statement": "Discuss the continuity of the vector-valued function given by $\\mathbf{r}(t)=t\\,\\mathbf{i}+a\\,\\mathbf{j}+(a^2-t^2)\\,\\mathbf{k}\\quad a\\text{ is a constant}$ at $t=0$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "12.1",
+  "n": "6",
+  "title": "Continuity of vector-valued functions",
+  "page": 21,
+  "pages": [
+   21
+  ],
+  "statement": "Determine the interval(s) on which the vector-valued function $\\mathbf{r}(t)=t\\,\\mathbf{i}+\\sqrt{t+1}\\,\\mathbf{j}+(t^2+1)\\,\\mathbf{k}$ is continuous.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "12.2",
+  "n": "12.4",
+  "title": "The derivative of a vector-valued function",
+  "page": 23,
+  "pages": [
+   23
+  ],
+  "statement": "The derivative of a vector-valued function $\\mathbf{r}$ is defined by $\\mathbf{r}'(t)=\\lim_{\\Delta t\\to 0}\\frac{\\mathbf{r}(t+\\Delta t)-\\mathbf{r}(t)}{\\Delta t}$ for all $t$ for which the limit exists. If $\\mathbf{r}'(t)$ exists, then $\\mathbf{r}$ is differentiable at $t$. If $\\mathbf{r}'(t)$ exists for all $t$ in an open interval $I$, then $\\mathbf{r}$ is differentiable on the interval $I$. Differentiability of vector-valued functions can be extended to closed intervals by considering one-sided limits.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "12.2",
+  "n": "12.1",
+  "title": "Differentiation of vector-valued functions",
+  "page": 26,
+  "pages": [
+   26
+  ],
+  "statement": "1. If $\\mathbf{r}(t)=f(t)\\,\\mathbf{i}+g(t)\\,\\mathbf{j}$, where $f$ and $g$ are differentiable functions of $t$, then $\\mathbf{r}'(t)=f'(t)\\,\\mathbf{i}+g'(t)\\,\\mathbf{j}.\\quad\\text{Plane}$ 2. If $\\mathbf{r}(t)=f(t)\\,\\mathbf{i}+g(t)\\,\\mathbf{j}+h(t)\\,\\mathbf{k}$, where $f$, $g$, and $h$ are differentiable functions of $t$, then $\\mathbf{r}'(t)=f'(t)\\,\\mathbf{i}+g'(t)\\,\\mathbf{j}+h'(t)\\,\\mathbf{k}.\\quad\\text{Space}$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "定理前的 p.24 有平面情形的推導。"
+ },
+ {
+  "kind": "example",
+  "sec": "12.2",
+  "n": "1",
+  "title": "Differentiation of vector-valued functions",
+  "page": 27,
+  "pages": [
+   27,
+   28
+  ],
+  "statement": "For the vector-valued function given by $\\mathbf{r}(t)=t\\,\\mathbf{i}+(t^2+2)\\,\\mathbf{j}$, find $\\mathbf{r}'(t)$. Then sketch the plane curve represented by $\\mathbf{r}(t)$, and the graphs of $\\mathbf{r}(1)$ and $\\mathbf{r}'(1)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 7（p.28）：拋物線 $\\mathbf{r}(t)=t\\,\\mathbf{i}+(t^2+2)\\,\\mathbf{j}$、點 $(1,3)$、$\\mathbf{r}(1)$ 與切向量 $\\mathbf{r}'(1)$。",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "12.2",
+  "n": "2",
+  "title": "Higher-order differentiation",
+  "page": 29,
+  "pages": [
+   29
+  ],
+  "statement": "For the vector-valued function given by $\\mathbf{r}(t)=\\cos t\\,\\mathbf{i}+\\sin t\\,\\mathbf{j}+2t\\,\\mathbf{k}$, find each of the following. a. $\\mathbf{r}'(t)$ b. $\\mathbf{r}''(t)$ c. $\\mathbf{r}'(t)\\cdot\\mathbf{r}''(t)$ d. $\\mathbf{r}'(t)\\times\\mathbf{r}''(t)$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "12.2",
+  "n": "12.2",
+  "title": "Properties of the derivative",
+  "page": 31,
+  "pages": [
+   31
+  ],
+  "statement": "Let $\\mathbf{r}$ and $\\mathbf{u}$ be differentiable vector-valued functions of $t$, let $w$ be a differentiable real-valued function of $t$, and let $c$ be scalar. 1. $D_t[c\\,\\mathbf{r}(t)]=c\\,\\mathbf{r}'(t)$ 2. $D_t[\\mathbf{r}(t)\\pm\\mathbf{u}(t)]=\\mathbf{r}'(t)\\pm\\mathbf{u}'(t)$ 3. $D_t[w(t)\\,\\mathbf{r}(t)]=w(t)\\,\\mathbf{r}'(t)+w'(t)\\,\\mathbf{r}(t)$ 4. $D_t[\\mathbf{r}(t)\\cdot\\mathbf{u}(t)]=\\mathbf{r}(t)\\cdot\\mathbf{u}'(t)+\\mathbf{r}'(t)\\cdot\\mathbf{u}(t)$ 5. $D_t[\\mathbf{r}(t)\\times\\mathbf{u}(t)]=\\mathbf{r}(t)\\times\\mathbf{u}'(t)+\\mathbf{r}'(t)\\times\\mathbf{u}(t)$ 6. $D_t[\\mathbf{r}(w(t))]=\\mathbf{r}'(w(t))\\,w'(t)$ 7. If $\\mathbf{r}(t)\\cdot\\mathbf{r}(t)=c$, then $\\mathbf{r}(t)\\cdot\\mathbf{r}'(t)=0$.",
+  "parts": 7,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "12.2",
+  "n": "4",
+  "title": "Using properties of the derivative",
+  "page": 32,
+  "pages": [
+   32,
+   33
+  ],
+  "statement": "For the vector-valued functions given by $\\mathbf{r}(t)=\\frac{1}{t}\\,\\mathbf{i}-\\mathbf{j}+\\ln t\\,\\mathbf{k}$ and $\\mathbf{u}(t)=t^2\\,\\mathbf{i}-2t\\,\\mathbf{j}+\\mathbf{k}$ find a. $D_t[\\mathbf{r}(t)\\cdot\\mathbf{u}(t)]$ and b. $D_t[\\mathbf{u}(t)\\times\\mathbf{u}'(t)]$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "講義本節沒有 Example 3。"
+ },
+ {
+  "kind": "definition",
+  "sec": "12.2",
+  "n": "12.5",
+  "title": "Integration of vector-valued functions",
+  "page": 34,
+  "pages": [
+   34,
+   35
+  ],
+  "statement": "If $\\mathbf{r}(t)=f(t)\\,\\mathbf{i}+g(t)\\,\\mathbf{j}$, where $f$ and $g$ are continuous on $[a,b]$, then the indefinite integral(antiderivative) of $\\mathbf{r}$ is $\\int\\mathbf{r}(t)\\,dt=\\left[\\int f(t)\\,dt\\right]\\mathbf{i}+\\left[\\int g(t)\\,dt\\right]\\mathbf{j}\\quad\\text{Plane}$ and its definite integral over the interval $a\\le t\\le b$ is $\\int_a^b\\mathbf{r}(t)\\,dt=\\left[\\int_a^b f(t)\\,dt\\right]\\mathbf{i}+\\left[\\int_a^b g(t)\\,dt\\right]\\mathbf{j}$. If $\\mathbf{r}(t)=f(t)\\,\\mathbf{i}+g(t)\\,\\mathbf{j}+h(t)\\,\\mathbf{k}$, where $f$, $g$, and $h$ are continuous on $[a,b]$, then the indefinite integral (antiderivative) of $\\mathbf{r}$ is $\\int\\mathbf{r}(t)\\,dt=\\left[\\int f(t)\\,dt\\right]\\mathbf{i}+\\left[\\int g(t)\\,dt\\right]\\mathbf{j}+\\left[\\int h(t)\\,dt\\right]\\mathbf{k}\\quad\\text{Space}$ and its definite integral over the interval $a\\le t\\le b$ is $\\int_a^b\\mathbf{r}(t)\\,dt=\\left[\\int_a^b f(t)\\,dt\\right]\\mathbf{i}+\\left[\\int_a^b g(t)\\,dt\\right]\\mathbf{j}+\\left[\\int_a^b h(t)\\,dt\\right]\\mathbf{k}$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "定義分兩個方框（p.34 平面、p.35 空間「continue」），此處合併為一筆。"
+ },
+ {
+  "kind": "example",
+  "sec": "12.2",
+  "n": "5",
+  "title": "Integrating a vector-valued function",
+  "page": 37,
+  "pages": [
+   37
+  ],
+  "statement": "Find the indefinite integral $\\int(t\\,\\mathbf{i}+3\\,\\mathbf{j})\\,dt$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "12.2",
+  "n": "6",
+  "title": "Definite Integral of a vector-valued function",
+  "page": 38,
+  "pages": [
+   38
+  ],
+  "statement": "Evaluate the integral $\\int_0^1\\mathbf{r}(t)\\,dt=\\int_0^1\\left(\\sqrt[3]{t}\\,\\mathbf{i}+\\frac{1}{t+1}\\,\\mathbf{j}+e^{-t}\\,\\mathbf{k}\\right)dt$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "kind": "example",
+  "sec": "14.1",
+  "n": "3",
+  "title": "The area of a rectangular region",
+  "page": 12,
+  "pages": [
+   12,
+   13
+  ],
+  "statement": "Use an iterated integral to represent the area of the rectangle shown in Figure 3.",
+  "parts": 1,
+  "answer": "$\\int_a^b\\int_c^d dy\\,dx=(d-c)(b-a)$",
+  "fig": "圖 3：矩形區域 R，a≤x≤b、c≤y≤d，標出邊長 b-a 與 d-c（題目條件靠圖給定）",
+  "note": null,
+  "year": "2022 春",
+  "worked": "The region shown in Figure 3 is both vertically simple and horizontally simple, so you can use either order of integration. By choosing the order $dy\\,dx$, $\\int_a^b\\int_c^d dy\\,dx=\\int_a^b y\\Big|_c^d\\,dx=\\int_a^b(d-c)\\,dx=\\left[(d-c)x\\right]_a^b=(d-c)(b-a)$."
+ },
+ {
+  "kind": "example",
+  "sec": "14.2",
+  "n": "6",
+  "title": "Finding the average value of a function",
+  "page": 46,
+  "pages": [
+   46,
+   47
+  ],
+  "statement": "Find the average value of $f(x,y)=\\frac12xy$ over the region $R$, where $R$ is a rectangle with vertices $(0,0)$, $(4,0)$, $(4,3)$, and $(0,3)$.",
+  "parts": 1,
+  "answer": "$\\frac32$",
+  "fig": "圖 19：曲面 f(x,y)=xy/2 與底下的矩形區域 R",
+  "note": "用到第 45 頁 Definition 14.3（The average value of a function over a region），今年 ch14 沒有這個定義，收錄此題時要一併補上",
+  "year": "2022 春",
+  "worked": "The area of the rectangular region $R$ is $A=12$. The average value is $\\frac1A\\iint_R f(x,y)\\,dA=\\frac1{12}\\int_0^4\\int_0^3\\frac12xy\\,dy\\,dx=\\frac1{12}\\int_0^4\\left[\\frac14xy^2\\right]_0^3dx=\\left(\\frac1{12}\\right)\\left(\\frac94\\right)\\int_0^4x\\,dx=\\frac{3}{16}\\left[\\frac12x^2\\right]_0^4=\\left(\\frac{3}{16}\\right)(8)=\\frac32$."
+ },
+ {
+  "kind": "example",
+  "sec": "14.3",
+  "n": "5",
+  "title": "Changing the order of integration",
+  "page": 63,
+  "pages": [
+   63,
+   64
+  ],
+  "statement": "Find the area of the region bounded above by the spiral $r=\\pi/(3\\theta)$ and below by the polar axis, between $r=1$ and $r=2$.",
+  "parts": 1,
+  "answer": "$\\frac{\\pi}{3}$",
+  "fig": "圖 27：螺線 r=π/(3θ)、極軸與 r=1、r=2 圍成的 θ-simple 區域",
+  "note": null,
+  "year": "2022 春",
+  "worked": "The polar boundaries for the region are $1\\le r\\le2$ and $0\\le\\theta\\le\\frac{\\pi}{3r}$. So the area is $A=\\int_1^2\\int_0^{\\pi/(3r)}r\\,d\\theta\\,dr=\\int_1^2 r\\theta\\Big|_0^{\\pi/(3r)}\\,dr=\\int_1^2\\frac{\\pi}{3}\\,dr=\\frac{\\pi r}{3}\\Big|_1^2=\\frac{\\pi}{3}$."
+ }
+]

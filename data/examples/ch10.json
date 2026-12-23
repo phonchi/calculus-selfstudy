@@ -1,0 +1,488 @@
+[
+ {
+  "kind": "definition",
+  "sec": "10.2",
+  "n": "10.1",
+  "title": "Plane curve",
+  "page": 6,
+  "pages": [
+   6
+  ],
+  "statement": "If $f$ and $g$ are continuous functions of $t$ on an interval $I$, then the equations $x = f(t)$ and $y = g(t)$ are called parametric equations and $t$ is called the parameter. The set of points $(x, y)$ obtained as $t$ varies over the interval $I$ is called the graph of the parametric equations. Taken together, the parametric equations and the graph are called a plane curve, denoted by $C$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.2",
+  "n": "1",
+  "title": "Sketching a curve",
+  "page": 8,
+  "pages": [
+   8,
+   9
+  ],
+  "statement": "Sketch the curve described by the parametric equations $x = t^2 - 4$ and $y = \\frac{t}{2}, \\quad -2 \\le t \\le 3$.",
+  "parts": 1,
+  "answer": "For values of $t$ on the given interval, the parametric equations yield the points $(x, y)$ shown in the table. $t$: $-2, -1, 0, 1, 2, 3$; $x$: $0, -3, -4, -3, 0, 5$; $y$: $-1, -\\frac{1}{2}, 0, \\frac{1}{2}, 1, \\frac{3}{2}$. By plotting these points in order of increasing $t$ and using the continuity of $f$ and $g$, you obtain the curve $C$ shown in Figure 1. Note that the arrows on the curve indicate its orientation as $t$ increases from $-2$ to $3$.",
+  "fig": "Figure 1: the curve $x=t^2-4$, $y=\\frac t2$ with orientation arrows and points marked for $t=-2,\\dots,3$",
+  "note": "第 10–11 頁接著消去參數，得 $x = 4y^2 - 4$。"
+ },
+ {
+  "kind": "example",
+  "sec": "10.2",
+  "n": "2",
+  "title": "Adjusting the domain after eliminating the parameter",
+  "page": 12,
+  "pages": [
+   12,
+   13
+  ],
+  "statement": "Sketch the curve represented by the equations $x = \\frac{1}{\\sqrt{t+1}}$ and $y = \\frac{t}{t+1}, \\quad t > -1$ by eliminating the parameter and adjusting the domain of the resulting rectangular equation.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.2",
+  "n": "3",
+  "title": "Using trigonometry to eliminate a parameter",
+  "page": 14,
+  "pages": [
+   14
+  ],
+  "statement": "Sketch the curve represented by $x = 3\\cos\\theta$ and $y = 4\\sin\\theta, \\quad 0 \\le \\theta \\le 2\\pi$ by eliminating the parameter and finding the corresponding rectangular equation.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.2",
+  "n": "4",
+  "title": "Finding parametric equation for a given graph",
+  "page": 15,
+  "pages": [
+   15,
+   16
+  ],
+  "statement": "Find a set of parametric equations that represents the graph of $y = 1 - x^2$, using each of the following parameters. a. $t = x$ b. The slope $m = \\frac{dy}{dx}$ at the point $(x, y)$.",
+  "parts": 2,
+  "answer": "b. Figure 2 caption: Parametric equation: $x = -\\frac{m}{2}$, $y = 1 - \\frac{m^2}{4}$. Rectangular equation: $y = 1 - x^2$.",
+  "fig": "Figure 2: parabola $y=1-x^2$ with points labelled by slope $m=4,2,0,-2,-4$",
+  "note": "a 小題講義未寫解答。"
+ },
+ {
+  "kind": "example",
+  "sec": "10.2",
+  "n": "5",
+  "title": "Parametric equations for a cycloid",
+  "page": 17,
+  "pages": [
+   17,
+   18
+  ],
+  "statement": "Determine the curve traced by a point $P$ on the circumference of a circle of radius $a$ rolling along a straight line in a plane. Such a curve is called a cycloid.",
+  "parts": 1,
+  "answer": "Let the parameter $\\theta$ be the measure of the circle's rotation, and let the point $P = (x, y)$ begin at the origin. When $\\theta = 0$, $P$ is at the origin. When $\\theta = \\pi$, $P$ is at a maximum point $(\\pi a, 2a)$. When $\\theta = 2\\pi$, $P$ is back on the $x$-axis at $(2\\pi a, 0)$. From Figure 3, you can see that $\\angle APC = 180^\\circ - \\theta$. So, $\\sin\\theta = \\sin(180^\\circ - \\theta) = \\sin(\\angle APC) = \\frac{\\overline{AC}}{a} = \\frac{\\overline{BD}}{a}$, $\\cos\\theta = -\\cos(180^\\circ - \\theta) = -\\cos(\\angle APC) = \\frac{\\overline{AP}}{-a}$ which implies that $\\overline{AP} = -a\\cos\\theta$ and $\\overline{BD} = a\\sin\\theta$. Because the circle rolls along the $x$-axis, you know that $\\overline{OD} = \\overset{\\frown}{PD} = a\\theta$. Furthermore, because $\\overline{BA} = \\overline{DC} = a$, you have $x = \\overline{OD} - \\overline{BD} = a\\theta - a\\sin\\theta$, $y = \\overline{BA} + \\overline{AP} = a - a\\cos\\theta$. So, the parametric equations are $x = a(\\theta - \\sin\\theta)$ and $y = a(1 - \\cos\\theta)$.",
+  "fig": "Figure 3: cycloid $x=a(\\theta-\\sin\\theta)$, $y=a(1-\\cos\\theta)$ with rolling circle and points $O,A,B,C,D,P$",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "10.2",
+  "n": "10.2",
+  "title": "Smooth curve",
+  "page": 19,
+  "pages": [
+   19
+  ],
+  "statement": "A curve $C$ represented by $x = f(t)$ and $y = g(t)$ on an interval $I$ is called smooth if $f'$ and $g'$ are continuous on $I$ and not simultaneously $0$, except possibly at the endpoints of $I$. The curve $C$ is called piecewise smooth if it is smooth on each subinterval of some partition of $I$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "10.3",
+  "n": "10.7",
+  "title": "Parametric form of the derivative",
+  "page": 22,
+  "pages": [
+   22
+  ],
+  "statement": "If a smooth curve $C$ is given by the equations $x = f(t)$ and $y = g(t)$, then the slope of $C$ at $(x, y)$ is $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}, \\quad \\frac{dx}{dt} \\ne 0$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.3",
+  "n": "1",
+  "title": "Differentiation and parametric form",
+  "page": 23,
+  "pages": [
+   23
+  ],
+  "statement": "Find $dy/dx$ for the curve given by $x = \\sin t$ and $y = \\cos t$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "第 24 頁沿用本題曲線示範高階導數：$\\frac{d^2y}{dx^2} = -\\sec^3 t$，$\\frac{d^3y}{dx^3} = -3\\sec^4 t\\tan t$。"
+ },
+ {
+  "kind": "example",
+  "sec": "10.3",
+  "n": "2",
+  "title": "Finding slope and concavity",
+  "page": 25,
+  "pages": [
+   25,
+   26
+  ],
+  "statement": "For the curve given by $x = \\sqrt{t}$ and $y = \\frac{1}{4}(t^2 - 4), \\quad t \\ge 0$ find the slope and concavity at the point $(2, 3)$.",
+  "parts": 1,
+  "answer": "Figure 4: The graph is concave upward at $(2, 3)$, when $t = 4$; the figure labels $m = 8$.",
+  "fig": "Figure 4: the curve with its tangent line at $(2,3)$, $t=4$, $m=8$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.3",
+  "n": "3",
+  "title": "A curve with two tangent lines at a point",
+  "page": 27,
+  "pages": [
+   27,
+   28
+  ],
+  "statement": "The prolate cycloid given by $x = 2t - \\pi\\sin t$ and $y = 2 - \\pi\\cos t$ crosses itself at the point $(0, 2)$, as shown in Figure 5. Find the equations of both tangent lines at this point.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 5: the prolate cycloid with its two tangent lines at $(0,2)$, for $t=\\pi/2$ and $t=-\\pi/2$",
+  "note": "第 28 頁 Remark: If $dy/dt = 0$ and $dx/dt \\ne 0$ when $t = t_0$, the curve represented by $x = f(t)$ and $y = g(t)$ has a horizontal tangent at $(f(t_0), g(t_0))$. Similarly, if $dx/dt = 0$ and $dy/dt \\ne 0$ when $t = t_0$, the curve represented by $x = f(t)$ and $y = g(t)$ has a vertical tangent at $(f(t_0), g(t_0))$."
+ },
+ {
+  "kind": "theorem",
+  "sec": "10.3",
+  "n": "10.8",
+  "title": "Arc length in parametric form",
+  "page": 29,
+  "pages": [
+   29,
+   30
+  ],
+  "statement": "If a smooth curve $C$ is given by $x = f(t)$ and $y = g(t)$ such that $C$ does not intersect itself on the interval $a \\le t \\le b$ (except possibly at the endpoints), then the arc length of $C$ over the interval is given by $s = \\int_a^b \\sqrt{\\left(\\frac{dx}{dt}\\right)^2 + \\left(\\frac{dy}{dt}\\right)^2}\\,dt = \\int_a^b \\sqrt{[f'(t)]^2 + [g'(t)]^2}\\,dt$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "第 29 頁下半與第 30 頁上半留白，應是供課堂推導；第 30 頁下方另有 cycloid／epicycloid 的說明。"
+ },
+ {
+  "kind": "example",
+  "sec": "10.3",
+  "n": "4",
+  "title": "Finding arc length",
+  "page": 31,
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "statement": "A circle of radius 1 rolls around the circumference of a larger circle of radius 4. The epicycloid traced by a point on the circumference of the smaller circle is given by $x = 5\\cos t - \\cos 5t$ and $y = 5\\sin t - \\sin 5t$. Find the distance traveled by point in one trip about the larger circle.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Epicycloid with four cusps around the circle of radius 4, arrow showing $t$ increases",
+  "note": "「traveled by point」漏 the。"
+ },
+ {
+  "kind": "theorem",
+  "sec": "10.3",
+  "n": "10.9",
+  "title": "Area of a surface of revolution",
+  "page": 34,
+  "pages": [
+   34
+  ],
+  "statement": "If a smooth curve $C$ given by $x = f(t)$ and $y = g(t)$ does not cross itself on an interval $a \\le t \\le b$, then the area $S$ of the surface of revolution formed by revolving $C$ about the coordinate axes is given by the following. 1. $S = 2\\pi \\int_a^b g(t)\\sqrt{\\left(\\frac{dx}{dt}\\right)^2 + \\left(\\frac{dy}{dt}\\right)^2}\\,dt$ Revolution about the $x$-axis: $g(t) \\ge 0$ 2. $S = 2\\pi \\int_a^b f(t)\\sqrt{\\left(\\frac{dx}{dt}\\right)^2 + \\left(\\frac{dy}{dt}\\right)^2}\\,dt$ Revolution about the $y$-axis: $f(t) \\ge 0$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.3",
+  "n": "5",
+  "title": "Finding the area of a surface of revolution",
+  "page": 36,
+  "pages": [
+   36,
+   37
+  ],
+  "statement": "Let $C$ be the arc of the circle $x^2 + y^2 = 9$ from $(3, 0)$ to $(3/2, 3\\sqrt{3}/2)$, as shown below. Find the area of the surface formed by revolving $C$ about the $x$-axis.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Spherical cap formed by revolving the arc from $(3,0)$ to $\\left(\\frac32,\\frac{3\\sqrt3}{2}\\right)$ about the $x$-axis",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "10.4",
+  "n": "10.10",
+  "title": "Polar-to-rectangular conversion",
+  "page": 45,
+  "pages": [
+   45
+  ],
+  "statement": "The polar coordinates $(r, \\theta)$ of a point are related to the rectangular coordinates $(x, y)$ of the point as follows. 1. $x = r\\cos\\theta$ and $y = r\\sin\\theta$. 2. $\\tan\\theta = \\frac{y}{x}$ and $r^2 = x^2 + y^2$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.4",
+  "n": "1",
+  "title": "Polar-to-rectangular conversion",
+  "page": 46,
+  "pages": [
+   46
+  ],
+  "statement": "a. Convert the point $(r, \\theta) = (2, \\pi)$ to rectangular coordinates b. Convert the point $(r, \\theta) = (\\sqrt{3}, \\pi/6)$ to rectangular coordinates",
+  "parts": 2,
+  "answer": "Labels in the figure: a. $(x, y) = (-2, 0)$ b. $(x, y) = \\left(\\frac{3}{2}, \\frac{\\sqrt{3}}{2}\\right)$",
+  "fig": "Both points plotted with their polar and rectangular coordinates",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.4",
+  "n": "2",
+  "title": "Rectangular-to-polar conversion",
+  "page": 47,
+  "pages": [
+   47
+  ],
+  "statement": "a. Convert the point $(x, y) = (-1, 1)$ to polar coordinates b. Convert the point $(x, y) = (0, 2)$ to polar coordinates",
+  "parts": 2,
+  "answer": "Labels in the figure: a. $(r, \\theta) = \\left(\\sqrt{2}, \\frac{3\\pi}{4}\\right)$ b. $(r, \\theta) = \\left(2, \\frac{\\pi}{2}\\right)$",
+  "fig": "Both points plotted with their polar and rectangular coordinates",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.4",
+  "n": "3",
+  "title": "Graphing polar equations",
+  "page": 48,
+  "pages": [
+   48,
+   49
+  ],
+  "statement": "Describe the graph of each polar equation. Confirm each description by converting to a rectangular equation. a. $r = 2$ b. $\\theta = \\frac{\\pi}{3}$ c. $r = \\sec\\theta$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.4",
+  "n": "4",
+  "title": "Sketching a polar graph",
+  "page": 50,
+  "pages": [
+   50,
+   51
+  ],
+  "statement": "Sketch the graph of $r = 2\\cos 3\\theta$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 8: six stages of the graph for $0\\le\\theta\\le\\frac{\\pi}{6},\\frac{\\pi}{3},\\frac{\\pi}{2},\\frac{2\\pi}{3},\\frac{5\\pi}{6},\\pi$",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "10.4",
+  "n": "10.11",
+  "title": "Slope in polar form",
+  "page": 53,
+  "pages": [
+   53
+  ],
+  "statement": "If $f$ is a differentiable function of $\\theta$, then the slope of the tangent line to the graph of $r = f(\\theta)$ at the point $(r, \\theta)$ is $\\frac{dy}{dx} = \\frac{dy/d\\theta}{dx/d\\theta} = \\frac{f(\\theta)\\cos\\theta + f'(\\theta)\\sin\\theta}{-f(\\theta)\\sin\\theta + f'(\\theta)\\cos\\theta}$ provided that $dx/d\\theta \\ne 0$ at $(r, \\theta)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.4",
+  "n": "6",
+  "title": "Finding horizontal and vertical tangent lines",
+  "page": 54,
+  "pages": [
+   54,
+   55,
+   56
+  ],
+  "statement": "Find the horizontal and vertical tangent line to the graph of $r = 2(1 - \\cos\\theta)$.",
+  "parts": 1,
+  "answer": "Points labelled in Figure 9 (Horizontal and vertical tangent lines of $r = 2(1 - \\cos\\theta)$): $\\left(1, \\frac{\\pi}{3}\\right)$, $\\left(3, \\frac{2\\pi}{3}\\right)$, $(4, \\pi)$, $\\left(3, \\frac{4\\pi}{3}\\right)$, $\\left(1, \\frac{5\\pi}{3}\\right)$. Page 56: This graph is called a cardioid. Note that both derivatives ($dy/d\\theta$ and $dx/d\\theta$) are $0$ when $\\theta = 0$. Using this information alone, you don't know whether the graph has a horizontal or vertical tangent line at the pole. From Figure 9, however, you can see that the graph has a cusp at the pole.",
+  "fig": "Figure 9: cardioid $r=2(1-\\cos\\theta)$ with its horizontal and vertical tangent lines",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "10.4",
+  "n": "10.12",
+  "title": "Tangent lines at the pole",
+  "page": 56,
+  "pages": [
+   56
+  ],
+  "statement": "If $f(\\alpha) = 0$ and $f'(\\alpha) \\ne 0$, then the line $\\theta = \\alpha$ is tangent at the pole to the graph of $r = f(\\theta)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "10.5",
+  "n": "10.13",
+  "title": "Area in polar coordinates",
+  "page": 64,
+  "pages": [
+   64
+  ],
+  "statement": "If $f$ is continuous and nonnegative on the interval $[\\alpha, \\beta]$, $0 < \\beta - \\alpha \\le 2\\pi$, then the area of the region bounded by the graph of $r = f(\\theta)$ between the radial lines $\\theta = \\alpha$ and $\\theta = \\beta$ is given by $A = \\frac{1}{2}\\int_\\alpha^\\beta [f(\\theta)]^2\\,d\\theta = \\frac{1}{2}\\int_\\alpha^\\beta r^2\\,d\\theta, \\quad 0 < \\beta - \\alpha \\le 2\\pi$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.5",
+  "n": "1",
+  "title": "Finding the area of a polar region",
+  "page": 65,
+  "pages": [
+   65,
+   66
+  ],
+  "statement": "Find the area of one petal of the rose curve given by $r = 3\\cos 3\\theta$.",
+  "parts": 1,
+  "answer": "Figure 15 caption: The area of one petal of the rose curve that lies between the radial lines $\\theta = -\\pi/6$ and $\\theta = \\pi/6$ is $3\\pi/4$.",
+  "fig": "Figure 15: rose curve $r=3\\cos3\\theta$ with the petal between $\\theta=\\pm\\pi/6$ shaded",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.5",
+  "n": "2",
+  "title": "Finding the area bounded by a single curve",
+  "page": 67,
+  "pages": [
+   67,
+   68
+  ],
+  "statement": "Find the area of the region lying between the inner and outer loops of the limacon $r = 1 - 2\\sin\\theta$.",
+  "parts": 1,
+  "answer": "Figure 16 caption: The area between the inner and outer loops is approximately 8.34.",
+  "fig": "Figure 16: limaçon $r=1-2\\sin\\theta$ with the region between the loops shaded; radial lines $\\theta=\\frac{\\pi}{6}$ and $\\frac{5\\pi}{6}$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "10.5",
+  "n": "3",
+  "title": "Finding the area of a region between two curves",
+  "page": 72,
+  "pages": [
+   72,
+   73,
+   74
+  ],
+  "statement": "Find the area of the region common to the two regions bounded by the following curves. $r = -6\\cos\\theta$ Circle $\\quad r = 2 - 2\\cos\\theta$ Cardioid",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 19: circle $r=-6\\cos\\theta$ and cardioid $r=2-2\\cos\\theta$, meeting at $\\theta=\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "10.5",
+  "n": "10.14",
+  "title": "Arc length of a polar curve",
+  "page": 75,
+  "pages": [
+   75,
+   76
+  ],
+  "statement": "Let $f$ be a function whose derivative is continuous on an interval $\\alpha \\le \\theta \\le \\beta$. The length of the graph of $r = f(\\theta)$ from $\\theta = \\alpha$ to $\\theta = \\beta$ is $s = \\int_\\alpha^\\beta \\sqrt{[f(\\theta)]^2 + [f'(\\theta)]^2}\\,d\\theta = \\int_\\alpha^\\beta \\sqrt{r^2 + \\left(\\frac{dr}{d\\theta}\\right)^2}\\,d\\theta$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "第 76 頁空白，應是供課堂推導。"
+ },
+ {
+  "kind": "example",
+  "sec": "10.5",
+  "n": "4",
+  "title": "Finding the length of a polar curve",
+  "page": 77,
+  "pages": [
+   77,
+   78
+  ],
+  "statement": "Find the length of the arc from $\\theta = 0$ to $\\theta = 2\\pi$ for the cardioid $r = f(\\theta) = 2 - 2\\cos\\theta$ as shown in Figure 20.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 20: the cardioid $r=2-2\\cos\\theta$",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "10.5",
+  "n": "10.15",
+  "title": "Area of a surface of revolution",
+  "page": 79,
+  "pages": [
+   79
+  ],
+  "statement": "Let $f$ be a function whose derivative is continuous on an interval $\\alpha \\le \\theta \\le \\beta$. The area of the surface formed by revolving the graph of $r = f(\\theta)$ from $\\theta = \\alpha$ to $\\theta = \\beta$ about the indicated line as follows. 1. $S = 2\\pi\\int_\\alpha^\\beta y\\,ds = 2\\pi\\int_\\alpha^\\beta f(\\theta)\\sin\\theta\\sqrt{[f(\\theta)]^2 + [f'(\\theta)]^2}\\,d\\theta$ About the polar axis 2. $S = 2\\pi\\int_\\alpha^\\beta x\\,ds = 2\\pi\\int_\\alpha^\\beta f(\\theta)\\cos\\theta\\sqrt{[f(\\theta)]^2 + [f'(\\theta)]^2}\\,d\\theta$ About the line $\\theta = \\frac{\\pi}{2}$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "「about the indicated line as follows」漏 is。"
+ },
+ {
+  "kind": "example",
+  "sec": "10.5",
+  "n": "5",
+  "title": "Finding the area of a surface of revolution",
+  "page": 80,
+  "pages": [
+   80,
+   81
+  ],
+  "statement": "Find the area of the surface formed by revolving the circle $r = f(\\theta) = \\cos\\theta$ about the line $\\theta = \\pi/2$, as shown in Figure 21.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 21: (a) the circle $r=\\cos\\theta$; (b) the pinched torus",
+  "note": "圖說「around $x = \\frac{\\pi}{2}$」應為 $\\theta = \\frac{\\pi}{2}$（即 $y$ 軸）。"
+ }
+]

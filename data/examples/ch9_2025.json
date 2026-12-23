@@ -1,0 +1,881 @@
+[
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "1",
+  "title": "Writing the terms of a sequence",
+  "page": 5,
+  "pages": [
+   5
+  ],
+  "statement": "a. The terms of the sequence $\\{a_n\\} = \\{3 + (-1)^n\\}$ are b. The terms of the sequence $\\{b_n\\} = \\left\\{\\frac{n}{1-2n}\\right\\}$ are c. The terms of the sequence $\\{c_n\\} = \\left\\{\\frac{n^2}{2^n-1}\\right\\}$ are d. The terms of the recursively defined sequence $\\{d_n\\}$, where $d_1 = 25$ and $d_{n+1} = d_n - 5$, are",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": "填空式：每小題後留白讓學生寫出各項。"
+ },
+ {
+  "kind": "definition",
+  "sec": "9.1",
+  "n": "9.1",
+  "title": "The limit of a sequence",
+  "page": 6,
+  "pages": [
+   6
+  ],
+  "statement": "Let $L$ be a real number. The limit of a sequence $\\{a_n\\}$ is $L$, written as $\\lim_{n\\to\\infty} a_n = L$ if for each $\\varepsilon > 0$, there exists $M > 0$ such that $|a_n - L| < \\varepsilon$ whenever $n > M$. If the limit $L$ of a sequence exists, then the sequence converges to $L$. If the limit of a sequence does not exist, then the sequence diverges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.1",
+  "n": "9.1",
+  "title": "Limit of a sequence",
+  "page": 8,
+  "pages": [
+   8
+  ],
+  "statement": "Let $L$ be a real number. Let $f$ be a function of a real variable such that $\\lim_{x\\to\\infty} f(x) = L$. If $\\{a_n\\}$ is a sequence such that $f(n) = a_n$ for every positive integer $n$, then $\\lim_{n\\to\\infty} a_n = L$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "2",
+  "title": "Finding the limit of a sequence",
+  "page": 9,
+  "pages": [
+   9
+  ],
+  "statement": "Find the limit of the sequence whose $n$th term is $a_n = \\left(1 + \\frac{1}{n}\\right)^n$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.1",
+  "n": "9.2",
+  "title": "Properties of limits of sequences",
+  "page": 10,
+  "pages": [
+   10
+  ],
+  "statement": "Let $\\lim_{n\\to\\infty} a_n = L$ and $\\lim_{n\\to\\infty} b_n = K$. 1. Scalar multiple: $\\lim_{n\\to\\infty} ca_n = cL$, $c$ is any real number 2. Sum or difference: $\\lim_{n\\to\\infty}(a_n \\pm b_n) = L \\pm K$ 3. Product: $\\lim_{n\\to\\infty}(a_n b_n) = LK$ 4. Quotient: $\\lim_{n\\to\\infty}\\frac{a_n}{b_n} = \\frac{L}{K}$, $b_n \\ne 0$ and $K \\ne 0$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "3",
+  "title": "Determining convergence or divergence",
+  "page": 11,
+  "pages": [
+   11
+  ],
+  "statement": "a. $\\{a_n\\} = \\{3 + (-1)^n\\}$ b. $\\{b_n\\} = \\left\\{\\frac{n}{1-2n}\\right\\}$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "題目只列數列，提問僅見於標題。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "4",
+  "title": "Using L'Hôpital's Rule to determine convergence",
+  "page": 12,
+  "pages": [
+   12
+  ],
+  "statement": "Show that the sequence whose $n$th term is $a_n = \\frac{n^2}{2^n-1}$ converges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.1",
+  "n": "9.3",
+  "title": "Squeeze Theorem for sequences",
+  "page": 14,
+  "pages": [
+   14
+  ],
+  "statement": "If $\\lim_{n\\to\\infty} a_n = L = \\lim_{n\\to\\infty} b_n$ and there exists an integer $N$ such that $a_n \\le c_n \\le b_n$ for all $n > N$, then $\\lim_{n\\to\\infty} c_n = L$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "5",
+  "title": "Using the Squeeze Theorem",
+  "page": 15,
+  "pages": [
+   15,
+   16
+  ],
+  "statement": "Show that the sequence $\\{c_n\\} = \\left\\{(-1)^n \\frac{1}{n!}\\right\\}$ converges, and find its limit.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 1: for $n\\ge4$, $(-1)^n/n!$ is squeezed between $-1/2^n$ and $1/2^n$",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.1",
+  "n": "9.4",
+  "title": "Absolute Value Theorem",
+  "page": 17,
+  "pages": [
+   17
+  ],
+  "statement": "For the sequence $\\{a_n\\}$, $\\lim_{n\\to\\infty} |a_n| = 0$ if and only if $\\lim_{n\\to\\infty} a_n = 0$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "6",
+  "title": "Finding the $n$th term of a sequence",
+  "page": 19,
+  "pages": [
+   19
+  ],
+  "statement": "Find a sequence $\\{a_n\\}$ whose first five terms are $\\frac{1}{2}, \\frac{3}{4}, \\frac{5}{8}, \\frac{7}{16}, \\frac{9}{32}, \\ldots$ and then determine whether the sequence converges or diverges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "7",
+  "title": "Finding the $n$th term of a sequence",
+  "page": 20,
+  "pages": [
+   20,
+   21
+  ],
+  "statement": "Determine an $n$th term for a sequence whose first five terms are $-\\frac{2}{1}, \\frac{8}{2}, -\\frac{26}{6}, \\frac{80}{24}, -\\frac{242}{120}, \\ldots$ and then decide whether the sequence converges or diverges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "9.1",
+  "n": "9.2",
+  "title": "Monotonic sequence",
+  "page": 22,
+  "pages": [
+   22
+  ],
+  "statement": "A sequence $\\{a_n\\}$ is monotonic if its terms are nondecreasing $a_1 \\le a_2 \\le a_3 \\le \\cdots \\le a_n \\le \\cdots$ or if its terms are nonincreasing $a_1 \\ge a_2 \\ge a_3 \\ge \\cdots \\ge a_n \\ge \\cdots$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "8",
+  "title": "Determining whether a sequence is monotonic",
+  "page": 23,
+  "pages": [
+   23,
+   24
+  ],
+  "statement": "Determine whether each sequence having the given $n$th term is monotonic. a. $a_n = 3 + (-1)^n$ b. $b_n = \\frac{2n}{1+n}$ c. $\\frac{n^2}{2^n-1}$",
+  "parts": 3,
+  "answer": "Figure 2: (a) Not monotonic. (b) Monotonic. (c) Not monotonic.",
+  "fig": "Figure 2: plots of the first four terms of the three sequences",
+  "note": "c 小題漏印「$c_n =$」（第 24 頁圖中標為 $\\{c_n\\}$）。"
+ },
+ {
+  "kind": "definition",
+  "sec": "9.1",
+  "n": "9.3",
+  "title": "Bounded sequence",
+  "page": 25,
+  "pages": [
+   25
+  ],
+  "statement": "1. A sequence $\\{a_n\\}$ is bounded above if there is a real number $M$ such that $a_n \\le M$ for all $n$. The number $M$ is called an upper bound of the sequence. 2. A sequence $\\{a_n\\}$ is bounded below if there is a real number $N$ such that $N \\le a_n$ for all $n$. The number $N$ is called a lower bound of the sequence. 3. A sequence $\\{a_n\\}$ is bounded if it is bounded above and bounded below.",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.1",
+  "n": "9.5",
+  "title": "Bounded monotonic sequences",
+  "page": 27,
+  "pages": [
+   27
+  ],
+  "statement": "If a sequence $\\{a_n\\}$ is bounded and monotonic, then it converges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.1",
+  "n": "9",
+  "title": "Bounded and monotonic sequences",
+  "page": 27,
+  "pages": [
+   27
+  ],
+  "statement": "Determine whether or not the following sequences are bounded or convergent. a. $\\{a_n\\} = \\left\\{\\frac{1}{n}\\right\\}$ b. $\\{b_n\\} = \\left\\{\\frac{n^2}{(n+1)}\\right\\}$ c. $\\{c_n\\} = \\{(-1)^n\\}$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "9.2",
+  "n": "9.4",
+  "title": "Convergent and divergent series",
+  "page": 31,
+  "pages": [
+   31
+  ],
+  "statement": "For the infinite series $\\sum_{n=1}^\\infty a_n$ the $n$th partial sum is given by $S_n = a_1 + a_2 + \\cdots + a_n$. If the sequence of partial sums $\\{S_n\\}$ converges to $S$, then the series $\\sum_{n=1}^\\infty a_n$ converges. The limit $S$ is called the sum of the series. $S = a_1 + a_2 + \\cdots + a_n + \\cdots \\quad S = \\sum_{n=1}^\\infty a_n$ If $\\{S_n\\}$ diverges, then the series diverges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.2",
+  "n": "1",
+  "title": "Convergent and divergent series",
+  "page": 32,
+  "pages": [
+   32,
+   33
+  ],
+  "statement": "a. $\\sum_{n=1}^\\infty \\frac{1}{2^n} = \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\frac{1}{16} + \\cdots$ b. $\\sum_{n=1}^\\infty \\left(\\frac{1}{n} - \\frac{1}{n+1}\\right) = \\left(1 - \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\left(\\frac{1}{3} - \\frac{1}{4}\\right) + \\cdots$ c. $\\sum_{n=1}^\\infty 1 = 1 + 1 + 1 + 1 + \\cdots$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "題目只列級數，提問僅見於標題。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.2",
+  "n": "2",
+  "title": "Writing a series in telescoping form",
+  "page": 35,
+  "pages": [
+   35
+  ],
+  "statement": "Find the sum of the series $\\sum_{n=1}^\\infty \\frac{2}{4n^2-1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.2",
+  "n": "9.6",
+  "title": "Convergence of a geometric series",
+  "page": 36,
+  "pages": [
+   36
+  ],
+  "statement": "A geometric series with ratio $r$ diverges if $|r| \\ge 1$. If $0 < |r| < 1$, then the series converges to the sum $\\sum_{n=0}^\\infty ar^n = \\frac{a}{1-r}, \\quad 0 < |r| < 1$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.2",
+  "n": "3",
+  "title": "Convergent and divergent geometric series",
+  "page": 37,
+  "pages": [
+   37
+  ],
+  "statement": "a. $\\sum_{n=0}^\\infty \\frac{3}{2^n} = \\sum_{n=0}^\\infty 3\\left(\\frac{1}{2}\\right)^n = 3(1) + 3\\left(\\frac{1}{2}\\right) + 3\\left(\\frac{1}{2}\\right)^2 + \\cdots$ b. $\\sum_{n=0}^\\infty \\left(\\frac{3}{2}\\right)^n = 1 + \\frac{3}{2} + \\frac{9}{4} + \\frac{27}{8} + \\cdots$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "題目只列級數，提問僅見於標題。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.2",
+  "n": "4",
+  "title": "A geometric series for a repeating decimal",
+  "page": 38,
+  "pages": [
+   38
+  ],
+  "statement": "Use a geometric series to write $0.\\overline{08}$ as the ratio of two integers.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.2",
+  "n": "9.7",
+  "title": "Properties of infinite series",
+  "page": 39,
+  "pages": [
+   39
+  ],
+  "statement": "Let $\\sum a_n$ and $\\sum b_n$ be convergent series, and let $A$, $B$, and $c$ be real numbers. If $\\sum_{n=1}^\\infty a_n = A$ and $\\sum_{n=1}^\\infty b_n = B$, then the following series converge to the indicated sums. 1. $\\sum_{n=1}^\\infty ca_n = cA$ 2. $\\sum_{n=1}^\\infty (a_n + b_n) = A + B$ 3. $\\sum_{n=1}^\\infty (a_n - b_n) = A - B$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.2",
+  "n": "9.8",
+  "title": "Limit of the $n$th term of a convergent series",
+  "page": 40,
+  "pages": [
+   40
+  ],
+  "statement": "If $\\sum_{n=1}^\\infty a_n$ is convergent, then $\\lim_{n\\to\\infty} a_n = 0$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.2",
+  "n": "9.9",
+  "title": "$n$th-term test for divergent",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "statement": "If $\\lim_{n\\to\\infty} a_n \\ne 0$, then $\\sum_{n=1}^\\infty a_n$ diverges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "標題「for divergent」應為 for divergence。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.2",
+  "n": "5",
+  "title": "Using the $n$th-term test for divergent",
+  "page": 42,
+  "pages": [
+   42
+  ],
+  "statement": "a. For the series $\\sum_{n=0}^\\infty 2^n$ b. For the series $\\sum_{n=1}^\\infty \\frac{n!}{2n!+1}$ c. For the series $\\sum_{n=1}^\\infty \\frac{1}{n}$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "標題「for divergent」應為 for divergence；各小題只列級數、未寫完整句子。$2n!$ 指 $2(n!)$（第 13 頁有說明）。"
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.3",
+  "n": "9.10",
+  "title": "The Integral Test",
+  "page": 44,
+  "pages": [
+   44
+  ],
+  "statement": "If $f$ is positive, continuous, and decreasing for $x \\ge 1$ and $a_n = f(n)$, then $\\sum_{n=1}^\\infty a_n$ and $\\int_1^\\infty f(x)\\,dx$ either both converge or both diverge.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.3",
+  "n": "1",
+  "title": "Using the Integral Test",
+  "page": 45,
+  "pages": [
+   45
+  ],
+  "statement": "Apply the Integral Test to the series $\\sum_{n=1}^\\infty \\frac{n}{n^2+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.3",
+  "n": "2",
+  "title": "Using the Integral Test",
+  "page": 46,
+  "pages": [
+   46
+  ],
+  "statement": "Apply the Integral Test to the series $\\sum_{n=1}^\\infty \\frac{1}{n^2+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.3",
+  "n": "9.11",
+  "title": "Convergence of $p$ series",
+  "page": 48,
+  "pages": [
+   48
+  ],
+  "statement": "The $p$-series $\\sum_{n=1}^\\infty \\frac{1}{n^p} = \\frac{1}{1^p} + \\frac{1}{2^p} + \\frac{1}{3^p} + \\frac{1}{4^p} + \\cdots$ 1. converges if $p > 1$, and 2. diverges if $0 < p \\le 1$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.3",
+  "n": "3",
+  "title": "Convergent and divergent $p$ series",
+  "page": 49,
+  "pages": [
+   49
+  ],
+  "statement": "Discuss the convergence or divergence of a. the harmonic series and b. the $p$-series with $p = 2$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.3",
+  "n": "4",
+  "title": "Testing a series for convergence",
+  "page": 50,
+  "pages": [
+   50,
+   51
+  ],
+  "statement": "Determine whether the following series converges or diverges. $\\sum_{n=2}^\\infty \\frac{1}{n \\ln n}$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.4",
+  "n": "9.12",
+  "title": "Direct Comparison Test",
+  "page": 54,
+  "pages": [
+   54
+  ],
+  "statement": "Let $0 < a_n \\le b_n$ for all $n$. 1. If $\\sum_{n=1}^\\infty b_n$ converges, then $\\sum_{n=1}^\\infty a_n$ converges. 2. If $\\sum_{n=1}^\\infty a_n$ diverges, then $\\sum_{n=1}^\\infty b_n$ diverges.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.4",
+  "n": "1",
+  "title": "Using the Direct Comparison Test",
+  "page": 55,
+  "pages": [
+   55
+  ],
+  "statement": "Determine the convergence or divergence of $\\sum_{n=1}^\\infty \\frac{1}{2+3^n}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.4",
+  "n": "2",
+  "title": "Using the Direct Comparison Test",
+  "page": 56,
+  "pages": [
+   56,
+   57
+  ],
+  "statement": "Determine the convergence or divergence of $\\sum_{n=1}^\\infty \\frac{1}{2+\\sqrt{n}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.4",
+  "n": "9.13",
+  "title": "Limit Comparison Test",
+  "page": 58,
+  "pages": [
+   58
+  ],
+  "statement": "Suppose that $a_n > 0$, $b_n > 0$, and $\\lim_{n\\to\\infty}\\left(\\frac{a_n}{b_n}\\right) = L$ where $L$ is finite and positive. Then the two series $\\sum a_n$ and $\\sum b_n$ either both converge or both diverge.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.4",
+  "n": "3",
+  "title": "Using the Limit Comparison Test",
+  "page": 59,
+  "pages": [
+   59
+  ],
+  "statement": "Show that the following general harmonic series diverges. $\\sum_{n=1}^\\infty \\frac{1}{an+b}, \\quad a > 0,\\ b > 0$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.4",
+  "n": "4",
+  "title": "Using the Limit Comparison Test",
+  "page": 61,
+  "pages": [
+   61
+  ],
+  "statement": "Determine the convergence or divergence of $\\sum_{n=1}^\\infty \\frac{\\sqrt{n}}{n^2+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.4",
+  "n": "5",
+  "title": "Using the Limit Comparison Test",
+  "page": 62,
+  "pages": [
+   62
+  ],
+  "statement": "Determine the convergence or divergence of $\\sum_{n=1}^\\infty \\frac{n2^n}{4n^3+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.5",
+  "n": "9.14",
+  "title": "Alternating Series Test",
+  "page": 65,
+  "pages": [
+   65
+  ],
+  "statement": "Let $a_n > 0$. The alternating series $\\sum_{n=1}^\\infty (-1)^n a_n$ and $\\sum_{n=1}^\\infty (-1)^{n+1} a_n$ converge if the following two conditions are met. 1. $\\lim_{n\\to\\infty} a_n = 0$ 2. $a_{n+1} \\le a_n$, for all $n$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "同頁 Remark: The second condition in the Alternating Series Test can be modified to require only that $0 < a_{n+1} \\le a_n$ for all $n$ greater than some integer $N$."
+ },
+ {
+  "kind": "example",
+  "sec": "9.5",
+  "n": "1",
+  "title": "Using the Alternating Comparison Test",
+  "page": 66,
+  "pages": [
+   66
+  ],
+  "statement": "Determine the convergence or divergence of $\\sum_{n=1}^\\infty (-1)^{n+1}\\frac{1}{n}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "標題「Alternating Comparison Test」應為 Alternating Series Test。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.5",
+  "n": "2",
+  "title": "Using the Alternating Series Test",
+  "page": 67,
+  "pages": [
+   67
+  ],
+  "statement": "Determine the convergence or divergence of $\\sum_{n=1}^\\infty \\frac{n}{(-2)^{n-1}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.5",
+  "n": "3",
+  "title": "When the Alternating Series Test does not apply",
+  "page": 68,
+  "pages": [
+   68,
+   69
+  ],
+  "statement": "a. $\\sum_{n=1}^\\infty \\frac{(-1)^{n+1}(n+1)}{n} = \\frac{2}{1} - \\frac{3}{2} + \\frac{4}{3} - \\frac{5}{4} + \\frac{6}{5} - \\cdots$ b. $\\frac{2}{1} - \\frac{1}{1} + \\frac{2}{2} - \\frac{1}{2} + \\frac{2}{3} - \\frac{1}{3} + \\frac{2}{4} - \\frac{1}{4} + \\cdots$",
+  "parts": 2,
+  "answer": "b. (page 69) To conclude that the second series diverges, you can argue that $S_{2N}$ equals the $N$th partial sum of the divergent harmonic series. This implies that the sequence of partial sums diverges. So, the series diverges.",
+  "fig": null,
+  "note": "題目只列級數，提問僅見於標題；a 小題講義未寫解答。"
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.5",
+  "n": "9.15",
+  "title": "Alternating Series Remainder",
+  "page": 70,
+  "pages": [
+   70
+  ],
+  "statement": "If a convergent alternating series satisfies the condition $a_{n+1} \\le a_n$, then the absolute value of the remainder $R_N$ involved in approximating the sum $S$ by $S_N$ is less than (or equal to) the first neglected term. That is, $|S - S_N| = |R_N| \\le a_{N+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.5",
+  "n": "4",
+  "title": "Approximating the sum of an alternating series",
+  "page": 71,
+  "pages": [
+   71
+  ],
+  "statement": "Approximate the sum of the following series by its first six terms. $1 - e^{-1} = \\sum_{n=1}^\\infty (-1)^{n+1}\\left(\\frac{1}{n!}\\right) = \\frac{1}{1!} - \\frac{1}{2!} + \\frac{1}{3!} - \\frac{1}{4!} + \\frac{1}{5!} - \\frac{1}{6!} + \\cdots$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.5",
+  "n": "9.16",
+  "title": "Absolute convergence",
+  "page": 73,
+  "pages": [
+   73
+  ],
+  "statement": "If the series $\\sum |a_n|$ converges, then the series $\\sum a_n$ also converges.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "9.5",
+  "n": "9.5",
+  "title": "Absolute and conditional convergence",
+  "page": 74,
+  "pages": [
+   74
+  ],
+  "statement": "1. $\\sum a_n$ is absolutely convergent if $\\sum |a_n|$ converges. 2. $\\sum a_n$ is conditionally convergent if $\\sum a_n$ converges but $\\sum |a_n|$ diverges.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.5",
+  "n": "6",
+  "title": "Absolute and conditional convergence",
+  "page": 75,
+  "pages": [
+   75
+  ],
+  "statement": "Determine whether each of the series is convergent or divergent. Classify any convergent series as absolutely or conditionally convergent. a. $\\sum_{n=0}^\\infty \\frac{(-1)^n n!}{2^n} = \\frac{0!}{2^0} - \\frac{1!}{2^1} + \\frac{2!}{2^2} - \\frac{3!}{2^3} + \\cdots$ b. $\\sum_{n=1}^\\infty \\frac{(-1)^n}{\\sqrt{n}} = -\\frac{1}{\\sqrt{1}} + \\frac{1}{\\sqrt{2}} - \\frac{1}{\\sqrt{3}} + \\frac{1}{\\sqrt{4}} - \\cdots$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.5",
+  "n": "7",
+  "title": "Absolute and conditional convergence",
+  "page": 76,
+  "pages": [
+   76
+  ],
+  "statement": "Determine whether each of the series is convergent or divergent. Classify any convergent series as absolutely or conditionally convergent. a. $\\sum_{n=1}^\\infty \\frac{(-1)^{n(n+1)/2}}{3^n} = -\\frac{1}{3} - \\frac{1}{9} + \\frac{1}{27} + \\frac{1}{81} - \\cdots$ b. $\\sum_{n=1}^\\infty \\frac{(-1)^n}{\\ln(n+1)} = -\\frac{1}{\\ln 2} + \\frac{1}{\\ln 3} - \\frac{1}{\\ln 4} + \\frac{1}{\\ln 5} - \\cdots$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.5",
+  "n": "8",
+  "title": "Rearrangement of a series",
+  "page": 78,
+  "pages": [
+   78
+  ],
+  "statement": "The alternating harmonic series converges to $\\ln 2$. That is, $\\sum_{n=1}^\\infty (-1)^{n+1}\\frac{1}{n} = \\frac{1}{1} - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\cdots = \\ln 2$. Rearrange the series to produce a different sum.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.6",
+  "n": "9.17",
+  "title": "Ratio Test",
+  "page": 80,
+  "pages": [
+   80
+  ],
+  "statement": "Let $\\sum a_n$ be a series with nonzero terms. 1. $\\sum a_n$ converges absolutely if $\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| < 1$. 2. $\\sum a_n$ diverges if $\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| > 1$ or $\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| = \\infty$. 3. The Ratio Test is inconclusive if $\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| = 1$.",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "同頁 Remark: Although the Ratio Test is not a cure for all ills related to testing for convergence, it is particularly useful for series that converge rapidly. Series involving factorials or exponentials are frequently of this type."
+ },
+ {
+  "kind": "example",
+  "sec": "9.6",
+  "n": "1",
+  "title": "Using the Ratio Test",
+  "page": 81,
+  "pages": [
+   81
+  ],
+  "statement": "Determine the convergence or divergence of $\\sum_{n=0}^\\infty \\frac{2^n}{n!}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.6",
+  "n": "2",
+  "title": "Using the Ratio Test",
+  "page": 82,
+  "pages": [
+   82
+  ],
+  "statement": "Determine whether each series converges or diverges. a. $\\sum_{n=0}^\\infty \\frac{n^2 2^{n+1}}{3^n}$ b. $\\sum_{n=1}^\\infty \\frac{n^n}{n!}$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.6",
+  "n": "3",
+  "title": "A failure of the Ratio Test",
+  "page": 83,
+  "pages": [
+   83,
+   84
+  ],
+  "statement": "Determine the convergence or divergence of $\\sum_{n=1}^\\infty (-1)^n \\frac{\\sqrt{n}}{n+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.6",
+  "n": "9.18",
+  "title": "Root Test",
+  "page": 85,
+  "pages": [
+   85
+  ],
+  "statement": "Let $\\sum a_n$ be a series. 1. $\\sum a_n$ converges absolutely if $\\lim_{n\\to\\infty}\\sqrt[n]{|a_n|} < 1$. 2. $\\sum a_n$ diverges if $\\lim_{n\\to\\infty}\\sqrt[n]{|a_n|} > 1$ or $\\lim_{n\\to\\infty}\\sqrt[n]{|a_n|} = \\infty$. 3. The Root Test is inconclusive if $\\lim_{n\\to\\infty}\\sqrt[n]{|a_n|} = 1$.",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "同頁 Remark: The Root Test is always inconclusive for any $p$-series."
+ },
+ {
+  "kind": "example",
+  "sec": "9.6",
+  "n": "4",
+  "title": "Using the Root Test",
+  "page": 86,
+  "pages": [
+   86
+  ],
+  "statement": "Determine the convergence or divergence of $\\sum_{n=1}^\\infty \\frac{e^{2n}}{n^n}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.6",
+  "n": "5",
+  "title": "Applying the strategies for testing series",
+  "page": 88,
+  "pages": [
+   88,
+   89
+  ],
+  "statement": "Determine the convergence or divergence of a. $\\sum_{n=1}^\\infty \\frac{n+1}{3n+1}$ b. $\\sum_{n=1}^\\infty \\left(\\frac{\\pi}{6}\\right)^n$ c. $\\sum_{n=1}^\\infty ne^{-n^2}$ d. $\\sum_{n=1}^\\infty \\frac{1}{3n+1}$ e. $\\sum_{n=1}^\\infty (-1)^n \\frac{3}{4n+1}$ f. $\\sum_{n=1}^\\infty \\frac{n!}{10^n}$ g. $\\sum_{n=1}^\\infty \\left(\\frac{n+1}{2n+1}\\right)^n$",
+  "parts": 7,
+  "answer": null,
+  "fig": null,
+  "note": null
+ }
+]

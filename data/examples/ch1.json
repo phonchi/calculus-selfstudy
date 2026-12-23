@@ -1,0 +1,740 @@
+[
+ {
+  "kind": "example",
+  "sec": "1.2",
+  "n": "1",
+  "title": "Estimating a limit numerically",
+  "page": 19,
+  "pages": [
+   19,
+   20
+  ],
+  "statement": "Evaluate the function $f(x)=x/(\\sqrt{x+1}-1)$ at several points near $x=0$ and use the results to estimate the limit $\\lim_{x\\to0}\\frac{x}{\\sqrt{x+1}-1}$.",
+  "parts": 1,
+  "answer": "The table lists the values of $f(x)$ for several $x$-values near 0. From the results shown in the table, you can estimate the limit to be 2. (Table: $x=-0.01,-0.001,-0.0001,0.0001,0.001,0.01$; $f(x)=1.99499,1.99950,1.99995,2.00005,2.00050,2.00499$)",
+  "fig": "數值表；Figure 7：f 的圖形，在 x=0 處有洞",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.2",
+  "n": "2",
+  "title": "Finding a limit",
+  "page": 21,
+  "pages": [
+   21
+  ],
+  "statement": "Find the limit of $f(x)$ as $x$ approaches 2, where $f$ is defined as $f(x)=\\begin{cases}1,&x\\ne2\\\\0,&x=2\\end{cases}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.2",
+  "n": "3",
+  "title": "Behavior that differs from the right and from the left",
+  "page": 22,
+  "pages": [
+   22,
+   23
+  ],
+  "statement": "Show that the limit $\\lim_{x\\to0}\\frac{|x|}{x}$ does not exist.",
+  "parts": 1,
+  "answer": "Because $|x|/x$ approaches a different number from the right side of 0 than it approaches from the left side, the limit $\\lim_{x\\to0}|x|/x$ does not exist.",
+  "fig": "Figure 8：f(x)=|x|/x，右側為 1、左側為 -1，標出 ±δ",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.2",
+  "n": "4",
+  "title": "Unbounded behavior",
+  "page": 24,
+  "pages": [
+   24,
+   25
+  ],
+  "statement": "Discuss the existence of the limit $\\lim_{x\\to0}\\frac{1}{x^2}$.",
+  "parts": 1,
+  "answer": "(Figure 9 caption) $\\lim_{x\\to0}1/x^2$ does not exist.",
+  "fig": "Figure 9：f(x)=1/x^2 在 0 附近無界",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.2",
+  "n": "5",
+  "title": "Oscillating behavior",
+  "page": 26,
+  "pages": [
+   26,
+   27
+  ],
+  "statement": "Discuss the existence of the limit $\\lim_{x\\to0}\\sin\\frac1x$.",
+  "parts": 1,
+  "answer": "Table: $x=2/\\pi,\\,2/3\\pi,\\,2/5\\pi,\\,2/7\\pi,\\,2/9\\pi,\\,2/11\\pi$; $\\sin(1/x)=1,-1,1,-1,1,-1$; as $x\\to0$: Limit does not exist.",
+  "fig": "數值表；Figure 10：sin(1/x) 在 0 附近振盪",
+  "note": "表頭 $2/3\\pi$ 等意指 $2/(3\\pi)$"
+ },
+ {
+  "kind": "definition",
+  "sec": "1.2",
+  "n": "1.1",
+  "title": "Limit",
+  "page": 31,
+  "pages": [
+   31
+  ],
+  "statement": "Let $f$ be a function defined on an open interval containing $c$ (except possibly at $c$) and let $L$ be a real number. The statement $\\lim_{x\\to c}f(x)=L$ means that for each $\\varepsilon>0$ there exists a $\\delta>0$ such that if $0<|x-c|<\\delta$, then $|f(x)-L|<\\varepsilon$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.30）ε-δ 帶狀圖",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.3",
+  "n": "1.1",
+  "title": "Some basic limits",
+  "page": 33,
+  "pages": [
+   33
+  ],
+  "statement": "Let $b$ and $c$ be real numbers and let $n$ be a positive integer. 1. $\\lim_{x\\to c}b=b$ 2. $\\lim_{x\\to c}x=c$ 3. $\\lim_{x\\to c}x^n=c^n$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "1",
+  "title": "Evaluating basic limits",
+  "page": 34,
+  "pages": [
+   34
+  ],
+  "statement": "a. $\\lim_{x\\to2}3$ b. $\\lim_{x\\to-4}x$ c. $\\lim_{x\\to2}x^2$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.3",
+  "n": "1.2",
+  "title": "Properties of limits",
+  "page": 34,
+  "pages": [
+   34
+  ],
+  "statement": "Let $b$ and $c$ be real numbers, let $n$ be a positive integer, and let $f$ and $g$ be functions with the following limits. $\\lim_{x\\to c}f(x)=L$ and $\\lim_{x\\to c}g(x)=K$. 1. Scalar multiple: $\\lim_{x\\to c}[bf(x)]=bL$ 2. Sum or difference: $\\lim_{x\\to c}[f(x)\\pm g(x)]=L\\pm K$ 3. Product: $\\lim_{x\\to c}[f(x)g(x)]=LK$ 4. Quotient: $\\lim_{x\\to c}\\frac{f(x)}{g(x)}=\\frac LK$, provided $K\\ne0$ 5. Power: $\\lim_{x\\to c}[f(x)]^n=L^n$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "2",
+  "title": "The limit of a polynomial",
+  "page": 35,
+  "pages": [
+   35
+  ],
+  "statement": "Find the limit: $\\lim_{x\\to2}(4x^2+3)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.3",
+  "n": "1.3",
+  "title": "Limits of polynomial and rational functions",
+  "page": 36,
+  "pages": [
+   36
+  ],
+  "statement": "If $p$ is a polynomial function and $c$ is a real number, then $\\lim_{x\\to c}p(x)=p(c)$. If $r$ is a rational function given by $r(x)=p(x)/q(x)$ and $c$ is a real number such that $q(c)\\ne0$, then $\\lim_{x\\to c}r(x)=r(c)=\\frac{p(c)}{q(c)}$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "3",
+  "title": "The limit of a rational function",
+  "page": 37,
+  "pages": [
+   37
+  ],
+  "statement": "Find the limit: $\\lim_{x\\to1}\\frac{x^2+x+2}{x+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.3",
+  "n": "1.4",
+  "title": "The limit of a function involving a radical",
+  "page": 38,
+  "pages": [
+   38
+  ],
+  "statement": "Let $n$ be a positive integer. The following limit is valid for all $c$ if $n$ is odd, and is valid for $c>0$ if $n$ is even. $\\lim_{x\\to c}\\sqrt[n]{x}=\\sqrt[n]{c}$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.3",
+  "n": "1.5",
+  "title": "The limit of a composite function",
+  "page": 38,
+  "pages": [
+   38
+  ],
+  "statement": "If $f$ and $g$ are functions such that $\\lim_{x\\to c}g(x)=L$ and $\\lim_{x\\to L}f(x)=f(L)$, then $\\lim_{x\\to c}f(g(x))=f\\left(\\lim_{x\\to c}g(x)\\right)=f(L)$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "4",
+  "title": "The limit of a composite function",
+  "page": 39,
+  "pages": [
+   39
+  ],
+  "statement": "Find the limit. a. $\\lim_{x\\to0}\\sqrt{x^2+4}$ b. $\\lim_{x\\to3}\\sqrt[3]{2x^2-10}$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.3",
+  "n": "1.6",
+  "title": "Limits of trigonometric functions",
+  "page": 40,
+  "pages": [
+   40
+  ],
+  "statement": "Let $c$ be a real number in the domain of the given trigonometric function. 1. $\\lim_{x\\to c}\\sin x=\\sin c$ 2. $\\lim_{x\\to c}\\cos x=\\cos c$ 3. $\\lim_{x\\to c}\\tan x=\\tan c$ 4. $\\lim_{x\\to c}\\cot x=\\cot c$ 5. $\\lim_{x\\to c}\\sec x=\\sec c$ 6. $\\lim_{x\\to c}\\csc x=\\csc c$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "5",
+  "title": "Limits of trigonometric functions",
+  "page": 40,
+  "pages": [
+   40
+  ],
+  "statement": "a. $\\lim_{x\\to0}\\tan x$ b. $\\lim_{x\\to\\pi}(x\\cos x)$ c. $\\lim_{x\\to0}\\sin^2x$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.3",
+  "n": "1.7",
+  "title": "Functions that agree at all but one point",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "statement": "Let $c$ be a real number and let $f(x)=g(x)$ for all $x\\ne c$ in an open interval containing $c$. If the limit of $g(x)$ as $x$ approaches $c$ exists, then the limit of $f(x)$ also exists and $\\lim_{x\\to c}f(x)=\\lim_{x\\to c}g(x)$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "6",
+  "title": "Finding the limit of a function",
+  "page": 42,
+  "pages": [
+   42
+  ],
+  "statement": "Find the limit: $\\lim_{x\\to1}\\frac{x^3-1}{x-1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "7",
+  "title": "Dividing out technique",
+  "page": 44,
+  "pages": [
+   44
+  ],
+  "statement": "Find the limit: $\\lim_{x\\to-3}\\frac{x^2+x-6}{x+3}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "8",
+  "title": "Rationalizing technique",
+  "page": 45,
+  "pages": [
+   45,
+   46
+  ],
+  "statement": "Find the limit: $\\lim_{x\\to0}\\frac{\\sqrt{x+1}-1}{x}$.",
+  "parts": 1,
+  "answer": "(Figure 11 caption) The limit of $f(x)=\\frac{\\sqrt{x+1}-1}{x}$ as $x$ approaches 0 is $\\frac12$.",
+  "fig": "數值表與 Figure 11：f 的圖形，在 x=0 處有洞",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.3",
+  "n": "1.8",
+  "title": "The Squeeze Theorem",
+  "page": 49,
+  "pages": [
+   49
+  ],
+  "statement": "If $h(x)\\le f(x)\\le g(x)$ for all $x$ in an open interval containing $c$, except possibly at $c$ itself, and if $\\lim_{x\\to c}h(x)=L=\\lim_{x\\to c}g(x)$ then $\\lim_{x\\to c}f(x)$ exists and is equal to $L$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.48）Figure 12：f 夾在 g 與 h 之間",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.3",
+  "n": "1.9",
+  "title": "Two special trigonometric limits",
+  "page": 50,
+  "pages": [
+   50,
+   51,
+   52
+  ],
+  "statement": "1. $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ 2. $\\lim_{x\\to0}\\frac{1-\\cos x}{x}=0$",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 13：單位圓扇形夾在兩個三角形之間",
+  "note": "p.50–52 印有第 1 式的證明；第 2 式證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "9",
+  "title": "A limit involving a trigonometric function",
+  "page": 53,
+  "pages": [
+   53
+  ],
+  "statement": "Find the limit: $\\lim_{x\\to0}\\frac{\\tan x}{x}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.3",
+  "n": "10",
+  "title": "A limit involving a trigonometric function",
+  "page": 54,
+  "pages": [
+   54
+  ],
+  "statement": "Find the limit: $\\lim_{x\\to0}\\frac{\\sin4x}{x}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "1.4",
+  "n": "1.2",
+  "title": "Continuity",
+  "page": 58,
+  "pages": [
+   58
+  ],
+  "statement": "Continuity at a point: A function $f$ is continuous at $c$ if the following three conditions are met. (1) $f(c)$ is defined. (2) $\\lim_{x\\to c}f(x)$ exists. (3) $\\lim_{x\\to c}f(x)=f(c)$. Continuity on an open interval: A function is continuous on an open interval $(a,b)$ if it is continuous at each point in the interval. Continuity on $\\mathbb{R}$: A function that is continuous on the entire real line $(-\\infty,\\infty)$ is everywhere continuous.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.56）Figure 14：三種不連續的情形",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.4",
+  "n": "1",
+  "title": "Continuity of a function",
+  "page": 60,
+  "pages": [
+   60,
+   61,
+   62,
+   63
+  ],
+  "statement": "Discuss the continuity of each function. a. $f(x)=\\frac1x$ b. $g(x)=\\frac{x^2-1}{x-1}$ c. $h(x)=\\begin{cases}x+1,&x\\le0\\\\x^2+1,&x>0\\end{cases}$ d. $y=\\sin x$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "1.4",
+  "n": "1.3",
+  "title": "One-sided limit, c.f. definition 1.1",
+  "page": 66,
+  "pages": [
+   66
+  ],
+  "statement": "Let $f$ be a function defined on an open interval containing $c$ (except possibly at $c$) and let $L$ be a real number. The statement $\\lim_{x\\to c^+}f(x)=L$ means that for each $\\varepsilon>0$ there exists a $\\delta>0$ such that if $c<x<c+\\delta$, then $|f(x)-L|<\\varepsilon$. To define the limit from the left, replace $c<x<c+\\delta$ with $c-\\delta<x<c$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.64）Figure 15：右極限與左極限",
+  "note": "前提要求 f 在包含 c 的開區間有定義，比單邊極限所需更強（右極限只需在 c 右側有定義；同節 Example 2 在 -2 左側即無定義）"
+ },
+ {
+  "kind": "example",
+  "sec": "1.4",
+  "n": "2",
+  "title": "A one-sided limit",
+  "page": 67,
+  "pages": [
+   67
+  ],
+  "statement": "Find the limit of $f(x)=\\sqrt{4-x^2}$ as $x$ approaches $-2$ from the right.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.4",
+  "n": "3",
+  "title": "The greatest integer function",
+  "page": 68,
+  "pages": [
+   68
+  ],
+  "statement": "Find the limit of $f(x)=\\lfloor x\\rfloor$ as $x$ approaches 0 from the left and from the right.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "同頁上方定義 $\\lfloor x\\rfloor$ = greatest integer $n$ such that $n\\le x$"
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.4",
+  "n": "1.10",
+  "title": "The existence of a limit",
+  "page": 69,
+  "pages": [
+   69
+  ],
+  "statement": "Let $f$ be a function and let $c$ and $L$ be real numbers. The limit of $f(x)$ as $x$ approaches $c$ is $L$ if and only if $\\lim_{x\\to c^-}f(x)=L$ and $\\lim_{x\\to c^+}f(x)=L$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "1.4",
+  "n": "1.4",
+  "title": "Continuity on a closed interval",
+  "page": 69,
+  "pages": [
+   69,
+   70
+  ],
+  "statement": "A function $f$ is continuous on the closed interval $[a,b]$ if it is continuous on the open interval $(a,b)$ and $\\lim_{x\\to a^+}f(x)=f(a)$ and $\\lim_{x\\to b^-}f(x)=f(b)$. The function $f$ is continuous from the right at $a$ and continuous from the left at $b$ (see Figure 16).",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 16：閉區間上的連續函數",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.4",
+  "n": "4",
+  "title": "Continuity on a closed interval",
+  "page": 71,
+  "pages": [
+   71
+  ],
+  "statement": "Discuss the continuity of $f(x)=\\sqrt{1-x^2}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.4",
+  "n": "1.11",
+  "title": "Properties of continuity, c.f. Theorem 1.2",
+  "page": 72,
+  "pages": [
+   72
+  ],
+  "statement": "If $b$ is a real number and $f$ and $g$ are continuous at $x=c$, then the following functions are also continuous at $c$. (1) Scalar multiple: $bf$ (2) Sum or difference: $f\\pm g$ (3) Product: $fg$ (4) Quotient: $\\frac fg$, if $g(c)\\ne0$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.4",
+  "n": "6",
+  "title": "Applying properties of continuity",
+  "page": 73,
+  "pages": [
+   73
+  ],
+  "statement": "By Theorem 1.11, it follows that each of the functions below is continuous at every point in its domain. $f(x)=x+\\sin x,\\quad f(x)=3\\tan x,\\quad f(x)=\\frac{x^2+1}{\\cos x}$.",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "說明型例題，結果已含於 statement"
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.4",
+  "n": "1.12",
+  "title": "Continuity of a composite function",
+  "page": 74,
+  "pages": [
+   74
+  ],
+  "statement": "If $g$ is continuous at $c$ and $f$ is continuous at $g(c)$, then the composite function given by $(f\\circ g)(x)=f(g(x))$ is continuous at $c$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.4",
+  "n": "7",
+  "title": "Testing for continuity",
+  "page": 75,
+  "pages": [
+   75,
+   76,
+   77
+  ],
+  "statement": "Describe the interval(s) on which each function is continuous. a. $f(x)=\\tan x$ b. $g(x)=\\begin{cases}\\sin\\frac1x,&x\\ne0\\\\0,&x=0\\end{cases}$ c. $h(x)=\\begin{cases}x\\sin\\frac1x,&x\\ne0\\\\0,&x=0\\end{cases}$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.4",
+  "n": "1.13",
+  "title": "The Intermediate Value Theorem",
+  "page": 78,
+  "pages": [
+   78
+  ],
+  "statement": "If $f$ is continuous on the closed interval $[a,b]$, $f(a)\\ne f(b)$, and $k$ is any number between $f(a)$ and $f(b)$, then there is at least one number $c$ in $[a,b]$ such that $f(c)=k$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.80）Figure 17：三個 c 使 f(c)=k；（p.81）Figure 18：不連續的反例",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.4",
+  "n": "8",
+  "title": "An application of the Intermediate Value Theorem",
+  "page": 82,
+  "pages": [
+   82
+  ],
+  "statement": "Use the Intermediate Value Theorem to show that the polynomial function $f(x)=x^3+2x-1$ has a zero in the interval $[0,1]$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "1.5",
+  "n": "1.5",
+  "title": "Infinite limit, c.f. definition 1.1",
+  "page": 87,
+  "pages": [
+   87,
+   88
+  ],
+  "statement": "Let $f$ be a function that is defined at every real number in some open interval containing $c$ (except possibly at $c$ itself). The statement $\\lim_{x\\to c}f(x)=\\infty$ means that for each $M>0$ there exists a $\\delta>0$ such that $f(x)>M$ whenever $0<|x-c|<\\delta$ (see Figure 20). Similarly, the statement $\\lim_{x\\to c}f(x)=-\\infty$ means that for each $N<0$ there exists a $\\delta>0$ such that $f(x)<N$ whenever $0<|x-c|<\\delta$. To define the infinite limit from the left, replace $0<|x-c|<\\delta$ by $c-\\delta<x<c$. To define the infinite limit from the right, replace $0<|x-c|<\\delta$ by $c<x<c+\\delta$.",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 20：M 與 δ 的示意圖",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.5",
+  "n": "1",
+  "title": "Determining infinite limits from a graph",
+  "page": 89,
+  "pages": [
+   89,
+   90
+  ],
+  "statement": "Determine the limit of each function shown in Figure 21 as $x$ approaches 1 from the left and from the right.",
+  "parts": 2,
+  "answer": null,
+  "fig": "Figure 21：$f(x)=\\frac{1}{(x-1)^2}$ 與 $f(x)=\\frac{-1}{x-1}$，皆以 x=1 為漸近線",
+  "note": "題目依賴圖中函數"
+ },
+ {
+  "kind": "definition",
+  "sec": "1.5",
+  "n": "1.6",
+  "title": "Vertical asymptote",
+  "page": 91,
+  "pages": [
+   91
+  ],
+  "statement": "If $f(x)$ approaches infinity (or negative infinity) as $x$ approaches $c$ from the right or the left, then the line $x=c$ is a vertical asymptote of the graph of $f$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.5",
+  "n": "1.14",
+  "title": "Vertical asymptotes",
+  "page": 91,
+  "pages": [
+   91
+  ],
+  "statement": "Let $f$ and $g$ be continuous on an open interval containing $c$. If $f(c)\\ne0$, $g(c)=0$, and there exists an open interval containing $c$ such that $g(x)\\ne0$ for all $x\\ne c$ in the interval, then the graph of the function given by $h(x)=\\frac{f(x)}{g(x)}$ has a vertical asymptote at $x=c$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.5",
+  "n": "2",
+  "title": "Find vertical asymptotes",
+  "page": 92,
+  "pages": [
+   92,
+   93,
+   94
+  ],
+  "statement": "Determine all vertical asymptotes of the graph of each function. a. $f(x)=\\frac{1}{2(x+1)}$ b. $f(x)=\\frac{x^2+1}{x^2-1}$ c. $f(x)=\\cot x$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.5",
+  "n": "3",
+  "title": "A rational function with common factors",
+  "page": 95,
+  "pages": [
+   95,
+   96
+  ],
+  "statement": "Determine all vertical asymptotes of the graph of $h(x)=\\frac{x^2+2x-8}{x^2-4}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.5",
+  "n": "4",
+  "title": "Determining infinite limits",
+  "page": 97,
+  "pages": [
+   97
+  ],
+  "statement": "Find each limit $\\lim_{x\\to1^-}\\frac{x^2-3x}{x-1}$ and $\\lim_{x\\to1^+}\\frac{x^2-3x}{x-1}$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "1.5",
+  "n": "1.15",
+  "title": "Properties of infinite limits",
+  "page": 98,
+  "pages": [
+   98
+  ],
+  "statement": "Let $c$ and $L$ be real numbers and let $f$ and $g$ be functions such that $\\lim_{x\\to c}f(x)=\\infty$ and $\\lim_{x\\to c}g(x)=L$. (1) Sum or difference: $\\lim_{x\\to c}[f(x)\\pm g(x)]=\\infty$ (2) Product: $\\lim_{x\\to c}[f(x)g(x)]=\\infty,\\ L>0$; $\\lim_{x\\to c}[f(x)g(x)]=-\\infty,\\ L<0$ (3) Quotient: $\\lim_{x\\to c}\\frac{g(x)}{f(x)}=0$. Similar properties hold for one-sided limits and for functions for which the limit of $f(x)$ as $x$ approaches $c$ is $-\\infty$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "1.5",
+  "n": "5",
+  "title": "Determining limits",
+  "page": 99,
+  "pages": [
+   99
+  ],
+  "statement": "a. $\\lim_{x\\to0}\\left(1+\\frac{1}{x^2}\\right)$ b. $\\lim_{x\\to1^-}\\frac{x^2+1}{\\cot\\pi x}$ c. $\\lim_{x\\to0^+}3\\cot x$ d. $\\lim_{x\\to0^-}\\left(x^2+\\frac1x\\right)$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ }
+]

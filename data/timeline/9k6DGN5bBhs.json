@@ -1,0 +1,43 @@
+{
+  "video": "9k6DGN5bBhs",
+  "deck": "ch1",
+  "step": 5,
+  "segments": [
+    {
+      "page": 95,
+      "start": 0,
+      "end": 45,
+      "score": 0.941
+    },
+    {
+      "page": 97,
+      "start": 45,
+      "end": 172,
+      "score": 0.96
+    },
+    {
+      "page": 98,
+      "start": 172,
+      "end": 254,
+      "score": 0.939
+    },
+    {
+      "page": 99,
+      "start": 254,
+      "end": 630,
+      "score": 0.95
+    },
+    {
+      "page": null,
+      "start": 630,
+      "end": 2735,
+      "score": 0.0
+    }
+  ],
+  "first": {
+    "95": 0,
+    "97": 45,
+    "98": 172,
+    "99": 254
+  }
+}

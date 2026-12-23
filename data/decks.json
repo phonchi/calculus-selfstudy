@@ -1,0 +1,108 @@
+{
+ "chP": {
+  "url": "https://phonchi.github.io/nsysu-calculus1/static_files/presentations/Ch0_Slidehandout.pdf"
+ },
+ "ch1": {
+  "url": "https://phonchi.github.io/nsysu-calculus1/static_files/presentations/Calculus_Chapter1.pdf"
+ },
+ "ee1": {
+  "url": "https://phonchi.github.io/nsysu-EE1003A/static_files/presentations/Calculus_Chapter1.pdf",
+  "year": "2021 秋"
+ },
+ "ch2": {
+  "url": "https://phonchi.github.io/nsysu-calculus1/static_files/presentations/Calculus_Chapter2.pdf"
+ },
+ "ee2": {
+  "url": "https://phonchi.github.io/nsysu-EE1003A/static_files/presentations/Calculus_Chapter2.pdf",
+  "year": "2021 秋"
+ },
+ "ch3": {
+  "url": "https://phonchi.github.io/nsysu-calculus1/static_files/presentations/Calculus_Chapter3.pdf"
+ },
+ "ee3": {
+  "url": "https://phonchi.github.io/nsysu-EE1003A/static_files/presentations/Calculus_Chapter3.pdf",
+  "year": "2021 秋"
+ },
+ "ch4": {
+  "url": "https://phonchi.github.io/nsysu-calculus1/static_files/presentations/Calculus_Chapter4.pdf"
+ },
+ "ee4": {
+  "url": "https://phonchi.github.io/nsysu-EE1003A/static_files/presentations/Calculus_Chapter4.pdf",
+  "year": "2021 秋"
+ },
+ "ch5": {
+  "url": "https://phonchi.github.io/nsysu-calculus1/static_files/presentations/Calculus_Chapter5.pdf"
+ },
+ "ee5": {
+  "url": "https://phonchi.github.io/nsysu-EE1003A/static_files/presentations/Calculus_Chapter5.pdf",
+  "year": "2021 秋"
+ },
+ "ch7": {
+  "url": "https://phonchi.github.io/nsysu-calculus1/static_files/presentations/Calculus_Chapter7.pdf"
+ },
+ "ee7": {
+  "url": "https://phonchi.github.io/nsysu-EE1003A/static_files/presentations/Calculus_Chapter7.pdf",
+  "year": "2021 秋"
+ },
+ "ch8": {
+  "url": "https://phonchi.github.io/nsysu-calculus2/static_files/presentations/Calculus_Chapter8.pdf"
+ },
+ "ch9": {
+  "url": "https://phonchi.github.io/nsysu-calculus2/static_files/presentations/Calculus_Chapter9.pdf"
+ },
+ "ch10": {
+  "url": "https://phonchi.github.io/nsysu-calculus2/static_files/presentations/Calculus_Chapter10.pdf"
+ },
+ "ch11": {
+  "url": "https://phonchi.github.io/nsysu-calculus2/static_files/presentations/Calculus_Chapter11.pdf"
+ },
+ "ch12": {
+  "url": "https://phonchi.github.io/nsysu-calculus2/static_files/presentations/Calculus_Chapter12.pdf"
+ },
+ "ch13": {
+  "url": "https://phonchi.github.io/nsysu-calculus2/static_files/presentations/Calculus_Chapter13.pdf"
+ },
+ "ch14": {
+  "url": "https://phonchi.github.io/nsysu-calculus2/static_files/presentations/Calculus_Chapter14.pdf"
+ },
+ "ch15": {
+  "url": "https://phonchi.github.io/nsysu-calculus2/static_files/presentations/Calculus_Chapter15.pdf"
+ },
+ "ee8": {
+  "url": "https://phonchi.github.io/nsysu-EE1003A/static_files/presentations/Calculus_Chapter8.pdf",
+  "year": "2021 秋"
+ },
+ "ee10": {
+  "url": "https://phonchi.github.io/nsysu-EE1004A/static_files/presentations/Calculus_Chapter10.pdf",
+  "year": "2022 春"
+ },
+ "ee11": {
+  "url": "https://phonchi.github.io/nsysu-EE1004A/static_files/presentations/Calculus_Chapter11.pdf",
+  "year": "2022 春"
+ },
+ "ee12": {
+  "url": "https://phonchi.github.io/nsysu-EE1004A/static_files/presentations/Calculus_Chapter12.pdf",
+  "year": "2022 春"
+ },
+ "ee13": {
+  "url": "https://phonchi.github.io/nsysu-EE1004A/static_files/presentations/Calculus_Chapter13.pdf",
+  "year": "2022 春"
+ },
+ "ee14": {
+  "url": "https://phonchi.github.io/nsysu-EE1004A/static_files/presentations/Calculus_Chapter14.pdf",
+  "year": "2022 春"
+ },
+ "ee9": {
+  "url": "https://phonchi.github.io/nsysu-EE1004A/static_files/assignments/Calculus_Chapter9.pdf",
+  "year": "2022 春"
+ },
+ "ch8_2024": {
+  "url": "https://phonchi.github.io/nsysu-calculus1-2024/static_files/presentations/Calculus_Chapter8.pdf",
+  "year": "2024 秋"
+ },
+ "ch9_2025": {
+  "url": "https://phonchi.github.io/nsysu-calculus2-2025/static_files/presentations/Calculus_Chapter9.pdf",
+  "year": "2025 春"
+ },
+ "ch13x": {}
+}

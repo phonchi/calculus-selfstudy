@@ -1,0 +1,20 @@
+[
+ {
+  "kind": "example",
+  "sec": "10.4",
+  "n": "5",
+  "title": "Finding horizontal and vertical tangent lines",
+  "page": 39,
+  "pages": [
+   39,
+   40
+  ],
+  "statement": "Find the horizontal and vertical tangent lines of $r=\\sin\\theta$, $0\\le\\theta\\le\\pi$.",
+  "parts": 1,
+  "answer": "Vertical tangent lines at $(\\sqrt2/2,\\pi/4)$ and $(\\sqrt2/2,3\\pi/4)$; horizontal tangent lines at $(0,0)$ and $(1,\\pi/2)$",
+  "fig": "圖 15：圓 r=sin θ，標出兩個水平切點與兩個鉛直切點",
+  "note": "講義的 $\\frac{dy}{d\\theta}=0$ 只列 $\\theta=0,\\frac{\\pi}{2}$；題目範圍含 $\\theta=\\pi$，該值也滿足，但對應同一點（極點），答案不受影響",
+  "year": "2022 春",
+  "worked": "Write the equation in parametric form: $x=r\\cos\\theta=\\sin\\theta\\cos\\theta$ and $y=r\\sin\\theta=\\sin^2\\theta$. Differentiate with respect to $\\theta$ and set each derivative equal to $0$: $\\frac{dx}{d\\theta}=\\cos^2\\theta-\\sin^2\\theta=\\cos2\\theta=0\\implies\\theta=\\frac{\\pi}{4},\\frac{3\\pi}{4}$; $\\frac{dy}{d\\theta}=2\\sin\\theta\\cos\\theta=\\sin2\\theta=0\\implies\\theta=0,\\frac{\\pi}{2}$. So the graph has vertical tangent lines at $(\\sqrt2/2,\\pi/4)$ and $(\\sqrt2/2,3\\pi/4)$, and horizontal tangent lines at $(0,0)$ and $(1,\\pi/2)$."
+ }
+]

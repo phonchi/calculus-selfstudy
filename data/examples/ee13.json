@@ -1,0 +1,130 @@
+[
+ {
+  "kind": "example",
+  "sec": "13.3",
+  "n": "4",
+  "title": "Finding the slopes of a surface in the x- and y-directions",
+  "page": 54,
+  "pages": [
+   54,
+   55
+  ],
+  "statement": "Find the slopes of the surface given by $f(x,y)=1-(x-1)^2-(y-2)^2$ at the point $(1,2,1)$ in the $x$-direction and in the $y$-direction.",
+  "parts": 1,
+  "answer": "$f_x(1,2)=0$ and $f_y(1,2)=0$",
+  "fig": "圖 19：開口向下的拋物面 f(x,y)=1-(x-1)^2-(y-2)^2，在頂點 (1,2,1) 畫出 x、y 兩方向的水平切線",
+  "note": "今年 ch13.pdf 沒有此題；ch13x.pdf（2026-05-24 版）第 54–55 頁有同題同解",
+  "year": "2022 春",
+  "worked": "The partial derivatives are $f_x(x,y)=-2(x-1)$ and $f_y(x,y)=-2(y-2)$. At $(1,2,1)$ the slopes are $f_x(1,2)=-2(1-1)=0$ and $f_y(1,2)=-2(2-2)=0$."
+ },
+ {
+  "kind": "example",
+  "sec": "13.3",
+  "n": "5",
+  "title": "Using partial derivatives to find rates of change",
+  "page": 56,
+  "pages": [
+   56,
+   57
+  ],
+  "statement": "The area of a parallelogram with adjacent sides $a$ and $b$ and included angle $\\theta$ is given by $A=ab\\sin\\theta$, as shown in Figure 20. a. Find the rate of change of $A$ with respect to $a$ for $a=10$, $b=20$, and $\\theta=\\frac{\\pi}{6}$. b. Find the rate of change of $A$ with respect to $\\theta$ for $a=10$, $b=20$, and $\\theta=\\frac{\\pi}{6}$.",
+  "parts": 2,
+  "answer": "a. $10$; b. $100\\sqrt3$",
+  "fig": "圖 20：底為 b、斜邊為 a、夾角 θ 的平行四邊形，高標為 a sin θ",
+  "note": "今年 ch13.pdf 沒有此題；ch13x.pdf（2026-05-24 版）第 56–57 頁有同題同解",
+  "year": "2022 春",
+  "worked": "a. Hold $b$ and $\\theta$ constant and differentiate with respect to $a$: $\\frac{\\partial A}{\\partial a}=b\\sin\\theta$, so $\\left.\\frac{\\partial A}{\\partial a}\\right|_{b=20,\\,\\theta=\\pi/6}=20\\sin\\frac{\\pi}{6}=10$. b. Hold $a$ and $b$ constant and differentiate with respect to $\\theta$: $\\frac{\\partial A}{\\partial\\theta}=ab\\cos\\theta$, so $\\left.\\frac{\\partial A}{\\partial\\theta}\\right|_{a=10,\\,b=20,\\,\\theta=\\pi/6}=200\\cos\\frac{\\pi}{6}=100\\sqrt3$."
+ },
+ {
+  "kind": "example",
+  "sec": "13.6",
+  "n": "6",
+  "title": "Finding the path of a heat-seeking particle",
+  "page": 116,
+  "pages": [
+   116,
+   117,
+   118
+  ],
+  "statement": "A heat-seeking particle is located at the point $(2,-3)$ on a metal plate whose temperature at $(x,y)$ is $T(x,y)=20-4x^2-y^2$. Find the path of the particle as it continuously moves in the direction of maximum temperature increase.",
+  "parts": 1,
+  "answer": "$x=\\frac{2}{81}y^4$",
+  "fig": "圖 36：T(x,y)=20-4x^2-y^2 的橢圓等溫線族，粒子路徑從 (2,-3) 彎向原點",
+  "note": "今年 ch13.pdf 沒有此題；ch13x.pdf（2026-05-24 版）第 116–118 頁有同題同解；溫度函數與同節 Example 5 相同",
+  "year": "2022 春",
+  "worked": "Let the path be $\\mathbf r(t)=x(t)\\,\\mathbf i+y(t)\\,\\mathbf j$, with tangent vector $\\mathbf r'(t)=\\frac{dx}{dt}\\,\\mathbf i+\\frac{dy}{dt}\\,\\mathbf j$. Because the particle seeks maximum temperature increase, $\\mathbf r'(t)$ and $\\nabla T(x,y)=-8x\\,\\mathbf i-2y\\,\\mathbf j$ have the same direction at each point of the path. So $-8x=k\\frac{dx}{dt}$ and $-2y=k\\frac{dy}{dt}$, where $k$ depends on $t$. Solving each for $dt/k$ and equating gives $\\frac{dx}{-8x}=\\frac{dy}{-2y}$, whose solution is $x=Cy^4$. Starting at $(2,-3)$ gives $C=2/81$, so the path is $x=\\frac{2}{81}y^4$."
+ },
+ {
+  "kind": "example",
+  "sec": "13.10",
+  "n": "1",
+  "title": "Using a Lagrange Multiplier with one constraint",
+  "page": 172,
+  "pages": [
+   172,
+   173
+  ],
+  "statement": "Find the maximum value of $f(x,y)=4xy$ where $x>0$ and $y>0$, subject to the constraint $(x^2/3^2)+(y^2/4^2)=1$.",
+  "parts": 1,
+  "answer": "The maximum value of $f$ is $f\\left(\\frac{3}{\\sqrt2},2\\sqrt2\\right)=24$",
+  "fig": null,
+  "note": "今年 ch13.pdf 沒有此題；ch13x.pdf（2026-05-24 版）第 172–173 頁有同題同解；第 165–168 頁以同一題（橢圓內接最大矩形，圖 53、54）引入 Lagrange 乘數法",
+  "year": "2022 春",
+  "worked": "Let $g(x,y)=\\frac{x^2}{3^2}+\\frac{y^2}{4^2}=1$. Equating $\\nabla f(x,y)=4y\\,\\mathbf i+4x\\,\\mathbf j$ and $\\lambda\\nabla g(x,y)=(2\\lambda x/9)\\,\\mathbf i+(\\lambda y/8)\\,\\mathbf j$ gives the system $4y=\\frac29\\lambda x$, $4x=\\frac18\\lambda y$, $\\frac{x^2}{3^2}+\\frac{y^2}{4^2}=1$. From the first equation $\\lambda=18y/x$; substituting into the second, $4x=\\frac18\\left(\\frac{18y}{x}\\right)y\\implies x^2=\\frac{9}{16}y^2$. Substituting into the third, $\\frac19\\left(\\frac{9}{16}y^2\\right)+\\frac1{16}y^2=1\\implies y^2=8$. So $y=\\pm2\\sqrt2$; because $y>0$, take $y=2\\sqrt2$. Then $x^2=\\frac{9}{16}(8)=\\frac92$ and $x=\\frac{3}{\\sqrt2}$. So the maximum value is $f\\left(\\frac{3}{\\sqrt2},2\\sqrt2\\right)=4\\left(\\frac{3}{\\sqrt2}\\right)(2\\sqrt2)=24$."
+ },
+ {
+  "kind": "example",
+  "sec": "13.10",
+  "n": "3",
+  "title": "Lagrange multipliers and three variables",
+  "page": 174,
+  "pages": [
+   174,
+   175
+  ],
+  "statement": "Find the minimum value of $f(x,y,z)=2x^2+y^2+3z^2$ (Objective function) subject to the constraint $2x-3y-4z=49$.",
+  "parts": 1,
+  "answer": "The minimum value is $f(3,-9,-4)=147$",
+  "fig": null,
+  "note": "今年 ch13.pdf 沒有此題；ch13x.pdf（2026-05-24 版）第 174–175 頁有同題同解；疑似筆誤：第 174 頁方程組右欄標註寫成 $f_x(x,y)=\\lambda g_x(x,y)$ 等，三變數應為 $(x,y,z)$",
+  "year": "2022 春",
+  "worked": "Let $g(x,y,z)=2x-3y-4z=49$. Because $\\nabla f(x,y,z)=4x\\,\\mathbf i+2y\\,\\mathbf j+6z\\,\\mathbf k$ and $\\lambda\\nabla g(x,y,z)=2\\lambda\\,\\mathbf i-3\\lambda\\,\\mathbf j-4\\lambda\\,\\mathbf k$, you obtain $4x=2\\lambda$, $2y=-3\\lambda$, $6z=-4\\lambda$, $2x-3y-4z=49$. The solution of this system is $x=3$, $y=-9$, $z=-4$. So the optimum value is $f(3,-9,-4)=2(3)^2+(-9)^2+3(-4)^2=147$. From the original function and constraint it is clear that $f(x,y,z)$ has no maximum, so this optimum value is a minimum."
+ },
+ {
+  "kind": "example",
+  "sec": "13.10",
+  "n": "4",
+  "title": "Optimization inside a region",
+  "page": 175,
+  "pages": [
+   175,
+   176
+  ],
+  "statement": "Find the extreme values of $f(x,y)=x^2+2y^2-2x+3$ (Objective function) subject to the constraint $x^2+y^2\\le10$.",
+  "parts": 1,
+  "answer": "Maximum of $24$ at $(-1,\\pm3)$ and minimum of $2$ at $(1,0)$",
+  "fig": null,
+  "note": "今年 ch13.pdf 沒有此題；ch13x.pdf（2026-05-24 版）第 175–176 頁有同題同解；講義只給邊界上乘數法的結果，沒有列出求解過程",
+  "year": "2022 春",
+  "worked": "Break the constraint into two cases. a. For points on the circle $x^2+y^2=10$, use Lagrange multipliers to find that the maximum value of $f(x,y)$ is $24$, occurring at $(-1,3)$ and at $(-1,-3)$. In a similar way, the minimum value on the circle is approximately $6.675$, occurring at $(\\sqrt{10},0)$. b. For points inside the circle, use the techniques of Section 13.8 to conclude that the function has a relative minimum of $2$ at $(1,0)$. Combining the two results, $f$ has a maximum of $24$ at $(-1,\\pm3)$ and a minimum of $2$ at $(1,0)$."
+ },
+ {
+  "kind": "example",
+  "sec": "13.10",
+  "n": "5",
+  "title": "Optimization with two constraints",
+  "page": 177,
+  "pages": [
+   177,
+   178,
+   179
+  ],
+  "statement": "Let $T(x,y,z)=20+2x+2y+z^2$ represent the temperature at each point on the sphere $x^2+y^2+z^2=11$. Find the extreme temperatures on the curve formed by the intersection of the plane $x+y+z=3$ and the sphere.",
+  "parts": 1,
+  "answer": "$T=25$ is the minimum temperature and $T=\\frac{91}{3}$ is the maximum temperature on the curve",
+  "fig": null,
+  "note": "今年 ch13.pdf 沒有此題；ch13x.pdf（2026-05-24 版）第 177–179 頁有同題同解",
+  "year": "2022 春",
+  "worked": "The two constraints are $g(x,y,z)=x^2+y^2+z^2=11$ and $h(x,y,z)=x+y+z=3$. Using $\\nabla T=2\\,\\mathbf i+2\\,\\mathbf j+2z\\,\\mathbf k$, $\\lambda\\nabla g=2\\lambda x\\,\\mathbf i+2\\lambda y\\,\\mathbf j+2\\lambda z\\,\\mathbf k$, $\\mu\\nabla h=\\mu\\,\\mathbf i+\\mu\\,\\mathbf j+\\mu\\,\\mathbf k$, write the system $2=2\\lambda x+\\mu$, $2=2\\lambda y+\\mu$, $2z=2\\lambda z+\\mu$, $x^2+y^2+z^2=11$, $x+y+z=3$. Subtracting the second equation from the first gives $\\lambda(x-y)=0$, $2z(1-\\lambda)-\\mu=0$, $x^2+y^2+z^2=11$, $x+y+z=3$. So $\\lambda=0$ or $x=y$. If $\\lambda=0$, the critical points are $(3,-1,1)$ and $(-1,3,1)$. If $\\lambda\\ne0$, then $x=y$ and the critical points occur when $x=y=(3\\pm2\\sqrt3)/3$ and $z=(3\\mp4\\sqrt3)/3$. Compare the temperatures at the four critical points: $T(3,-1,1)=T(-1,3,1)=25$, $T\\left(\\frac{3-2\\sqrt3}{3},\\frac{3-2\\sqrt3}{3},\\frac{3+4\\sqrt3}{3}\\right)=\\frac{91}{3}\\approx30.33$, $T\\left(\\frac{3+2\\sqrt3}{3},\\frac{3+2\\sqrt3}{3},\\frac{3-4\\sqrt3}{3}\\right)=\\frac{91}{3}\\approx30.33$. So $T=25$ is the minimum and $T=\\frac{91}{3}$ is the maximum temperature on the curve."
+ }
+]

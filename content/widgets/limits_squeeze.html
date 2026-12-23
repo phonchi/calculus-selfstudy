@@ -1,0 +1,5 @@
+<div class="viz-grid"><div id="limits_squeeze-g"></div><div id="limits_squeeze-c"></div></div><div class="status" id="limits_squeeze-s" aria-live="polite"></div>
+<script>(()=>{const F={'sin(1/x)':{f:x=>Math.sin(1/x),b:()=>1,m:1},'x sin(1/x)':{f:x=>x*Math.sin(1/x),b:x=>Math.abs(x),m:0},'x² sin(1/x)':{f:x=>x*x*Math.sin(1/x),b:x=>x*x,m:0}};CG.calc.limits_squeeze=F;const{C,fmt}=CG;let k='x sin(1/x)',z=0,p;
+function draw(){const o=F[k],r=10**(-z/10),h=k==='sin(1/x)'?1.5:r*1.15;p=CG.plot('limits_squeeze-g',{x:[-r,r],y:[-h,h],label:'夾在上下界之間的函數',nx:4,ny:4,xfmt:v=>+v.toPrecision(2)+'',yfmt:v=>+v.toPrecision(2)+''});p.fn(o.f,{breaks:[0],n:9000,width:1.3});p.fn(o.b,{color:C.green});p.fn(x=>-o.b(x),{color:C.green});if(o.m===0)p.dot(0,0,{hollow:1});
+CG.$('limits_squeeze-s').innerHTML=o.m===0?`在 0 < |x| ≤ ${fmt(r,4)} 內，|f(x)| ≤ ${+o.b(r).toPrecision(2)}。上下界一起擠到 0，中間的函數只能跟著到 0。`:`上下界是 1 和 −1，放大多少倍都不會合攏。夾擠定理用不上，這個極限也確實不存在。`}
+const c='limits_squeeze-c';CG.choice(c,Object.keys(F).map(n=>[n,n]),n=>{k=n;draw()})(1);CG.slider(c,{label:'往 0 放大',min:0,max:20,step:1,value:0,fmt:v=>fmt(10**(v/10),0)+' 倍',on:v=>{z=v;draw()}})})()</script>

@@ -1,0 +1,793 @@
+[
+ {
+  "kind": "definition",
+  "sec": "2.1",
+  "n": "2.1",
+  "title": "Tangent line with slope $m$",
+  "page": 6,
+  "pages": [
+   6
+  ],
+  "statement": "If $f$ is defined on an open interval containing $c$, and if the limit $\\lim_{\\Delta x\\to0}\\frac{\\Delta y}{\\Delta x}=\\lim_{\\Delta x\\to0}\\frac{f(c+\\Delta x)-f(c)}{\\Delta x}=m$ exists, then the line passing through $(c,f(c))$ with slope $m$ is the tangent line to the graph of $f$ at the point $(c,f(c))$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.5）割線圖",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.1",
+  "n": "1",
+  "title": "The slope of the graph of a linear function",
+  "page": 7,
+  "pages": [
+   7
+  ],
+  "statement": "Find the slope of the graph of $f(x)=2x-3$ at the point $(2,1)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.1",
+  "n": "2",
+  "title": "Tangent lines to the graph of a nonlinear function",
+  "page": 8,
+  "pages": [
+   8
+  ],
+  "statement": "Find the slopes of the tangent lines to the graph of $f(x)=x^2+1$ at the points $(0,1)$ and $(-1,2)$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "2.1",
+  "n": "2.2",
+  "title": "The derivative of a function",
+  "page": 10,
+  "pages": [
+   10
+  ],
+  "statement": "The derivative of $f$ at $x$ is given by $f'(x)=\\lim_{\\Delta x\\to0}\\frac{f(x+\\Delta x)-f(x)}{\\Delta x}$ provided the limit exists. For all $x$ for which this limit exists, $f'$ is a function of $x$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.1",
+  "n": "3",
+  "title": "Finding the derivative by the limit process",
+  "page": 13,
+  "pages": [
+   13
+  ],
+  "statement": "Find the derivative of $f(x)=x^3+2x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.1",
+  "n": "4",
+  "title": "Using the derivative to find the slope at a point",
+  "page": 14,
+  "pages": [
+   14,
+   15
+  ],
+  "statement": "Find $f'(x)$ for $f(x)=\\sqrt x$. Then find the slopes of the graph of $f$ at the points $(1,1)$ and $(4,2)$. Discuss the behavior of $f$ at $(0,0)$.",
+  "parts": 3,
+  "answer": "(figure labels) $m=\\frac12$ at $(1,1)$; $m=\\frac14$ at $(4,2)$",
+  "fig": "$f(x)=\\sqrt x$ 與 (1,1)、(4,2) 兩點的切線",
+  "note": "答案只有圖上標的斜率，其餘留白"
+ },
+ {
+  "kind": "example",
+  "sec": "2.1",
+  "n": "6",
+  "title": "A graph with a sharp turn",
+  "page": 20,
+  "pages": [
+   20
+  ],
+  "statement": "The function $f(x)=|x-2|$ is continuous at $x=2$. Discuss the behavior of its differentiability.",
+  "parts": 1,
+  "answer": null,
+  "fig": "f(x)=|x-2| 的圖形，左側標 m=-1、右側標 m=1",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.1",
+  "n": "7",
+  "title": "A graph with a vertical tangent line",
+  "page": 21,
+  "pages": [
+   21
+  ],
+  "statement": "The function $f(x)=x^{1/3}$ is continuous at $x=0$. Discuss the behavior of its differentiability.",
+  "parts": 1,
+  "answer": null,
+  "fig": "f(x)=x^{1/3} 的圖形，原點處鉛直切線",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.1",
+  "n": "2.1",
+  "title": "Differentiability implies continuity",
+  "page": 22,
+  "pages": [
+   22
+  ],
+  "statement": "If $f$ is differentiable at $x=c$, then $f$ is continuous at $x=c$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白"
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.2",
+  "n": "2.2",
+  "title": "The Constant Rule",
+  "page": 25,
+  "pages": [
+   25
+  ],
+  "statement": "The derivative of a constant function is 0. That is, if $c$ is a real number $\\frac{d}{dx}[c]=0$.",
+  "parts": null,
+  "answer": null,
+  "fig": "水平線 f(x)=c，斜率為 0",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.2",
+  "n": "1",
+  "title": "Using the Constant Rule",
+  "page": 26,
+  "pages": [
+   26
+  ],
+  "statement": "Function: a. $y=7$ b. $f(x)=0$ c. $s(t)=-3$ d. $y=k\\pi^2$, $k$ is constant",
+  "parts": 4,
+  "answer": "Derivative: a. $\\frac{dy}{dx}=0$ b. $f'(x)=0$ c. $s'(t)=0$ d. $y'=0$",
+  "fig": null,
+  "note": "原為 Function / Derivative 對照表"
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.2",
+  "n": "2.3",
+  "title": "The Power Rule",
+  "page": 28,
+  "pages": [
+   28,
+   29
+  ],
+  "statement": "If $n$ is a rational number, then the function $f(x)=x^n$ is differentiable and $\\frac{d}{dx}[x^n]=nx^{n-1}$. For $f$ to be differentiable at $x=0$, $n$ must be a number such that $x^{n-1}$ is defined on an interval containing 0.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "p.29 印有 n 為大於 1 的正整數之證明"
+ },
+ {
+  "kind": "example",
+  "sec": "2.2",
+  "n": "2",
+  "title": "Using the Power Rule",
+  "page": 31,
+  "pages": [
+   31
+  ],
+  "statement": "Function (find the derivative): a. $f(x)=x^3$ b. $g(x)=\\sqrt[3]{x}$ c. $y=\\frac{1}{x^2}$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "原為 Function / Derivative 表，Derivative 欄留白；括號內指示為整理者所加"
+ },
+ {
+  "kind": "example",
+  "sec": "2.2",
+  "n": "3",
+  "title": "Finding the slope of a graph",
+  "page": 32,
+  "pages": [
+   32
+  ],
+  "statement": "Find the slope of the graph of $f(x)=x^4$ when a. $x=-1$ b. $x=0$ c. $x=1$.",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.2",
+  "n": "4",
+  "title": "Finding an equation of a tangent line",
+  "page": 33,
+  "pages": [
+   33
+  ],
+  "statement": "Find an equation of the tangent line to the graph of $f(x)=x^2$ when $x=-2$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.2",
+  "n": "2.4",
+  "title": "The Constant Multiple Rule",
+  "page": 34,
+  "pages": [
+   34
+  ],
+  "statement": "If $f$ is a differentiable function and $c$ is a real number, then $cf$ is also differentiable and $\\frac{d}{dx}[cf(x)]=cf'(x)$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "2.2",
+  "n": "5",
+  "title": "Using the Constant Multiple Rule",
+  "page": 35,
+  "pages": [
+   35
+  ],
+  "statement": "Function (find the derivative): a. $y=5x^3$ b. $y=\\frac2x$ c. $f(t)=\\frac{4t^2}{5}$ d. $y=2\\sqrt x$ e. $y=\\frac{1}{2\\sqrt[3]{x^2}}$ f. $y=-\\frac{3x}{2}$",
+  "parts": 6,
+  "answer": null,
+  "fig": null,
+  "note": "原為 Function / Derivative 表，Derivative 欄留白；括號內指示為整理者所加"
+ },
+ {
+  "kind": "example",
+  "sec": "2.2",
+  "n": "6",
+  "title": "Using parentheses when differentiating",
+  "page": 36,
+  "pages": [
+   36
+  ],
+  "statement": "Function (rewrite, differentiate, simplify): a. $y=\\frac{5}{2x^3}$ b. $y=\\frac{5}{(2x)^3}$ c. $y=\\frac{7}{3x^{-2}}$ d. $y=\\frac{7}{(3x)^{-2}}$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": "原為 Function / Rewrite / Differentiate / Simplify 表，後三欄留白"
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.2",
+  "n": "2.5",
+  "title": "The Sum and Difference Rules",
+  "page": 37,
+  "pages": [
+   37
+  ],
+  "statement": "The sum (or difference) of two differentiable functions $f$ and $g$ is itself differentiable. Moreover, the derivative of $f+g$ (or $f-g$) is the sum (or difference) of the derivatives of $f$ and $g$. $\\frac{d}{dx}[f(x)+g(x)]=f'(x)+g'(x)$ (Sum Rule); $\\frac{d}{dx}[f(x)-g(x)]=f'(x)-g'(x)$ (Difference Rule)",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.2",
+  "n": "7",
+  "title": "Using the Sum and Difference Rules",
+  "page": 38,
+  "pages": [
+   38
+  ],
+  "statement": "Function (find the derivative): a. $f(x)=x^3-4x+5$ b. $g(x)=-\\frac{x^4}{2}+3x^3-2x$ c. $y=\\frac{3x^2-x+1}{x}=3x-1+\\frac1x$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "原為 Function / Derivative 表，Derivative 欄留白；括號內指示為整理者所加"
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.2",
+  "n": "2.6",
+  "title": "Derivatives of the sine and cosine functions",
+  "page": 39,
+  "pages": [
+   39,
+   40
+  ],
+  "statement": "$\\frac{d}{dx}[\\sin x]=\\cos x\\qquad\\frac{d}{dx}[\\cos x]=-\\sin x$",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 5：sin 的切線斜率對應 cos 的值",
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "2.2",
+  "n": "8",
+  "title": "Derivatives involving sines and cosines",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "statement": "Function (find the derivative): a. $y=2\\sin x$ b. $y=\\frac{\\sin x}{2}=\\frac12\\sin x$ c. $y=x+\\cos x$ d. $y=\\cos x-\\frac{\\pi}{3}\\sin x$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": "原為 Function / Derivative 表，Derivative 欄留白；括號內指示為整理者所加"
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.3",
+  "n": "2.7",
+  "title": "The Product Rule",
+  "page": 43,
+  "pages": [
+   43,
+   44
+  ],
+  "statement": "The product of two differentiable functions $f$ and $g$ is itself differentiable. Moreover, the derivative of $fg$ is the first function times the derivative of the second, plus the second function times the derivative of the first. $\\frac{d}{dx}[f(x)g(x)]=f(x)g'(x)+g(x)f'(x)$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白（p.44）"
+ },
+ {
+  "kind": "example",
+  "sec": "2.3",
+  "n": "1",
+  "title": "Using the Product Rule",
+  "page": 45,
+  "pages": [
+   45,
+   55
+  ],
+  "statement": "Find the derivative of $h(x)=(3x-2x^2)(5+4x)$.",
+  "parts": 1,
+  "answer": "After differentiating: $(3x-2x^2)(4)+(5+4x)(3-4x)$; after simplifying: $-24x^2+4x+15$",
+  "fig": null,
+  "note": "答案取自 p.55 的化簡對照表"
+ },
+ {
+  "kind": "example",
+  "sec": "2.3",
+  "n": "2",
+  "title": "Using the Product Rule",
+  "page": 46,
+  "pages": [
+   46
+  ],
+  "statement": "Find the derivative of $y=3x^2\\sin x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.3",
+  "n": "3",
+  "title": "Using the Product Rule",
+  "page": 46,
+  "pages": [
+   46,
+   55
+  ],
+  "statement": "Find the derivative of $y=2x\\cos x-2\\sin x$.",
+  "parts": 1,
+  "answer": "After differentiating: $(2x)(-\\sin x)+(\\cos x)(2)-2(\\cos x)$; after simplifying: $-2x\\sin x$",
+  "fig": null,
+  "note": "答案取自 p.55 的化簡對照表"
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.3",
+  "n": "2.8",
+  "title": "The Quotient Rule",
+  "page": 47,
+  "pages": [
+   47,
+   48
+  ],
+  "statement": "The quotient $f/g$ of two differentiable functions $f$ and $g$ is itself differentiable at all values of $x$ for which $g(x)\\ne0$. Moreover, the derivative of $f/g$ is given by the denominator times the derivative of the numerator minus the numerator times the derivative of the denominator, all divided by the square of the denominator. $\\frac{d}{dx}\\left[\\frac{f(x)}{g(x)}\\right]=\\frac{g(x)f'(x)-f(x)g'(x)}{[g(x)]^2},\\quad g(x)\\ne0$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白（p.48）"
+ },
+ {
+  "kind": "example",
+  "sec": "2.3",
+  "n": "4",
+  "title": "Using the Quotient Rule",
+  "page": 49,
+  "pages": [
+   49,
+   55
+  ],
+  "statement": "Find the derivative of $y=\\frac{5x-2}{x^2+1}$.",
+  "parts": 1,
+  "answer": "After differentiating: $\\frac{(x^2+1)(5)-(5x-2)(2x)}{(x^2+1)^2}$; after simplifying: $\\frac{-5x^2+4x+5}{(x^2+1)^2}$",
+  "fig": null,
+  "note": "答案取自 p.55 的化簡對照表"
+ },
+ {
+  "kind": "example",
+  "sec": "2.3",
+  "n": "5",
+  "title": "Rewriting before differentiating",
+  "page": 50,
+  "pages": [
+   50,
+   55
+  ],
+  "statement": "Find an equation of the tangent line to the graph of $f(x)=\\frac{3-(1/x)}{x+5}$ at $(-1,1)$.",
+  "parts": 1,
+  "answer": "$f'(x)$ after differentiating: $\\frac{(x^2+5x)(3)-(3x-1)(2x+5)}{(x^2+5x)^2}$; after simplifying: $\\frac{-3x^2+2x+5}{(x^2+5x)^2}$",
+  "fig": null,
+  "note": "答案取自 p.55 的化簡對照表，只有導函數，切線方程式留白"
+ },
+ {
+  "kind": "example",
+  "sec": "2.3",
+  "n": "6",
+  "title": "Using the Constant Multiple Rule",
+  "page": 51,
+  "pages": [
+   51
+  ],
+  "statement": "Function (rewrite, differentiate, simplify): a. $y=\\frac{x^2+3x}{6}$ b. $y=\\frac{5x^4}{8}$ c. $y=\\frac{-3(3x-2x^{1/2})}{7x}$ d. $y=\\frac{9}{5x^2}$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": "原為 Function / Rewrite / Differentiate / Simplify 表，後三欄留白。c 小題講義印 $x^{1/2}$；憑記憶課本此處為 $x^2$，未對原書核實，也可能是刻意修改"
+ },
+ {
+  "kind": "example",
+  "sec": "2.3",
+  "n": "7",
+  "title": "Proof of the Power Rule (negative integer exponents)",
+  "page": 52,
+  "pages": [
+   52
+  ],
+  "statement": "If $n$ is a negative integer, there exists a positive integer $k$ such that $n=-k$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "證明題，只印開頭一句，其餘留白"
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.3",
+  "n": "2.9",
+  "title": "Derivatives of trigonometric functions",
+  "page": 53,
+  "pages": [
+   53
+  ],
+  "statement": "$\\frac{d}{dx}[\\tan x]=\\sec^2x\\quad\\frac{d}{dx}[\\cot x]=-\\csc^2x\\quad\\frac{d}{dx}[\\sec x]=\\sec x\\tan x\\quad\\frac{d}{dx}[\\csc x]=-\\csc x\\cot x$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "tan 的證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "2.3",
+  "n": "8",
+  "title": "Differentiating trigonometric functions",
+  "page": 54,
+  "pages": [
+   54
+  ],
+  "statement": "a. $y=x-\\tan x$ b. $y=x\\sec x$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.3",
+  "n": "9",
+  "title": "Different forms of a derivative",
+  "page": 54,
+  "pages": [
+   54,
+   55
+  ],
+  "statement": "Differentiate both forms of $y=\\frac{1-\\cos x}{\\sin x}=\\csc x-\\cot x$.",
+  "parts": 1,
+  "answer": "After differentiating: $\\frac{(\\sin x)(\\sin x)-(1-\\cos x)(\\cos x)}{\\sin^2x}$; after simplifying: $\\frac{1-\\cos x}{\\sin^2x}$",
+  "fig": null,
+  "note": "答案取自 p.55 的化簡對照表（只有第一種形式）"
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.4",
+  "n": "2.10",
+  "title": "The Chain Rule",
+  "page": 59,
+  "pages": [
+   59
+  ],
+  "statement": "If $y=f(u)$ is a differentiable function of $u$ and $u=g(x)$ is a differentiable function of $x$, then $y=f(g(x))$ is a differentiable function of $x$ and $\\frac{dy}{dx}=\\frac{dy}{du}\\cdot\\frac{du}{dx}$ or, equivalently, $\\frac{d}{dx}[f(g(x))]=f'(g(x))g'(x)$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "2",
+  "title": "Decomposition of a composite function",
+  "page": 60,
+  "pages": [
+   60
+  ],
+  "statement": "$y=f(g(x))$ (find $u=g(x)$ and $y=f(u)$): a. $y=\\frac{1}{x+1}$ b. $y=\\sin2x$ c. $y=\\sqrt{3x^2-x+1}$ d. $y=\\tan^2x$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": "原為 $f(g(x))$ / $u=g(x)$ / $y=f(u)$ 表，後兩欄留白；括號內指示為整理者所加"
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "3",
+  "title": "Applying the chain Rule",
+  "page": 60,
+  "pages": [
+   60
+  ],
+  "statement": "Find $\\frac{dy}{dx}$ for $y=(x^2+1)^3$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "2.4",
+  "n": "2.11",
+  "title": "The General Power Rule",
+  "page": 61,
+  "pages": [
+   61
+  ],
+  "statement": "If $y=[u(x)]^n$, where $u$ is a differentiable function of $x$ and $n$ is a rational number, then $\\frac{dy}{dx}=n[u(x)]^{n-1}\\frac{du}{dx}$ or, equivalently, $\\frac{d}{dx}[u^n]=nu^{n-1}u'$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "4",
+  "title": "Applying the general Power Rule",
+  "page": 62,
+  "pages": [
+   62
+  ],
+  "statement": "Find the derivative of $f(x)=(3x-2x^2)^3$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "5",
+  "title": "Differentiating functions involving radicals",
+  "page": 63,
+  "pages": [
+   63
+  ],
+  "statement": "Find all points on the graph of $f(x)=\\sqrt[3]{(x^2-1)^2}$ for which $f'(x)=0$ and those for which $f'(x)$ does not exist.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "6",
+  "title": "Differentiating quotients with constant numerators",
+  "page": 63,
+  "pages": [
+   63
+  ],
+  "statement": "Differentiate $g(t)=\\frac{-7}{(2t-3)^2}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "7",
+  "title": "Simplifying by factoring out the least powers",
+  "page": 64,
+  "pages": [
+   64
+  ],
+  "statement": "Find the derivative of $f(x)=x^2\\sqrt{1-x^2}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "10",
+  "title": "Find the derivative of the following functions. Applying the Chain Rule to trigonometric functions",
+  "page": 65,
+  "pages": [
+   65
+  ],
+  "statement": "Find the derivative of the following functions. a. $y=\\sin2x$ b. $y=\\cos(x-1)$ c. $y=\\tan3x$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "指示句印在標題內"
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "11",
+  "title": "Find the derivative of the following functions. Parentheses and trigonometric functions",
+  "page": 66,
+  "pages": [
+   66
+  ],
+  "statement": "Find the derivative of the following functions. a. $y=\\cos3x^2=\\cos(3x^2)$ b. $y=(\\cos3)x^2$ c. $y=\\cos(3x)^2=\\cos(9x^2)$ d. $y=\\cos^2x=(\\cos x)^2$ e. $y=\\sqrt{\\cos x}=(\\cos x)^{1/2}$",
+  "parts": 5,
+  "answer": null,
+  "fig": null,
+  "note": "指示句印在標題內"
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "12",
+  "title": "Repeated application of the Chain Rule",
+  "page": 67,
+  "pages": [
+   67
+  ],
+  "statement": "Find the derivative of $f(t)=\\sin^34t=(\\sin4t)^3$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.4",
+  "n": "13",
+  "title": "Tangent line of a trigonometric function",
+  "page": 68,
+  "pages": [
+   68
+  ],
+  "statement": "Find an equation of the tangent line to the graph of $f(x)=2\\sin x+\\cos2x$ at the point $(\\pi,1)$. Then determine all values of $x$ in the interval $(0,2\\pi)$ at which the graph of $f$ has a horizontal tangent.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.5",
+  "n": "1",
+  "title": "Differentiating with respect to $x$",
+  "page": 73,
+  "pages": [
+   73
+  ],
+  "statement": "a. $\\frac{d}{dx}[x^3]$ b. $\\frac{d}{dx}[y^3]$ c. $\\frac{d}{dx}[x+3y]$ d. $\\frac{d}{dx}[xy^2]$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.5",
+  "n": "2",
+  "title": "Implicit differentiation",
+  "page": 75,
+  "pages": [
+   75,
+   76
+  ],
+  "statement": "Find $dy/dx$ given that $y^3+y^2-5y-x^2=-4$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 6：曲線 y^3+y^2-5y-x^2=-4，標出 (1,1)、(2,0)、(1,-3)",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.5",
+  "n": "3",
+  "title": "Representing a graph by differentiable functions",
+  "page": 77,
+  "pages": [
+   77
+  ],
+  "statement": "If possible, represent $y$ as a differentiable function of $x$. a. $x^2+y^2=0$ b. $x^2+y^2=1$ c. $x+y^2=1$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.5",
+  "n": "4",
+  "title": "Finding the slope of a graph implicitly",
+  "page": 78,
+  "pages": [
+   78
+  ],
+  "statement": "Determine the slope of the tangent line to the graph of $x^2+4y^2=4$ at the point $(\\sqrt2,-1/\\sqrt2)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.5",
+  "n": "7",
+  "title": "Finding the second derivative implicitly",
+  "page": 79,
+  "pages": [
+   79
+  ],
+  "statement": "Given $x^2+y^2=25$, find $\\frac{d^2y}{dx^2}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "2.5",
+  "n": "8",
+  "title": "Finding a tangent line to a graph",
+  "page": 80,
+  "pages": [
+   80
+  ],
+  "statement": "Find the tangent line to the graph given by $x^2(x^2+y^2)=y^2$ at the point $(\\sqrt2/2,\\sqrt2/2)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ }
+]

@@ -1,0 +1,4 @@
+<div class="viz-grid"><div id="limits_area-g"></div><div id="limits_area-c"></div></div><div id="limits_area-t"></div>
+<script>(()=>{const f=x=>x*x+1,sum=(n,r)=>{let s=0;const d=2/n;for(let i=0;i<n;i++)s+=f((i+r)*d)*d;return s};CG.calc.limits_area={sum};const{C,fmt}=CG;let n=4,r=1;const p=CG.plot('limits_area-g',{x:[-.4,2.5],y:[-.6,5.6],label:'用長方形逼近面積'}),T=14/3;
+function draw(){p.clear();const d=2/n;for(let i=0;i<n;i++){const y=f((i+r)*d),a=[[i*d,0],[i*d,y],[(i+1)*d,y],[(i+1)*d,0]];p.area(a,{color:C.gold,opacity:.35});if(n<=64)p.line([...a,a[0]],{color:C.amber,width:1})}p.fn(f);const s=sum(n,r);CG.tiles('limits_area-t',[['長方形個數 n',n],['面積總和',fmt(s,4)],['和 14/3 的差',fmt(s-T,4)]])}
+const c='limits_area-c';CG.slider(c,{label:'長方形個數',min:1,max:9,step:1,value:2,fmt:v=>'n = '+2**v,on:v=>{n=2**v;draw()}});CG.choice(c,[['取右端高度',1],['取左端高度',0]],v=>{r=v;draw()})(0)})()</script>

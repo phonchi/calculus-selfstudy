@@ -1,0 +1,1292 @@
+[
+ {
+  "kind": "definition",
+  "sec": "5.1",
+  "n": "5.1",
+  "title": "The natural logarithmic function",
+  "page": 5,
+  "pages": [
+   5
+  ],
+  "statement": "The natural logarithmic function is defined by $\\ln x=\\int_1^x\\frac1t\\,dt,\\quad x>0$. The domain of the natural logarithmic function is the set of all positive real numbers.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.6）Figure 1：x>1 與 0<x<1 時 1/t 下的面積",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.1",
+  "n": "5.1",
+  "title": "Properties of the natural logarithmic function",
+  "page": 8,
+  "pages": [
+   8
+  ],
+  "statement": "The natural logarithmic function has the following properties. (1) The domain is $(0,\\infty)$ and the range is $(-\\infty,\\infty)$. (2) The function is continuous, increasing, and one-to-one. (3) The graph is concave downward.",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 3：y=ln x 及各點斜率",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.1",
+  "n": "5.2",
+  "title": "Logarithmic properties",
+  "page": 9,
+  "pages": [
+   9
+  ],
+  "statement": "If $a$ and $b$ are positive numbers and $n$ is rational, then the following properties are true. (1) $\\ln(1)=0$ (2) $\\ln(ab)=\\ln a+\\ln b$ (3) $\\ln(a^n)=n\\ln a$ (4) $\\ln\\left(\\frac ab\\right)=\\ln a-\\ln b$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白"
+ },
+ {
+  "kind": "definition",
+  "sec": "5.1",
+  "n": "5.2",
+  "title": "$e$",
+  "page": 13,
+  "pages": [
+   13
+  ],
+  "statement": "The letter $e$ denotes the positive real number such that $\\ln e=\\int_1^e\\frac1t\\,dt=1$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.12）Figure 5：1 到 e 的面積為 1；Figure 6：x=e^n 時 ln x=n",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.1",
+  "n": "1",
+  "title": "Evaluating natural logarithmic expressions",
+  "page": 14,
+  "pages": [
+   14
+  ],
+  "statement": "a. $\\ln2\\approx0.693$ b. $\\ln32\\approx3.466$ c. $\\ln0.1\\approx-2.303$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "說明型例題，結果已含於 statement"
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.1",
+  "n": "5.3",
+  "title": "Derivative of the natural logarithmic function",
+  "page": 15,
+  "pages": [
+   15
+  ],
+  "statement": "Let $u$ be a differentiable function of $x$. 1. $\\frac{d}{dx}[\\ln x]=\\frac1x,\\ x>0$ 2. $\\frac{d}{dx}[\\ln u]=\\frac1u\\frac{du}{dx}=\\frac{u'}{u},\\ u>0$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.1",
+  "n": "2",
+  "title": "Differentiation of logarithmic functions",
+  "page": 16,
+  "pages": [
+   16
+  ],
+  "statement": "a. $\\frac{d}{dx}[\\ln(2x)]$ b. $\\frac{d}{dx}[\\ln(x^2+1)]$ c. $\\frac{d}{dx}[x\\ln x]$ d. $\\frac{d}{dx}[(\\ln x)^3]$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.1",
+  "n": "4",
+  "title": "Logarithmic properties as aids to differentiation",
+  "page": 17,
+  "pages": [
+   17
+  ],
+  "statement": "Differentiate $f(x)=\\ln\\frac{x(x^2+1)^2}{\\sqrt{2x^3-1}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.1",
+  "n": "5",
+  "title": "Logarithmic differentiation",
+  "page": 18,
+  "pages": [
+   18,
+   19
+  ],
+  "statement": "Find the derivative of $y=\\frac{(x-2)^2}{\\sqrt{x^2+1}},\\quad x\\ne2$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.1",
+  "n": "5.4",
+  "title": "Derivative involving absolute value",
+  "page": 20,
+  "pages": [
+   20
+  ],
+  "statement": "If $u$ is a differentiable function of $x$ such that $u\\ne0$, then $\\frac{d}{dx}\\ln|u|=\\frac{u'}{u}$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "5.1",
+  "n": "6",
+  "title": "Derivative involving absolute value",
+  "page": 21,
+  "pages": [
+   21
+  ],
+  "statement": "Find the derivative of $f(x)=\\ln|\\cos x|$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.2",
+  "n": "5.5",
+  "title": "Log Rule for integration",
+  "page": 23,
+  "pages": [
+   23
+  ],
+  "statement": "Let $u$ be a differentiable function of $x$. 1. $\\int\\frac1x\\,dx=\\ln|x|+C$ 2. $\\int\\frac1u\\,du=\\ln|u|+C$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "同頁附 Alternative form: $\\int\\frac{u'}{u}\\,dx=\\ln|u|+C$"
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "1",
+  "title": "Using the Log Rule for integration",
+  "page": 24,
+  "pages": [
+   24
+  ],
+  "statement": "Find $\\int\\frac2x\\,dx$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "2",
+  "title": "Using the log rule with a change of variables",
+  "page": 24,
+  "pages": [
+   24
+  ],
+  "statement": "Find $\\int\\frac{1}{4x-1}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "3",
+  "title": "Finding area with the log rule",
+  "page": 25,
+  "pages": [
+   25
+  ],
+  "statement": "Find the area of the region bounded by the graph of $y=\\frac{x}{x^2+1}$ the $x$-axis, and the lines $x=0$ and $x=3$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "$\\frac{x}{x^2+1}$ 後漏逗號"
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "4",
+  "title": "Recognizing quotient forms of the Log Rule",
+  "page": 26,
+  "pages": [
+   26
+  ],
+  "statement": "a. $\\int\\frac{3x^2+1}{x^3+x}\\,dx$ b. $\\int\\frac{\\sec^2x}{\\tan x}\\,dx$ c. $\\int\\frac{x+1}{x^2+2x}\\,dx$ d. $\\int\\frac{1}{3x+2}\\,dx$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "5",
+  "title": "Using long division before integrating",
+  "page": 27,
+  "pages": [
+   27
+  ],
+  "statement": "Find $\\int\\frac{x^2+x+1}{x^2+1}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "6",
+  "title": "Change of variables with the Log Rule",
+  "page": 28,
+  "pages": [
+   28
+  ],
+  "statement": "Find $\\int\\frac{2x}{(x+1)^2}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "7",
+  "title": "$u$-Substitution and the Log Rule",
+  "page": 30,
+  "pages": [
+   30
+  ],
+  "statement": "Solve the differential equation $\\frac{dy}{dx}=\\frac{1}{x\\ln x}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "8",
+  "title": "Using a trigonometric identity",
+  "page": 31,
+  "pages": [
+   31
+  ],
+  "statement": "Find $\\int\\tan x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "結果列於 p.33 Table 1：$\\int\\tan u\\,du=-\\ln|\\cos u|+C$"
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "9",
+  "title": "Derivation of the Secant Formula",
+  "page": 32,
+  "pages": [
+   32
+  ],
+  "statement": "Find $\\int\\sec x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "結果列於 p.33 Table 1：$\\int\\sec u\\,du=\\ln|\\sec u+\\tan u|+C$"
+ },
+ {
+  "kind": "example",
+  "sec": "5.2",
+  "n": "10",
+  "title": "Integrating trigonometric functions",
+  "page": 34,
+  "pages": [
+   34
+  ],
+  "statement": "Evaluate $\\int_0^{\\pi/4}\\sqrt{1+\\tan^2x}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "5.3",
+  "n": "5.3",
+  "title": "Inverse function",
+  "page": 37,
+  "pages": [
+   37
+  ],
+  "statement": "A function $g$ is the inverse function of the function $f$ if $f(g(x))=x$ for each $x$ in the domain of $g$ and $g(f(x))=x$ for each $x$ in the domain of $f$. The function $g$ is denoted by $f^{-1}$ (read “$f$ inverse”).",
+  "parts": null,
+  "answer": null,
+  "fig": "f 與 f^{-1} 的箭頭圖",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.3",
+  "n": "1",
+  "title": "Verifying inverse functions",
+  "page": 39,
+  "pages": [
+   39,
+   40
+  ],
+  "statement": "Show that the functions are inverse functions of each other. $f(x)=2x^3-1$ and $g(x)=\\sqrt[3]{\\frac{x+1}{2}}$",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 7：f 與 g 對稱於 y=x",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.3",
+  "n": "5.6",
+  "title": "Reflective property of inverse functions",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "statement": "The graph of $f$ contains the point $(a,b)$ if and only if the graph of $f^{-1}$ contains the point $(b,a)$.",
+  "parts": null,
+  "answer": null,
+  "fig": "Figure 8：f 與 f^{-1} 對稱於 y=x",
+  "note": "證明留白"
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.3",
+  "n": "5.7",
+  "title": "The existence of an inverse function",
+  "page": 43,
+  "pages": [
+   43
+  ],
+  "statement": "(1) A function has an inverse function if and only if it is one-to-one. (2) If $f$ is strictly monotonic on its entire domain, then it is one-to-one and therefore has an inverse function.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "5.3",
+  "n": "2",
+  "title": "The existence of an inverse function",
+  "page": 44,
+  "pages": [
+   44,
+   45
+  ],
+  "statement": "Which of the functions has an inverse function? a. $f(x)=x^3+x-1$ b. $f(x)=x^3-x+1$",
+  "parts": 2,
+  "answer": "(Figure 10 captions) (a) Because $f(x)=x^3+x-1$ is increasing over its entire domain, it has an inverse function. (b) Because $f(x)=x^3-x+1$ is not one-to-one, it does not have an inverse function.",
+  "fig": "Figure 10：兩個三次函數圖；(b) 的水平線過 (-1,1)、(0,1)、(1,1)",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.3",
+  "n": "3",
+  "title": "Finding an inverse function",
+  "page": 47,
+  "pages": [
+   47,
+   48
+  ],
+  "statement": "Find the inverse function of $f(x)=\\sqrt{2x-3}$.",
+  "parts": 1,
+  "answer": "(Figure 11 caption) The domain of $f^{-1}(x)=\\frac{x^2+3}{2}$, $[0,\\infty)$ is the range of $f(x)=\\sqrt{2x-3}$.",
+  "fig": "Figure 11：f 與 f^{-1} 對稱於 y=x",
+  "note": "解題過程留白；chP p.54 有完整解答"
+ },
+ {
+  "kind": "example",
+  "sec": "5.3",
+  "n": "4",
+  "title": "Testing whether a function is one-to-one",
+  "page": 49,
+  "pages": [
+   49,
+   50
+  ],
+  "statement": "Show that the sine function $f(x)=\\sin x$ is not one-to-one on the entire real line. Then show that $[-\\pi/2,\\pi/2]$ is the largest interval, centered at the origin, on which $f$ is strictly monotonic.",
+  "parts": 2,
+  "answer": null,
+  "fig": "Figure 12：f(x)=sin x 在 [-π/2, π/2] 上為一對一",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.3",
+  "n": "5.8",
+  "title": "Continuity and differentiability of inverse functions",
+  "page": 51,
+  "pages": [
+   51
+  ],
+  "statement": "Let $f$ be a function whose domain is an interval $I$. If $f$ has an inverse function, then the following statements are true. (1) If $f$ is continuous on its domain, then $f^{-1}$ is continuous on its domain. (2) If $f$ is increasing on its domain, then $f^{-1}$ is increasing on its domain. (3) If $f$ is decreasing on its domain, then $f^{-1}$ is decreasing on its domain. (4) If $f$ is differentiable on an interval containing $c$ and $f'(c)\\ne0$, then $f^{-1}$ is differentiable at $f(c)$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.3",
+  "n": "5.9",
+  "title": "The derivative of an inverse function",
+  "page": 52,
+  "pages": [
+   52
+  ],
+  "statement": "Let $f$ be a function that is differentiable on an interval $I$. If $f$ has an inverse function $g$, then $g$ is differentiable at any $x$ for which $f'(g(x))\\ne0$. Moreover, $g'(x)=\\frac{1}{f'(g(x))},\\quad f'(g(x))\\ne0$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "5.3",
+  "n": "5",
+  "title": "Evaluating the derivative of an inverse function",
+  "page": 53,
+  "pages": [
+   53,
+   54
+  ],
+  "statement": "Let $f(x)=\\frac14x^3+x-1$. a. What is the value of $f^{-1}(x)$ when $x=3$? b. What is the value of $(f^{-1})'(x)$ when $x=3$?",
+  "parts": 2,
+  "answer": "(Figure 13 labels) $f$ at $(2,3)$: $m=4$; $f^{-1}$ at $(3,2)$: $m=\\frac14$",
+  "fig": "Figure 13：f 與 f^{-1} 在 (2,3)、(3,2) 的斜率互為倒數",
+  "note": "答案取自圖上標示，解題過程留白"
+ },
+ {
+  "kind": "example",
+  "sec": "5.3",
+  "n": "6",
+  "title": "Graphs of inverse functions have reciprocal slopes",
+  "page": 55,
+  "pages": [
+   55,
+   56
+  ],
+  "statement": "Let $f(x)=x^2$ (for $x\\ge0$) and let $f^{-1}(x)=\\sqrt x$. Show that the slopes of the graphs of $f$ and $f^{-1}$ are reciprocals at each of the following points. a. $(2,4)$ and $(4,2)$ b. $(3,9)$ and $(9,3)$",
+  "parts": 2,
+  "answer": "(Figure 14 labels) a. $m=4$ at $(2,4)$, $m=\\frac14$ at $(4,2)$ b. $m=6$ at $(3,9)$, $m=\\frac16$ at $(9,3)$",
+  "fig": "Figure 14：$f(x)=x^2$ 與 $f^{-1}(x)=\\sqrt x$ 及四點斜率",
+  "note": "答案取自圖上標示，解題過程留白"
+ },
+ {
+  "kind": "definition",
+  "sec": "5.4",
+  "n": "5.4",
+  "title": "The natural exponential function",
+  "page": 59,
+  "pages": [
+   59
+  ],
+  "statement": "The inverse function of the natural logarithmic function $f(x)=\\ln x$ is called the natural exponential function and is denoted by $f^{-1}(x)=e^x$. That is $y=e^x$ if and only if $x=\\ln y$.",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.58）Figure 15：ln x 與 e^x 互為反函數",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.4",
+  "n": "1",
+  "title": "Solving an exponential equation",
+  "page": 60,
+  "pages": [
+   60
+  ],
+  "statement": "Solve $7=e^{x+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.4",
+  "n": "2",
+  "title": "Solving a logarithmic equation (exponentiate)",
+  "page": 61,
+  "pages": [
+   61
+  ],
+  "statement": "Solve $\\ln(2x-3)=5$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.4",
+  "n": "5.10",
+  "title": "Operations with exponential functions",
+  "page": 62,
+  "pages": [
+   62
+  ],
+  "statement": "Let $a$ and $b$ be any real numbers. (1) $e^ae^b=e^{a+b}$ (2) $\\frac{e^a}{e^b}=e^{a-b}$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.4",
+  "n": "5.11",
+  "title": "Derivatives of the natural exponential function",
+  "page": 64,
+  "pages": [
+   64
+  ],
+  "statement": "Let $u$ be a differentiable function of $x$. (1) $\\frac{d}{dx}[e^x]=e^x$ (2) $\\frac{d}{dx}[e^u]=e^u\\frac{du}{dx}$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.4",
+  "n": "3",
+  "title": "Differentiating exponential functions",
+  "page": 65,
+  "pages": [
+   65
+  ],
+  "statement": "a. $\\frac{d}{dx}[e^{2x-1}]$ b. $\\frac{d}{dx}[e^{-3/x}]$ c. $\\frac{d}{dx}[x^2e^x]$ d. $\\frac{d}{dx}\\left[\\frac{e^{3x}}{e^x+1}\\right]$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.4",
+  "n": "4",
+  "title": "Locating relative extrema",
+  "page": 66,
+  "pages": [
+   66
+  ],
+  "statement": "Find the relative extrema of $f(x)=xe^x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.4",
+  "n": "5.12",
+  "title": "Integration rules for exponential functions",
+  "page": 67,
+  "pages": [
+   67
+  ],
+  "statement": "Let $u$ be a differentiable function of $x$. 1. $\\int e^x\\,dx=e^x+C$ 2. $\\int e^u\\,du=e^u+C$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.4",
+  "n": "7",
+  "title": "Integrating exponential functions",
+  "page": 67,
+  "pages": [
+   67
+  ],
+  "statement": "Find $\\int e^{3x+1}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.4",
+  "n": "9",
+  "title": "Integrating exponential functions",
+  "page": 68,
+  "pages": [
+   68
+  ],
+  "statement": "a. $\\int\\frac{e^{1/x}}{x^2}\\,dx$ b. $\\int\\sin x\\,e^{\\cos x}\\,dx$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.4",
+  "n": "10",
+  "title": "Finding areas bounded by exponential functions",
+  "page": 69,
+  "pages": [
+   69,
+   70
+  ],
+  "statement": "a. $\\int_0^1e^{-x}\\,dx$ b. $\\int_0^1\\frac{e^x}{1+e^x}\\,dx$ c. $\\int_{-1}^0[e^x\\cos(e^x)]\\,dx$",
+  "parts": 3,
+  "answer": null,
+  "fig": "三張區域圖：(a) y=e^{-x}、(b) y=e^x/(1+e^x)、(c) y=e^x cos(e^x)",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "5.5",
+  "n": "5.5",
+  "title": "Exponential function to base $a$",
+  "page": 72,
+  "pages": [
+   72
+  ],
+  "statement": "If $a$ is a positive real number ($a\\ne1$) and $x$ is any real number, then the exponential function to the base $a$ is denoted by $a^x$ and is defined by $a^x=e^{(\\ln a)x}$. If $a=1$, then $y=1^x=1$ is a constant function.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "5.5",
+  "n": "5.6",
+  "title": "Logarithmic function to base $a$",
+  "page": 74,
+  "pages": [
+   74
+  ],
+  "statement": "If $a$ is a positive real number ($a\\ne1$) and $x$ is any positive real number, then the logarithmic function to the base $a$ is denoted by $\\log_ax$ and is defined as $\\log_ax=\\frac{1}{\\ln a}\\ln x$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.5",
+  "n": "2",
+  "title": "Bases other than $e$",
+  "page": 76,
+  "pages": [
+   76
+  ],
+  "statement": "Solve for $x$ in each equation. a. $3^x=\\frac{1}{81}$ b. $\\log_2x=-4$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.5",
+  "n": "5.13",
+  "title": "Derivatives for bases other than $e$",
+  "page": 78,
+  "pages": [
+   78
+  ],
+  "statement": "Let $a$ be a positive real number ($a\\ne1$) and let $u$ be a differentiable function of $x$. 1. $\\frac{d}{dx}[a^x]=(\\ln a)a^x$ 2. $\\frac{d}{dx}[a^u]=(\\ln a)a^u\\frac{du}{dx}$ 3. $\\frac{d}{dx}[\\log_ax]=\\frac{1}{(\\ln a)x}$ 4. $\\frac{d}{dx}[\\log_au]=\\frac{1}{(\\ln a)u}\\frac{du}{dx}$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "5.5",
+  "n": "3",
+  "title": "Differentiating functions to other bases",
+  "page": 79,
+  "pages": [
+   79,
+   80
+  ],
+  "statement": "Find the derivative of each function. a. $y=2^x$ b. $y=2^{3x}$ c. $y=\\log_{10}\\cos x$ d. $y=\\log_3\\frac{\\sqrt x}{x+5}$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.5",
+  "n": "4",
+  "title": "Integrating an exponential function to another base",
+  "page": 81,
+  "pages": [
+   81
+  ],
+  "statement": "Find $\\int2^x\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.5",
+  "n": "5.14",
+  "title": "The Power Rule for real exponents",
+  "page": 81,
+  "pages": [
+   81
+  ],
+  "statement": "Let $n$ be any real number and let $u$ be a differentiable function of $x$. (1) $\\frac{d}{dx}[x^n]=nx^{n-1}$ (2) $\\frac{d}{dx}[u^n]=nu^{n-1}\\frac{du}{dx}$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.5",
+  "n": "5",
+  "title": "Comparing variables and constants",
+  "page": 82,
+  "pages": [
+   82
+  ],
+  "statement": "a. $\\frac{d}{dx}[e^e]$ b. $\\frac{d}{dx}[e^x]$ c. $\\frac{d}{dx}[x^e]$ d. $y=x^x$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.5",
+  "n": "5.15",
+  "title": "A limit involving $e$",
+  "page": 84,
+  "pages": [
+   84
+  ],
+  "statement": "$\\lim_{x\\to\\infty}\\left(1+\\frac1x\\right)^x=\\lim_{x\\to\\infty}\\left(\\frac{x+1}{x}\\right)^x=e$",
+  "parts": null,
+  "answer": null,
+  "fig": "數值表：x=10 到 1,000,000 的 $\\left(\\frac{x+1}{x}\\right)^x$",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.6",
+  "n": "5.16",
+  "title": "The Extended Mean Value Theorem",
+  "page": 90,
+  "pages": [
+   90
+  ],
+  "statement": "If $f$ and $g$ are differentiable on an open interval $(a,b)$ and continuous on $[a,b]$ such that $g'(x)\\ne0$ for any $x$ in $(a,b)$, then there exists a point $c$ in $(a,b)$ such that $\\frac{f'(c)}{g'(c)}=\\frac{f(b)-f(a)}{g(b)-g(a)}$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.6",
+  "n": "5.17",
+  "title": "L'Hôpital's Rule",
+  "page": 91,
+  "pages": [
+   91
+  ],
+  "statement": "Let $f$ and $g$ be functions that are differentiable on an open interval $(a,b)$ containing $c$, except possibly at $c$ itself. Assume that $g'(x)\\ne0$ for all $x$ in $(a,b)$, except possibly at $c$ itself. If the limit of $f(x)/g(x)$ as $x$ approaches $c$ produces the indeterminate form $0/0$, then $\\lim_{x\\to c}\\frac{f(x)}{g(x)}=\\lim_{x\\to c}\\frac{f'(x)}{g'(x)}$ provided the limit on the right exists (or is infinite). This result also applies if the limit of $f(x)/g(x)$ as $x$ approaches $c$ produces anyone of the indeterminate forms $\\infty/\\infty,(-\\infty)/\\infty,\\infty/(-\\infty)$ or $(-\\infty)/(-\\infty)$.",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "anyone of 應為 any one of；證明留白"
+ },
+ {
+  "kind": "example",
+  "sec": "5.6",
+  "n": "1",
+  "title": "Indeterminate form $0/0$",
+  "page": 92,
+  "pages": [
+   92
+  ],
+  "statement": "Evaluate $\\lim_{x\\to0}\\frac{e^{2x}-1}{x}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "作答處留白；p.89 用數值表估計同一極限，印有 the limit appears to be 2"
+ },
+ {
+  "kind": "example",
+  "sec": "5.6",
+  "n": "2",
+  "title": "Indeterminate form $\\frac{\\infty}{\\infty}$",
+  "page": 93,
+  "pages": [
+   93
+  ],
+  "statement": "Evaluate $\\lim_{x\\to\\infty}\\frac{\\ln x}{x}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.6",
+  "n": "3",
+  "title": "Applying L'Hôpital's Rule more than once",
+  "page": 93,
+  "pages": [
+   93
+  ],
+  "statement": "Evaluate $\\lim_{x\\to-\\infty}\\frac{x^2}{e^{-x}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.6",
+  "n": "4",
+  "title": "Indeterminate form $0\\cdot\\infty$",
+  "page": 94,
+  "pages": [
+   94
+  ],
+  "statement": "Evaluate $\\lim_{x\\to\\infty}e^{-x}\\sqrt x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.6",
+  "n": "5",
+  "title": "Indeterminate form $1^\\infty$",
+  "page": 95,
+  "pages": [
+   95,
+   96
+  ],
+  "statement": "Evaluate $\\lim_{x\\to\\infty}\\left(1+\\frac1x\\right)^x$.",
+  "parts": 1,
+  "answer": "(Figure 19 caption) The limit of $[1+(1/x)]^x$ as $x$ approaches infinity is $e$.",
+  "fig": "Figure 19：$y=\\left(1+\\frac1x\\right)^x$ 的繪圖機圖形",
+  "note": "答案取自圖說，解題過程留白"
+ },
+ {
+  "kind": "example",
+  "sec": "5.6",
+  "n": "6",
+  "title": "Indeterminate form $0^0$",
+  "page": 97,
+  "pages": [
+   97
+  ],
+  "statement": "Find $\\lim_{x\\to0^+}(\\sin x)^x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.6",
+  "n": "7",
+  "title": "Indeterminate form $\\infty-\\infty$",
+  "page": 98,
+  "pages": [
+   98
+  ],
+  "statement": "Evaluate $\\lim_{x\\to1^+}\\left(\\frac{1}{\\ln x}-\\frac{1}{x-1}\\right)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.7",
+  "n": "1",
+  "title": "Evaluating inverse trigonometric functions",
+  "page": 105,
+  "pages": [
+   105
+  ],
+  "statement": "Evaluate each function. a. $\\arcsin\\left(-\\frac12\\right)$ b. $\\arccos0$ c. $\\arctan\\sqrt3$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.7",
+  "n": "2",
+  "title": "Solving an equation",
+  "page": 108,
+  "pages": [
+   108
+  ],
+  "statement": "$\\arctan(2x-3)=\\frac{\\pi}{4}$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.7",
+  "n": "3",
+  "title": "Using right triangles",
+  "page": 108,
+  "pages": [
+   108,
+   109
+  ],
+  "statement": "a. Given $y=\\arcsin x$, where $0<y<\\pi/2$, find $\\cos y$. b. Given $y=\\text{arcsec}(\\sqrt5/2)$, find $\\tan y$.",
+  "parts": 2,
+  "answer": null,
+  "fig": "Figure 22：(a) 斜邊 1、對邊 x、鄰邊 $\\sqrt{1-x^2}$；(b) 斜邊 $\\sqrt5$、對邊 1、鄰邊 2",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.7",
+  "n": "5.18",
+  "title": "Derivatives of inverse trigonometric functions",
+  "page": 110,
+  "pages": [
+   110
+  ],
+  "statement": "Let $u$ be a differentiable function of $x$. $\\frac{d}{dx}[\\arcsin u]=\\frac{u'}{\\sqrt{1-u^2}}$; $\\frac{d}{dx}[\\arccos u]=\\frac{-u'}{\\sqrt{1-u^2}}$; $\\frac{d}{dx}[\\arctan u]=\\frac{u'}{1+u^2}$; $\\frac{d}{dx}[\\text{arccot}\\,u]=\\frac{-u'}{1+u^2}$; $\\frac{d}{dx}[\\text{arcsec}\\,u]=\\frac{u'}{|u|\\sqrt{u^2-1}}$; $\\frac{d}{dx}[\\text{arccsc}\\,u]=\\frac{-u'}{|u|\\sqrt{u^2-1}}$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.7",
+  "n": "4",
+  "title": "Differentiating inverse trigonometric functions",
+  "page": 111,
+  "pages": [
+   111
+  ],
+  "statement": "a. $\\frac{d}{dx}[\\arcsin(2x)]$ b. $\\frac{d}{dx}[\\arctan(3x)]$ c. $\\frac{d}{dx}[\\arcsin\\sqrt x]$ d. $\\frac{d}{dx}[\\text{arcsec}\\,e^{2x}]$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.7",
+  "n": "5",
+  "title": "A derivative that can be simplified",
+  "page": 112,
+  "pages": [
+   112
+  ],
+  "statement": "Find the derivative of $y=\\arcsin x+x\\sqrt{1-x^2}$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.8",
+  "n": "5.19",
+  "title": "Integrals involving inverse trigonometric functions",
+  "page": 116,
+  "pages": [
+   116
+  ],
+  "statement": "Let $u$ be a differentiable function of $x$, and let $a>0$. 1. $\\int\\frac{du}{\\sqrt{a^2-u^2}}=\\arcsin\\frac ua+C$ 2. $\\int\\frac{du}{a^2+u^2}=\\frac1a\\arctan\\frac ua+C$ 3. $\\int\\frac{du}{u\\sqrt{u^2-a^2}}=\\frac1a\\text{arcsec}\\frac{|u|}{a}+C$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": "同頁上方恆等式框第二式條件印作 $|x|\\in\\mathbb{R}$，應為 $x\\in\\mathbb{R}$"
+ },
+ {
+  "kind": "example",
+  "sec": "5.8",
+  "n": "1",
+  "title": "Integration with inverse trigonometric functions",
+  "page": 117,
+  "pages": [
+   117
+  ],
+  "statement": "a. $\\int\\frac{dx}{\\sqrt{4-x^2}}$ b. $\\int\\frac{dx}{2+9x^2}$ c. $\\int\\frac{dx}{x\\sqrt{4x^2-9}}$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.8",
+  "n": "2",
+  "title": "Integration by substitution",
+  "page": 118,
+  "pages": [
+   118
+  ],
+  "statement": "Find $\\int\\frac{dx}{\\sqrt{e^{2x}-1}}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.8",
+  "n": "3",
+  "title": "Rewriting as the sum of two quotients",
+  "page": 119,
+  "pages": [
+   119
+  ],
+  "statement": "Find $\\int\\frac{x+2}{\\sqrt{4-x^2}}\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.8",
+  "n": "4",
+  "title": "Completing the square",
+  "page": 121,
+  "pages": [
+   121
+  ],
+  "statement": "Find $\\int\\frac{dx}{x^2-4x+7}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.8",
+  "n": "5",
+  "title": "Completing the square (negative leading coefficient)",
+  "page": 122,
+  "pages": [
+   122,
+   123
+  ],
+  "statement": "Find the area of the region bounded by the graph of $f(x)=\\frac{1}{\\sqrt{3x-x^2}}$ the $x$-axis, and the lines $x=\\frac32$ and $x=\\frac94$.",
+  "parts": 1,
+  "answer": "(Figure 23 caption) The area of the region bounded by the graph of $f$, the $x$-axis, and the lines $x=\\frac32$ and $x=\\frac94$ is $\\pi/6$.",
+  "fig": "Figure 23：$f(x)=\\frac{1}{\\sqrt{3x-x^2}}$ 在 x=3/2 到 9/4 之間的區域",
+  "note": "答案取自圖說，解題過程留白；函數後漏逗號"
+ },
+ {
+  "kind": "example",
+  "sec": "5.8",
+  "n": "6",
+  "title": "Comparing integration problems",
+  "page": 125,
+  "pages": [
+   125
+  ],
+  "statement": "Find as many of the following integrals as you can using the formulas and techniques you have studied so far in the text. a. $\\int\\frac{dx}{x\\sqrt{x^2-1}}$ b. $\\int\\frac{x\\,dx}{\\sqrt{x^2-1}}$ c. $\\int\\frac{dx}{\\sqrt{x^2-1}}$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.8",
+  "n": "7",
+  "title": "Comparing integration problems",
+  "page": 126,
+  "pages": [
+   126
+  ],
+  "statement": "Find as many of the following integrals as you can using the formulas and techniques you have studied so far in the text. a. $\\int\\frac{dx}{x\\ln x}$ b. $\\int\\frac{\\ln x\\,dx}{x}$ c. $\\int\\ln x\\,dx$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "5.9",
+  "n": "5.7",
+  "title": "The hyperbolic functions",
+  "page": 131,
+  "pages": [
+   131,
+   132
+  ],
+  "statement": "$\\sinh x=\\frac{e^x-e^{-x}}{2}$; $\\cosh x=\\frac{e^x+e^{-x}}{2}$; $\\tanh x=\\frac{\\sinh x}{\\cosh x}$; $\\text{csch}\\,x=\\frac{1}{\\sinh x},\\ x\\ne0$; $\\text{sech}\\,x=\\frac{1}{\\cosh x}$; $\\coth x=\\frac{1}{\\tanh x},\\ x\\ne0$",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.132）Figure 26：六個雙曲函數的圖形、定義域與值域",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.9",
+  "n": "5.20",
+  "title": "Derivatives and integrals of hyperbolic functions",
+  "page": 134,
+  "pages": [
+   134
+  ],
+  "statement": "Let $u$ be a differentiable function of $x$. $\\frac{d}{dx}[\\sinh u]=(\\cosh u)u'$, $\\int\\cosh u\\,du=\\sinh u+C$; $\\frac{d}{dx}[\\cosh u]=(\\sinh u)u'$, $\\int\\sinh u\\,du=\\cosh u+C$; $\\frac{d}{dx}[\\tanh u]=(\\text{sech}^2u)u'$, $\\int\\text{sech}^2u\\,du=\\tanh u+C$; $\\frac{d}{dx}[\\coth u]=-(\\text{csch}^2u)u'$, $\\int\\text{csch}^2u\\,du=-\\coth u+C$; $\\frac{d}{dx}[\\text{sech}\\,u]=-(\\text{sech}\\,u\\tanh u)u'$, $\\int\\text{sech}\\,u\\tanh u\\,du=-\\text{sech}\\,u+C$; $\\frac{d}{dx}[\\text{csch}\\,u]=-(\\text{csch}\\,u\\coth u)u'$, $\\int\\text{csch}\\,u\\coth u\\,du=-\\text{csch}\\,u+C$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.9",
+  "n": "1",
+  "title": "Differentiation of hyperbolic functions",
+  "page": 135,
+  "pages": [
+   135
+  ],
+  "statement": "a. $\\frac{d}{dx}[\\sinh(x^2-3)]$ b. $\\frac{d}{dx}[\\ln(\\cosh x)]$ c. $\\frac{d}{dx}[x\\sinh x-\\cosh x]$ d. $\\frac{d}{dx}[(x-1)\\cosh x-\\sinh x]$",
+  "parts": 4,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.9",
+  "n": "2",
+  "title": "Finding relative extrema",
+  "page": 135,
+  "pages": [
+   135,
+   136
+  ],
+  "statement": "Find the relative extrema of $f(x)=(x-1)\\cosh x-\\sinh x$.",
+  "parts": 1,
+  "answer": "(figure labels) $(0,-1)$ and $(1,-\\sinh1)$",
+  "fig": "f 的圖形，標出 (0,-1) 與 (1,-sinh 1) 兩點",
+  "note": "答案只有圖上兩點座標，未標極大或極小；解題過程留白"
+ },
+ {
+  "kind": "example",
+  "sec": "5.9",
+  "n": "4",
+  "title": "Integrating a hyperbolic function",
+  "page": 137,
+  "pages": [
+   137
+  ],
+  "statement": "Find $\\int\\cosh2x\\sinh^22x\\,dx$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.9",
+  "n": "5.21",
+  "title": "Inverse hyperbolic functions",
+  "page": 139,
+  "pages": [
+   139,
+   140
+  ],
+  "statement": "Function; Domain: $\\sinh^{-1}x=\\ln(x+\\sqrt{x^2+1})$; $(-\\infty,\\infty)$. $\\cosh^{-1}x=\\ln(x+\\sqrt{x^2-1})$; $[1,\\infty)$. $\\tanh^{-1}x=\\frac12\\ln\\frac{1+x}{1-x}$; $(-1,1)$. $\\coth^{-1}x=\\frac12\\ln\\frac{x+1}{x-1}$; $(-\\infty,-1)\\cup(1,\\infty)$. $\\text{sech}^{-1}x=\\ln\\frac{1+\\sqrt{1-x^2}}{x}$; $(0,1]$. $\\text{csch}^{-1}x=\\ln\\left(\\frac1x+\\frac{\\sqrt{1+x^2}}{|x|}\\right)$; $(-\\infty,0)\\cup(0,\\infty)$",
+  "parts": null,
+  "answer": null,
+  "fig": "（p.140）六個反雙曲函數的圖形、定義域與值域",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "5.9",
+  "n": "5.22",
+  "title": "Differentiation and integration involving inverse hyperbolic functions",
+  "page": 142,
+  "pages": [
+   142
+  ],
+  "statement": "Let $u$ be a differentiable function of $x$. $\\frac{d}{dx}[\\sinh^{-1}u]=\\frac{u'}{\\sqrt{u^2+1}}$; $\\frac{d}{dx}[\\cosh^{-1}u]=\\frac{u'}{\\sqrt{u^2-1}}$; $\\frac{d}{dx}[\\tanh^{-1}u]=\\frac{u'}{1-u^2}$; $\\frac{d}{dx}[\\coth^{-1}u]=\\frac{u'}{1-u^2}$; $\\frac{d}{dx}[\\text{sech}^{-1}u]=\\frac{-u'}{u\\sqrt{1-u^2}}$; $\\frac{d}{dx}[\\text{csch}^{-1}u]=\\frac{-u'}{|u|\\sqrt{1+u^2}}$. $\\int\\frac{du}{\\sqrt{u^2\\pm a^2}}=\\ln(u+\\sqrt{u^2\\pm a^2})+C$; $\\int\\frac{du}{a^2-u^2}=\\frac{1}{2a}\\ln\\left|\\frac{a+u}{a-u}\\right|+C$; $\\int\\frac{du}{u\\sqrt{a^2\\pm u^2}}=-\\frac1a\\ln\\frac{a+\\sqrt{a^2\\pm u^2}}{|u|}+C$",
+  "parts": null,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.9",
+  "n": "6",
+  "title": "Differentiation of inverse hyperbolic functions",
+  "page": 143,
+  "pages": [
+   143
+  ],
+  "statement": "a. $\\frac{d}{dx}[\\sinh^{-1}(2x)]$ b. $\\frac{d}{dx}[\\tanh^{-1}(x^3)]$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "5.9",
+  "n": "7",
+  "title": "Integration using inverse hyperbolic functions",
+  "page": 144,
+  "pages": [
+   144
+  ],
+  "statement": "Find a. $\\int\\frac{dx}{x\\sqrt{4-9x^2}}$ b. $\\int\\frac{dx}{5-4x^2}$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ }
+]

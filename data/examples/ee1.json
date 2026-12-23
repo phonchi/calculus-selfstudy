@@ -1,0 +1,72 @@
+[
+ {
+  "kind": "example",
+  "sec": "1.2",
+  "n": "6",
+  "title": "Finding a δ for a given ε, Hard",
+  "page": 31,
+  "pages": [
+   31,
+   32
+  ],
+  "statement": "Given the limit $\\lim_{x\\to 3}(2x-5)=1$ find $\\delta$ such that $|(2x-5)-1|<0.01$ whenever $0<|x-3|<\\delta$.",
+  "parts": 1,
+  "answer": "$\\delta=\\frac{1}{2}(0.01)=0.005$",
+  "fig": "Figure 13：y=2x-5 在 (3,1) 附近的局部放大圖，標出 y=0.99、1、1.01 的水平帶與 x=2.995、3、3.005 的垂直帶",
+  "note": null,
+  "year": "2021 秋",
+  "worked": "In this problem, you are working with a given value of $\\varepsilon$, namely $\\varepsilon=0.01$. To find an appropriate $\\delta$, notice that $|(2x-5)-1|=|2x-6|=2|x-3|$. Because the inequality $|(2x-5)-1|<0.01$ is equivalent to $2|x-3|<0.01$, you can choose $\\delta=\\frac{1}{2}(0.01)=0.005$. This choice works because $0<|x-3|<0.005$ implies that $|(2x-5)-1|=2|x-3|<2(0.005)=0.01$."
+ },
+ {
+  "kind": "example",
+  "sec": "1.2",
+  "n": "7",
+  "title": "Using the ε-δ definition of limit, Hard",
+  "page": 33,
+  "pages": [
+   33
+  ],
+  "statement": "Use the $\\varepsilon$-$\\delta$ definition of limit to prove that $\\lim_{x\\to 2}(3x-2)=4$.",
+  "parts": 1,
+  "answer": "證明題；取 $\\delta=\\varepsilon/3$。",
+  "fig": null,
+  "note": null,
+  "year": "2021 秋",
+  "worked": "You must show that for each $\\varepsilon>0$, there exists a $\\delta>0$ such that $|(3x-2)-4|<\\varepsilon$ whenever $0<|x-2|<\\delta$. Because your choice of $\\delta$ depends on $\\varepsilon$, you need to establish a connection between the absolute values $|(3x-2)-4|$ and $|x-2|$: $|(3x-2)-4|=|3x-6|=3|x-2|$. So, for a given $\\varepsilon>0$ you can choose $\\delta=\\varepsilon/3$. This choice works because $0<|x-2|<\\delta=\\varepsilon/3$ implies that $|(3x-2)-4|=3|x-2|<3\\left(\\frac{\\varepsilon}{3}\\right)=\\varepsilon$."
+ },
+ {
+  "kind": "example",
+  "sec": "1.2",
+  "n": "8",
+  "title": "Using the ε-δ definition of limit, Hard",
+  "page": 34,
+  "pages": [
+   34
+  ],
+  "statement": "Use the $\\varepsilon$-$\\delta$ definition of limit to prove that $\\lim_{x\\to 2}x^2=4$.",
+  "parts": 1,
+  "answer": "證明題；取 $\\delta=\\min\\{\\varepsilon/5,\\,1\\}$。",
+  "fig": null,
+  "note": null,
+  "year": "2021 秋",
+  "worked": "You must show that for each $\\varepsilon>0$, there exists a $\\delta>0$ such that $|x^2-4|<\\varepsilon$ whenever $0<|x-2|<\\delta$. To find an appropriate $\\delta$, begin by writing $|x^2-4|=|x-2||x+2|$. A useful technique is to first assume that $\\delta\\le 1$. For all $x$ in the interval $(1,3)$, $x+2<5$ and thus $|x+2|<5$. So, letting $\\delta$ be the minimum of $\\varepsilon/5$ and $1$, it follows that, whenever $0<|x-2|<\\delta$, you have $|x^2-4|=|x-2||x+2|<\\left(\\frac{\\varepsilon}{5}\\right)(5)=\\varepsilon$."
+ },
+ {
+  "kind": "example",
+  "sec": "1.4",
+  "n": "5",
+  "title": "Charles's Law and absolute zero",
+  "page": 72,
+  "pages": [
+   72,
+   73
+  ],
+  "statement": "On the Kelvin scale, absolute zero is the temperature 0 K. Although temperatures very close to 0 K have been produced in laboratories, absolute zero has never been attained. In fact, evidence suggests that absolute zero cannot be attained. How did scientists determine that 0 K is the \"lower limit\" of the temperature of matter? What is absolute zero on the Celsius scale?",
+  "parts": 1,
+  "answer": "$\\lim_{V\\to 0^+}T\\approx -273.15$，即 absolute zero (0 K) is approximately $-273.15^\\circ$ on the Celsius scale.",
+  "fig": "Figure 29：氫氣體積 V 對溫度 T 的直線 V=0.08213T+22.4334，標出橫軸截點 (-273.15, 0) 與資料點",
+  "note": "題目的資料表印在解答頁 p.73，單獨使用題幹時要一併附上表格。",
+  "year": "2021 秋",
+  "worked": "One mole of hydrogen is held at a constant pressure of one atmosphere; the volume $V$ is approximated and is measured in liters, and the temperature $T$ in degrees Celsius. Data (p.73): $T=-40,-20,0,20,40,60,80$; $V=19.1482,\\,20.7908,\\,22.4334,\\,24.0760,\\,25.7186,\\,27.3612,\\,29.0038$. Using the points in the table, $T$ and $V$ are related by the linear equation $V=0.08213T+22.4334$ or $T=\\frac{V-22.4334}{0.08213}$. By reasoning that the volume of the gas can approach 0 (but can never equal or go below 0), the “least possible temperature” is $\\lim_{V\\to 0^+}T=\\lim_{V\\to 0^+}\\frac{V-22.4334}{0.08213}=\\frac{0-22.4334}{0.08213}\\approx -273.15$."
+ }
+]

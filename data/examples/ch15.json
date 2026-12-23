@@ -1,0 +1,905 @@
+[
+ {
+  "kind": "definition",
+  "sec": "15.1",
+  "n": "15.1",
+  "title": "Vector field",
+  "page": 5,
+  "pages": [
+   5
+  ],
+  "statement": "A vector field over a plane region $R$ is a function $\\mathbf F$ that assigns a vector $\\mathbf F(x,y)$ to each point in $R$. A vector field over a solid region $Q$ in space is a function $\\mathbf F$ that assigns a vector $\\mathbf F(x,y,z)$ to each point in $Q$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "同頁框外舉例 f(x,y)=x²y+3xy² 的梯度寫成 (2xy+3y³)i+(x²+9xy²)j，兩者不符；f 應為 x²y+3xy³"
+ },
+ {
+  "kind": "definition",
+  "sec": "15.1",
+  "n": "15.2",
+  "title": "Inverse square field",
+  "page": 11,
+  "pages": [
+   11
+  ],
+  "statement": "Let $\\mathbf r(t)=x(t)\\,\\mathbf i+y(t)\\,\\mathbf j+z(t)\\,\\mathbf k$ be a position vector. The vector field $\\mathbf F$ is an inverse square field if $\\mathbf F(x,y,z)=\\frac{k}{\\|\\mathbf r\\|^2}\\,\\mathbf u$ here $k$ is a real number and $\\mathbf u=\\mathbf r/\\|\\mathbf r\\|$ is a unit vector in the direction of $\\mathbf r$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "「here k is」應為「where k is」"
+ },
+ {
+  "kind": "example",
+  "sec": "15.1",
+  "n": "2",
+  "title": "Sketching a Vector Field",
+  "page": 12,
+  "pages": [
+   12,
+   13
+  ],
+  "statement": "Sketch some vectors in the vector field given by $\\mathbf F(x,y)=2x\\,\\mathbf i+y\\,\\mathbf j$",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 3：F=2xi+yj 的向量場，向量自 c=1、c=2 的橢圓等高線出發",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "15.1",
+  "n": "15.3",
+  "title": "Conservative vector field",
+  "page": 15,
+  "pages": [
+   15
+  ],
+  "statement": "A vector field $\\mathbf F$ is called conservative if there exists a differentiable function $f$ such that $\\mathbf F=\\nabla f$. The function $f$ is called the potential function for $\\mathbf F$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.1",
+  "n": "4",
+  "title": "Conservative Vector Fields",
+  "page": 16,
+  "pages": [
+   16
+  ],
+  "statement": "a. Show that the vector field given by $\\mathbf F(x,y)=2x\\,\\mathbf i+y\\,\\mathbf j$ is conservative. b. Every inverse square field is conservative.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "b 小題照印只是敘述句，沒有「Show that」"
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.1",
+  "n": "15.1",
+  "title": "Test for conservative vector field in the plane",
+  "page": 17,
+  "pages": [
+   17
+  ],
+  "statement": "Let $M$ and $N$ have continuous first partial derivatives on an open disk $R$. The vector field given by $\\mathbf F(x,y)=M\\,\\mathbf i+N\\,\\mathbf j$ is conservative if and only if $\\frac{\\partial N}{\\partial x}=\\frac{\\partial M}{\\partial y}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.1",
+  "n": "5",
+  "title": "Test for conservative vector field in the plane",
+  "page": 18,
+  "pages": [
+   18
+  ],
+  "statement": "Decide whether the vector field given by $\\mathbf F$ is conservative. a. $\\mathbf F(x,y)=x^2y\\,\\mathbf i+xy\\,\\mathbf j$ b. $\\mathbf F(x,y)=2x\\,\\mathbf i+y\\,\\mathbf j$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.1",
+  "n": "6",
+  "title": "Finding a potential function for F(x, y)",
+  "page": 19,
+  "pages": [
+   19,
+   20
+  ],
+  "statement": "Find a potential function for $\\mathbf F(x,y)=2xy\\,\\mathbf i+(x^2-y)\\,\\mathbf j$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "15.1",
+  "n": "15.4",
+  "title": "Definition of curl of a vector field",
+  "page": 21,
+  "pages": [
+   21
+  ],
+  "statement": "The curl of $\\mathbf F(x,y,z)=M\\,\\mathbf i+N\\,\\mathbf j+P\\,\\mathbf k$ is $\\operatorname{curl}\\mathbf F(x,y,z)=\\nabla\\times\\mathbf F(x,y,z)=\\left(\\frac{\\partial P}{\\partial y}-\\frac{\\partial N}{\\partial z}\\right)\\,\\mathbf i+\\left(\\frac{\\partial P}{\\partial x}-\\frac{\\partial M}{\\partial z}\\right)\\,\\mathbf j+\\left(\\frac{\\partial N}{\\partial x}-\\frac{\\partial M}{\\partial y}\\right)\\,\\mathbf k$ If $\\operatorname{curl}\\mathbf F=\\mathbf 0$, then $\\mathbf F$ is said to be irrotational.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "正負號筆誤：j 分量前應為減號，即 −(∂P/∂x−∂M/∂z)j；p.22 的行列式展開同樣寫成加號。此處照印轉錄，引用時需更正"
+ },
+ {
+  "kind": "example",
+  "sec": "15.1",
+  "n": "7",
+  "title": "Finding the Curl of a Vector Field",
+  "page": 23,
+  "pages": [
+   23
+  ],
+  "statement": "Find $\\operatorname{curl}\\mathbf F$ of the vector field given by $\\mathbf F(x,y,z)=2xy\\,\\mathbf i+(x^2+z^2)\\,\\mathbf j+2yz\\,\\mathbf k$ Is $\\mathbf F$ irrotational?",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "p.26 內文說明此場保守，因為 curl F = 0"
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.1",
+  "n": "15.2",
+  "title": "Test for conservative vector field in space",
+  "page": 25,
+  "pages": [
+   25
+  ],
+  "statement": "Suppose that $M$, $N$, and $P$ have continuous first partial derivatives in an open sphere $Q$ in space. The vector field given by $\\mathbf F(x,y,z)=M\\,\\mathbf i+N\\,\\mathbf j+P\\,\\mathbf k$ is conservative if and only if $\\operatorname{curl}\\mathbf F(x,y,z)=\\mathbf 0$. That is, $\\mathbf F$ is conservative if and only if $\\frac{\\partial P}{\\partial y}=\\frac{\\partial N}{\\partial z}$, $\\frac{\\partial P}{\\partial x}=\\frac{\\partial M}{\\partial z}$, and $\\frac{\\partial N}{\\partial x}=\\frac{\\partial M}{\\partial y}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.1",
+  "n": "8",
+  "title": "Finding a Potential Function for F(x, y, z)",
+  "page": 27,
+  "pages": [
+   27
+  ],
+  "statement": "Find a potential function for $\\mathbf F(x,y,z)=2xy\\,\\mathbf i+(x^2+z^2)\\,\\mathbf j+2yz\\,\\mathbf k$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "15.1",
+  "n": "15.5",
+  "title": "Divergence of a vector field",
+  "page": 28,
+  "pages": [
+   28
+  ],
+  "statement": "The divergence of $\\mathbf F(x,y)=M\\,\\mathbf i+N\\,\\mathbf j$ is $\\operatorname{div}\\mathbf F(x,y)=\\nabla\\cdot\\mathbf F(x,y)=\\frac{\\partial M}{\\partial x}+\\frac{\\partial N}{\\partial y}$. (Plane) The divergence of $\\mathbf F(x,y,z)=M\\,\\mathbf i+N\\,\\mathbf j+P\\,\\mathbf k$ is $\\operatorname{div}\\mathbf F(x,y,z)=\\nabla\\cdot\\mathbf F(x,y,z)=\\frac{\\partial M}{\\partial x}+\\frac{\\partial N}{\\partial y}+\\frac{\\partial P}{\\partial z}$. (Space) If $\\operatorname{div}\\mathbf F=0$, then $\\mathbf F$ is said to be divergence-free vector field.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.1",
+  "n": "9",
+  "title": "Finding the Divergence of a Vector Field",
+  "page": 30,
+  "pages": [
+   30
+  ],
+  "statement": "Find the divergence at $(2,1,-1)$ for the vector field $\\mathbf F(x,y,z)=x^3y^2z\\,\\mathbf i+x^2z\\,\\mathbf j+x^2y\\,\\mathbf k$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.1",
+  "n": "15.3",
+  "title": "Divergence and curl",
+  "page": 31,
+  "pages": [
+   31
+  ],
+  "statement": "If $\\mathbf F(x,y,z)=M\\,\\mathbf i+N\\,\\mathbf j+P\\,\\mathbf k$ is a vector field and $M$, $N$, and $P$ have continuous second partial derivatives, then $\\operatorname{div}(\\operatorname{curl}\\mathbf F)=0$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.2",
+  "n": "1",
+  "title": "Finding a Piecewise Smooth Parametrization",
+  "page": 35,
+  "pages": [
+   35,
+   36
+  ],
+  "statement": "Find a piecewise smooth parametrization of the graph of $C$ shown in Figure 4.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 4：C=C1+C2+C3，折線 (0,0,0)→(0,2,0)→(1,2,0)→(1,2,1)（題目所需資料只在圖上）",
+  "note": "p.37 說明 C 的正向由 (0,0,0) 到 (1,2,1)"
+ },
+ {
+  "kind": "definition",
+  "sec": "15.2",
+  "n": "15.6",
+  "title": "Line integral",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "statement": "If $f$ is defined in a region containing a smooth curve $C$ of finite length, then the line integral of $f$ along $C$ is given by $\\int_C f(x,y)\\,ds=\\lim_{\\|\\Delta\\|\\to0}\\sum_{i=1}^n f(x_i,y_i)\\Delta s_i$ (Plane) or $\\int_C f(x,y,z)\\,ds=\\lim_{\\|\\Delta\\|\\to0}\\sum_{i=1}^n f(x_i,y_i,z_i)\\Delta s_i$ (Space) provided this limit exists.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.2",
+  "n": "15.4",
+  "title": "Evaluation of a line integral as a definite integral",
+  "page": 43,
+  "pages": [
+   43
+  ],
+  "statement": "Let $f$ be continuous in a region containing a smooth curve $C$. If $C$ is given by $\\mathbf r(t)=x(t)\\,\\mathbf i+y(t)\\,\\mathbf j$, where $a\\le t\\le b$, then $\\int_C f(x,y)\\,ds=\\int_a^b f(x(t),y(t))\\sqrt{[x'(t)]^2+[y'(t)]^2}\\,dt$. If $C$ is given by $\\mathbf r(t)=x(t)\\,\\mathbf i+y(t)\\,\\mathbf j+z(t)\\,\\mathbf k$, where $a\\le t\\le b$, then $\\int_C f(x,y,z)\\,ds=\\int_a^b f(x(t),y(t),z(t))\\sqrt{[x'(t)]^2+[y'(t)]^2+[z'(t)]^2}\\,dt$.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.2",
+  "n": "2",
+  "title": "Evaluating a Line Integral",
+  "page": 44,
+  "pages": [
+   44,
+   45
+  ],
+  "statement": "Evaluate $\\int_C(x^2-y+3z)\\,ds$ where $C$ is the line segment shown in Figure 6.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 6：由 (0,0,0) 到 (1,2,1) 的線段（端點只標在圖上）",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.2",
+  "n": "3",
+  "title": "Evaluating a Line Integral Over a Path",
+  "page": 47,
+  "pages": [
+   47,
+   48
+  ],
+  "statement": "Evaluate $\\int_C x\\,ds$ where $C$ is the piecewise smooth curve shown in Figure 7.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 7：C=C1+C2，C1 沿 y=x 由 (0,0) 到 (1,1)，C2 沿 y=x² 由 (1,1) 回到 (0,0)（曲線只標在圖上）",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.2",
+  "n": "4",
+  "title": "Evaluating a line Integral",
+  "page": 50,
+  "pages": [
+   50
+  ],
+  "statement": "Evaluate $\\int_C(x+2)\\,ds$ where $C$ is the curve represented by $\\mathbf r(t)=t\\,\\mathbf i+\\frac43t^{3/2}\\,\\mathbf j+\\frac12t^2\\,\\mathbf k,\\ 0\\le t\\le2$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "15.2",
+  "n": "15.7",
+  "title": "The line integral of a vector field",
+  "page": 55,
+  "pages": [
+   55
+  ],
+  "statement": "Let $\\mathbf F$ be a continuous vector field defined on a smooth curve $C$ given by $\\mathbf r(t)$, $a\\le t\\le b$. The line integral of $\\mathbf F$ on $C$ is given by $\\int_C\\mathbf F\\cdot d\\mathbf r=\\int_C\\mathbf F\\cdot\\mathbf T\\,ds=\\int_a^b\\mathbf F(x(t),y(t),z(t))\\cdot\\mathbf r'(t)\\,dt$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.2",
+  "n": "6",
+  "title": "Work Done by a Force",
+  "page": 56,
+  "pages": [
+   56,
+   57
+  ],
+  "statement": "Find the work done by the force field $\\mathbf F(x,y,z)=-\\frac12x\\,\\mathbf i-\\frac12y\\,\\mathbf j+\\frac14\\,\\mathbf k$ (Force field $\\mathbf F$) on a particle as it moves along the helix given by $\\mathbf r(t)=\\cos t\\,\\mathbf i+\\sin t\\,\\mathbf j+t\\,\\mathbf k$ (Space curve $\\mathbf C$) from the point $(1,0,0)$ to $(-1,0,3\\pi)$, as shown in Figure below.",
+  "parts": 1,
+  "answer": null,
+  "fig": "p.56 螺旋線由 (1,0,0) 到 (−1,0,3π)；p.57 為電腦繪製的力場圖",
+  "note": "p.58 內文把 p.57 的力場圖誤引為「Figure 57」"
+ },
+ {
+  "kind": "example",
+  "sec": "15.2",
+  "n": "7",
+  "title": "Orientation and Parametrization of a Curve",
+  "page": 59,
+  "pages": [
+   59,
+   60
+  ],
+  "statement": "Let $\\mathbf F(x,y)=y\\,\\mathbf i+x^2\\,\\mathbf j$ and evaluate the line integral $\\int_C\\mathbf F\\cdot d\\mathbf r$ for each parabolic curve shown in Figure below. a. $C_1:\\mathbf r_1(t)=(4-t)\\,\\mathbf i+(4t-t^2)\\,\\mathbf j,\\quad 0\\le t\\le3$ b. $C_2:\\mathbf r_2(t)=t\\,\\mathbf i+(4t-t^2)\\,\\mathbf j,\\quad 1\\le t\\le4$",
+  "parts": 2,
+  "answer": null,
+  "fig": "拋物線 y=4x−x² 在 (1,3) 與 (4,0) 之間，C1、C2 方向相反",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.2",
+  "n": "8",
+  "title": "Evaluating a line Integral in Differential Form",
+  "page": 63,
+  "pages": [
+   63,
+   64
+  ],
+  "statement": "Let $C$ be the circle of radius 3 given by $\\mathbf r(t)=3\\cos t\\,\\mathbf i+3\\sin t\\,\\mathbf j,\\ 0\\le t\\le2\\pi$ as shown in Figure below. Evaluate the line integral $\\int_C y^3\\,dx+(x^3+3xy^2)\\,dy$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "半徑 3 的圓，逆時針方向",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.3",
+  "n": "1",
+  "title": "Line integral of a conservative vector field",
+  "page": 67,
+  "pages": [
+   67,
+   68,
+   69
+  ],
+  "statement": "Find the work done by the force field $\\mathbf F(x,y)=\\frac12xy\\,\\mathbf i+\\frac14x^2\\,\\mathbf j$ on a particle that moves from $(0,0)$ to $(1,1)$ along each path, as shown in Figure below. a. $C_1:y=x$ b. $C_2:x=y^2$ c. $C_3:y=x^3$",
+  "parts": 3,
+  "answer": null,
+  "fig": "圖 10：同一力場中三條由 (0,0) 到 (1,1) 的路徑",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.3",
+  "n": "15.5",
+  "title": "Fundamental theorem of line integrals",
+  "page": 70,
+  "pages": [
+   70
+  ],
+  "statement": "Let $C$ be a piecewise smooth curve lying in an open region $R$ and given by $\\mathbf r(t)=x(t)\\,\\mathbf i+y(t)\\,\\mathbf j,\\quad a\\le t\\le b$. If $\\mathbf F(x,y)=M\\,\\mathbf i+N\\,\\mathbf j$ is conservative in $R$, and $M$ and $N$ are continuous in $R$, then $\\int_C\\mathbf F\\cdot d\\mathbf r=\\int_C\\nabla f\\cdot d\\mathbf r=f(x(b),y(b))-f(x(a),y(a))$ where $f$ is a potential function of $\\mathbf F$. That is, $\\mathbf F(x,y)=\\nabla f(x,y)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.3",
+  "n": "2",
+  "title": "Using the fundamental theorem of line integrals",
+  "page": 71,
+  "pages": [
+   71,
+   72
+  ],
+  "statement": "Evaluate $\\int_C\\mathbf F\\cdot d\\mathbf r$, where $C$ is a piecewise smooth curve from $(-1,4)$ to $(1,2)$ and $\\mathbf F(x,y)=2xy\\,\\mathbf i+(x^2-y)\\,\\mathbf j$ as shown in Figure 11.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 11：由 (−1,4) 到 (1,2) 的任意曲線 C",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.3",
+  "n": "15.6",
+  "title": "Independence of path and conservative vector fields",
+  "page": 75,
+  "pages": [
+   75
+  ],
+  "statement": "If $\\mathbf F$ is continuous on an open connected region, then the line integral $\\int_C\\mathbf F\\cdot d\\mathbf r$ is independent of path if and only if $\\mathbf F$ is conservative.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.3",
+  "n": "4",
+  "title": "Finding Work in a conservative force field",
+  "page": 76,
+  "pages": [
+   76,
+   77,
+   78
+  ],
+  "statement": "For the force field given by $\\mathbf F(x,y,z)=e^x\\cos y\\,\\mathbf i-e^x\\sin y\\,\\mathbf j+2\\,\\mathbf k$ show that $\\int_C\\mathbf F\\cdot d\\mathbf r$ is independent of path, and calculate the work done by $\\mathbf F$ on an object moving along a curve $C$ from $(0,\\pi/2,1)$ to $(1,\\pi,3)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "p.79 接著討論若再回到起點 (0,π/2,1)，總功為 0"
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.3",
+  "n": "15.7",
+  "title": "Equivalent conditions",
+  "page": 80,
+  "pages": [
+   80
+  ],
+  "statement": "Let $\\mathbf F(x,y,z)=M\\,\\mathbf i+N\\,\\mathbf j+P\\,\\mathbf k$ have continuous first partial derivatives in an open connected region $R$, and let $C$ be a piecewise smooth curve in $R$. The following conditions are equivalent. 1. $\\mathbf F$ is conservative. That is, $\\mathbf F=\\nabla f$ for some function $f$. 2. $\\int_C\\mathbf F\\cdot d\\mathbf r$ is independent of path. 3. $\\int_C\\mathbf F\\cdot d\\mathbf r=0$ for every closed curve $C$ in $R$.",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.3",
+  "n": "5",
+  "title": "Evaluating a Line Integral",
+  "page": 81,
+  "pages": [
+   81,
+   82,
+   83
+  ],
+  "statement": "Evaluate $\\int_{C_1}\\mathbf F\\cdot d\\mathbf r$ where $\\mathbf F(x,y)=(y^3+1)\\,\\mathbf i+(3xy^2+1)\\,\\mathbf j$ and $C_1$ is the semicircular path from $(0,0)$ to $(2,0)$, as shown in Figure 13.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 13：上半圓 $C_1:\\mathbf r(t)=(1-\\cos t)\\mathbf i+\\sin t\\,\\mathbf j$ 與沿 x 軸的替代路徑 $C_2:\\mathbf r(t)=t\\,\\mathbf i$",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.4",
+  "n": "15.8",
+  "title": "Green’s theorem",
+  "page": 87,
+  "pages": [
+   87
+  ],
+  "statement": "Let $R$ be a simply connected region with a piecewise smooth boundary $C$, oriented counterclockwise (that is, $C$ is traversed once so that the region $R$ always lies to the left). If $M$ and $N$ have continuous first partial derivatives in an open region containing $R$, then $\\int_C M\\,dx+N\\,dy=\\iint_R\\left(\\frac{\\partial N}{\\partial x}-\\frac{\\partial M}{\\partial y}\\right)dA$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.4",
+  "n": "1",
+  "title": "Using Green’s Theorem",
+  "page": 88,
+  "pages": [
+   88,
+   89
+  ],
+  "statement": "Use Green’s Theorem to evaluate the line integral $\\int_C y^3\\,dx+(x^3+3xy^2)\\,dy$ where $C$ is the path from $(0,0)$ to $(1,1)$ along the graph of $y=x^3$ and from $(1,1)$ to $(0,0)$ along the graph of $y=x$, as shown in Figure 15.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 15：y=x³（C1）與 y=x（C2）圍成的區域，逆時針",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.4",
+  "n": "2",
+  "title": "Using Green’s Theorem to Calculate Work",
+  "page": 90,
+  "pages": [
+   90,
+   91
+  ],
+  "statement": "While subject to the force $\\mathbf F(x,y)=y^3\\,\\mathbf i+(x^3+3xy^2)\\,\\mathbf j$ a particle travels once around the circle of radius 3 shown in Figure 16. Use Green’s Theorem to find the work done by $\\mathbf F$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 16：半徑 3、圓心在原點的圓，逆時針",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.4",
+  "n": "3",
+  "title": "Green’s Theorem and Conservative Vector Fields",
+  "page": 92,
+  "pages": [
+   92,
+   93
+  ],
+  "statement": "Evaluate the line integral $\\int_C y^3\\,dx+3xy^2\\,dy$ where $C$ is the path shown in Figure 17.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 17：一條不規則的簡單封閉曲線 C",
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.4",
+  "n": "15.9",
+  "title": "Line integral for area",
+  "page": 95,
+  "pages": [
+   95
+  ],
+  "statement": "If $R$ is a plane region bounded by a piecewise smooth simple closed curve $C$, oriented counterclockwise, then the area of $R$ is given by $A=\\frac12\\int_C x\\,dy-y\\,dx$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.4",
+  "n": "5",
+  "title": "Finding Area by a Line Integral",
+  "page": 96,
+  "pages": [
+   96
+  ],
+  "statement": "Use a line integral to find the area of the ellipse $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "15.5",
+  "n": "15.8",
+  "title": "Definition of parametric surface",
+  "page": 104,
+  "pages": [
+   104
+  ],
+  "statement": "Let $x,y$, and $z$ be functions of $u$ and $v$ that are continuous on a domain $D$ in the $uv$-plane. The set of points $(x,y,z)$ given by $\\mathbf r(u,v)=x(u,v)\\,\\mathbf i+y(u,v)\\,\\mathbf j+z(u,v)\\,\\mathbf k$ (Parametric surface) is called a parametric surface. The equations $x=x(u,v),\\ y=y(u,v)$, and $z=z(u,v)$ (Parametric equations) are the parametric equations for the surface.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "公式右側標籤印成「Parametricsurface」，漏空格"
+ },
+ {
+  "kind": "example",
+  "sec": "15.5",
+  "n": "1",
+  "title": "Sketching a Parametric Surface",
+  "page": 106,
+  "pages": [
+   106,
+   107
+  ],
+  "statement": "Identify and sketch the parametric surface $S$ given by $\\mathbf r(u,v)=3\\cos u\\,\\mathbf i+3\\sin u\\,\\mathbf j+v\\,\\mathbf k$ where $0\\le u\\le2\\pi$ and $0\\le v\\le4$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 19：半徑 3、高 4 的圓柱面",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.5",
+  "n": "3",
+  "title": "Representing a Surface Parametrically",
+  "page": 109,
+  "pages": [
+   109,
+   110
+  ],
+  "statement": "Write a set of parametric equations for the cone given by $z=\\sqrt{x^2+y^2}$ as shown in Figure 20.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 20：上半圓錐",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "15.5",
+  "n": "15.9",
+  "title": "Normal vector to a smooth parametric surface",
+  "page": 114,
+  "pages": [
+   114
+  ],
+  "statement": "Let $S$ be a smooth parametric surface $\\mathbf r(u,v)=x(u,v)\\,\\mathbf i+y(u,v)\\,\\mathbf j+z(u,v)\\,\\mathbf k$ defined over an open region $D$ in the $uv$-plane. Let $(u_0,v_0)$ be a point in $D$. A normal vector at the point $(x_0,y_0,z_0)=(x(u_0,v_0),y(u_0,v_0),z(u_0,v_0))$ is given by $\\mathbf N=\\mathbf r_u(u_0,v_0)\\times\\mathbf r_v(u_0,v_0)=\\begin{vmatrix}\\mathbf i&\\mathbf j&\\mathbf k\\\\\\frac{\\partial x}{\\partial u}&\\frac{\\partial y}{\\partial u}&\\frac{\\partial z}{\\partial u}\\\\\\frac{\\partial x}{\\partial v}&\\frac{\\partial y}{\\partial v}&\\frac{\\partial z}{\\partial v}\\end{vmatrix}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.5",
+  "n": "5",
+  "title": "Finding a Tangent Plane to a Parametric Surface",
+  "page": 115,
+  "pages": [
+   115,
+   116
+  ],
+  "statement": "Find an equation of the tangent plane to the paraboloid given by $\\mathbf r(u,v)=u\\,\\mathbf i+v\\,\\mathbf j+(u^2+v^2)\\,\\mathbf k$ at the point $(1,2,5)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 22：拋物面與在 (1,2,5) 的切平面",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "15.5",
+  "n": "15.10",
+  "title": "Area of a parametric surface",
+  "page": 119,
+  "pages": [
+   119
+  ],
+  "statement": "Let $S$ be a smooth parametric surface $\\mathbf r(u,v)=x(u,v)\\,\\mathbf i+y(u,v)\\,\\mathbf j+z(u,v)\\,\\mathbf k$ defined over an open region $D$ in the $uv$-plane. If each point on the surface $S$ corresponds to exactly one point in the domain $D$, then the surface area of $S$ is given by Surface area $=\\iint_S dS=\\iint_D\\|\\mathbf r_u\\times\\mathbf r_v\\|\\,dA$ where $\\mathbf r_u=\\frac{\\partial x}{\\partial u}\\,\\mathbf i+\\frac{\\partial y}{\\partial u}\\,\\mathbf j+\\frac{\\partial z}{\\partial u}\\,\\mathbf k$ and $\\mathbf r_v=\\frac{\\partial x}{\\partial v}\\,\\mathbf i+\\frac{\\partial y}{\\partial v}\\,\\mathbf j+\\frac{\\partial z}{\\partial v}\\,\\mathbf k$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.5",
+  "n": "6",
+  "title": "Finding Surface Area",
+  "page": 121,
+  "pages": [
+   121,
+   122
+  ],
+  "statement": "Find the surface area of the unit sphere given by $\\mathbf r(u,v)=\\sin u\\cos v\\,\\mathbf i+\\sin u\\sin v\\,\\mathbf j+\\cos u\\,\\mathbf k$ where the domain $D$ is given by $0\\le u\\le\\pi$ and $0\\le v\\le2\\pi$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.6",
+  "n": "15.10",
+  "title": "Evaluating a surface integral",
+  "page": 128,
+  "pages": [
+   128
+  ],
+  "statement": "Let $S$ be a surface with equation $z=g(x,y)$ and let $R$ be its projection onto the $xy$-plane. If $g$, $g_x$, and $g_y$ are continuous on $R$ and $f$ is continuous on $S$, then the surface integral of $f$ over $S$ is $\\iint_S f(x,y,z)\\,dS=\\iint_R f(x,y,g(x,y))\\sqrt{1+[g_x(x,y)]^2+[g_y(x,y)]^2}\\,dA$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "框外與 p.129 另列 y=g(x,z)、x=g(y,z) 的對應公式"
+ },
+ {
+  "kind": "example",
+  "sec": "15.6",
+  "n": "2",
+  "title": "Evaluating a Surface Integral",
+  "page": 130,
+  "pages": [
+   130,
+   131
+  ],
+  "statement": "Evaluate the surface integral $\\iint_S(x+z)\\,dS$ where $S$ is the first-octant portion of the cylinder $y^2+z^2=9$ between $x=0$ and $x=4$, as shown below.",
+  "parts": 1,
+  "answer": null,
+  "fig": "第一卦限的四分之一圓柱面，標出 $R:0\\le x\\le4,\\ 0\\le y\\le3$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.6",
+  "n": "4",
+  "title": "Evaluating a Surface Integral",
+  "page": 133,
+  "pages": [
+   133,
+   134
+  ],
+  "statement": "Example 2 demonstrated an evaluation of the surface integral $\\iint_S(x+z)\\,dS$ where $S$ is the first-octant portion of the cylinder $y^2+z^2=9$ between $x=0$ and $x=4$ (see Figure below). Reevaluate this integral in parametric form.",
+  "parts": 1,
+  "answer": null,
+  "fig": "同 Example 2 圓柱面的電腦網格圖",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "15.6",
+  "n": "15.11",
+  "title": "Definition of flux integral",
+  "page": 141,
+  "pages": [
+   141
+  ],
+  "statement": "Let $\\mathbf F(x,y,z)=M\\,\\mathbf i+N\\,\\mathbf j+P\\,\\mathbf k$, where $M$, $N$, and $P$ have continuous first partial derivatives on the surface $S$ oriented by a unit normal vector $\\mathbf N$. The flux integral of $\\mathbf F$ across $S$ is given by $\\iint_S\\mathbf F\\cdot\\mathbf N\\,dS$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.6",
+  "n": "15.11",
+  "title": "Evaluating a flux integral",
+  "page": 143,
+  "pages": [
+   143
+  ],
+  "statement": "Let $S$ be an oriented surface given by $z=g(x,y)$ and let $R$ be its projection onto the $xy$-plane. $\\iint_S\\mathbf F\\cdot\\mathbf N\\,dS=\\iint_R\\mathbf F\\cdot[-g_x(x,y)\\,\\mathbf i-g_y(x,y)\\,\\mathbf j+\\mathbf k]\\,dA$ (Upward) $\\iint_S\\mathbf F\\cdot\\mathbf N\\,dS=\\iint_R\\mathbf F\\cdot[g_x(x,y)\\,\\mathbf i+g_y(x,y)\\,\\mathbf j-\\mathbf k]\\,dA$ (Downward) For the first integral, the surface is oriented upward, and for the second integral, the surface is oriented downward.",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.6",
+  "n": "6",
+  "title": "Finding the Flux of an Inverse Square Field",
+  "page": 144,
+  "pages": [
+   144,
+   145,
+   146
+  ],
+  "statement": "Find the flux over the sphere $S$ given by $x^2+y^2+z^2=a^2$ (Sphere $S$) where $\\mathbf F$ is an inverse square field given by $\\mathbf F(x,y,z)=\\frac{kq}{\\|\\mathbf r\\|^2}\\frac{\\mathbf r}{\\|\\mathbf r\\|}=\\frac{kq\\mathbf r}{\\|\\mathbf r\\|^3}$ (Inverse square field $\\mathbf F$) and $\\mathbf r=x\\,\\mathbf i+y\\,\\mathbf j+z\\,\\mathbf k$. Assume $S$ is oriented outward, as shown in Figure below",
+  "parts": 1,
+  "answer": null,
+  "fig": "p.145 球面 x²+y²+z²=a² 與向外法向量，投影 R: x²+y²≤a²",
+  "note": "p.147 內文提及結果與半徑無關，並由此得 Gauss’s Law 的 4πkq"
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.7",
+  "n": "15.12",
+  "title": "The divergence theorem",
+  "page": 152,
+  "pages": [
+   152
+  ],
+  "statement": "Let $Q$ be a solid region bounded by a closed surface $S$ oriented by a unit normal vector directed outward from $Q$. If $\\mathbf F$ is a vector field whose component functions have continuous first partial derivatives in $Q$, then $\\iint_S\\mathbf F\\cdot\\mathbf N\\,dS=\\iiint_Q\\operatorname{div}\\mathbf F\\,dV$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.7",
+  "n": "1",
+  "title": "Using the Divergence Theorem",
+  "page": 155,
+  "pages": [
+   155,
+   156
+  ],
+  "statement": "Let $Q$ be the solid region bounded by the coordinate planes and the plane $2x+2y+z=6$, and let $\\mathbf F=x\\,\\mathbf i+y^2\\,\\mathbf j+z\\,\\mathbf k$. Find $\\iint_S\\mathbf F\\cdot\\mathbf N\\,dS$ where $S$ is the surface of $Q$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 30：坐標平面與 2x+2y+z=6 圍成的四面體，四個面標為 S1–S4",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.7",
+  "n": "2",
+  "title": "Verifying the Divergence Theorem",
+  "page": 157,
+  "pages": [
+   157,
+   158,
+   159
+  ],
+  "statement": "Let $Q$ be the solid region between the paraboloid $z=4-x^2-y^2$ and the $xy$-plane. Verify the Divergence Theorem for $\\mathbf F(x,y,z)=2z\\,\\mathbf i+x\\,\\mathbf j+y^2\\,\\mathbf k$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "圖 31：拋物面 S2 與底面 S1（z=0，N1=−k），R: x²+y²≤4",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.7",
+  "n": "4",
+  "title": "Calculating Flux by the Divergence Theorem",
+  "page": 165,
+  "pages": [
+   165,
+   166
+  ],
+  "statement": "Let $Q$ be the region bounded by the sphere $x^2+y^2+z^2=4$. Find the outward flux of the vector field $\\mathbf F(x,y,z)=2x^3\\,\\mathbf i+2y^3\\,\\mathbf j+2z^3\\,\\mathbf k$ through the sphere.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "15.8",
+  "n": "15.13",
+  "title": "Stokes’s Theorem",
+  "page": 170,
+  "pages": [
+   170
+  ],
+  "statement": "Let $S$ be an oriented surface with unit normal vector $\\mathbf N$, bounded by a piecewise smooth simple closed curve $C$ with a positive orientation. If $\\mathbf F$ is a vector field whose component functions have continuous first partial derivatives on an open region containing $S$ and $C$, then $\\int_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\operatorname{curl}\\mathbf F)\\cdot\\mathbf N\\,dS$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.8",
+  "n": "1",
+  "title": "Using Stokes’s Theorem",
+  "page": 171,
+  "pages": [
+   171,
+   172
+  ],
+  "statement": "Let $C$ be the oriented triangle lying in the plane $2x+2y+z=6$, as shown in Figure below. Evaluate $\\int_C\\mathbf F\\cdot d\\mathbf r$ where $\\mathbf F(x,y,z)=-y^2\\,\\mathbf i+z\\,\\mathbf j+x\\,\\mathbf k$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "平面 2x+2y+z=6 在第一卦限的三角形，邊 C1、C2、C3，法向量 N 向上，底邊 x+y=3",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "15.8",
+  "n": "2",
+  "title": "Verifying Stokes’s Theorem",
+  "page": 173,
+  "pages": [
+   173,
+   174,
+   175
+  ],
+  "statement": "Let $S$ be the portion of the paraboloid $z=4-x^2-y^2$ lying above the $xy$-plane, oriented upward (see Figure below). Let $C$ be its boundary curve in the $xy$-plane, oriented counterclockwise. Verify Stokes’s Theorem for $\\mathbf F(x,y,z)=2z\\,\\mathbf i+x\\,\\mathbf j+y^2\\,\\mathbf k$ by evaluating the surface integral and the equivalent line integral.",
+  "parts": 1,
+  "answer": null,
+  "fig": "拋物面 S（法向量向上）與邊界圓 C，R: x²+y²≤4",
+  "note": null
+ }
+]

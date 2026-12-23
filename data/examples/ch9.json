@@ -1,0 +1,498 @@
+[
+ {
+  "kind": "example",
+  "sec": "9.7",
+  "n": "1",
+  "title": "First-degree polynomial approximation of $f(x) = e^x$",
+  "page": 6,
+  "pages": [
+   6,
+   7
+  ],
+  "statement": "For the function $f(x) = e^x$, find a first-degree polynomial function $P_1(x) = a_0 + a_1 x$ whose value and slope agree with the value and slope of $f$ at $x = 0$.",
+  "parts": 1,
+  "answer": "Figure 2 caption: $P_1(x) = 1 + x$ is the first-degree polynomial approximation of $f(x) = e^x$.",
+  "fig": "Figure 2: graphs of $f(x)=e^x$ and $P_1(x)=1+x$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.7",
+  "n": "2",
+  "title": "Third-degree polynomial approximation of $f(x) = e^x$",
+  "page": 8,
+  "pages": [
+   8
+  ],
+  "statement": "Construct a table comparing the values of the polynomial $P_3(x) = 1 + x + \\frac{1}{2}x^2 + \\frac{1}{3!}x^3$ with $f(x) = e^x$ for several values of $x$ near $0$.",
+  "parts": 1,
+  "answer": "Table: $x$: $-1.0, -0.2, -0.1, 0, 0.1, 0.2, 1.0$; $e^x$: $0.3679, 0.81873, 0.904837, 1, 1.105171, 1.22140, 2.7183$; $P_3(x)$: $0.3333, 0.81867, 0.904833, 1, 1.105167, 1.22133, 2.6667$",
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "9.7",
+  "n": "9.1",
+  "title": "Taylor polynomial and Maclaurin polynomial",
+  "page": 11,
+  "pages": [
+   11
+  ],
+  "statement": "If $f$ has $n$ derivatives at $c$, then the polynomial $P_n(x) = f(c) + f'(c)(x-c) + \\frac{f''(c)}{2!}(x-c)^2 + \\cdots + \\frac{f^{(n)}(c)}{n!}(x-c)^n$ is called the $n$th Taylor polynomial for $f$ at $c$. If $c = 0$, then $P_n(x) = f(0) + f'(0)x + \\frac{f''(0)}{2!}x^2 + \\frac{f'''(0)}{3!}x^3 + \\cdots + \\frac{f^{(n)}(0)}{n!}x^n$ is also called the $n$th Maclaurin polynomial for $f$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.7",
+  "n": "3",
+  "title": "A Maclaurin polynomial for $f(x) = e^x$",
+  "page": 12,
+  "pages": [
+   12
+  ],
+  "statement": "Find the $n$th Maclaurin polynomial for $f(x) = e^x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.7",
+  "n": "4",
+  "title": "Finding Taylor polynomials for $\\ln x$",
+  "page": 13,
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "statement": "Find the Taylor polynomials $P_0$, $P_1$, $P_2$, $P_3$, and $P_4$, for $\\ln x$ centered at $c = 1$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 3: four panels comparing $f(x)=\\ln x$ with $P_1,P_2,P_3,P_4$ near $x=1$",
+  "note": "第 15 頁子圖 (b) 圖說只印「2」，應為 $n = 2$。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.7",
+  "n": "5",
+  "title": "Finding Maclaurin polynomials for $\\cos x$",
+  "page": 16,
+  "pages": [
+   16,
+   17
+  ],
+  "statement": "Find the Maclaurin polynomials $P_0$, $P_2$, $P_4$, and $P_6$ for $f(x) = \\cos x$. Use $P_6(x)$ to approximate the value of $\\cos(0.1)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 4: near $(0,1)$, the graph of $P_6$ approximates $f(x)=\\cos x$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.7",
+  "n": "6",
+  "title": "Finding a Taylor polynomial for $\\sin x$",
+  "page": 18,
+  "pages": [
+   18,
+   19
+  ],
+  "statement": "Find the third Taylor polynomial for $f(x) = \\sin x$, expanded about $c = \\pi/6$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 5: near $(\\pi/6,1/2)$, the graph of $P_3$ approximates $f(x)=\\sin x$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.7",
+  "n": "7",
+  "title": "Approximation using Maclaurin polynomials",
+  "page": 20,
+  "pages": [
+   20,
+   21
+  ],
+  "statement": "Use a fourth Maclaurin polynomial to approximate the value of $\\ln(1.1)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.7",
+  "n": "9.1",
+  "title": "Taylor's Theorem",
+  "page": 23,
+  "pages": [
+   23
+  ],
+  "statement": "If a function $f$ is differentiable through order $n+1$ in an interval $I$ containing $c$, then, for each $x$ in $I$, there exists $z$ between $x$ and $c$ such that $f(x) = f(c) + f'(c)(x-c) + \\frac{f''(c)}{2!}(x-c)^2 + \\cdots + \\frac{f^{(n)}(c)}{n!}(x-c)^n + R_n(x)$ where $R_n(x) = \\frac{f^{(n+1)}(z)}{(n+1)!}(x-c)^{n+1}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.7",
+  "n": "8",
+  "title": "Determining the accuracy of an approximation",
+  "page": 24,
+  "pages": [
+   24,
+   25
+  ],
+  "statement": "The third Maclaurin polynomial for $\\sin x$ is given by $P_3(x) = x - \\frac{x^3}{3!}$. Use Taylor's Theorem to approximate $\\sin(0.1)$ by $P_3(0.1)$ and determine the accuracy of the approximation.",
+  "parts": 1,
+  "answer": "Using Taylor's Theorem, you have $\\sin x = x - \\frac{x^3}{3!} + R_3(x) = x - \\frac{x^3}{3!} + \\frac{f^{(4)}(z)}{4!}x^4$ where $0 < z < 0.1$. Therefore, $\\sin(0.1) \\approx 0.1 - \\frac{(0.1)^3}{3!} \\approx 0.1 - 0.000167 = 0.099833$. Because $f^{(4)}(z) = \\sin z$, it follows that the error $|R_3(0.1)|$ can be bounded as follows. $0 < R_3(0.1) = \\frac{\\sin z}{4!}(0.1)^4 < \\frac{0.0001}{4!} \\approx 0.000004$. This implies that $0.099833 < \\sin(0.1) = 0.099833 + R_3(x) < 0.099833 + 0.000004$, $0.099833 < \\sin(0.1) < 0.099837$.",
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "9.8",
+  "n": "9.2",
+  "title": "Power series",
+  "page": 30,
+  "pages": [
+   30
+  ],
+  "statement": "If $x$ is a variable, then an infinite series of the form $\\sum_{n=0}^\\infty a_n x^n = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + \\cdots + a_n x^n + \\cdots$ is called a power series. More generally, an infinite series of the form $\\sum_{n=0}^\\infty a_n (x-c)^n = a_0 + a_1(x-c) + a_2(x-c)^2 + a_3(x-c)^3 + \\cdots + a_n(x-c)^n + \\cdots$ is called a power series centered at $c$, where $c$ is a constant.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.8",
+  "n": "1",
+  "title": "Power series",
+  "page": 31,
+  "pages": [
+   31,
+   32
+  ],
+  "statement": "a. The following power series is centered at $0$. $\\sum_{n=0}^\\infty \\frac{x^n}{n!} = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots$ b. The following power series is centered at $-1$. $\\sum_{n=0}^\\infty (-1)^n (x+1)^n = 1 - (x+1) + (x+1)^2 - (x+1)^3 + \\cdots$ c. The following power series is centered at $1$. $\\sum_{n=1}^\\infty \\frac{1}{n}(x-1)^n = (x-1) + \\frac{1}{2}(x-1)^2 + \\frac{1}{3}(x-1)^3 + \\cdots$",
+  "parts": 3,
+  "answer": null,
+  "fig": null,
+  "note": "示例型例題，沒有提問；第 32 頁為空白頁。"
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.8",
+  "n": "9.2",
+  "title": "Properties of functions defined by power series",
+  "page": 33,
+  "pages": [
+   33
+  ],
+  "statement": "If the function is given by $f(x) = \\sum_{n=0}^\\infty a_n(x-c)^n = a_0 + a_1(x-c) + a_2(x-c)^2 + a_3(x-c)^3 + \\cdots$ has a radius of convergence of $R > 0$, then, on the interval $(c-R,\\ c+R)$, $f$ is differentiable (and therefore continuous). Moreover, the derivative and antiderivative of $f$ are as follows. 1. $f'(x) = \\sum_{n=1}^\\infty n a_n (x-c)^{n-1} = a_1 + 2a_2(x-c) + 3a_3(x-c)^2 + \\cdots$ 2. $\\int f(x)\\,dx = C + \\sum_{n=0}^\\infty a_n \\frac{(x-c)^{n+1}}{n+1} = C + a_0(x-c) + a_1\\frac{(x-c)^2}{2} + a_2\\frac{(x-c)^3}{3} + \\cdots$",
+  "parts": 2,
+  "answer": null,
+  "fig": null,
+  "note": "「If the function is given by … has a radius」多了 is，應為 If the function given by …。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.8",
+  "n": "8",
+  "title": "Intervals of convergence for $f(x)$, $f'(x)$, and $\\int f(x)\\,dx$",
+  "page": 34,
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "statement": "Consider the function given by $f(x) = \\sum_{n=1}^\\infty \\frac{x^n}{n} = x + \\frac{x^2}{2} + \\frac{x^3}{3} + \\cdots$. (Optional) Find the interval of convergence for each of the following. a. $\\int f(x)\\,dx$ b. $f(x)$ c. $f'(x)$",
+  "parts": 3,
+  "answer": "Figure 6: (a) Interval: $[-1, 1]$ and radius: $R = 1$. (b) Interval: $[-1, 1)$ and radius: $R = 1$. (c) Interval: $(-1, 1)$ and radius: $R = 1$.",
+  "fig": "Figure 6: three number lines showing the intervals of convergence",
+  "note": "標為 (Optional)。第 36 頁總圖說的順序是 $f, f', \\int f$，但子圖 (a)(b)(c) 對應題目的 $\\int f, f, f'$。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.9",
+  "n": "1",
+  "title": "Finding a geometric power series centered at 0",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "statement": "Find a power series for $f(x) = 4/(x+2)$ centered at $0$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.9",
+  "n": "2",
+  "title": "Finding a geometric power series centered at 1",
+  "page": 42,
+  "pages": [
+   42
+  ],
+  "statement": "Find a power series for $f(x) = 1/x$, centered at $1$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.9",
+  "n": "3",
+  "title": "Adding two power series",
+  "page": 43,
+  "pages": [
+   43,
+   44
+  ],
+  "statement": "Find a power series, centered at $0$, for $f(x) = (3x-1)/(x^2-1)$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.9",
+  "n": "4",
+  "title": "Finding a power series by integration",
+  "page": 45,
+  "pages": [
+   45
+  ],
+  "statement": "Find a power series for $f(x) = \\ln x$, centered at $1$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.10",
+  "n": "9.3",
+  "title": "The form of a convergent power series",
+  "page": 47,
+  "pages": [
+   47
+  ],
+  "statement": "If $f$ is represented by a power series $f(x) = \\sum a_n(x-c)^n$ for all $x$ in an open interval $I$ containing $c$, then $a_n = f^{(n)}(c)/n!$ and $f(x) = f(c) + f'(c)(x-c) + \\frac{f''(c)}{2!}(x-c)^2 + \\cdots + \\frac{f^{(n)}(c)}{n!}(x-c)^n + \\cdots$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "9.10",
+  "n": "9.3",
+  "title": "Taylor and Maclaurin series",
+  "page": 48,
+  "pages": [
+   48
+  ],
+  "statement": "If a function $f$ has derivatives of all orders at $x = c$, then the series $\\sum_{n=0}^\\infty \\frac{f^{(n)}(c)}{n!}(x-c)^n = f(c) + f'(c)(x-c) + \\cdots + \\frac{f^{(n)}(c)}{n!}(x-c)^n + \\cdots$ is called the Taylor series for $f(x)$ at $c$. Moreover, if $c = 0$, then the series is the Maclaurin series for $f$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "1",
+  "title": "Forming a power series",
+  "page": 49,
+  "pages": [
+   49,
+   50
+  ],
+  "statement": "Use the function $f(x) = \\sin x$ to form the Maclaurin series $\\sum_{n=0}^\\infty \\frac{f^{(n)}(0)}{n!}x^n = f(0) + f'(0)x + \\frac{f''(0)}{2!}x^2 + \\frac{f^{(3)}(0)}{3!}x^3 + \\frac{f^{(4)}(0)}{4!}x^4 + \\cdots$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "第 51–52 頁接著說明：不能由此斷定級數對所有 $x$ 收斂到 $\\sin x$，並附反例圖（Figure 8）。"
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.10",
+  "n": "9.4",
+  "title": "Convergence of Taylor series",
+  "page": 54,
+  "pages": [
+   54
+  ],
+  "statement": "If $\\lim_{n\\to\\infty} R_n = 0$ for all $x$ in the interval $I$, then the Taylor series for $f$ converges and equals $f(x)$, $f(x) = \\sum_{n=0}^\\infty \\frac{f^{(n)}(c)}{n!}(x-c)^n$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "2",
+  "title": "A convergent Maclaurin series",
+  "page": 55,
+  "pages": [
+   55,
+   56,
+   57
+  ],
+  "statement": "Show that the Maclaurin series for $f(x) = \\sin x$ converges to $\\sin x$ for all $x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 9: graphs of $P_1,P_3,P_5,P_7$ against $y=\\sin x$; as $n$ increases, $P_n$ more closely resembles the sine function",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "3",
+  "title": "Maclaurin series for a composite function",
+  "page": 59,
+  "pages": [
+   59
+  ],
+  "statement": "Find the Maclaurin series for $f(x) = \\sin x^2$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "4",
+  "title": "Binomial series",
+  "page": 60,
+  "pages": [
+   60,
+   61
+  ],
+  "statement": "Find the Maclaurin series for $f(x) = (1+x)^k$. Assume that $k$ is not a positive integer.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "5",
+  "title": "Finding a binomial series",
+  "page": 62,
+  "pages": [
+   62
+  ],
+  "statement": "Find the Maclaurin series for $f(x) = \\sqrt[3]{1+x}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "theorem",
+  "sec": "9.10",
+  "n": "unnumbered",
+  "title": "Euler's Formula",
+  "page": 64,
+  "pages": [
+   64
+  ],
+  "statement": "$e^{ix} = \\cos x + i \\sin x = \\sum_{n=0}^\\infty \\frac{(ix)^n}{n!} = \\sum_{n=0}^\\infty (-1)^n \\frac{x^{2n}}{(2n)!} + i \\sum_{n=0}^\\infty (-1)^n \\frac{x^{2n+1}}{(2n+1)!}$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "講義用定理樣式方框但沒有編號。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "6",
+  "title": "Deriving a power series from a basic list",
+  "page": 65,
+  "pages": [
+   65
+  ],
+  "statement": "Find the power series for $f(x) = \\cos\\sqrt{x}$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "7",
+  "title": "Multiplication and division of power series",
+  "page": 66,
+  "pages": [
+   66
+  ],
+  "statement": "Find the first three nonzero terms in each Maclaurin series $e^x \\arctan x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "只有一個函數，「in each Maclaurin series」應為 in the Maclaurin series for。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "8",
+  "title": "Division of Power Series",
+  "page": 67,
+  "pages": [
+   67
+  ],
+  "statement": "Find the first three nonzero terms in each Maclaurin series $\\tan x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": "只有一個函數，「in each Maclaurin series」應為 in the Maclaurin series for。"
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "9",
+  "title": "A power series for $\\sin^2 x$",
+  "page": 68,
+  "pages": [
+   68
+  ],
+  "statement": "Find the power series for $f(x) = \\sin^2 x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "9.10",
+  "n": "10",
+  "title": "Power series approximation of a definite integral",
+  "page": 69,
+  "pages": [
+   69,
+   70
+  ],
+  "statement": "Use a power series to approximate $\\int_0^1 e^{-x^2}\\,dx$ with an error of less than $0.01$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ }
+]

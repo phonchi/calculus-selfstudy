@@ -1,0 +1,286 @@
+[
+ {
+  "kind": "example",
+  "sec": "7.1",
+  "n": "1",
+  "title": "Finding the area of a region between two curves",
+  "page": 10,
+  "pages": [
+   10,
+   11
+  ],
+  "statement": "Find the area of the region bounded by the graphs of $f(x) = x^2 + 2$, $g(x) = -x$, $x = 0$, and $x = 1$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 5: region between $f(x)=x^2+2$ (above) and $g(x)=-x$ (below) on $[0,1]$, with a vertical representative rectangle",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.1",
+  "n": "2",
+  "title": "A region lying between two intersecting graphs",
+  "page": 12,
+  "pages": [
+   12,
+   13
+  ],
+  "statement": "Find the area of the region bounded by the graphs of $f(x) = 2 - x^2$ and $g(x) = x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 6: region between the parabola $f(x)=2-x^2$ and the line $g(x)=x$, with a vertical representative rectangle",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.1",
+  "n": "4",
+  "title": "Curves that intersect at more than two points",
+  "page": 14,
+  "pages": [
+   14,
+   15
+  ],
+  "statement": "Find the area of the region between the graphs of $f(x) = 3x^3 - x^2 - 10x$ and $g(x) = -x^2 + 2x$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 7: the two graphs meet at $(-2,-8)$, $(0,0)$, $(2,0)$; on $[-2,0]$, $g(x)\\le f(x)$, and on $[0,2]$, $f(x)\\le g(x)$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.1",
+  "n": "5",
+  "title": "Horizontal representative rectangles",
+  "page": 16,
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "statement": "Find the area of the region bounded by the graphs of $x = 3 - y^2$ and $x = y + 1$.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 8: the same region with (a) horizontal rectangles (integration with respect to $y$) and (b) vertical rectangles (integration with respect to $x$); intersections $(-1,-2)$ and $(2,1)$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.2",
+  "n": "1",
+  "title": "Using the Disk Method",
+  "page": 25,
+  "pages": [
+   25,
+   26
+  ],
+  "statement": "Find the volume of the solid formed by revolving the region bounded by the graph of $f(x) = \\sqrt{\\sin x}$ and the $x$-axis ($0 \\le x \\le \\pi$) about the $x$-axis.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 12: (a) plane region under $f(x)=\\sqrt{\\sin x}$ with a representative rectangle; (b) solid of revolution",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.2",
+  "n": "2",
+  "title": "Revolving about a line that is not a coordinate axis",
+  "page": 27,
+  "pages": [
+   27,
+   28
+  ],
+  "statement": "Find the volume of the solid formed by revolving the region bounded by the graph of $f(x) = 2 - x^2$ and $g(x) = 1$ about the line $y = 1$, as shown in Figure 13.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 13: plane region between $f(x)=2-x^2$ and $g(x)=1$ on $[-1,1]$ with axis $y=1$, and the solid of revolution",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.2",
+  "n": "3",
+  "title": "Using the Washer Method",
+  "page": 32,
+  "pages": [
+   32
+  ],
+  "statement": "Find the volume of the solid formed by revolving the region bounded by the graphs of $y = \\sqrt{x}$ and $y = x^2$ about the $x$-axis, as shown below.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Plane region between $y=\\sqrt{x}$ (outer radius $R$) and $y=x^2$ (inner radius $r$) from $(0,0)$ to $(1,1)$, and the solid of revolution",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.2",
+  "n": "4",
+  "title": "Integrating with respect to $y$, two-integral case",
+  "page": 33,
+  "pages": [
+   33,
+   34
+  ],
+  "statement": "Find the volume of the solid formed by revolving the region bounded by the graphs of $y = x^2 + 1$, $y = 0$, $x = 0$, and $x = 1$ about $y$-axis, as shown in Figure 17.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 17: plane region with radii $R=1,\\ r=\\sqrt{y-1}$ for $1\\le y\\le 2$ and $R=1,\\ r=0$ for $0\\le y\\le 1$, and the solid of revolution",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.3",
+  "n": "1",
+  "title": "Using the Shell Method to find volume",
+  "page": 41,
+  "pages": [
+   41,
+   42
+  ],
+  "statement": "Find the volume of the solid formed by revolving the region bounded by $y = x - x^3$ and the $x$-axis ($0 \\le x \\le 1$) about the $y$-axis.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 20: region under $y=x-x^3$ with a vertical rectangle, $p(x)=x$, $h(x)=x-x^3$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.3",
+  "n": "2",
+  "title": "Using the Shell Method to find volume",
+  "page": 43,
+  "pages": [
+   43,
+   44
+  ],
+  "statement": "Find the volume of the solid formed by revolving the region bounded by the graph of $x = e^{-y^2}$ and the $y$-axis ($0 \\le y \\le 1$) about the $x$-axis.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 21: region bounded by $x=e^{-y^2}$ with a horizontal rectangle, $p(y)=y$, $h(y)=e^{-y^2}$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.3",
+  "n": "3",
+  "title": "Shell Method preferable",
+  "page": 47,
+  "pages": [
+   47,
+   48
+  ],
+  "statement": "Find the volume of the solid formed by revolving the region bounded by the graphs of $y = x^2 + 1$, $y = 0$, $x = 0$, and $x = 1$ about the $y$-axis.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Same region set up with (a) Disk Method (two cases of $r$) and (b) Shell Method ($p(x)=x$, $h(x)=x^2+1$)",
+  "note": "與 7.2 Example 4（第 33 頁）同一立體，用來比較兩種方法。"
+ },
+ {
+  "kind": "definition",
+  "sec": "7.4",
+  "n": "7.1",
+  "title": "Arc length",
+  "page": 52,
+  "pages": [
+   52
+  ],
+  "statement": "Let the function given by $y = f(x)$ represent a smooth curve on the interval $[a, b]$. The arc length of $f$ between $a$ and $b$ is $s = \\int_a^b \\sqrt{1 + [f'(x)]^2}\\,dx$. Similarly, for a smooth curve given by $x = g(y)$, the arc length of $g$ between $c$ and $d$ is $s = \\int_c^d \\sqrt{1 + [g'(y)]^2}\\,dy$.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.4",
+  "n": "1",
+  "title": "The length of a line segment",
+  "page": 53,
+  "pages": [
+   53
+  ],
+  "statement": "Find the arc length from $(x_1, y_1)$ to $(x_2, y_2)$ on the graph of $f(x) = mx + b$",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.4",
+  "n": "2",
+  "title": "Finding arc length",
+  "page": 54,
+  "pages": [
+   54,
+   55
+  ],
+  "statement": "Find the arc length of the graph of $y = \\frac{x^3}{6} + \\frac{1}{2x}$ on the interval $\\left[\\frac{1}{2}, 2\\right]$, as shown in Figure 25.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 25: graph of $y=\\frac{x^3}{6}+\\frac{1}{2x}$ on $\\left[\\frac12,2\\right]$",
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "7.4",
+  "n": "7.2",
+  "title": "Surface of revolution",
+  "page": 56,
+  "pages": [
+   56
+  ],
+  "statement": "If the graph of a continuous function is revolved about a line, the resulting surface is a surface of revolution.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "definition",
+  "sec": "7.4",
+  "n": "7.3",
+  "title": "Area of a surface of revolution",
+  "page": 61,
+  "pages": [
+   61
+  ],
+  "statement": "Let $y = f(x)$ have a continuous derivative on the interval $[a, b]$. The area $S$ of the surface of revolution formed by revolving the graph of $f$ about a horizontal or vertical axis is $S = 2\\pi \\int_a^b r(x) \\sqrt{1 + [f'(x)]^2}\\,dx$ ($y$ is a function of $x$) where $r(x)$ is the distance between the graph of $f$ and the axis of revolution. If $x = g(y)$ on the interval $[c, d]$, then the surface area is $S = 2\\pi \\int_c^d r(y) \\sqrt{1 + [g'(y)]^2}\\,dy$ ($x$ is a function of $y$) where $r(y)$ is the distance between the graph of $g$ and the axis of revolution.",
+  "parts": 1,
+  "answer": null,
+  "fig": null,
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.4",
+  "n": "6",
+  "title": "The area of a surface of revolution",
+  "page": 62,
+  "pages": [
+   62,
+   63
+  ],
+  "statement": "Find the area of the surface formed by revolving the graph of $f(x) = x^3$ on the interval $[0, 1]$ about the $x$-axis, as shown in Figure 29.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 29: surface obtained by revolving $f(x)=x^3$ about the $x$-axis, $r(x)=f(x)$",
+  "note": null
+ },
+ {
+  "kind": "example",
+  "sec": "7.4",
+  "n": "7",
+  "title": "The area of a surface of revolution",
+  "page": 64,
+  "pages": [
+   64,
+   65
+  ],
+  "statement": "Find the area of the surface formed by revolving the graph of $f(x) = x^2$ on the interval $[0, \\sqrt{2}]$ about the $y$-axis, as shown in Figure 30.",
+  "parts": 1,
+  "answer": null,
+  "fig": "Figure 30: surface obtained by revolving $f(x)=x^2$ about the $y$-axis up to $(\\sqrt2,2)$, $r(x)=x$",
+  "note": null
+ }
+]
