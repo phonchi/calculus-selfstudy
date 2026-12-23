@@ -1,0 +1,13 @@
+<div class="viz-grid"><canvas id="gradient_curve-g"></canvas><div><div id="gradient_curve-c"></div><div id="gradient_curve-t"></div></div></div><div class="status" id="gradient_curve-s" aria-live="polite"></div><div id="gradient_curve-v"></div>
+<script>(()=>{
+/* 交線：ρ=x²+y²，z=4−ρ，代入橢球面得 2ρ²−(15−sin²φ)ρ+12=0，取小根（上方那一圈） */
+const pt=f=>{const s=Math.sin(f),B=15-s*s,r=(B-Math.sqrt(B*B-96))/4,q=Math.sqrt(r);return[q*Math.cos(f),q*s,4-r]},gF=([x,y,z])=>[2*x,4*y,4*z],gG=([x,y])=>[2*x,2*y,1],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+CG.calc.gradient_curve={pt,gF,gG,cross};
+const{fmt,range}=CG,U=v=>{const n=Math.hypot(...v);return v.map(c=>c/n)},add=(p,t,v)=>p.map((c,i)=>c+t*v[i]);let f=Math.PI/2,on='both';
+const sc=CG3.scene('gradient_curve-g',{axis:3.1,axisZ:4.6,neg:.5,radius:9.6,phi:1.08,theta:.8,center:[0,.1,2],grid:3},A=>{const P=pt(f),a=U(gF(P)),b=U(gG(P)),t=U(cross(gF(P),gG(P)));
+ if(on!=='G')A.param((r,w)=>{const x=2.5*r*Math.cos(w),y=2.1*r*Math.sin(w);return[x,y,Math.sqrt((20-x*x-2*y*y)/2)]},[0,1],[0,2*Math.PI],0x5b8bd0,.6,24,60);
+ if(on!=='F')A.param((r,w)=>[r*Math.cos(w),r*Math.sin(w),4-r*r],[0,1.55],[0,2*Math.PI],0xf0b95b,.6,24,60);
+ A.curve(range(0,2*Math.PI,121).map(pt),0x1a1a2e,.026);A.arrow(P,add(P,1.05,a),0x2c3e7a,.026);A.arrow(P,add(P,1.05,b),0xa86b07,.026);A.label('∇F',add(P,1.25,a),0x2c3e7a,.26);A.label('∇G',add(P,1.25,b),0xa86b07,.26);A.curve([add(P,-1.7,t),P,add(P,1.7,t)],0xc0392b,.024);A.dot(P,0xc0392b,.065)});
+function draw(){const P=pt(f),a=gF(P),b=gG(P),t=cross(a,b),S=v=>`(${v.map(c=>fmt(c,2)).join(', ')})`;CG.tiles('gradient_curve-t',[['P',S(P)],['∇F（橢球面）',S(a)],['∇G（拋物面）',S(b)],['∇F × ∇G',S(t)]]);const dot=(u,v)=>u.reduce((s,c,i)=>s+c*v[i],0);
+ CG.$('gradient_curve-s').textContent=`紅線是切線，方向 ∇F×∇G。它和 ∇F、∇G 的內積是 ${fmt(dot(t,a),6)} 和 ${fmt(dot(t,b),6)}，所以同時躺在兩個切平面裡。`;sc.redraw()}
+const c='gradient_curve-c',sl=CG.slider(c,{label:'沿交線移動 P',min:0,max:360,step:5,value:90,fmt:v=>fmt(v,0)+'°',on:v=>{f=v*Math.PI/180;draw()}});CG.choice(c,[['兩張曲面','both'],['只看橢球面','F'],['只看拋物面','G']],v=>{on=v;draw()})(0);const B=document.createElement('div');B.className='controls';CG.$(c).append(B);CG.button(B,'回到例題的點 (0, 1, 3)',()=>{f=Math.PI/2;sl.set(90);draw()});CG3.tools('gradient_curve-v',sc)})()</script>

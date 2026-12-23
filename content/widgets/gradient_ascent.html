@@ -1,0 +1,24 @@
+<div id="gradient_ascent-c"></div><div class="viz-grid"><div id="gradient_ascent-g"></div><div><div id="gradient_ascent-b"></div><div id="gradient_ascent-t"></div></div></div><div class="status" id="gradient_ascent-s" aria-live="polite"></div>
+<script>(()=>{
+const I={
+ T:{name:'溫度 20 − 4x² − y²',f:(x,y)=>20-4*x*x-y*y,g:(x,y)=>[-8*x,-2*y],P:[2,-3],W:4.6,cs:[-60,-40,-25,-15,-5,4,11,16,19]},
+ S:{name:'例 7：y − sin x',f:(x,y)=>y-Math.sin(x),g:(x,y)=>[-Math.cos(x),1],P:[1,Math.sin(1)],W:4,cs:[-4,-3,-2,-1,0,1,2,3,4]},
+ H:{name:'馬鞍 x² − y²',f:(x,y)=>x*x-y*y,g:(x,y)=>[2*x,-2*y],P:[.5,1.5],W:3,cs:[-6,-4,-2,-1,0,1,2,4,6]}};
+/* walk：沿單位化的梯度走弧長 L（RK4 小步）；梯度是 0 或 f 不再增加就停 */
+const unit=(o,x,y)=>{const[a,b]=o.g(x,y),n=Math.hypot(a,b);return n<1e-7?null:[a/n,b/n]};
+const walk=(k,P,L,h=.01)=>{const o=I[k],R=[P];let[x,y]=P,stop=false;for(let i=0;i<Math.round(L/h);i++){const a=unit(o,x,y);if(!a){stop=true;break}const b=unit(o,x+h/2*a[0],y+h/2*a[1])||a,c=unit(o,x+h/2*b[0],y+h/2*b[1])||a,d=unit(o,x+h*c[0],y+h*c[1])||a,X=x+h/6*(a[0]+2*b[0]+2*c[0]+d[0]),Y=y+h/6*(a[1]+2*b[1]+2*c[1]+d[1]);if(o.f(X,Y)<=o.f(x,y)){stop=true;break}x=X;y=Y;R.push([x,y])}return{path:R,stop}};
+CG.calc.gradient_ascent={I,walk,unit};
+const{C,fmt}=CG;let k='T',P=[2,-3],tr=[[2,-3]],len=0,done=false,ex=false,p;
+function draw(){const o=I[k],W=o.W,H=W*(p.h-52)/(p.w-52),[a,b]=P,G=o.g(a,b),n=Math.hypot(...G),z=n<1e-6;p.view([-W,W],[-H,H]);p.clear();const seg=c=>CG.contour(o.f,p.x,p.y,c,90).flatMap(e=>[[e[0],e[1]],[e[2],e[3]],null]);
+ for(const c of o.cs)p.line(seg(c),{color:'#9fb0d6',width:1.4});p.line(seg(o.f(a,b)+1e-9),{color:C.blue,width:3});
+ if(ex&&k==='T'){const[x0,y0]=tr[0];if(Math.abs(y0)>1e-9){const K=x0/y0**4;p.line(CG.range(y0,0,120).map(y=>[K*y**4,y]),{color:C.purple,dash:'3 6',width:5,opacity:.6})}else p.line([[x0,0],[0,0]],{color:C.purple,dash:'3 6',width:5,opacity:.6})}
+ if(tr.length>1)p.line(tr,{color:C.amber,width:3.4});
+ if(!z){const A=.26*W,g=[G[0]/n,G[1]/n];p.seg(a-A*-g[1],b-A*g[0],a+A*-g[1],b+A*g[0],{color:C.ink,dash:'6 5'});p.arrow(a,b,a+1.15*A*g[0],b+1.15*A*g[1],{color:C.green,width:3.4});p.text(a+1.15*A*g[0],b+1.15*A*g[1],'∇f',{dx:8,dy:4,color:C.green})}
+ p.dot(tr[0][0],tr[0][1],{hollow:1,color:C.amber});p.dot(a,b);
+ CG.tiles('gradient_ascent-t',[['P',`(${fmt(a,2)}, ${fmt(b,2)})`],['f(P)',fmt(o.f(a,b))],['∇f(P)',z?'(0, 0)':`(${fmt(G[0],2)}, ${fmt(G[1],2)})`],['‖∇f(P)‖',z?'0':fmt(n)],['已走的距離',fmt(len,2)]]);
+ CG.$('gradient_ascent-s').textContent=z?'∇f = 0，沒有方向可以走。零向量沒有方向，也談不上垂直。'+(k==='H'?'這裡是鞍點，等高線 f = 0 在這點交叉，沒有唯一的切線。':'這裡是最高點，等高線縮成一個點。'):done?'再走任何一小步，f 都不會再增加，已經到頂了。':`綠箭頭 ∇f 和黑色虛線（等高線的切線）垂直。沿綠箭頭走，每單位長度約增加 ${fmt(n)}。`}
+const step=L=>{const r=walk(k,P,L);tr=tr.concat(r.path.slice(1));P=r.path[r.path.length-1];len+=(r.path.length-1)*.01;done=r.stop;draw()},put=(x,y)=>{P=[x,y];tr=[P];len=0;done=false;draw()};
+p=CG.plot('gradient_ascent-g',{x:[-5,5],y:[-5,5],w:520,h:520,label:'等高線、梯度與最陡上升路徑'});
+CG.choice('gradient_ascent-c',Object.entries(I).map(([n,o])=>[o.name,n]),n=>{k=n;put(...I[n].P)})(0);
+const B='gradient_ascent-b',R=document.createElement('div');R.className='controls';CG.$(B).append(R);CG.button(R,'沿 ∇f 走 0.25',()=>step(.25),1);CG.button(R,'走 1',()=>step(1));CG.button(R,'放回起點',()=>put(...I[k].P));CG.button(R,'放到 (0, 0)',()=>put(0,0));CG.choice(B,[['不畫公式解',0],['畫出 x = Cy⁴（溫度那題）',1]],v=>{ex=!!v;draw()})(0);
+p.onpoint((x,y)=>{const W=I[k].W,H=W*(p.h-52)/(p.w-52),c=(v,m)=>Math.max(-m,Math.min(m,v));put(c(x,W),c(y,H))})})()</script>

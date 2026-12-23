@@ -1,0 +1,22 @@
+<div id="gradient_tree-c"></div><div class="viz-grid"><div id="gradient_tree-g"></div><div><div id="gradient_tree-p"></div><div id="gradient_tree-t"></div></div></div><div class="status" id="gradient_tree-s" aria-live="polite"></div>
+<script>(()=>{
+/* 每個例題：mid 中間變數值、dw 對中間變數的偏導、dv[目標][k] 中間變數對目標的導數、sub 代入後的函數 */
+const M={
+ e1:{name:'例 1：只有 t',mids:['x','y'],tg:['t'],pt:(s,t)=>[Math.sin(t),Math.exp(t)],dw:([x,y])=>[2*x*y,x*x-2*y],dv:{t:(s,t)=>[Math.cos(t),Math.exp(t)]},sub:(s,t)=>Math.sin(t)**2*Math.exp(t)-Math.exp(2*t),t:[-1,1,.1,0]},
+ e4:{name:'例 4：s 和 t',mids:['x','y'],tg:['s','t'],pt:(s,t)=>[s*s+t*t,s/t],dw:([x,y])=>[2*y,2*x],dv:{s:(s,t)=>[2*s,1/t],t:(s,t)=>[2*t,-s/t/t]},sub:(s,t)=>2*(s*s+t*t)*s/t,t:[.5,3,.1,2],s:[-2,2,.1,1]},
+ e5:{name:'例 5：三個中間變數',mids:['x','y','z'],tg:['s','t'],pt:(s,t)=>[s*Math.cos(t),s*Math.sin(t),t],dw:([x,y,z])=>[y+z,x+z,x+y],dv:{s:(s,t)=>[Math.cos(t),Math.sin(t),0],t:(s,t)=>[-s*Math.sin(t),s*Math.cos(t),1]},sub:(s,t)=>s*s*Math.cos(t)*Math.sin(t)+s*t*(Math.sin(t)+Math.cos(t)),t:[0,2*Math.PI,Math.PI/12,2*Math.PI],s:[-2,2,.25,1]}};
+const terms=(m,v,s,t)=>{const o=M[m],a=o.dw(o.pt(s,t)),b=o.dv[v](s,t);return a.map((p,i)=>({a:p,b:b[i],p:p*b[i]}))},total=(m,v,s,t)=>terms(m,v,s,t).reduce((u,q)=>u+q.p,0);
+CG.calc.gradient_tree={M,terms,total};
+const{C,fmt,el}=CG;let id='e1',v='t',s=0,t=0,on=[true,false,false];
+const d=()=>M[id].tg.length>1?'∂':'d';
+function tree(q){const o=M[id],n=o.mids.length,W=430,H=330,h=CG.$('gradient_tree-g');h.innerHTML='';const S=el(h,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'連鎖律樹狀圖'}),X=i=>W*(i+.5)/n,col=[C.blue,C.green,C.purple];
+ const E=(x0,y0,x1,y1,c,w,txt,side,k=.5)=>{el(S,'line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:c,'stroke-width':w});if(txt)el(S,'text',{x:x0+(x1-x0)*k+side*9,y:y0+(y1-y0)*k+5,'text-anchor':side>0?'start':'end','font-size':15,'font-weight':600,fill:c,'paint-order':'stroke',stroke:'#fffdf7','stroke-width':5},txt)};
+ const N=(x,y,c,l)=>{el(S,'circle',{cx:x,cy:y,r:19,fill:'#fff',stroke:c,'stroke-width':2.6});el(S,'text',{x,y:y+6,'text-anchor':'middle','font-size':18,'font-style':'italic',fill:C.ink},l)};
+ o.mids.forEach((k,i)=>{const c=on[i]?col[i]:'#b9b2a4',w=on[i]?4:2,side=n===3&&i===1?1:i===0?-1:1;E(W/2,34,X(i),160,c,w,`∂w/∂${k}=${fmt(q[i].a,n===3?1:2)}`,side,n===3?(i===1?.79:.36):.5);const sp=o.tg.length>1?(n===3?36:50):0;
+  o.tg.forEach((g,j)=>{const x=X(i)+(o.tg.length>1?(j?1:-1)*sp:0),hit=g===v,e=on[i]&&hit;E(X(i),160,x,280,e?col[i]:'#d6cfbf',e?4:1.6);N(x,280,e?col[i]:'#c9c1b0',g);if(hit)el(S,'text',{x,y:320,'text-anchor':'middle','font-size':14,'font-weight':600,fill:on[i]?col[i]:C.muted},`${d()}${k}/${d()}${g}=${fmt(q[i].b,2)}`)});N(X(i),160,c,k)});N(W/2,34,C.ink,'w')}
+function draw(){const o=M[id],q=terms(id,v,s,t),T=total(id,v,s,t),pick=q.map((r,i)=>on[i]?r.p:0).reduce((a,b)=>a+b,0),all=o.mids.every((_,i)=>on[i]);tree(q);
+ const P=CG.$('gradient_tree-p');P.innerHTML='';const g=document.createElement('div');g.className='controls';P.append(g);o.mids.forEach((k,i)=>{const b=CG.button(g,`經過 ${k} 的路徑`,()=>{on[i]=!on[i];draw()});b.classList.toggle('on',on[i]);b.setAttribute('aria-pressed',on[i])});
+ CG.table('gradient_tree-t',['路徑','上段 × 下段','乘積'],[...o.mids.map((k,i)=>[`w→${k}→${v}`,`${fmt(q[i].a)} × ${fmt(q[i].b)}`,on[i]?fmt(q[i].p):'沒選']),['相加','',`<b>${fmt(pick)}</b>`]]);
+ const miss=o.mids.filter((_,i)=>!on[i]);CG.$('gradient_tree-s').textContent=all?`全部路徑都加了：${d()}w/${d()}${v} = ${fmt(T)}。把式子先代入再微分，得到的也是這個數。`:miss.length===o.mids.length?'一條路徑都沒選，總和是 0。':`少了經過 ${miss.join('、')} 的路徑。現在的總和是 ${fmt(pick)}，正確值是 ${fmt(T)}${Math.abs(pick-T)<1e-9?'。剛好相等，因為漏掉的乘積在這一點是 0，換一點就會錯。':'，差 '+fmt(T-pick)+'。'}`}
+const c='gradient_tree-c',X=document.createElement('div');CG.choice(c,Object.entries(M).map(([k,o])=>[o.name,k]),k=>{id=k;const o=M[k];v=o.tg[0];on=[true,false,false];t=o.t[3];s=o.s?o.s[3]:0;X.innerHTML='';if(o.tg.length>1)CG.choice(X,[['對 s 微分','s'],['對 t 微分','t']],g=>{v=g;draw()})(0);
+ if(o.s)CG.slider(X,{label:'s',min:o.s[0],max:o.s[1],step:o.s[2],value:s,fmt:z=>fmt(z,2),on:z=>{s=z;draw()}});CG.slider(X,{label:'t',min:o.t[0],max:o.t[1],step:o.t[2],value:t,fmt:z=>k==='e5'?fmt(z/Math.PI,3)+'π':fmt(z,2),on:z=>{t=z;draw()}});draw()})(0);CG.$(c).append(X)})()</script>

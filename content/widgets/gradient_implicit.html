@@ -1,0 +1,18 @@
+<div class="viz-grid"><div id="gradient_implicit-g"></div><div><div id="gradient_implicit-c"></div><div id="gradient_implicit-t"></div></div></div><div class="status" id="gradient_implicit-s" aria-live="polite"></div>
+<script>(()=>{
+/* 例 6 的曲線：x² = r(y)，用 y 當參數 */
+const r=y=>y**3+y*y-5*y+4,F=(x,y)=>r(y)-x*x,Fx=(x,y)=>-2*x,Fy=(x,y)=>(3*y+5)*(y-1);
+let lo=-4,hi=-3;for(let i=0;i<60;i++){const m=(lo+hi)/2;r(m)<0?lo=m:hi=m}const yb=hi;
+const point=(y,s)=>[s*Math.sqrt(Math.max(0,r(y))),y],slope=(x,y)=>Math.abs(Fy(x,y))<1e-9?null:-Fx(x,y)/Fy(x,y);
+/* roots(x)：鉛直線 x=常數 和曲線的交點 */
+const roots=x=>{const R=[],n=4000;for(let i=0;i<n;i++){const a=-4+8*(i+.137)/n,b=-4+8*(i+1.137)/n;if((F(x,a)<0)!==(F(x,b)<0))R.push((a+b)/2)}return R};
+CG.calc.gradient_implicit={F,Fx,Fy,point,slope,roots,yb};
+const{C,fmt,range}=CG;let y=0,s=1;const p=CG.plot('gradient_implicit-g',{x:[-4.6,4.6],y:[-4,3.4],h:430,label:'隱函數曲線與切線'});
+function draw(){const P=point(y,s),[a,b]=P,fx=Fx(a,b),fy=Fy(a,b),m=slope(a,b),flat=Math.abs(fy)<1e-6;p.clear();const Y=range(yb,3,400);for(const k of[1,-1])p.line(Y.map(v=>point(v,k)));
+ for(const v of[1,-5/3])for(const k of[1,-1])p.dot(...point(v,k),{hollow:1,color:C.amber,r:6});
+ if(flat)p.vline(a,{color:C.green,width:2.6});else p.line([[a-6,b-6*m],[a+6,b+6*m]],{color:C.green,width:2.4});
+ const L=Math.hypot(fx,fy);if(L>1e-9)p.arrow(a,b,a+1.1*fx/L,b+1.1*fy/L,{color:C.purple});p.dot(a,b);p.text(a,b,'P',{dx:9,dy:-9,color:C.red});p.text(-4.6,3.4,'空心圈：Fᵧ = 0',{dx:8,dy:14,color:C.amber});p.text(-4.6,3.4,'紫箭頭：∇F 的方向',{dx:8,dy:33,color:C.purple});
+ CG.tiles('gradient_implicit-t',[['點 (x, y)',`(${fmt(a)}, ${fmt(b)})`],['Fₓ = −2x',fmt(fx)],['Fᵧ = 3y²+2y−5',flat?'0':fmt(fy)],['dy/dx = −Fₓ/Fᵧ',flat?'分母是 0':fmt(m)]]);
+ CG.$('gradient_implicit-s').textContent=flat?'Fᵧ = 0，公式不能用。這裡 Fₓ 不是 0，切線是鉛直的。在這點附近，同一個 x 對到兩個 y（或沒有 y），y 不是 x 的函數。':Math.abs(fy)<.9?`Fᵧ 只有 ${fmt(fy)}，斜率已經很陡。再靠近空心圈，斜率會無限制變大。`:`Fᵧ 不是 0，在 P 附近曲線是一個函數 y = f(x) 的圖形，切線斜率 ${fmt(m)}。整條鉛直線 x = ${fmt(a,2)} 會碰到曲線 ${roots(a).length} 次，所以公式一定要同時代入 x 和 y。`}
+const c='gradient_implicit-c';CG.choice(c,[['右半邊',1],['左半邊',-1]],v=>{s=v;draw()})(0);const sl=CG.slider(c,{label:'沿曲線移動 P（y 座標）',min:-3,max:2.6,step:1/60,value:0,fmt:v=>fmt(v,2),on:v=>{y=v;draw()}});
+const B=document.createElement('div');B.className='controls';CG.$(c).append(B);for(const[n,v]of[['x=2, y=0',0],['x=1, y=1',1],['x=1, y=−3',-3],['另一個 Fᵧ=0',-5/3]])CG.button(B,n,()=>{y=v;sl.set(v);draw()})})()</script>
