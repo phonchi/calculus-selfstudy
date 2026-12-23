@@ -1,0 +1,24 @@
+<div id="line_int_field-c"></div><div class="viz-grid"><div id="line_int_field-g"></div><div><div id="line_int_field-d"></div><div id="line_int_field-t"></div></div></div><div class="status" id="line_int_field-s" aria-live="polite"></div>
+<script>(()=>{
+/* F 向量場；my=∂M/∂y、nx=∂N/∂x；f 位勢函數（沒有就 null）；k 箭頭比例；p 起點；T 走多久 */
+const R=(x,y)=>Math.hypot(x,y);
+const S={
+ grad:{F:(x,y)=>[2*x,y],my:()=>0,nx:()=>0,f:(x,y)=>x*x+y*y/2,L:[.25,1,2.25,4,6.25,9],k:.16,p:[.35,.5],T:1.2},
+ rot:{F:(x,y)=>[-y,x],my:()=>-1,nx:()=>1,f:null,k:.22,p:[1.6,0],T:2*Math.PI},
+ grav:{F:(x,y)=>{const r=R(x,y)**3;return[-x/r,-y/r]},my:(x,y)=>3*x*y/R(x,y)**5,nx:(x,y)=>3*x*y/R(x,y)**5,f:(x,y)=>1/R(x,y),L:[.35,.45,.6,.9,1.6],k:.55,p:[2.2,1.3],T:5.4,hole:1},
+ shear:{F:(x,y)=>[y,0],my:()=>1,nx:()=>0,f:null,k:.24,p:[-2.4,1.2],T:4},
+ e5:{F:(x,y)=>[x*x*y,x*y],my:(x,y)=>x*x,nx:(x,y)=>y,f:null,k:.09,p:[.8,.5],T:1.7}};
+const K=CG.calc.line_int_field={S,flow(k,p,T,n=240){const s=S[k],P=[p.slice()],h=T/n,U=q=>s.F(q[0],q[1]);let q=p.slice();for(let i=0;i<n;i++){if(s.hole&&R(...q)<.3)break;const a=U(q),b=U([q[0]+h/2*a[0],q[1]+h/2*a[1]]),c=U([q[0]+h/2*b[0],q[1]+h/2*b[1]]),d=U([q[0]+h*c[0],q[1]+h*c[1]]);q=[q[0]+h/6*(a[0]+2*b[0]+2*c[0]+d[0]),q[1]+h/6*(a[1]+2*b[1]+2*c[1]+d[1])];P.push(q);if(R(...q)>4.5)break}return P}};
+const{C,fmt,range}=CG,X=[-3.2,3.2],Y=[-2.4,2.4],eqH=(x,y,w)=>{const a=(y[1]-y[0])/(x[1]-x[0]);return innerWidth<600?((430-52)*a+52)*w/430/1.12:(w-52)*a+52};
+let k='grad',p=S.grad.p,t=.6,unit=false;const g=CG.plot('line_int_field-g',{x:X,y:Y,w:560,h:eqH(X,Y,560),label:'向量場與粒子的路徑'});
+function level(f,c,o){const L=[];for(const s of CG.contour(f,X,Y,c,90))L.push([s[0],s[1]],[s[2],s[3]],null);g.line(L,o)}
+function draw(){const s=S[k],P=K.flow(k,p,s.T),j=Math.min(P.length-1,Math.round(t*(P.length-1))),q=P[j],F=s.F(...q);g.clear();
+ if(s.f)for(const c of s.L)level(s.f,c,{color:'#cfe3d8',width:1.6});
+ for(const x of range(-2.8,2.8,9))for(const y of range(-2.1,2.1,7)){if(s.hole&&R(x,y)<.55)continue;const v=s.F(x,y),n=R(...v);if(n<1e-9){g.dot(x,y,{color:'#8fa3cf',r:2.5});continue}const m=unit?.42/n:Math.min(s.k,.95/n);g.arrow(x,y,x+v[0]*m,y+v[1]*m,{color:'#7d92c4',width:1.7})}
+ if(s.f)level(s.f,s.f(...q),{color:C.green,width:3});
+ g.line(P.slice(0,j+1),{color:C.red,width:3});g.dot(...P[0],{color:C.red,hollow:1});g.dot(...q,{color:C.red,r:7});const n=R(...F);if(n>1e-9){const m=.95/n;g.arrow(q[0],q[1],q[0]+F[0]*m,q[1]+F[1]*m,{color:C.red,width:3.4})}
+ const a=s.my(...q),b=s.nx(...q),same=Math.abs(a-b)<1e-9;CG.tiles('line_int_field-t',[['粒子位置',`(${fmt(q[0],2)}, ${fmt(q[1],2)})`],['F（粒子的速度）',`⟨${fmt(F[0],2)}, ${fmt(F[1],2)}⟩`],['∂M/∂y',fmt(a,2)],['∂N/∂x',fmt(b,2)]]);
+ CG.$('line_int_field-s').textContent={grad:'綠線是 f = x² + y²/2 通過粒子的等高線。不管粒子走到哪裡，紅箭頭都和綠線垂直。',rot:'粒子繞一圈回到原處，每一點都順著箭頭走。如果有 f，沿 ∇f 走時 f 會一直增加，就不可能回到同一個值，所以這個場不保守。',grav:'箭頭都指向原點，離得越近越長。粒子沿直線往原點加速，綠色等高線是圓，和箭頭垂直。原點沒有定義。',shear:'流線是水平直線，但上快下慢。∂M/∂y = 1，∂N/∂x = 0，不相等，所以不保守。',e5:`例題 5(a)。這一點的 ∂M/∂y = x² = ${fmt(a,2)}，∂N/∂x = y = ${fmt(b,2)}${same?'，碰巧相等，但旁邊的點就不相等了':'，不相等'}。這個場不保守。`}[k]}
+g.onpoint((x,y)=>{if(S[k].hole&&R(x,y)<.6)return;p=[Math.max(X[0],Math.min(X[1],x)),Math.max(Y[0],Math.min(Y[1],y))];draw()});
+const c='line_int_field-c';let sl=null;CG.select(c,'向量場',[['例題 2：F = 2x i + y j','grad'],['旋轉的輪子：F = −y i + x j','rot'],['重力（平方反比）：指向原點','grav'],['剪流：F = y i','shear'],['例題 5(a)：F = x²y i + xy j','e5']],v=>{k=v;p=S[v].p;draw()});
+sl=CG.slider(c,{label:'粒子走了多久',min:0,max:1,step:.01,value:.6,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});CG.choice('line_int_field-d',[['箭頭照長短','a'],['只看方向','b']],v=>{unit=v==='b';draw()})(0)})()</script>

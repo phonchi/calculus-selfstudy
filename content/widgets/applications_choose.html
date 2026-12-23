@@ -1,0 +1,27 @@
+<div id="applications_choose-c"></div><div class="viz-grid"><div id="applications_choose-g"></div><div><div id="applications_choose-b"></div><div id="applications_choose-e" style="font-size:1.02rem;line-height:2.4"></div><div id="applications_choose-t"></div></div></div><div class="status" id="applications_choose-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,q=v=>Math.sqrt(Math.max(0,v)),z=()=>0,top3=2/(3*Math.sqrt(3)),e1=Math.exp(-1);
+const root=(y,lo,hi)=>{const s=lo>.5?1:-1;for(let i=0;i<50;i++){const m=(lo+hi)/2;(m-m**3>=y?1:-1)===s?lo=m:hi=m}return(lo+hi)/2},pk=1/Math.sqrt(3);
+/* ax：旋轉軸。X：鉛直長方形（對 x 積分）的分段 [起,迄,下,上]；Y：水平長方形（對 y 積分）[起,迄,左,右] */
+const R={
+ a:{ax:'y',V:4*PI/15,x:[-.2,1.25],y:[-.08,.5],X:[[0,1,z,x=>x-x**3]],Y:[[0,top3,y=>root(y,0,pk),y=>root(y,pk,1)]],tx:['2\\pi\\int_0^1x(x-x^3)\\,dx'],ty:['\\pi\\int_0^{2/(3\\sqrt3)}(R^2-r^2)\\,dy'],sx:'一個積分，全是多項式。選這個。',sy:'R 和 r 要從 y = x − x³ 解出 x，是三次方程式，手算寫不出來。換鉛直的。'},
+ b:{ax:'y',V:3*PI/2,x:[-.2,1.4],y:[-.25,2.4],X:[[0,1,z,x=>x*x+1]],Y:[[0,1,z,()=>1],[1,2,y=>q(y-1),()=>1]],tx:['2\\pi\\int_0^1x(x^2+1)\\,dx'],ty:['\\pi\\int_0^1(1^2-0^2)\\,dy','+\\pi\\int_1^2\\left[1^2-(\\sqrt{y-1})^2\\right]dy'],sx:'一個積分就好。選這個比較省事。',sy:'可以算，但是內半徑在 y = 1 換式子，要兩個積分。'},
+ c:{ax:'x',V:PI*(1-e1),x:[-.2,1.3],y:[-.2,1.3],X:[[0,e1,z,()=>1],[e1,1,z,x=>q(-Math.log(x))]],Y:[[0,1,z,y=>Math.exp(-y*y)]],tx:['\\pi\\int_0^{1/e}1^2\\,dx','+\\pi\\int_{1/e}^1(-\\ln x)\\,dx'],ty:['2\\pi\\int_0^1ye^{-y^2}\\,dy'],sx:'要兩個積分，而且 ln x 的積分還沒有學。換水平的。',sy:'多出來的 y 剛好讓 u = −y² 的代換可以做。選這個。'},
+ d:{ax:'x',V:3*PI/10,x:[-.2,1.3],y:[-.2,1.3],X:[[0,1,x=>x*x,q]],Y:[[0,1,y=>y*y,q]],tx:['\\pi\\int_0^1\\left[(\\sqrt x)^2-(x^2)^2\\right]dx'],ty:['2\\pi\\int_0^1y(\\sqrt y-y^2)\\,dy'],sx:'一個積分，平方以後根號消失，最好算。',sy:'也是一個積分，答案相同，可以拿來驗算。'},
+ e:{ax:'y',V:2*PI*Math.log(2.5),x:[-.5,5.8],y:[-.03,.33],X:[[2,5,z,x=>1/x/x]],Y:[[0,.04,()=>2,()=>5],[.04,.25,()=>2,y=>1/q(y)]],tx:['2\\pi\\int_2^5x\\cdot\\frac1{x^2}\\,dx'],ty:['\\pi\\int_0^{1/25}(5^2-2^2)\\,dy','+\\pi\\int_{1/25}^{1/4}\\left(\\frac1y-2^2\\right)dy'],sx:'一個積分，約分後是 1/x。選這個。',sy:'可以算，但右邊界在 y = 1/25 換掉，要兩個積分。'},
+ f:{ax:'x',V:11*PI/6,x:[-.25,1.4],y:[-.25,2.35],X:[[0,1,()=>1,x=>1+q(x)]],Y:[[1,2,y=>(y-1)**2,()=>1]],tx:['\\pi\\int_0^1\\left[(\\sqrt x+1)^2-1^2\\right]dx'],ty:['2\\pi\\int_1^2y\\left[1-(y-1)^2\\right]dy'],sx:'一個積分，可以算。',sy:'也是一個積分。考題指定用這個方法時就要用它。'}};
+const kind=(k,o)=>(R[k].ax==='x')===(o==='X')?'disk':'shell',mid=(f,a,b,n=20000)=>{const h=(b-a)/n;let s=0;for(let i=0;i<n;i++)s+=f(a+(i+.5)*h);return s*h};
+CG.calc.applications_choose={R,kind,vol:(k,o)=>R[k][o].reduce((s,[a,b,l,u])=>s+mid(kind(k,o)==='disk'?v=>PI*(u(v)**2-l(v)**2):v=>2*PI*v*(u(v)-l(v)),a,b),0)};
+const{C,fmt,range}=CG,I='applications_choose-';let k='a',o='X',ans=null,p,bt=[];
+function draw(){const r=R[k],S=r[o],P=o==='X'?(i,j)=>[i,j]:(i,j)=>[j,i],a=S[0][0],b=S.at(-1)[1],v=S.length>1?(S[1][0]+S[1][1]*1.2)/2.2:a+(b-a)*.6,s=S.find(t=>v<=t[1])||S.at(-1),w=(b-a)*.028;p.clear();
+ for(const[c,e,l,u]of S){const t=range(c,e,200);p.area([...t.map(i=>P(i,l(i))),...t.reverse().map(i=>P(i,u(i)))],{color:'#c9d7f0',opacity:1})}
+ for(const[c,e,l,u]of S){const t=range(c,e,200);p.line(t.map(i=>P(i,l(i))),{color:C.blue,width:2.2});p.line(t.map(i=>P(i,u(i))),{color:C.blue,width:2.2})}for(const[e,t]of[[S[0][0],S[0]],[S.at(-1)[1],S.at(-1)]])if(t[3](e)-t[2](e)>1e-3)p.line([P(e,t[2](e)),P(e,t[3](e))],{color:C.blue,width:2.2});
+ const B=[P(v-w,s[2](v)),P(v+w,s[2](v)),P(v+w,s[3](v)),P(v-w,s[3](v)),P(v-w,s[2](v))];p.area(B,{color:C.gold,opacity:1});p.line(B,{color:C.red,width:1.8});(r.ax==='x'?p.hline:p.vline)(0,{color:C.red,width:3.4,dash:'10 5'});p.text(p.x[1],p.y[1],`紅色虛線：旋轉軸（${r.ax} 軸）`,{anchor:'end',dy:14,color:C.red});
+ const t=kind(k,o),n=t==='disk'?'圓盤／墊圈':'圓柱殼',rel=t==='disk'?'垂直':'平行';bt.forEach(e=>e.classList?.toggle('on',e.dataset.a===ans));
+ CG.$(I+'e').innerHTML=ans?(o==='X'?r.tx:r.ty).map((s,i)=>`<div>$\\displaystyle ${i?'':'V='}${s}$</div>`).join(''):'';if(ans)CG.typeset(CG.$(I+'e'));
+ CG.tiles(I+'t',ans?[['長方形和軸',rel],['方法',n],['積分個數',S.length+' 個'],['體積',fmt(r.V)]]:[['長方形和軸','？'],['方法','？']]);
+ CG.$(I+'s').textContent=ans?(ans===t?'答對了。':'再看一次。')+`長方形和旋轉軸${rel}，轉出來是${n}。`+(o==='X'?r.sx:r.sy):'看金色長方形和紅色旋轉軸的方向：這個長方形轉一圈，會變成什麼？先按上面的答案。'}
+function mk(){ans=null;const r=R[k];p=CG.plot(I+'g',{x:r.x,y:r.y,w:580,h:430,label:'區域、旋轉軸與代表長方形'});draw()}
+CG.select(I+'c','題目',[['例題：y = x − x³ 繞 y 軸','a'],['例題：y = x² + 1 下方繞 y 軸','b'],['例題：x = e^(−y²) 繞 x 軸','c'],['例題：√x 和 x² 之間繞 x 軸','d'],['考古題：y = 1/x²，2 ≤ x ≤ 5，繞 y 軸','e'],['考古題：√x + 1、x = 1、y = 1 繞 x 軸','f']],v=>{k=v;mk()});
+const G=document.createElement('div');G.className='controls';CG.$(I+'b').appendChild(G);bt=[['轉出來是圓盤／墊圈','disk'],['轉出來是圓柱殼','shell']].map(([t,a])=>{const b=CG.button(G,t,()=>{ans=a;draw()});b.dataset.a=a;return b});
+CG.choice(I+'c',[['畫鉛直的長方形','X'],['畫水平的長方形','Y']],v=>{o=v;mk()})(0)})()</script>

@@ -60,3 +60,11 @@ eE1KHV4exUw|微積分1003 - 3.1 Extrema on an interval and 3.2 Rolle's Theorem|2
 YE3Nnt47F38|微積分1003 -3.2 Mean value theorem and 3.3 Increasing and decreasing|2196|20251003|unlisted|True
 uRKLABt94zQ|微積分1017 - 3.3 First Derivative Test and 3.4 Concavity|2718|20251017|unlisted|True
 KRUn-UC0wbg|微積分1017 -  3.4 Second derivative test and 3.5 Limits at Infinity|2955|20251017|unlisted|True
+OzX91afiM38|微積分1017 - 3.5 Limits at infinity and 3.6 A summary of curve sketching|2769|20251017|unlisted|True
+XPSQKtO4Wxc|微積分1031 - 3.6 Curve sketching and 3.7  Optimization problems|2713|20251031|unlisted|True
+0xu9dANUoyc|微積分1031 - 3.7 Optimization problems and 3.8 Newton's method|2979|20251031|unlisted|True
+Psx3WEgKtSM|微積分1031 - 3.8 Newton's method and 3.9 Differentials|2647|20251031|unlisted|True
+jlOK0ShjZR8|微積分1114 - 4.1 Antiderivatives and indefinite integration|2670|20251114|unlisted|True
+qq0p_LOqw30|微積分1114 - 4.2 Area|2968|20251114|unlisted|True
+TB-STsgDEJM|微積分1114 - 4.2 Area and 4.3 Riemann sums|1312|20251114|unlisted|True
+xGRxjUqKdMA|微積分1121 - 4.3 Definite Integrals|2631|20251121|unlisted|True

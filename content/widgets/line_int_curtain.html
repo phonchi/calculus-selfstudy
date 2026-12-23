@@ -1,0 +1,22 @@
+<div id="line_int_curtain-c"></div><div class="viz-two"><canvas id="line_int_curtain-g" style="aspect-ratio:6/5"></canvas><div id="line_int_curtain-p"></div></div><div id="line_int_curtain-d"></div><div id="line_int_curtain-t"></div><div class="status" id="line_int_curtain-s" aria-live="polite"></div><div id="line_int_curtain-v"></div>
+<script>(()=>{
+const PI=Math.PI,up=t=>[Math.cos(PI*t),Math.sin(PI*t)];
+/* r(t)，0≤t≤1；V 真正的值 */
+const S={y:{r:up,f:(x,y)=>y,V:2,n:'f = y'},one:{r:up,f:()=>1,V:PI,n:'f = 1'},x:{r:up,f:x=>x,V:0,n:'f = x'},e3:{r:t=>[t,t*t],f:x=>x,V:(5*Math.sqrt(5)-1)/12,n:'f = x'}};
+const N=2000,tab={},len=k=>{if(tab[k])return tab[k];const L=[0],r=S[k].r;for(let i=1;i<=N;i++){const a=r((i-1)/N),b=r(i/N);L.push(L[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}return tab[k]=L};
+const inv=(k,s)=>{const L=len(k);let a=0,b=N;while(b-a>1){const m=(a+b)>>1;L[m]<=s?a=m:b=m}return(a+(s-L[a])/((L[b]-L[a])||1))/N};
+/* at(k,s,rev)：從起點量弧長 s 的位置與高度；sum：把 0..e 切成 n 片，取每片中點的高度 */
+const K=CG.calc.line_int_curtain={S,len:k=>len(k)[N],at(k,s,rev){const q=S[k].r(inv(k,rev?len(k)[N]-s:s));return{p:q,z:S[k].f(...q)}},sum(k,e,n,rev){let v=0;for(let i=0;i<n;i++)v+=K.at(k,(i+.5)*e/n,rev).z*e/n;return v}};
+const{C,fmt,range}=CG;let k='y',u=.7,n=12,rev=false,pl;const cfg=()=>k==='e3'?{a:3,o:[-1,-1.2],z:2.6}:{a:2.1,o:[0,-.6],z:2};
+const W=(q,z)=>{const c=cfg();return[q[0]*c.a+c.o[0],q[1]*c.a+c.o[1],z*c.z]};
+const sc=CG3.scene('line_int_curtain-g',{axis:3.2,axisZ:3,radius:10.6,phi:1.12,theta:-1.05,center:[0,.2,.7],grid:3,neg:.9,zmin:-2.2},A=>{const L=len(k)[N],e=u*L,R=range(0,L,81).map(s=>K.at(k,s,rev));
+ for(let i=0;i<n;i++){const a=i*e/n,b=(i+1)*e/n,z=K.at(k,(a+b)/2,rev).z,P=range(a,b,9).map(s=>K.at(k,s,rev).p);if(Math.abs(z)<1e-6||b-a<1e-6)continue;A.param((s,v)=>{const j=Math.min(7,Math.floor(s*8)),d=s*8-j,q=[P[j][0]+(P[j+1][0]-P[j][0])*d,P[j][1]+(P[j+1][1]-P[j][1])*d];return W(q,z*v)},[0,1],[0,1],z>0?(i%2?0x8fb0e4:0x6f97d8):(i%2?0xe9a59b:0xdd8578),1,8,1)}
+ A.param((s,v)=>{const q=R[Math.round(s*80)];return W(q.p,q.z*v)},[0,1],[0,1],0xf0a93a,.22,80,1);
+ A.curve(R.map(q=>W(q.p,0)),0x1a1a2e,.045);if(k!=='one'||1)A.curve(R.map(q=>W(q.p,q.z)),0xa86b07,.032);const q=K.at(k,e,rev);A.dot(W(q.p,0),0xc0392b,.11);if(Math.abs(q.z)>.02)A.curve([W(q.p,0),W(q.p,q.z)],0xc0392b,.03);const s=R[0].p,z=R[80].p;A.label('起點',W([s[0],s[1]-.16],-.12),0x1a6b4a,.36);A.label('終點',W([z[0],z[1]-(k==='e3'?-.16:.16)],-.12),0x8e44ad,.36)});
+function mk(){const L=len(k)[N];pl=CG.plot('line_int_curtain-p',{x:[0,L*1.06],y:k==='x'?[-1.25,1.25]:[0,1.3],w:480,h:400,xname:'s',yname:'f',label:'把簾幕攤平：高度對弧長的圖形'});draw()}
+function draw(){const L=len(k)[N],e=u*L,v=K.sum(k,e,n,rev),V=K.sum(k,e,2000,rev);pl.clear();for(let i=0;i<n;i++){const a=i*e/n,b=(i+1)*e/n,z=K.at(k,(a+b)/2,rev).z;pl.area([[a,0],[a,z],[b,z],[b,0]],{color:z>0?(i%2?'#a9c0ea':'#8eacdf'):(i%2?'#efb9b1':'#e59f94'),opacity:1})}
+ pl.line(range(0,L,200).map(s=>[s,K.at(k,s,rev).z]),{color:C.amber});pl.seg(e,0,e,K.at(k,e,rev).z,{color:C.red,width:3});pl.dot(e,0,{r:6});pl.text(L*1.04,k==='x'?1.25:1.3,S[k].n+'，沿曲線攤平',{anchor:'end',dy:16,color:C.amber});
+ CG.tiles('line_int_curtain-t',[['走過的長度 s',fmt(e,3)],[`${n} 片長方形相加`,fmt(v,4)],['簾幕面積（到目前為止）',fmt(V,4)],['整條曲線的 ∫ f ds',fmt(S[k].V,4)]]);
+ CG.$('line_int_curtain-s').textContent=(u>.995?`走完整條，積分是 ${fmt(S[k].V,4)}。`:`每片的寬是弧長 Δs = ${fmt(e/n,3)}，高是 f。`)+(k==='one'?'高度都是 1，面積就等於曲線長度。':k==='x'?'x 是負的地方，簾幕掛在地面下，算負的面積。':'')+(rev?'反過來走，每片的寬仍是正的 Δs，走完整條的總和不變。':'');sc.redraw()}
+const c='line_int_curtain-c';let us;CG.select(c,'曲線與高度',[['上半單位圓，f = y','y'],['上半單位圓，f = 1','one'],['上半單位圓，f = x','x'],['例題 3 的 y = x²，f = x','e3']],v=>{k=v;mk()});CG.slider(c,{label:'走到哪裡',min:.02,max:1,step:.01,value:.7,fmt:v=>fmt(100*v,0)+'%',on:v=>{u=v;draw()}});CG.slider(c,{label:'切成幾片',min:1,max:40,step:1,value:12,fmt:v=>fmt(v,0),on:v=>{n=Math.round(v);draw()}});
+let first=1;const ch=CG.choice('line_int_curtain-d',[['原方向',0],['反方向走',1]],v=>{rev=!!v;if(first){first=0;mk()}else draw()});ch(0);CG3.tools('line_int_curtain-v',sc)})()</script>

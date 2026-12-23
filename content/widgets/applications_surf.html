@@ -1,0 +1,24 @@
+<div id="applications_surf-c"></div><div class="viz-two"><div id="applications_surf-p"></div><canvas id="applications_surf-g" style="aspect-ratio:12/11"></canvas></div><div id="applications_surf-t"></div><div class="status" id="applications_surf-s" aria-live="polite"></div><div id="applications_surf-v"></div>
+<script>(()=>{
+const PI=Math.PI,r3=Math.sqrt(3),q=v=>Math.sqrt(Math.max(0,v));
+/* ax:'h' 繞 x 軸（半徑 f(x)），'v' 繞 y 軸（半徑 x）。S：真正的面積；W：2π∫ r dx（漏掉斜度） */
+const D={
+ cone:{ax:'h',f:x=>.75*x,a:0,b:1,S:.9375*PI,W:.75*PI,x:[-.15,1.25],y:[-.95,.95],F:3.4,c:[.5,0],n:'圓錐 y = 3x/4'},
+ e6:{ax:'h',f:x=>x**3,a:0,b:1,S:PI/27*(10**1.5-1),W:PI/2,x:[-.15,1.25],y:[-1.15,1.15],F:3,c:[.5,0],n:'y = x³'},
+ e7:{ax:'v',f:x=>x*x,a:0,b:Math.SQRT2,S:13*PI/3,W:2*PI,x:[-1.7,1.7],y:[-.25,2.35],F:1.8,c:[0,1],n:'y = x²'},
+ q8:{ax:'h',f:x=>q(4-x*x),a:-r3,b:r3,S:8*PI*r3,W:2*PI*(r3+4*PI/3),x:[-2.3,2.3],y:[-2.3,2.3],F:1.3,c:[0,0],n:'y = √(4 − x²)'}};
+const pts=(d,n)=>{const o=D[d];return Array.from({length:n+1},(_,i)=>{const x=o.a+(o.b-o.a)*i/n;return[x,o.f(x)]})},rad=(d,p)=>D[d].ax==='h'?p[1]:p[0];
+const K=CG.calc.applications_surf={D,sum:(d,n,m)=>{const P=pts(d,n);let s=0;for(let i=0;i<n;i++){const A=P[i],B=P[i+1];s+=PI*(rad(d,A)+rad(d,B))*(m==='ds'?Math.hypot(B[0]-A[0],B[1]-A[1]):B[0]-A[0])}return s}};
+const{C,fmt,range}=CG,I='applications_surf-',O=400,M=(x,y,z)=>[x,-z,y+O];let d='e6',n=4,m='ds',p;
+/* 一段的兩端：ds 用真正的弦；dx 用高度取平均的水平線段 */
+const seg=(A,B)=>m==='ds'?[A,B]:[[A[0],(A[1]+B[1])/2],[B[0],(A[1]+B[1])/2]];
+const sc=CG3.scene(I+'g',{radius:10.8,phi:1.15,theta:-1.05,center:[0,0,O],grid:0},A=>{const o=D[d],F=o.F,T=[0,300*PI/180],P=(x,y,u)=>o.ax==='h'?M(F*(x-o.c[0]),F*(y*Math.cos(u)-o.c[1]),-F*y*Math.sin(u)):M(F*(x*Math.cos(u)-o.c[0]),F*(y-o.c[1]),-F*x*Math.sin(u));
+ const Q=pts(d,n);for(let i=0;i<n;i++){const[a,b]=seg(Q[i],Q[i+1]),L=j=>[a[0]+(b[0]-a[0])*j,a[1]+(b[1]-a[1])*j];A.param((j,u)=>P(...L(j),u),[0,1],T,i%2?0xf5c469:0x9dbdf0,1,2,72);for(const e of[a,b])if(rad(d,e)>.01)A.line(range(...T,72).map(u=>P(...e,u)),0x55504a);A.curve([P(...L(0),0),P(...L(.5),0),P(...L(1),0)],0xc0392b,.04)}
+ A.curve(range(o.a,o.b,80).map(x=>P(x,o.f(x),0)),0x2c3e7a,.022);const h=o.ax==='h',E=h?[o.a-(o.b-o.a)*.12,o.b+(o.b-o.a)*.16]:[-.2,2.35],X=s=>h?P(s,0,0):P(0,s,0);A.curve([X(E[0]),X((E[0]+E[1])/2),X(E[1])],0x1a1a2e,.03);const e=X(E[1]);A.label(h?'x 軸':'y 軸',[e[0]+(h?.3:.1),e[1],e[2]+.3],0x1a1a2e,.42)});
+function draw(){const o=D[d],P=pts(d,n);p.clear();p.fn(o.f,{from:o.a,to:o.b,color:'#8ea3cf',width:5});for(let i=0;i<n;i++){const s=seg(P[i],P[i+1]);p.line(s,{color:i%2?C.amber:C.red,width:3});if(n<=12)s.forEach(q=>p.dot(...q,{color:C.red,r:3.5}))}
+ (o.ax==='h'?p.hline:p.vline)(0,{color:C.ink,width:2.6,dash:'9 5'});const i=Math.max(0,Math.ceil(n*.7)-1),s=seg(P[i],P[i+1]),c=[(s[0][0]+s[1][0])/2,(s[0][1]+s[1][1])/2];o.ax==='h'?p.arrow(c[0],0,...c,{color:C.green}):p.arrow(0,c[1],...c,{color:C.green});o.ax==='h'?p.text(c[0],c[1]/2,'r',{color:C.green,dx:8,dy:5,size:17}):p.text(c[0]/2,c[1],'r',{color:C.green,dy:-8,size:17});
+ const v=K.sum(d,n,m),R=m==='ds'?o.S:o.W;CG.tiles(I+'t',[[`${n} 條帶子的總和`,fmt(v)],['這種帶子的極限',fmt(R)],['真正的面積',fmt(o.S)],['極限差多少',fmt(o.S-R)]]);
+ CG.$(I+'s').textContent=m==='ds'?`每條帶子是圓台的側面，面積 2π × 平均半徑 × 斜長。n 變大，總和趨近真正的面積 ${fmt(o.S)}。${d==='cone'?'圓錐的母線是直線，所以 n = 1 就已經完全正確。':''}`:`每條帶子只用 Δx 當寬度，變成${o.ax==='h'?'階梯狀的圓柱':'一圈圈平的圓環'}。n 再大，總和只會趨近 ${fmt(o.W)}，斜度那部分永遠補不回來。`;sc.redraw()}
+function mk(){const o=D[d];p=CG.plot(I+'p',{x:o.x,y:o.y,w:480,h:440,label:'曲線、分段與半徑'});draw()}
+CG.select(I+'c','曲線',[['圓錐：y = 3x/4 繞 x 軸','cone'],['例題 6：y = x³ 繞 x 軸','e6'],['例題 7：y = x² 繞 y 軸','e7'],['2024 期末 8：圓弧繞 x 軸','q8']],v=>{d=v;mk()}).value=1;
+CG.choice(I+'c',[['寬度用斜長 ds（圓台）','ds'],['寬度用 dx','dx']],v=>{m=v;mk()})(0);CG.slider(I+'c',{label:'帶子數 n',min:1,max:24,step:1,value:4,fmt:v=>fmt(v,0),on:v=>{n=v;draw()}});CG3.tools(I+'v',sc)})()</script>

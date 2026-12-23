@@ -1,0 +1,16 @@
+<div id="line_int_path-c"></div><div class="viz-grid"><div id="line_int_path-g"></div><div><div id="line_int_path-t"></div><div id="line_int_path-r"></div></div></div><div class="status" id="line_int_path-s" aria-live="polite"></div>
+<script>(()=>{
+const S={F:{F:(x,y)=>[x*y/2,x*x/4],f:(x,y)=>x*x*y/4},G:{F:(x,y)=>[-y,x],f:null}};
+/* 路徑：數字 p 代表 y = x^p；'rd' 先右再上；'ur' 先上再右。w 0..1 */
+const L=(a,b,w)=>a.map((c,i)=>c+(b[i]-c)*w),pos=(p,w)=>p==='rd'?(w<.5?[2*w,0]:[1,2*w-1]):p==='ur'?(w<.5?[0,2*w]:[2*w-1,1]):p>=1?[w,w**p]:[w**(1/p),w];
+const K=CG.calc.line_int_path={S,pos,work(k,p,n=4000){let W=0,a=pos(p,0);for(let i=1;i<=n;i++){const b=pos(p,i/n),v=S[k].F((a[0]+b[0])/2,(a[1]+b[1])/2);W+=v[0]*(b[0]-a[0])+v[1]*(b[1]-a[1]);a=b}return W}};
+const{C,fmt,range}=CG,X=[-.12,1.3],eqH=(x,y,w)=>{const a=(y[1]-y[0])/(x[1]-x[0]);return innerWidth<600?((430-52)*a+52)*w/430/1.12:(w-52)*a+52};let k='F',p=1,sl;
+const g=CG.plot('line_int_path-g',{x:X,y:[-.12,1.18],w:520,h:eqH(X,[-.12,1.18],520),xticks:[.5,1],yticks:[.5,1],label:'從 (0,0) 到 (1,1) 的不同路徑'}),nm=q=>q==='rd'?'先右再上':q==='ur'?'先上再右':q===1?'y = x':q===.5?'x = y²':q===3?'y = x³':`y = x^${fmt(q,2)}`;
+function draw(){const s=S[k],W=K.work(k,p),D=K.work(k,1),P=range(0,1,201).map(w=>pos(p,w));g.clear();g.area([...P,[0,0]],{color:k==='G'?'#fbe3df':'#e2efe8',opacity:1});
+ if(s.f)for(const c of[.02,.06,.12,.2,.3]){const o=[];for(const q of CG.contour(s.f,X,[-.12,1.18],c,60))o.push([q[0],q[1]],[q[2],q[3]],null);g.line(o,{color:'#a9cdb9',width:1.5})}
+ for(const x of range(.1,1.15,7))for(const y of range(.05,1.05,7)){const v=s.F(x,y),m=k==='F'?.24:.085;g.arrow(x,y,x+v[0]*m,y+v[1]*m,{color:'#8b9cc9',width:1.6})}
+ g.line([[0,0],[1,1]],{color:C.muted,width:2,dash:'6 5'});g.line(P,{color:C.red,width:4});const i=p==='rd'||p==='ur'?46:100,a=P[i],b=P[i+6];g.arrow(...a,...b,{color:C.red,width:4});g.dot(0,0,{color:C.green,r:7});g.dot(1,1,{color:C.purple,r:7});g.text(1,1,'(1,1)',{dx:10,dy:-8,color:C.purple});
+ CG.tiles('line_int_path-t',[['現在的路徑',nm(p)],['功 ∫ F·dr',fmt(W,4)],['去走紅線、回走虛線',fmt(W-D,4)]]);const R=[1,.5,3,'rd','ur'];CG.table('line_int_path-r',['路徑','功'],R.map(q=>[nm(q),fmt(K.work(k,q),4)]),(_,j)=>R[j]===p?'hi':'');
+ CG.$('line_int_path-s').textContent=k==='F'?'這個場有位勢函數 f = x²y/4。不管怎麼走，功都是 f(1,1) − f(0,0) = 1/4，走一圈回來是 0。':p===1?'沿 y = x 走，力 ⟨−y, x⟩ 一直和路徑垂直，功是 0。換一條路試試。':`同樣的起點和終點，功變成 ${fmt(W,4)}。這個場沒有位勢函數，走一圈回來不是 0，大小剛好是夾住面積的 2 倍。`}
+const c='line_int_path-c';CG.choice(c,[['保守場 F = ½xy i + ¼x² j','F'],['不保守 G = −y i + x j','G']],v=>{k=v;draw()})(0);sl=CG.slider(c,{label:'彎曲程度 p（y = xᵖ）',min:-2,max:2,step:.02,value:0,fmt:v=>fmt(2**v,2),on:v=>{p=Math.abs(v)<.011?1:2**v;draw()}});
+CG.choice(c,[['y = x',1],['x = y²',.5],['y = x³',3],['先右再上','rd'],['先上再右','ur']],v=>{p=v;if(typeof v==='number')sl.set(Math.log2(v));draw()})(0)})()</script>

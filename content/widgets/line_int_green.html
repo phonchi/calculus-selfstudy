@@ -1,0 +1,20 @@
+<div id="line_int_green-c"></div><div class="viz-grid"><div id="line_int_green-g"></div><div><div id="line_int_green-d"></div><div id="line_int_green-t"></div></div></div><div class="status" id="line_int_green-s" aria-live="polite"></div>
+<script>(()=>{
+const S={e1:{F:(x,y)=>[y**3,x**3+3*x*y*y],q:x=>3*x*x},rot:{F:(x,y)=>[-y,x],q:()=>2},con:{F:(x,y)=>[y**3,3*x*y*y],q:()=>0}},A=2,GX=[-Math.sqrt(.6),0,Math.sqrt(.6)],GW=[5/9,8/9,5/9];
+/* 正方形 [0,2]² 切成 n×n；edge 有方向的線段積分；cells 由下往上逐列取 m 格，hole 時跳過中間那格 */
+const edge=(k,a,b)=>GX.reduce((s,g,i)=>{const w=(g+1)/2,v=S[k].F(a[0]+(b[0]-a[0])*w,a[1]+(b[1]-a[1])*w);return s+GW[i]/2*(v[0]*(b[0]-a[0])+v[1]*(b[1]-a[1]))},0);
+const cells=(n,m,hole)=>{const o=[],c=(n-1)/2;for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(!(hole&&n>2&&n%2&&i===c&&j===c))o.push([i,j]);return o.slice(0,m)},rim=(n,[i,j])=>{const h=A/n,P=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(p=>p.map(v=>v*h));return P.map((p,q)=>[p,P[(q+1)%4]])};
+const key=(a,b)=>[a,b].map(p=>p.map(v=>Math.round(v*1e4)).join()).join('|');
+const split=(n,L)=>{const M=new Map();for(const c of L)for(const e of rim(n,c))M.set(key(...e),e);const out=[],cut=[];for(const e of M.values())(M.has(key(e[1],e[0]))?cut:out).push(e);return{out,cut}};
+const K=CG.calc.line_int_green={S,cells,split,circ:(k,n,c)=>rim(n,c).reduce((s,e)=>s+edge(k,...e),0),out:(k,n,L)=>split(n,L).out.reduce((s,e)=>s+edge(k,...e),0),dbl(k,n,L){const h=A/n;return L.reduce((s,[i])=>s+GX.reduce((u,g,a)=>u+GW[a]/2*S[k].q((i+(g+1)/2)*h),0)*h*h,0)}};
+const{C,fmt}=CG,X=[-.18,2.2],eqH=(x,y,w)=>{const a=(y[1]-y[0])/(x[1]-x[0]);return innerWidth<600?((430-52)*a+52)*w/430/1.12:(w-52)*a+52};let k='e1',n=3,f=.45,hole=false;
+const g=CG.plot('line_int_green-g',{x:X,y:X,w:520,h:Math.min(520,eqH(X,X,520)),xticks:[1,2],yticks:[1,2],label:'小格環流相加，內部的邊互相抵消'});
+function draw(){const all=cells(n,1e9,hole).length,m=Math.max(1,Math.round(f*all)),L=cells(n,m,hole),{out,cut}=split(n,L),h=A/n,s=L.reduce((u,c)=>u+K.circ(k,n,c),0),W=K.out(k,n,L);g.clear();
+ for(const[i,j]of L){g.area([[i*h,j*h],[i*h+h,j*h],[i*h+h,j*h+h],[i*h,j*h+h]],{color:'#e4ebf8',opacity:1});const v=K.circ(k,n,[i,j]);if(n<6)g.text((i+.5)*h,(j+.5)*h,fmt(v,n>3?2:3),{anchor:'middle',dy:5,size:n>3?13:15,color:C.blue})}
+ for(let i=0;i<=n;i++){g.seg(0,i*h,A,i*h,{color:'#cfc8ba',width:1});g.seg(i*h,0,i*h,A,{color:'#cfc8ba',width:1})}
+ const ar=([a,b],o,off)=>{const d=[(b[0]-a[0])/h,(b[1]-a[1])/h],N=[-d[1]*off,d[0]*off],P=w=>[a[0]+(b[0]-a[0])*w+N[0],a[1]+(b[1]-a[1])*w+N[1]];g.arrow(...P(.2),...P(.8),o)};
+ for(const e of cut)ar(e,{color:'#c08a83',width:1.6},.028);for(const[a,b]of out){g.seg(...a,...b,{color:C.red,width:4});ar([a,b],{color:C.red,width:4},0)}
+ CG.tiles('line_int_green-t',[['已放上的格子',`${m} / ${all}`],['小格環流相加',fmt(s,4)],['只走紅色外邊界',fmt(W,4)],['∬(∂N/∂x − ∂M/∂y) dA',fmt(K.dbl(k,n,L),4)],['抵消的內部邊',cut.length/2]]);
+ CG.$('line_int_green-s').textContent=(cut.length?`${cut.length/2} 條共用邊各走了兩次，方向相反，加起來是 0。剩下紅色外框。`:'只有一格，還沒有共用邊。把格子一個一個放上去。')+(hole&&n>2&&n%2&&m>=all?'中間挖掉一格，內框也是邊界，而且是順時針。沿著紅線走，區域永遠在左手邊。':k==='con'?'這個場的 ∂N/∂x = ∂M/∂y，每一格都是 0，整圈也是 0。':'')}
+const c='line_int_green-c';CG.select(c,'向量場',[['15.4 例題 1：⟨y³, x³ + 3xy²⟩','e1'],['旋轉場 ⟨−y, x⟩','rot'],['15.4 例題 3：⟨y³, 3xy²⟩','con']],v=>{k=v;draw()});CG.slider(c,{label:'每邊切幾格',min:1,max:7,step:1,value:3,fmt:v=>fmt(v,0),on:v=>{n=Math.round(v);draw()}});CG.slider(c,{label:'放上幾格',min:0,max:1,step:.02,value:.45,fmt:v=>fmt(100*v,0)+'%',on:v=>{f=v;draw()}});
+CG.choice('line_int_green-d',[['完整正方形',0],['挖掉正中間一格',1]],v=>{hole=!!v;if(hole&&!(n>2&&n%2)){n=3}draw()})(0)})()</script>

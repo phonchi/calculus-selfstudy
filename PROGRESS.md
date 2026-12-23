@@ -12,7 +12,7 @@
 | integration | 4.1–4.5 | 完成 |
 | logs_exp | 5.1–5.5 | 完成 |
 | inverse_trig | 5.6–5.9 | 未開始 |
-| applications | 7.1–7.4 | 未開始 |
+| applications | 7.1–7.4 | 完成 |
 | techniques | 8.1–8.3 | 完成 |
 | techniques2 | 8.4–8.6、8.8 | 完成 |
 | series | 9.1–9.6 選讀 | 完成 |
@@ -24,5 +24,5 @@
 | extrema2 | 13.8–13.10 | 完成 |
 | double_int | 14.1–14.3 | 完成 |
 | triple_int | 14.5–14.8 | 完成 |
-| line_int | 15.1–15.4 自主學習 | 未開始 |
+| line_int | 15.1–15.4 自主學習 | 完成 |
 | surface_int | 15.5–15.8 自主學習 | 未開始 |

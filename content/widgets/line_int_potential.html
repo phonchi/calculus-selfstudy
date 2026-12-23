@@ -1,0 +1,30 @@
+<div id="line_int_potential-c"></div><div id="line_int_potential-q" style="font-weight:600;margin:.6rem 0 .2rem"></div><div id="line_int_potential-o"></div><div id="line_int_potential-l"></div><div class="status" id="line_int_potential-s" aria-live="polite"></div><div id="line_int_potential-r"></div>
+<script>(()=>{
+const E=Math.exp,co=Math.cos,si=Math.sin;
+/* 每步 [題目, 選項[文字, 對錯, 說明], 寫進筆記的一行] */
+const S={
+ a:{F:(x,y)=>[2*x*y,x*x-y],f:(x,y)=>x*x*y-y*y/2,P:[1,2],Q:[
+  ['第 1 步：先檢查。M = 2xy，N = x² − y，兩個偏導數是？',[['∂M/∂y = 2y，∂N/∂x = 2x',0,'M = 2xy 對 y 微分時 x 是常數，得 2x，不是 2y。'],['∂M/∂y = 2x，∂N/∂x = 2x',1,'相等，而且到處都有定義，所以 f 存在。'],['∂M/∂y = 2x，∂N/∂x = −1',0,'−1 是 ∂N/∂y。要交叉微分：N 對 x。']],'∂M/∂y = 2x = ∂N/∂x，保守'],
+  ['第 2 步：fₓ = 2xy，對 x 積分，f 是？',[['x²y + g(y)',1,'對 x 微分會消失的東西，全部都要留著：任何只含 y 的函數。'],['x²y + K',0,'對 x 微分時，只含 y 的函數也會消失，例如 −y²/2。寫成常數 K 就把它丟掉了。'],['xy² + g(x)',0,'這是對 y 積分。這一步 y 當常數，積分變數是 x。']],'f = x²y + g(y)'],
+  ['第 3 步：把它對 y 微分，和 N = x² − y 比較，得到？',[['g′(y) = x² − y',0,'左邊的 x² 還沒消掉。f 對 y 微分是 x² + g′(y)。'],['g′(y) = y',0,'x² + g′(y) = x² − y，負號要留著。'],['g′(y) = −y',1,'x² 兩邊消掉，右邊只剩 y。這是檢查點：g′(y) 裡不能有 x。']],'x² + g′(y) = x² − y，所以 g′(y) = −y'],
+  ['第 4 步：g(y) 和 f 是？',[['g = −y²/2 + K，f = x²y − y²/2 + K',1,'每個 K 都給出一個位勢函數，算線積分時會消掉。'],['g = −1 + K，f = x²y − 1 + K',0,'這是把 −y 微分。這裡要積分。'],['g = −y² + K，f = x²y − y² + K',0,'∫ −y dy = −y²/2，少了 1/2。']],'f = x²y − y²/2 + K']]},
+ b:{F:(x,y,z)=>[2*x*y,x*x+z*z,2*y*z],f:(x,y,z)=>x*x*y+y*z*z,P:[1,2,3],Q:[
+  ['第 1 步：旋度已經算過是 0。fₓ = 2xy 對 x 積分，f 是？',[['x²y + K',0,'對 x 微分會消失的，不只常數，還有任何只含 y、z 的函數。'],['x²y + g(y)',0,'現在有三個變數，z 也被當成常數。'],['x²y + g(y, z)',1,'積分「常數」是另外兩個變數的函數。']],'f = x²y + g(y, z)'],
+  ['第 2 步：對 y 微分，和 N = x² + z² 比較，得到？',[['g_y = z²',1,'x² 消掉。右邊沒有 x，可以繼續。'],['g_y = x² + z²',0,'f 對 y 微分是 x² + g_y，x² 要先消掉。'],['g_y = 2yz',0,'那是 P，留到下一步用。']],'g_y = z²'],
+  ['第 3 步：對 y 積分，g(y, z) 是？',[['z³/3 + h(y)',0,'這是對 z 積分。g_y 要對 y 積分。'],['yz² + h(z)',1,'這次 z 當常數，留下只含 z 的函數。'],['yz² + K',0,'還有只含 z 的函數會消失，要寫 h(z)。']],'f = x²y + yz² + h(z)'],
+  ['第 4 步：對 z 微分，和 P = 2yz 比較，h′(z) 是？',[['h′(z) = 2yz',0,'f 對 z 微分已經有 2yz，和右邊剛好消掉。'],['h′(z) = z²',0,'yz² 對 z 微分是 2yz。'],['h′(z) = 0',1,'所以 h 是真正的常數 K。']],'f = x²y + yz² + K']]},
+ c:{F:(x,y,z)=>[E(x)*co(y),-E(x)*si(y),2],f:(x,y,z)=>E(x)*co(y)+2*z,P:[.5,1,2],Q:[
+  ['第 1 步：fₓ = eˣ cos y 對 x 積分，f 是？',[['eˣ sin y + g(y, z)',0,'cos y 在這裡是常數，不要積分它。'],['eˣ cos y + g(y, z)',1,'eˣ 的積分是自己，cos y 是常數。'],['eˣ cos y + K',0,'漏掉只含 y、z 的函數，後面的 2z 會找不到。']],'f = eˣ cos y + g(y, z)'],
+  ['第 2 步：對 y 微分，和 N = −eˣ sin y 比較，得到？',[['g_y = 0',1,'−eˣ sin y 兩邊消掉。所以 g 裡沒有 y，只剩 h(z)。'],['g_y = −eˣ sin y',0,'這一項左邊已經有了。'],['g_y = −2eˣ sin y',0,'移項時正負號弄反。左邊減掉 −eˣ sin y，右邊也減。']],'g = h(z)'],
+  ['第 3 步：對 z 微分，和 P = 2 比較，f 是？',[['eˣ cos y + 2 + K',0,'h′(z) = 2，還要對 z 積分。'],['eˣ cos y + z² + K',0,'h′(z) = 2 不是 2z。'],['eˣ cos y + 2z + K',1,'h(z) = 2z + K。']],'f = eˣ cos y + 2z + K']]},
+ d:{F:(x,y)=>[x*x*y,x*y],f:null,P:[1,2],Q:[
+  ['故意跳過檢查。fₓ = x²y 對 x 積分，f 是？',[['x³y/3 + g(y)',1,'這一步看不出任何問題。'],['x²y²/2 + g(x)',0,'這是對 y 積分。'],['2xy + g(y)',0,'這是微分，不是積分。']],'f = x³y/3 + g(y)'],
+  ['對 y 微分，和 N = xy 比較，得到 g′(y) = ？',[['xy',0,'左邊還有 x³/3，要移過去。'],['xy − x³/3',1,'等號右邊有 x，可是 g 只能是 y 的函數。'],['0',0,'x³/3 和 xy 不相等，消不掉。']],'g′(y) = xy − x³/3，右邊有 x'],
+  ['g′(y) 的右邊含有 x，代表什麼？',[['把 x 當常數，繼續對 y 積分就好',0,'積出來的 g 會含有 x，和「g 只含 y」矛盾。代回去檢查，fₓ 就不對了。'],['前面算錯了，再算一次',0,'沒有算錯。問題出在這個場本身。'],['沒有任何 f 滿足 ∇f = F，這個場不保守',1,'∂M/∂y = x²，∂N/∂x = y，一開始檢查就會知道。']],'矛盾，所以 F 不保守，沒有位勢函數']]}};
+const num=(f,P,h=1e-4)=>P.map((_,i)=>{const a=[...P],b=[...P];a[i]+=h;b[i]-=h;return(f(...a)-f(...b))/2/h}),K=CG.calc.line_int_potential={S,num};
+const{fmt}=CG,I='line_int_potential-';let k='a',i=0,msg='';
+function draw(){const s=S[k],end=i>=s.Q.length,o=CG.$(I+'o');CG.$(I+'q').textContent=end?(s.f?'完成。下面用一個點驗算。':'完成。這個場找不到位勢函數。'):s.Q[i][0];o.innerHTML='';const d=document.createElement('div');d.className='controls';o.append(d);
+ if(!end)s.Q[i][1].forEach(([t,y,w])=>CG.button(d,t,()=>{msg=(y?'對。':'不對。')+w;if(y)i++;draw()}));else CG.button(d,'再做一次',()=>{i=0;msg='';draw()});
+ CG.table(I+'l',['你的筆記'],i?s.Q.slice(0,i).map(q=>[q[2]]):[['（答對一步，就會記在這裡）']]);CG.$(I+'s').textContent=msg||'點一個選項。答錯會告訴你錯在哪裡。';
+ const r=CG.$(I+'r');if(end&&s.f){const n=num(s.f,s.P),F=s.F(...s.P),X=['x','y','z'];CG.table(I+'r',['在 ('+s.P.map(v=>fmt(v,2)).join(', ')+')','f 的偏導數（差商）','F 的分量'],s.P.map((_,j)=>[X[j],fmt(n[j],4),fmt(F[j],4)]))}else r.innerHTML=''}
+CG.choice(I+'c',[['例題 6：⟨2xy, x² − y⟩','a'],['例題 8：三個變數','b'],['15.3 例題 4 的場','c'],['硬做一個不保守的','d']],v=>{k=v;i=0;msg='';draw()})(0)})()</script>

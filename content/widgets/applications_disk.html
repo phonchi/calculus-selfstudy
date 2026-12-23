@@ -1,0 +1,30 @@
+<div id="applications_disk-c"></div><div class="viz-two"><div id="applications_disk-p"></div><canvas id="applications_disk-g" style="aspect-ratio:12/11"></canvas></div><div id="applications_disk-t"></div><div class="status" id="applications_disk-s" aria-live="polite"></div><div id="applications_disk-v"></div>
+<script>(()=>{
+const PI=Math.PI,q=v=>Math.sqrt(Math.max(0,v));
+/* ax:'h' 水平軸 y=k，'v' 鉛直軸 x=k。s 沿著軸走，R、r 是外、內半徑。F：放大倍率（只影響畫面） */
+const D={
+ e1:{ax:'h',k:0,a:0,b:PI,R:s=>q(Math.sin(s)),r:()=>0,V:2*PI,x:[-.4,3.6],y:[-1.5,1.5],F:1.7,c:[1.57,0],n:'R = √(sin x)，r = 0',L:'繞 x 軸'},
+ e2:{ax:'h',k:1,a:-1,b:1,R:s=>1-s*s,r:()=>0,V:16*PI/15,x:[-1.5,1.5],y:[-.35,2.4],F:2.4,c:[0,1],n:'R = (2 − x²) − 1 = 1 − x²，r = 0',L:'繞 y = 1'},
+ e3:{ax:'h',k:0,a:0,b:1,R:q,r:s=>s*s,V:3*PI/10,x:[-.3,1.35],y:[-1.25,1.25],F:3,c:[.5,0],n:'R = √x，r = x²',L:'繞 x 軸'},
+ e4:{ax:'v',k:0,a:0,b:2,R:()=>1,r:s=>s<=1?0:q(s-1),V:3*PI/2,x:[-1.4,1.4],y:[-.3,2.5],F:2.4,c:[0,1],n:'R = 1，r = 0（y ≤ 1）或 √(y − 1)（y > 1）',L:'繞 y 軸'}};
+const simp=(f,a,b,n=400)=>{if(b<=a)return 0;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};
+const K=CG.calc.applications_disk={D,A:(d,s)=>PI*(D[d].R(s)**2-D[d].r(s)**2),upto:(d,s)=>{const f=v=>K.A(d,v),o=D[d];return d==='e4'&&s>1?simp(f,o.a,1)+simp(f,1,s):simp(f,o.a,s)}};
+const{C,fmt,range}=CG,I='applications_disk-',O=400,M=(x,y,z)=>[x,-z,y+O];let d='e3',t=.6,an=250,p;
+const at=(o,s,r,a)=>{const F=o.F,[cx,cy]=o.c;return o.ax==='h'?M(F*(s-cx),F*(o.k-cy+r*Math.cos(a)),-F*r*Math.sin(a)):M(F*(o.k-cx+r*Math.cos(a)),F*(s-cy),-F*r*Math.sin(a))};
+const sc=CG3.scene(I+'g',{radius:10.6,phi:1.12,theta:-1.02,center:[0,0,O],grid:0},A=>{const o=D[d],W=an*PI/180,s0=o.a+(o.b-o.a)*t,P=(s,r,a)=>at(o,s,r,a),seg=d==='e4'?[[0,1],[1,2]]:[[o.a,o.b]],na=Math.max(6,Math.round(an/5));
+ for(const[a,b]of seg){A.param((s,u)=>P(s,o.R(s),u),[a,b],[0,W],0xa9c4f0,1,50,na);if(o.r((a+b)/2)>0)A.param((s,u)=>P(s,o.r(s),u),[a,b],[0,W],0xdfe8f8,1,50,na);if(an<359)for(const u of[0,W])A.param((s,j)=>P(s,o.r(s)+(o.R(s)-o.r(s))*j,u),[a,b],[0,1],u?0xc9d7f0:0x9fd0b6,1,50,1)}
+ for(const e of[o.a,o.b])if(o.R(e)-o.r(e)>1e-6)A.param((j,u)=>P(e,o.r(e)+(o.R(e)-o.r(e))*j,u),[0,1],[0,W],0xbcd0f2,1,1,na);
+ for(const u of[0,W])for(const f of[o.R,o.r]){const L=range(o.a,o.b,90).map(s=>P(s,f(s),u));A.curve(L,f===o.R?0x2c3e7a:0x1a6b4a,.028)}
+ const h=(o.b-o.a)*.02,R=o.R(s0)+.008,r=o.r(s0);if(R-r>.012){for(const e of[s0-h,s0+h])A.param((j,u)=>P(e,r+(R-r)*j,u),[0,1],[0,2*PI],0xf5b041,1,1,72);A.param((s,u)=>P(s,R,u),[s0-h,s0+h],[0,2*PI],0xe39a24,1,1,72);if(r>0)A.param((s,u)=>P(s,r,u),[s0-h,s0+h],[0,2*PI],0xe39a24,1,1,72);
+  for(const e of[s0-h,s0+h])for(const z of r>.01?[R,r]:[R])A.curve(range(0,2*PI,80).map(u=>P(e,z,u)),0xc0392b,.022)}
+ const g=(o.b-o.a)*.16,E=[P(o.a-g,0,0),P(o.b+g,0,0)];A.curve([E[0],E[0].map((v,i)=>(v+E[1][i])/2),E[1]],0x1a1a2e,.03);const e=P(o.b+g*1.35,0,0);A.label(o.ax==='h'?(o.k?'軸 y = '+o.k:'x 軸'):'y 軸',o.ax==='h'?[e[0],e[1],e[2]+.35]:e,0x1a1a2e,.42)});
+function draw(){const o=D[d],s=o.a+(o.b-o.a)*t,R=o.R(s),r=o.r(s),w=(o.b-o.a)*.02,h=o.ax==='h',Q=(s,v)=>h?[s,o.k+v]:[o.k+v,s];p.clear();const S=range(o.a,o.b,240);
+ p.area([...S.map(v=>Q(v,o.R(v))),...[...S].reverse().map(v=>Q(v,o.r(v)))],{color:'#c3e2d1',opacity:1});p.line(S.map(v=>Q(v,o.R(v))));p.line(S.map(v=>Q(v,o.r(v))),{color:C.green});
+ for(const e of[o.a,o.b])if(o.R(e)-o.r(e)>1e-6)p.line([Q(e,o.r(e)),Q(e,o.R(e))],{color:C.muted,width:1.6});const B=[Q(s-w,r),Q(s+w,r),Q(s+w,R),Q(s-w,R),Q(s-w,r)];p.area(B,{color:C.gold,opacity:1});p.line(B,{color:C.red,width:1.6});
+ h?p.hline(o.k,{color:C.ink,width:2.4,dash:'9 5'}):p.vline(o.k,{color:C.ink,width:2.4,dash:'9 5'});
+ const k=(o.b-o.a)*.075,g=(v,c,l,m)=>{if(v<.03)return;p.arrow(...Q(s+m*k,0),...Q(s+m*k,v),{color:c,width:2});const e=Q(s+m*k,v/2);p.text(...e,l,{color:c,dx:h?m*7:0,dy:h?5:m>0?-7:18,anchor:h?(m>0?'start':'end'):'middle',size:16})};g(R,C.blue,'R',1);g(r,C.green,'r',-1);p.text(p.x[0],p.y[1],'虛線是旋轉軸',{dx:2,dy:16,color:C.ink});
+ CG.tiles(I+'t',[[h?'x':'y',fmt(s,2)],['外半徑 R',fmt(R)],['內半徑 r',fmt(r)],['截面積 π(R² − r²)',fmt(K.A(d,s))],['掃到這裡的體積',fmt(K.upto(d,s))],['總體積',fmt(o.V)]]);
+ CG.$(I+'s').textContent=`${o.L}。${o.n}。長方形和軸垂直，轉一圈是${r>1e-9?'墊圈（中間有洞）':'實心圓盤'}。`;sc.redraw()}
+function mk(){const o=D[d];p=CG.plot(I+'p',{x:o.x,y:o.y,w:480,h:440,label:'平面區域、旋轉軸與代表長方形'});draw()}
+CG.select(I+'c','立體',[['例題 1：y = √(sin x) 繞 x 軸','e1'],['例題 2：y = 2 − x² 繞 y = 1','e2'],['例題 3：√x 和 x² 之間繞 x 軸','e3'],['例題 4：y = x² + 1 下方繞 y 軸','e4']],v=>{d=v;mk()}).value=2;
+CG.slider(I+'c',{label:'代表片的位置',min:.02,max:.98,step:.01,value:.6,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});CG.slider(I+'c',{label:'旋轉角度',min:10,max:360,step:10,value:250,fmt:v=>v+'°',on:v=>{an=v;draw()}});mk();CG3.tools(I+'v',sc)})()</script>

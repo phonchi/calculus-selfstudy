@@ -1,0 +1,28 @@
+<div id="applications_shell-c"></div><div class="viz-two"><div id="applications_shell-p"></div><canvas id="applications_shell-g" style="aspect-ratio:12/11"></canvas></div><div id="applications_shell-t"></div><div class="status" id="applications_shell-s" aria-live="polite"></div><div id="applications_shell-v"></div>
+<script>(()=>{
+const PI=Math.PI,E=Math.exp;
+/* ax:'v' 繞 y 軸、對 x 積分；'h' 繞 x 軸、對 y 積分。p 是平均半徑，h(p) 是殼高 */
+const D={
+ e1:{ax:'v',h:p=>p-p**3,V:4*PI/15,x:[-.2,1.25],y:[-.12,.75],n:'h(x) = x − x³',c:.2},
+ e2:{ax:'h',h:p=>E(-p*p),V:PI*(1-E(-1)),x:[-.2,1.3],y:[-.2,1.25],n:'h(y) = e^(−y²)',c:.5},
+ e3:{ax:'v',h:p=>p*p+1,V:3*PI/2,x:[-.2,1.4],y:[-.3,2.4],n:'h(x) = x² + 1',c:.9}};
+const simp=(f,a,b,n=200)=>{if(b<=a)return 0;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};
+const K=CG.calc.applications_shell={D,cyl:(p,h,w)=>PI*(p+w/2)**2*h-PI*(p-w/2)**2*h,slab:(p,h,w)=>2*PI*p*h*w,upto:(d,p)=>simp(v=>2*PI*v*D[d].h(v),0,p),
+ /* 攤平 t∈[0,1]：中線長度固定是 2πp，曲率由 1/p 降到 0。回傳 [橫向, 朝外] */
+ bend:(p,t,L,e)=>{const k=(1-t)/p;if(k<1e-4)return[L,p+e];const r=1/k;return[Math.sin(L*k)*(r+e),Math.cos(L*k)*(r+e)-r+p]}};
+const{C,fmt,range}=CG,I='applications_shell-',O=400,M=(x,y,z)=>[x,-z,y+O];let d='e1',a=.6,w=.1,t=0,p;
+const sc=CG3.scene(I+'g',{radius:11,phi:1.12,theta:-1.25,center:[0,0,O],grid:0},A=>{const o=D[d],H=o.h(a),v=o.ax==='v',F=(3.1*(1-t)+Math.min(3.1,(v?8.2:5.4)/(2*PI*a))*t)*(d==='e3'?1-.22*(1-t):1),P=(u,y,z)=>v?M(F*u,F*(y-o.c),F*z):M(F*(y-o.c),F*u,F*z);
+ if(t<.02){const T=[PI,2*PI];A.param((r,u)=>P(r*Math.cos(u),o.h(r),r*Math.sin(u)),[0,1],T,0xa9c4f0,1,50,60);A.param((r,u)=>P(r*Math.cos(u),0,r*Math.sin(u)),[0,1],T,0xbcd0f2,1,1,60);if(o.h(1)>.01)A.param((y,u)=>P(Math.cos(u),y,Math.sin(u)),[0,o.h(1)],T,0xa9c4f0,1,1,60);
+  for(const s of[1,-1]){A.param((r,j)=>P(s*r,o.h(r)*j,0),[0,1],[0,1],0x9fd0b6,1,60,1);A.curve(range(0,1,60).map(r=>P(s*r,o.h(r),.01)),0x2c3e7a,.028)}}
+ const L=PI*a*.9995,B=(l,e,y)=>{const[x,z]=K.bend(a,t,l,e);return P(x,y,z)},h=w/2,k=72;for(const e of[-h,h])A.param((l,y)=>B(l,e,y),[-L,L],[0,H],0xf5b041,1,k,1);for(const y of[0,H])A.param((l,e)=>B(l,e,y),[-L,L],[-h,h],0xe39a24,1,k,1);if(t>.01)for(const l of[-L,L])A.param((e,y)=>B(l,e,y),[-h,h],[0,H],0xd98a16,1,1,1);
+ for(const e of[-h,h])for(const y of[0,H])A.curve(range(-L,L,100).map(l=>B(l,e,y)),0xc0392b,.022);if(t>.01)for(const l of[-L,L])for(const e of[-h,h])A.line([B(l,e,0),B(l,e,H)],0xc0392b);
+ if(t>.98){const m=.42/F,q=(l,y,s,c)=>A.label(s,B(l,h,y),c,.46);q(0,v?H+m:H+1.7*m,'長 2πp',0x2c3e7a);q(L+(v?1.3:.9)*m,H/2,'h',0x1a6b4a)}
+ const Y=v?[-.14,Math.max(1,o.h(1))*(d==='e1'?.75:1.18)]:[-.18,1.25];if(t<.5){A.curve([P(0,Y[0],0),P(0,(Y[0]+Y[1])/2,0),P(0,Y[1],0)],0x1a1a2e,.03);A.label(v?'y 軸':'x 軸',P(v?.13:0,Y[1]+(v?0:.13),0),0x1a1a2e,.42)}});
+function draw(){const o=D[d],H=o.h(a),v=o.ax==='v',Q=(r,y)=>v?[r,y]:[y,r],h=w/2,S=range(0,1,160);p.clear();p.area([Q(0,0),...S.map(r=>Q(r,o.h(r))),Q(1,0)],{color:'#c3e2d1',opacity:1});p.line(S.map(r=>Q(r,o.h(r))));if(o.h(1)>.01)p.line([Q(1,0),Q(1,o.h(1))],{color:C.muted,width:1.6});
+ const B=[Q(a-h,0),Q(a+h,0),Q(a+h,H),Q(a-h,H),Q(a-h,0)];p.area(B,{color:C.gold,opacity:1});p.line(B,{color:C.red,width:1.6});(v?p.vline:p.hline)(0,{color:C.ink,width:2.6,dash:'9 5'});
+ const z=H*.42;p.arrow(...Q(0,z),...Q(a,z),{color:C.blue});p.text(...Q(a/2,z),'p',{color:C.blue,size:17,dy:v?-8:5,dx:v?0:-14,anchor:'middle'});p.text(...Q(a+h,H*.7),'h',{color:C.green,size:17,dx:v?8:0,dy:v?5:-8,anchor:v?'start':'middle'});
+ CG.tiles(I+'t',[['半徑 p',fmt(a,2)],[o.n,fmt(H)],['攤平後的長 2πp',fmt(2*PI*a)],['長 × 高 × 厚',fmt(K.slab(a,H,w),4)],['大圓柱 − 小圓柱',fmt(K.cyl(a,H,w),4)],['半徑 p 以內的體積',fmt(K.upto(d,a))],['總體積',fmt(o.V)]]);
+ CG.$(I+'s').textContent=t>.98?`攤平後是一塊長方體：長 2πp、高 h、厚 ${v?'Δx':'Δy'}。p 取平均半徑時，體積和圓柱殼完全相等。`:t>.01?'正在攤平。中間那一圈的長度一直是 2πp，沒有伸縮。':`長方形和軸平行，轉一圈是圓柱殼。${v?'繞 y 軸，殼的厚度是 Δx，所以對 x 積分。':'繞 x 軸，殼的厚度是 Δy，所以對 y 積分。'}`;sc.redraw()}
+function mk(){const o=D[d];p=CG.plot(I+'p',{x:o.x,y:o.y,w:480,h:440,label:'平面區域與平行於軸的代表長方形'});draw()}
+CG.select(I+'c','立體',[['例題 1：y = x − x³ 繞 y 軸','e1'],['例題 2：x = e^(−y²) 繞 x 軸','e2'],['例題 3：y = x² + 1 下方繞 y 軸','e3']],v=>{d=v;mk()});
+CG.slider(I+'c',{label:'半徑 p',min:.15,max:.92,step:.01,value:.6,fmt:v=>fmt(v,2),on:v=>{a=v;draw()}});CG.slider(I+'c',{label:'厚度',min:.03,max:.16,step:.01,value:.1,fmt:v=>fmt(v,2),on:v=>{w=v;draw()}});CG.slider(I+'c',{label:'剪開攤平',min:0,max:1,step:.02,value:0,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});mk();CG3.tools(I+'v',sc)})()</script>

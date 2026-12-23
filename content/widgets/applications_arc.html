@@ -1,0 +1,15 @@
+<div class="viz-grid"><div id="applications_arc-g"></div><div id="applications_arc-c"></div></div><div id="applications_arc-t"></div><div class="status" id="applications_arc-s" aria-live="polite"></div>
+<script>(()=>{
+const R={
+ a:{f:x=>x**3/6+1/(2*x),a:.5,b:2,L:33/16,x:[0,2.3],y:[-.15,1.9],say:'折線永遠比曲線短，因為兩點之間直線最短。n 變大，折線總長往弧長靠近。'},
+ b:{f:x=>Math.log(Math.cos(x)),a:0,b:Math.PI/4,L:Math.log(1+Math.SQRT2),x:[-.1,.95],y:[-.6,.25],say:'這一段很平，所以折線很快就很準。'},
+ c:{f:x=>Math.cbrt(x*x),a:0,b:8,L:8/27*(10**1.5-1),x:[-.6,8.8],y:[-.7,4.9],say:'y = x^(2/3) 在原點的切線是鉛直的，f′ 在那裡無界。長度還是有限，改用 x = y^(3/2) 對 y 積分就算得出來。'}};
+const pts=(k,n)=>{const o=R[k];return Array.from({length:n+1},(_,i)=>{const x=o.a+(o.b-o.a)*i/n;return[x,o.f(x)]})},len=(k,n)=>{const P=pts(k,n);let s=0;for(let i=0;i<n;i++)s+=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);return s};CG.calc.applications_arc={R,pts,len};
+const{C,fmt}=CG,I='applications_arc-',N=[1,2,3,4,6,8,12,20,40,100];let k='a',n=3,j=1,p;
+function draw(){const o=R[k],P=pts(k,n),i=Math.min(j,n-1),[a,b]=[P[i],P[i+1]];p.clear();p.fn(o.f,{from:o.a,to:o.b,color:'#8ea3cf',width:5});p.line(P,{color:C.red,width:2.2});if(n<=20)P.forEach(q=>p.dot(...q,{color:C.red,r:4}));
+ p.seg(a[0],a[1],b[0],a[1],{color:C.green,width:2.4,dash:'5 4'});p.seg(b[0],a[1],b[0],b[1],{color:C.amber,width:2.4,dash:'5 4'});p.line([a,b],{color:C.red,width:4.5});
+ if(n<=8){const up=b[1]>=a[1];p.text((a[0]+b[0])/2,a[1],'Δx',{color:C.green,anchor:'middle',dy:up?18:-8});if(Math.abs(p.Y(a[1])-p.Y(b[1]))>22)p.text(b[0],(a[1]+b[1])/2,'Δy',{color:C.amber,dx:7,dy:5})}
+ const s=len(k,n),d=Math.hypot(b[0]-a[0],b[1]-a[1]);CG.tiles(I+'t',[['粗紅線的 Δx',fmt(b[0]-a[0])],['粗紅線的 Δy',fmt(b[1]-a[1])],['√(Δx² + Δy²)',fmt(d)],[`${n} 段折線總長`,fmt(s,4)],['弧長',fmt(o.L,4)],['只加 Δx',fmt(o.b-o.a)]]);
+ CG.$(I+'s').textContent=`折線比弧長少 ${fmt(o.L-s,4)}。`+o.say+' 只加 Δx 得到的是水平寬度，n 再大也不會變成弧長。'}
+function mk(){const o=R[k];p=CG.plot(I+'g',{x:o.x,y:o.y,h:420,label:'用折線逼近弧長'});draw()}
+CG.select(I+'c','曲線',[['例題 2：x³/6 + 1/(2x)','a'],['例題 4：ln(cos x)','b'],['y = x^(2/3)，[0, 8]','c']],v=>{k=v;mk()});CG.slider(I+'c',{label:'段數',min:0,max:N.length-1,step:1,value:2,fmt:v=>'n = '+N[Math.round(v)],on:v=>{n=N[Math.round(v)];draw()}});CG.slider(I+'c',{label:'看第幾段',min:1,max:20,step:1,value:2,fmt:v=>`第 ${Math.min(n,Math.round(v))} 段`,on:v=>{j=Math.round(v)-1;draw()}});mk()})()</script>

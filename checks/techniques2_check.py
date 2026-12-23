@@ -94,4 +94,6 @@ assert limit(3*y**R(1, 3), y, 0, '+') == 0 and integrate(y**R(-2, 3), (y, 0, 1))
 F = -1/(x-2); anti('24q2-8e', (x-2)**-2, F, 1, 3); assert limit(F-F.subs(x, 1), x, 2, '-') == oo and F.subs(x, 4)-F.subs(x, 1) == -R(3, 2); F = -1/x; assert limit(F.subs(x, 1)-F, x, 0, '+') == oo and F.subs(x, 1)-F.subs(x, -1) == -2
 anti('23q2-8b', 1/(1+exp(x)), -ln(1+exp(-x))); assert near(math.log(1+1/math.e), .313) and near(1/math.e, .368); anti('23f-6b', 1/sqrt(x**2-R(1, 10)), ln(x+sqrt(x**2-R(1, 10))), 1, 3); assert limit(x/sqrt(x**2-R(1, 10)), x, oo) == 1
 assert limit(sin(x)/x, x, 0) == 1 and near(Si(1), .946); assert integrate(y*exp(-y**2), (y, 0, oo)) == R(1, 2) and limit(ln((2-x)/(x+2))/4, x, 2, '-') == -oo
+f = (1+x**2)/(1-x**2); assert simplify(1+diff(ln(1-x**2), x)**2-f**2) == 0; F = -x-ln(1-x)+ln(1+x)   # 24q2-7、23f-8 弧長
+defi('24q2-7', f, F, I(0), R(1, 3), ln(2)-R(1, 3), .360); defi('23f-8', f, F, I(0), R(1, 2), ln(3)-R(1, 2), .599); assert near(math.hypot(1/3, math.log(8/9)), .354)
 print('techniques2: 全部通過')

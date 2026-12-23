@@ -1,0 +1,19 @@
+<div class="viz-grid"><div id="applications_between-g"></div><div id="applications_between-c"></div></div><div id="applications_between-t"></div><div class="status" id="applications_between-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,{sin,cos}=Math;
+/* f 藍、g 綠；Z：區域內的交點（換邊的地方）；A：真正的面積；S：∫(f−g) */
+const R={'3x³ − x² − 10x 和 −x² + 2x（例題 4）':{f:x=>3*x**3-x*x-10*x,g:x=>-x*x+2*x,a:-2,b:2,Z:[0],A:24,S:0,x:[-2.5,2.5],y:[-13,8],L:[.1,-10.6],n:['f = 3x³ − x² − 10x','g = −x² + 2x'],T:[-2,-1,1,2]},
+'2 − x² 和 x（例題 2）':{f:x=>2-x*x,g:x=>x,a:-2,b:1,Z:[],A:4.5,S:4.5,x:[-2.6,1.8],y:[-3.2,2.8],n:['f = 2 − x²','g = x'],T:[-2,-1,1]},
+'sin x 和 cos x，[0, 5π/4]':{f:sin,g:cos,a:0,b:5*PI/4,Z:[PI/4],A:3*Math.SQRT2-1,S:1+Math.SQRT2,x:[-.4,4.6],y:[-1.35,1.45],n:['f = sin x','g = cos x'],T:[PI/4,PI/2,PI,5*PI/4],l:['π/4','π/2','π','5π/4']}};
+const simp=(f,a,b,n=400)=>{if(b<=a)return 0;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};
+const upto=(k,x)=>{const o=R[k],d=t=>o.f(t)-o.g(t),P=[o.a,...o.Z.filter(z=>z<x),x];let s=0,A=0;for(let i=0;i<P.length-1;i++){const v=simp(d,P[i],P[i+1]);s+=v;A+=Math.abs(v)}return{s,A}};CG.calc.applications_between={R,upto};
+const{C,fmt,range}=CG,I='applications_between-';let k=Object.keys(R)[0],t=.3,p;
+function draw(){const o=R[k],x=o.a+(o.b-o.a)*t,F=o.f(x),G=o.g(x),u=upto(k,x),w=(o.b-o.a)*.022,P=[o.a,...o.Z,o.b];p.clear();
+ for(let i=0;i<P.length-1;i++){const X=range(P[i],P[i+1],80),m=(P[i]+P[i+1])/2,pos=o.f(m)>=o.g(m),fill=(a,b,c)=>{if(b-a>1e-9){const q=range(a,b,80);p.area([...q.map(v=>[v,o.f(v)]),...q.reverse().map(v=>[v,o.g(v)])],{color:c,opacity:1})}};fill(P[i],P[i+1],'#f0ede5');fill(P[i],Math.min(x,P[i+1]),pos?'#c3d2ef':'#f6cfc7')}
+ p.fn(o.f);p.fn(o.g,{color:C.green});p.area([[x-w,F],[x+w,F],[x+w,G],[x-w,G]],{color:C.gold,opacity:1});p.line([[x-w,F],[x+w,F],[x+w,G],[x-w,G],[x-w,F]],{color:C.red,width:1.6});
+ for(const z of[o.a,...o.Z,o.b])if(Math.abs(o.f(z)-o.g(z))<1e-9)p.dot(z,o.f(z),{color:C.ink,r:4.5});p.dot(x,F,{color:C.blue});p.dot(x,G,{color:C.green});
+ const q=o.L||[o.x[1],o.y[1]],an=o.L?'start':'end';p.text(...q,'藍：'+o.n[0],{anchor:an,dy:14,color:C.blue});p.text(...q,'綠：'+o.n[1],{anchor:an,dy:33,color:C.green});
+ const d=F-G,z=Math.abs(d)<.02;CG.tiles(I+'t',[['x',fmt(x,2)],['上減下（長方形的高）',fmt(Math.abs(d))],['一路都用 f − g',fmt(d)],['掃過的面積',fmt(u.A)],['∫(f − g) 的累積',fmt(u.s)]]);
+ CG.$(I+'s').textContent=(z?'現在是交點，高是 0。':d>0?'現在 f 在上面，高 = f − g。':'現在 g 在上面，高 = g − f。再用 f − g 就會得到負數。')+(t>.999?` 掃完：面積 ${fmt(o.A)}，∫(f − g) 是 ${fmt(o.S)}。`+(Math.abs(o.A-o.S)>1e-6?'兩個不同，因為中間換過邊。':'兩個相同，因為 f 從頭到尾都在上面。'):'')}
+function mk(){const o=R[k];p=CG.plot(I+'g',{x:o.x,y:o.y,h:420,xticks:o.T,xfmt:o.l?v=>o.l[o.T.indexOf(v)]:undefined,label:'兩曲線之間的區域與代表長方形'});draw()}
+CG.select(I+'c','兩條曲線',Object.keys(R).map(x=>[x.replace(/（/,' （'),x]),v=>{k=v;mk()});CG.slider(I+'c',{label:'掃到哪裡',min:0,max:1,step:.005,value:.3,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});mk()})()</script>

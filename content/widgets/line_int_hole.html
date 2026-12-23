@@ -1,0 +1,16 @@
+<div id="line_int_hole-c"></div><div class="viz-two"><div id="line_int_hole-g"></div><div id="line_int_hole-p"></div></div><div id="line_int_hole-t"></div><div class="status" id="line_int_hole-s" aria-live="polite"></div>
+<script>(()=>{
+const F=(x,y)=>{const r=x*x+y*y;return[-y/r,x/r]};
+/* run：沿圓心 c、半徑 r 的圓走 m 圈（m<0 順時針），回傳累積的線積分 */
+const K=CG.calc.line_int_hole={F,bad:(c,r)=>Math.abs(Math.hypot(...c)-r)<.06,run(c,r,m,n=360){const N=n*Math.abs(m)*8,o=[0],d=2*Math.PI*m/N;let W=0;for(let i=0;i<N;i++){const a=d*(i+.5),v=F(c[0]+r*Math.cos(a),c[1]+r*Math.sin(a));W+=r*d*(-v[0]*Math.sin(a)+v[1]*Math.cos(a));if((i+1)%8===0)o.push(W)}return o}};
+const{C,fmt,range}=CG,PI=Math.PI,X=[-3.4,3.4],Y=[-2.7,2.7],eqH=(x,y,w)=>{const a=(y[1]-y[0])/(x[1]-x[0]);return innerWidth<600?((430-52)*a+52)*w/430/1.12:(w-52)*a+52};let c=[.4,.3],r=1.4,m=1,t=.35;
+const pi=v=>{const a=fmt(v/PI,3);return Math.abs(v)<.0005*PI?'0':a+'π'};
+const g=CG.plot('line_int_hole-g',{x:X,y:Y,w:480,h:eqH(X,Y,480),label:'挖掉原點的向量場與圓形路徑'}),h=CG.plot('line_int_hole-p',{x:[0,1.04],y:[-4.6*PI,4.6*PI],w:480,h:eqH(X,Y,480),xticks:[.25,.5,.75,1],xfmt:v=>fmt(100*v,0)+'%',yticks:[-4,-2,2,4].map(v=>v*PI),yfmt:v=>fmt(v/PI,0)+'π',xname:'路程',yname:'累積',label:'累積的線積分'});
+function draw(){const bad=K.bad(c,r),D=bad?null:K.run(c,r,m),j=D?Math.round(t*(D.length-1)):0,a=2*PI*m*t,q=[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)],At=b=>[c[0]+r*Math.cos(b),c[1]+r*Math.sin(b)],inn=Math.hypot(...c)<r;g.clear();h.clear();
+ g.area(range(0,2*PI,90).map(At),{color:inn?'#fbe3df':'#e2efe8',opacity:1});for(const x of range(-3,3,9))for(const y of range(-2.4,2.4,7)){if(Math.hypot(x,y)<.3)continue;const v=F(x,y),n=Math.hypot(...v),z=Math.min(.55,.6/n);g.arrow(x,y,x+v[0]*z,y+v[1]*z,{color:'#98a7cf',width:1.5})}
+ g.line(range(0,2*PI,120).map(At),{color:C.muted,width:2,dash:'6 5'});g.line(range(0,a,160).map(At),{color:C.red,width:4});g.line([[0,0],q],{color:C.amber,width:2.6});const e=At(.0);g.line([[0,0],e],{color:C.amber,width:1.6,dash:'5 4'});g.dot(...e,{color:C.green,hollow:1});g.dot(...q,{r:7});g.dot(0,0,{color:C.ink,hollow:1,r:6});
+ for(const k of[-2,2])h.hline(k*PI,{color:C.muted,width:1.4,dash:'5 4'});if(D){h.line(D.map((v,i)=>[i/(D.length-1),v]),{color:'#a9b7da',width:2});h.line(D.slice(0,j+1).map((v,i)=>[i/(D.length-1),v]),{color:C.red,width:3.4});h.dot(j/(D.length-1),D[j],{r:6})}
+ CG.tiles('line_int_hole-t',[['∂N/∂x − ∂M/∂y（原點以外）','0'],['目前累積',D?pi(D[j]):'無定義'],['走完的線積分',D?pi(D.at(-1)):'無定義'],['繞原點幾圈',D?(inn?fmt(m,0):'0'):'無定義']]);
+ CG.$('line_int_hole-s').textContent=bad?'路徑剛好壓到原點，F 在那裡沒有定義。把圓移開或改變半徑。':inn?`圓把原點包在裡面。黃色連線跟著轉了 ${Math.abs(m)} 整圈，積分是 ${fmt(2*m,0)}π。改變半徑或移動圓心，只要還包住原點，答案都不變。`:'圓沒有包住原點。黃色連線擺過去又擺回來，總共轉了 0，積分是 0。在這塊沒有洞的區域裡，這個場是保守的。'}
+g.onpoint((x,y)=>{c=[Math.max(-2.4,Math.min(2.4,x)),Math.max(-1.8,Math.min(1.8,y))];draw()});const w='line_int_hole-c';CG.slider(w,{label:'圓的半徑',min:.4,max:2,step:.05,value:1.4,fmt:v=>fmt(v,2),on:v=>{r=v;draw()}});CG.slider(w,{label:'走到哪裡',min:0,max:1,step:.005,value:.35,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});
+CG.choice(w,[['逆時針一圈',1],['逆時針兩圈',2],['順時針一圈',-1]],v=>{m=v;draw()})(0);CG.choice(w,[['圓心靠近原點','a'],['圓移到右邊，不包原點','b']],v=>{c=v==='a'?[.4,.3]:[2.2,.4];draw()})(0)})()</script>

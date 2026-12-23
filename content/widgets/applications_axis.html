@@ -1,0 +1,19 @@
+<div id="applications_axis-c"></div><div class="viz-two"><div id="applications_axis-g"></div><div id="applications_axis-w"></div></div><div id="applications_axis-t"></div><div class="status" id="applications_axis-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,q=v=>Math.sqrt(Math.max(0,v));
+/* 區域：y = x² 和 y = √x 之間。o='y'：軸 y = k，對 x 積分，近遠邊界是 x²、√x；o='x'：軸 x = k，對 y 積分，邊界是 y²、√y。區域對 y = x 對稱，所以兩者的式子相同。 */
+const lo=s=>s*s,hi=q,rad=(k,s)=>k<=0?{R:hi(s)-k,r:lo(s)-k}:k>=1?{R:k-lo(s),r:k-hi(s)}:null;
+const simp=(f,n=4000)=>{let s=0;for(let i=0;i<n;i++)s+=f((i+.5)/n);return s/n};
+const K=CG.calc.applications_axis={rad,V:k=>simp(s=>{const a=rad(k,s);return PI*(a.R**2-a.r**2)}),bad:k=>simp(s=>{const a=rad(k,s);return PI*(a.R-a.r)**2}),shell:k=>simp(y=>2*PI*Math.abs(y-k)*(q(y)-y*y))};
+const{C,fmt,range}=CG,I='applications_axis-',nm=(a,v)=>`${a} = ${fmt(v,2)}`;let o='y',k=-.5,t=.4,p,g;
+const T=(a,b)=>b?`${a} + ${fmt(-b,2)}`:a,U=(a,b)=>`${fmt(b,2)} − ${a}`;
+function draw(){const a=rad(k,t),Q=o==='y'?(s,v)=>[s,v]:(s,v)=>[v,s],S=range(0,1,120),n=o==='y'?['x²','√x']:['y²','√y'],w=.022;p.clear();p.area([...S.map(s=>Q(s,hi(s))),...[...S].reverse().map(s=>Q(s,lo(s)))],{color:'#c9d7f0',opacity:1});p.line(S.map(s=>Q(s,hi(s))));p.line(S.map(s=>Q(s,lo(s))),{color:C.green});
+ const B=[Q(t-w,lo(t)),Q(t+w,lo(t)),Q(t+w,hi(t)),Q(t-w,hi(t)),Q(t-w,lo(t))];p.area(B,{color:C.gold,opacity:1});p.line(B,{color:C.red,width:1.5});(o==='y'?p.hline:p.vline)(k,{color:C.ink,width:2.6,dash:'9 5'});
+ const e=Q(o==='y'?1.42:1.9,k);p.text(...e,'軸 '+nm(o,k),{anchor:o==='y'?'end':k>1?'end':'start',dx:o==='y'?0:k>1?-8:8,dy:o==='y'?(k>1?-9:20):0});
+ g.clear();if(!a){CG.tiles(I+'t',[['旋轉軸',nm(o,k)],['外半徑 R','不能直接寫'],['內半徑 r','不能直接寫']]);CG.$(I+'s').textContent='軸穿過區域內部。軸兩側的區域轉一圈會重疊，不能直接套墊圈法。這一節的公式要求整個區域在軸的同一側。把軸移到區域外。';g.text(0,0,'軸穿過區域',{anchor:'middle',color:C.red,size:18});return}
+ const far=k<=0?hi(t):lo(t),near=k<=0?lo(t):hi(t),d=(v,c,l,m)=>{p.arrow(...Q(t+m*.07,k),...Q(t+m*.07,v),{color:c,width:2.2});const e=Q(t+m*.07,(k+v)/2);p.text(...e,l,{color:c,size:16,anchor:o==='y'?(m>0?'start':'end'):'middle',dx:o==='y'?m*7:0,dy:o==='y'?5:m>0?-7:19})};d(far,C.blue,'R',1);if(Math.abs(near-k)>.03)d(near,C.green,'r',-1);
+ const c=r=>range(0,2*PI,120).map(u=>[r*Math.cos(u),r*Math.sin(u)]);g.area(c(a.R),{color:'#f5c469',opacity:1});g.area(c(a.r),{color:'#ffffff',opacity:1});g.line(c(a.R),{color:C.blue});g.line(c(a.r),{color:C.green});g.dot(0,0,{color:C.ink,r:4});g.arrow(0,0,a.R*.8,a.R*.6,{color:C.blue});g.text(a.R*.8,a.R*.6,'R',{color:C.blue,dx:7,dy:-5,size:16});if(a.r>.05){g.arrow(0,0,-a.r*.8,a.r*.6,{color:C.green});g.text(-a.r*.8,a.r*.6,'r',{color:C.green,dx:-6,dy:-8,anchor:'end',size:16})}
+ const F=k<=0?[T(n[1],k),T(n[0],k)]:[U(n[0],k),U(n[1],k)];CG.tiles(I+'t',[['外半徑 R',`${F[0]} = ${fmt(a.R)}`],['內半徑 r',`${F[1]} = ${fmt(a.r)}`],['π(R² − r²)',fmt(PI*(a.R**2-a.r**2))],['錯的 π(R − r)²',fmt(PI*(a.R-a.r)**2)],['體積',fmt(K.V(k))]]);
+ const j=o==='y'?'上':'右',i=o==='y'?'下':'左';CG.$(I+'s').textContent=k<=0?`軸在區域${i}方或${i}緣，離軸遠的是藍線 ${n[1]}。半徑 = 曲線 − 軸。軸越遠，R² − r² 越大，體積越大；(R − r)² 卻完全不變，可見它不對。`.replace('左方或左緣','左邊或左緣'):`軸在區域${j}方或${j}緣，離軸遠的換成綠線 ${n[0]}。半徑 = 軸 − 曲線，兩個減法都反過來。`.replace('右方或右緣','右邊或右緣')}
+function mk(){const y=o==='y';p=CG.plot(I+'g',{x:y?[-.25,1.5]:[-1.3,2.3],y:y?[-1.3,2.3]:[-.25,1.95],w:480,h:440,label:'區域、旋轉軸與半徑'});g=CG.plot(I+'w',{x:[-2.3,2.3],y:[-2.1,2.1],w:480,h:(typeof innerWidth!=='undefined'&&innerWidth<600)?(378*4.2/4.6+52)*480/430/1.12:440,label:'代表墊圈的正面',xticks:[],yticks:[],xname:' ',yname:' '});draw()}
+CG.choice(I+'c',[['水平軸 y = k','y'],['鉛直軸 x = k','x']],v=>{o=v;mk()})(0);CG.slider(I+'c',{label:'旋轉軸 k',min:-1,max:2,step:.05,value:-.5,fmt:v=>fmt(v,2),on:v=>{k=Math.abs(v)<1e-9?0:v;draw()}});CG.slider(I+'c',{label:'長方形的位置',min:.05,max:.95,step:.01,value:.4,fmt:v=>fmt(v,2),on:v=>{t=v;draw()}})})()</script>

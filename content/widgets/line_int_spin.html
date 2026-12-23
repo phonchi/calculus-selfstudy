@@ -1,0 +1,19 @@
+<div id="line_int_spin-c"></div><div class="viz-grid"><div id="line_int_spin-g"></div><div><div id="line_int_spin-m"></div><div id="line_int_spin-t"></div></div></div><div class="status" id="line_int_spin-s" aria-live="polite"></div>
+<script>(()=>{
+const S={rot:{F:(x,y)=>[-y,x],c:()=>2,d:()=>0,k:.2},rad:{F:(x,y)=>[x,y],c:()=>0,d:()=>2,k:.2},shear:{F:(x,y)=>[y,0],c:()=>-1,d:()=>0,k:.24},sad:{F:(x,y)=>[x,-y],c:()=>0,d:()=>0,k:.2},quad:{F:(x,y)=>[x*x/2,x*y/2],c:(x,y)=>y/2,d:(x,y)=>1.5*x,k:.12},vor:{F:(x,y)=>{const r=x*x+y*y;return[-y/r,x/r]},c:(x,y)=>x*x+y*y<1e-9?NaN:0,d:(x,y)=>x*x+y*y<1e-9?NaN:0,k:.5,hole:1}};
+/* circ 環流 ∮F·T ds；flux 流出量 ∮F·N ds；bad 圓剛好壓到原點 */
+const loop=(F,p,h,q,n=720)=>{let s=0;for(let i=0;i<n;i++){const a=2*Math.PI*(i+.5)/n,c=Math.cos(a),e=Math.sin(a),v=F(p[0]+h*c,p[1]+h*e);s+=q?v[0]*c+v[1]*e:-v[0]*e+v[1]*c}return s*2*Math.PI*h/n};
+const K=CG.calc.line_int_spin={S,circ:(k,p,h)=>loop(S[k].F,p,h,0),flux:(k,p,h)=>loop(S[k].F,p,h,1),bad:(k,p,h)=>!!S[k].hole&&Math.abs(Math.hypot(...p)-h)<.05};
+const{C,fmt,range}=CG,X=[-3,3],Y=[-2.2,2.2],eqH=(x,y,w)=>{const a=(y[1]-y[0])/(x[1]-x[0]);return innerWidth<600?((430-52)*a+52)*w/430/1.12:(w-52)*a+52};
+let k='rot',p=[1.2,.6],h=.6,t=.5,m='c';const g=CG.plot('line_int_spin-g',{x:X,y:Y,w:560,h:eqH(X,Y,560),label:'小圓上的環流與流出量'});
+function draw(){const s=S[k],bad=K.bad(k,p,h),A=Math.PI*h*h,ci=bad?NaN:K.circ(k,p,h),fl=bad?NaN:K.flux(k,p,h),w=bad?0:ci/(2*A),th=w*t,at=a=>[p[0]+h*Math.cos(a),p[1]+h*Math.sin(a)],inside=s.hole&&Math.hypot(...p)<h;g.clear();
+ for(const x of range(-2.7,2.7,10))for(const y of range(-1.95,1.95,7)){const v=s.F(x,y),n=Math.hypot(...v);if(!(n>1e-9)||s.hole&&Math.hypot(x,y)<.3)continue;const z=Math.min(s.k,.5/n);g.arrow(x,y,x+v[0]*z,y+v[1]*z,{color:'#b4bfdb',width:1.5})}
+ g.area(range(0,2*Math.PI,90).map(at),{color:'#fff3d6',opacity:1});g.line(range(0,2*Math.PI,90).map(at),{color:C.amber,width:2.4});
+ for(let i=0;i<4;i++){const a=th+i*Math.PI/2;g.line([p,[p[0]+.82*h*Math.cos(a),p[1]+.82*h*Math.sin(a)]],{color:i?'#55504a':C.purple,width:i?4:6})}g.dot(...p,{color:C.ink,r:4});
+ if(!bad)for(let i=0;i<16;i++){const a=2*Math.PI*i/16,c=Math.cos(a),e=Math.sin(a),q=at(a),v=s.F(...q),z=m==='c'?-v[0]*e+v[1]*c:v[0]*c+v[1]*e;if(Math.abs(z)<1e-6)continue;const L=Math.sign(z)*Math.min(.75,Math.abs(z)*.32+.1),d=m==='c'?[-e,c]:[c,e];g.arrow(q[0],q[1],q[0]+d[0]*L,q[1]+d[1]*L,{color:z>0?C.green:C.red,width:2.6})}
+ if(s.hole)g.dot(0,0,{color:C.red,hollow:1,r:5});
+ CG.tiles('line_int_spin-t',m==='c'?[['環流 ∮ F·T ds',fmt(ci,3)],['環流 ÷ 圓面積',fmt(ci/A,3)],['圓心的 ∂N/∂x − ∂M/∂y',fmt(s.c(...p),3)],['水車轉速（弧度／秒）',bad?'無定義':fmt(w,3)]]:[['流出量 ∮ F·N ds',fmt(fl,3)],['流出量 ÷ 圓面積',fmt(fl/A,3)],['圓心的 div F',fmt(s.d(...p),3)]]);
+ CG.$('line_int_spin-s').textContent=bad?'圓剛好壓到原點，那裡 F 沒有定義，積分算不出來。把圓移開或改變半徑。':m==='c'?(inside?`圓蓋住了原點。環流是 ${fmt(ci,3)}，也就是 2π，可是原點以外每一點的旋度都是 0。15.4 節會解釋。`:Math.abs(w)<1e-6?(k==='vor'?'流體繞著原點轉圈，但水車不自轉：外側較慢，內側較快，一推一拉剛好抵消。旋度是 0。':'綠色和紅色的切向分量剛好抵消，水車不轉，旋度是 0。'):(k==='shear'?'流線是直的，水車卻會轉：上半部比下半部快，把水車推成順時針。旋度是 −1。':`水車${w>0?'逆':'順'}時針轉，轉速是旋度的一半。`)):(inside||Math.abs(fl)<1e-6?'流進去的和流出來的一樣多，散度是 0。':fl>0?'流出比流入多，這裡像有水源，散度是正的。':'流入比流出多，這裡像有排水孔，散度是負的。')}
+g.onpoint((x,y)=>{p=[Math.max(-2.6,Math.min(2.6,x)),Math.max(-1.9,Math.min(1.9,y))];draw()});const c='line_int_spin-c';
+CG.select(c,'流速場',[['剛體旋轉 F = −y i + x j','rot'],['向外流 F = x i + y j','rad'],['剪流 F = y i','shear'],['擠壓 F = x i − y j','sad'],['不均勻 F = (x²/2) i + (xy/2) j','quad'],['渦流 F = (−y i + x j)/(x² + y²)','vor']],v=>{k=v;draw()});
+CG.slider(c,{label:'圓的半徑',min:.15,max:1,step:.05,value:.6,fmt:v=>fmt(v,2),on:v=>{h=v;draw()}});CG.slider(c,{label:'時間（秒）',min:0,max:4,step:.05,value:.5,fmt:v=>fmt(v,2),on:v=>{t=v;draw()}});CG.choice('line_int_spin-m',[['看旋度','c'],['看散度','d']],v=>{m=v;draw()})(0)})()</script>

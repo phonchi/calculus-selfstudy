@@ -1,0 +1,19 @@
+<div id="line_int_work-c"></div><div class="viz-two"><div id="line_int_work-g"></div><div id="line_int_work-p"></div></div><div id="line_int_work-t"></div><div class="status" id="line_int_work-s" aria-live="polite"></div>
+<script>(()=>{
+/* r(u)、d(u)=r′(u)，u 從 a 到 b；W 正向的功 */
+const S={hill:{F:()=>[0,-1],r:u=>[u,1.8*Math.sin(Math.PI*u/4)],d:u=>[1,1.8*Math.PI/4*Math.cos(Math.PI*u/4)],a:0,b:4,W:0,v:[[-.5,4.7],[-1.4,3]],k:.9},
+ e7:{F:(x,y)=>[y,x*x],r:u=>[u,4*u-u*u],d:u=>[1,4-2*u],a:1,b:4,W:-34.5,v:[[-.3,5.7],[-.8,5.2]],k:.1},
+ e8:{F:(x,y)=>[y**3,x**3+3*x*y*y],r:u=>[3*Math.cos(u),3*Math.sin(u)],d:u=>[-3*Math.sin(u),3*Math.cos(u)],a:0,b:2*Math.PI,W:243*Math.PI/4,v:[[-5,5],[-4.4,4.4]],k:.03}};
+const pt=(k,w,rev)=>{const s=S[k],u=rev?s.b-(s.b-s.a)*w:s.a+(s.b-s.a)*w,p=s.r(u),e=s.d(u),n=Math.hypot(...e),T=e.map(c=>(rev?-c:c)/n),F=s.F(...p);return{p,T,F,v:n*(s.b-s.a),ft:F[0]*T[0]+F[1]*T[1]}};
+const K=CG.calc.line_int_work={S,pt,run(k,rev,n=400){const o=[];let W=0,L=0;for(let i=0;i<=n;i++){const q=pt(k,i/n,rev);if(i){const m=pt(k,(i-.5)/n,rev),a=o[i-1];W+=(a.ft*a.v+4*m.ft*m.v+q.ft*q.v)/6/n;L+=(a.v+4*m.v+q.v)/6/n}o.push({...q,W,L})}return o}};
+const{C,fmt,range}=CG;let k='hill',rev=false,t=.3,g,h,D;const eqH=(x,y,w)=>{const a=(y[1]-y[0])/(x[1]-x[0]);return innerWidth<600?((430-52)*a+52)*w/430/1.12:(w-52)*a+52};
+function mk(){const s=S[k];D=K.run(k,rev);g=CG.plot('line_int_work-g',{x:s.v[0],y:s.v[1],w:480,h:eqH(...s.v,480),label:'力場、路徑與切線方向的力'});const m=Math.max(...D.map(q=>Math.abs(q.ft)))*1.15;h=CG.plot('line_int_work-p',{x:[0,D.at(-1).L*1.05],y:[-m,m],w:480,h:400,xname:'s',yname:'F·T',label:'F·T 對路徑長度的圖形'});draw()}
+function draw(){const s=S[k],j=Math.round(t*400),q=D[j],[x,y]=q.p,z=s.k;g.clear();h.clear();
+ for(const X of range(s.v[0][0]+.45,s.v[0][1]-.45,7))for(const Y of range(s.v[1][0]+.45,s.v[1][1]-.45,6)){const v=s.F(X,Y),n=Math.hypot(...v);if(n<1e-9)continue;const m=Math.min(z,.7/n);g.arrow(X,Y,X+v[0]*m,Y+v[1]*m,{color:'#c3cbe0',width:1.4})}
+ for(const G of[1,-1])g.line(D.map(o=>o.ft*G>=0?o.p:null),{color:G>0?C.green:C.red,width:4});
+ const cap=v=>{const n=Math.hypot(...v)*z;return n>1.7?1.7/n*z:z},f=cap(q.F);g.arrow(x,y,x+q.F[0]*f,y+q.F[1]*f,{color:C.blue,width:3.2});if(Math.abs(q.ft*f)>.03)g.arrow(x,y,x+q.T[0]*q.ft*f,y+q.T[1]*q.ft*f,{color:C.amber,width:5});g.arrow(x,y,x+q.T[0]*.8,y+q.T[1]*.8,{color:C.purple,width:2.2});g.dot(x,y,{color:C.ink,r:6});
+ g.dot(...D[0].p,{color:C.green,hollow:1});g.text(...D[0].p,k==='e8'?'起點＝終點':'起點',{dx:8,dy:20,color:C.green});if(k!=='e8'){g.dot(...D[400].p,{color:C.purple,hollow:1});g.text(...D[400].p,'終點',{dx:8,dy:20,color:C.purple})}
+ for(const G of[1,-1])h.area([[0,0],...D.slice(0,j+1).map(o=>[o.L,Math.max(0,o.ft*G)*G]),[q.L,0]],{color:G>0?'#a9d6bf':'#efb9b1',opacity:1});h.line(D.map(o=>[o.L,o.ft]),{color:C.blue});h.dot(q.L,q.ft);
+ CG.tiles('line_int_work-t',[['F·T（藍箭頭投影到切線）',fmt(q.ft,3)],['目前累積的功',fmt(q.W,3)],['整條路徑的功 ∫ F·dr',fmt(rev?-s.W:s.W,3)],['路徑長 ∫ ds',fmt(D[400].L,3)]]);
+ CG.$('line_int_work-s').textContent=(Math.abs(q.ft)<1e-3?'力和前進方向垂直，這一刻不做功。':q.ft>0?'力有一部分順著前進方向，這一刻做正功。':'力有一部分逆著前進方向，這一刻做負功。')+(rev?'現在反方向走：右圖每個 F·T 都變號，總功也變號，路徑長不變。':k==='hill'?'上坡的負功和下坡的正功剛好抵消。':k==='e8'?'繞一圈回到原點，功卻不是 0，所以這個場不保守。':'')}
+const c='line_int_work-c';CG.select(c,'力場與路徑',[['重力 F = −j，翻過山坡','hill'],['例題 7：F = y i + x² j，拋物線','e7'],['例題 8：半徑 3 的圓','e8']],v=>{k=v;mk()});CG.slider(c,{label:'走到哪裡',min:0,max:1,step:.0025,value:.3,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});CG.choice(c,[['原方向',0],['反方向走',1]],v=>{rev=!!v;mk()})(0)})()</script>

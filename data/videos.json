@@ -545,8 +545,7 @@
    "id": "OzX91afiM38",
    "title": "微積分1017 - 3.5 Limits at infinity and 3.6 A summary of curve sketching",
    "dur": 2769,
-   "start": 0,
-   "untimed": true
+   "start": 0
   }
  ],
  "13.10": [
@@ -563,15 +562,13 @@
    "id": "OzX91afiM38",
    "title": "微積分1017 - 3.5 Limits at infinity and 3.6 A summary of curve sketching",
    "dur": 2769,
-   "start": 0,
-   "untimed": true
+   "start": 1405
   },
   {
    "id": "XPSQKtO4Wxc",
    "title": "微積分1031 - 3.6 Curve sketching and 3.7  Optimization problems",
    "dur": 2713,
-   "start": 0,
-   "untimed": true
+   "start": 0
   }
  ],
  "3.7": [
@@ -579,31 +576,27 @@
    "id": "XPSQKtO4Wxc",
    "title": "微積分1031 - 3.6 Curve sketching and 3.7  Optimization problems",
    "dur": 2713,
-   "start": 0,
-   "untimed": true
+   "start": 1384
   },
   {
    "id": "0xu9dANUoyc",
    "title": "微積分1031 - 3.7 Optimization problems and 3.8 Newton's method",
-   "dur": 2980,
-   "start": 0,
-   "untimed": true
+   "dur": 2979,
+   "start": 0
   }
  ],
  "3.8": [
   {
    "id": "0xu9dANUoyc",
    "title": "微積分1031 - 3.7 Optimization problems and 3.8 Newton's method",
-   "dur": 2980,
-   "start": 0,
-   "untimed": true
+   "dur": 2979,
+   "start": 1851
   },
   {
    "id": "Psx3WEgKtSM",
    "title": "微積分1031 - 3.8 Newton's method and 3.9 Differentials",
    "dur": 2647,
-   "start": 0,
-   "untimed": true
+   "start": 0
   }
  ],
  "3.9": [
@@ -611,33 +604,29 @@
    "id": "Psx3WEgKtSM",
    "title": "微積分1031 - 3.8 Newton's method and 3.9 Differentials",
    "dur": 2647,
-   "start": 0,
-   "untimed": true
+   "start": 404
   }
  ],
  "4.1": [
   {
    "id": "jlOK0ShjZR8",
    "title": "微積分1114 - 4.1 Antiderivatives and indefinite integration",
-   "dur": 2671,
-   "start": 0,
-   "untimed": true
+   "dur": 2670,
+   "start": 0
   }
  ],
  "4.2": [
   {
    "id": "qq0p_LOqw30",
    "title": "微積分1114 - 4.2 Area",
-   "dur": 2969,
-   "start": 0,
-   "untimed": true
+   "dur": 2968,
+   "start": 0
   },
   {
    "id": "TB-STsgDEJM",
    "title": "微積分1114 - 4.2 Area and 4.3 Riemann sums",
    "dur": 1312,
-   "start": 0,
-   "untimed": true
+   "start": 0
   }
  ],
  "4.3": [
@@ -645,8 +634,7 @@
    "id": "TB-STsgDEJM",
    "title": "微積分1114 - 4.2 Area and 4.3 Riemann sums",
    "dur": 1312,
-   "start": 0,
-   "untimed": true
+   "start": 154
   },
   {
    "id": "xGRxjUqKdMA",

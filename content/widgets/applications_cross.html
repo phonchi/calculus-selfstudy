@@ -1,0 +1,20 @@
+<div id="applications_cross-c"></div><div class="viz-two"><canvas id="applications_cross-g" style="aspect-ratio:12/11"></canvas><div id="applications_cross-p"></div></div><div id="applications_cross-t"></div><div class="status" id="applications_cross-s" aria-live="polite"></div><div id="applications_cross-v"></div>
+<script>(()=>{
+const PI=Math.PI,q=v=>Math.sqrt(Math.max(0,v));
+/* 底面：x 從 a 到 b，y 從 −w(x) 到 w(x)，截面的底 b = 2w。形狀：高度函數 z(j)（底為 1，j∈[0,1]），面積係數 c：A = c·底² */
+const B={tri:{a:0,b:2,w:x=>1-x/2,I:8/3,n:'2 − x',F:[2,2],c:[1.9,.2,.7]},cir:{a:-1,b:1,w:x=>q(1-x*x),I:16/3,n:'2√(1 − x²)',F:[2.1,2.1],c:[0,0,1]}};
+const S={eq:{c:Math.sqrt(3)/4,z:j=>Math.sqrt(3)*Math.min(j,1-j),n:'正三角形',f:'(√3/4)·底²'},sq:{c:1,z:()=>1,n:'正方形',f:'底²'},semi:{c:PI/8,z:j=>q(j-j*j),n:'半圓',f:'(π/8)·底²'}};
+const simp=(f,a,b,n=400)=>{if(b<=a)return 0;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};
+const K=CG.calc.applications_cross={B,S,A:(b,s,x)=>S[s].c*(2*B[b].w(x))**2,V:(b,s)=>S[s].c*B[b].I,upto:(b,s,x)=>simp(v=>K.A(b,s,v),B[b].a,x)};
+const{C,fmt,range}=CG,I='applications_cross-';let b='tri',s='eq',t=.45,g;
+const sc=CG3.scene(I+'g',{axis:4.6,axisZ:3.6,radius:13.6,phi:1.08,theta:.62,center:[1.2,.1,.9],grid:4},A=>{const o=B[b],u=S[s],F=o.F[0],x0=o.a+(o.b-o.a)*t,P=(x,j,v)=>{const w=o.w(x);return[F*x,F*w*(2*j-1),F*2*w*u.z(j)*v+.02]};
+ const X=range(o.a,o.b,90);A.param((x,j)=>P(x,j,0),[o.a,o.b],[0,1],0xd9d2c2,1,60,1);for(const j of[0,1])A.curve(X.map(x=>P(x,j,0)),0x2c3e7a,.03);if(o.w(o.a)>0)A.curve([P(o.a,0,0),P(o.a,.5,0),P(o.a,1,0)],0x2c3e7a,.03);
+ if(x0-o.a>1e-3){A.param((x,j)=>P(x,j,1),[o.a,x0],[0,1],0xa9c4f0,1,50,s==='semi'?60:2);if(s==='sq')for(const j of[0,1])A.param((x,v)=>P(x,j,v),[o.a,x0],[0,1],0x92b2e6,1,50,1);if(o.w(o.a)>0)A.param((j,v)=>P(o.a,j,v),[0,1],[0,1],0x92b2e6,1,s==='semi'?60:2,1);
+  const E=s==='sq'?[0,1]:[.5];for(const j of E)A.line(range(o.a,x0,60).map(x=>P(x,j,1)),0x2c3e7a)}
+ if(o.w(x0)>.01){const e=.05,Q=(j,v,d)=>{const r=P(x0,j,v);return[r[0]+d,r[1],r[2]]};for(const d of[0,e])A.param((j,v)=>Q(j,v,d),[0,1],[0,1],0xf5b041,1,s==='semi'?60:2,1);A.param((j,d)=>Q(j,1,d),[0,1],[0,e],0xe39a24,1,s==='semi'?60:2,1);
+  const J=s==='semi'?range(0,1,60):s==='eq'?[0,.5,1]:[0,1],L=[[0,0],...J.map(j=>[j,1]),[1,0],[0,0]].map(([j,v])=>Q(j,v,e+.01));for(let i=0;i<L.length-1;i++)if(Math.hypot(...L[i].map((c,m)=>c-L[i+1][m]))>1e-4)A.curve([L[i],L[i].map((c,m)=>(c+L[i+1][m])/2),L[i+1]],0xc0392b,.03)}});
+function mk(){const o=B[b],h=o.b-o.a,M=Math.max(...range(o.a,o.b,81).map(x=>K.A(b,s,x)));g=CG.plot(I+'p',{x:[o.a-h*.1,o.b+h*.1],y:[-M*.09,M*1.25],w:480,h:440,yname:'A(x)',label:'截面積函數'});draw()}
+function draw(){const o=B[b],x=o.a+(o.b-o.a)*t,A=K.A(b,s,x),X=range(o.a,x,100);g.clear();g.area([[o.a,0],...X.map(v=>[v,K.A(b,s,v)]),[x,0]],{color:'#a9bfe6',opacity:1});g.line(range(o.a,o.b,160).map(v=>[v,K.A(b,s,v)]));g.seg(x,0,x,A,{color:C.red,width:3});g.dot(x,A);g.text(g.x[1],g.y[1],'A(x) = '+S[s].f,{anchor:'end',dy:16,color:C.blue});g.text(g.x[1],g.y[1],'底 = '+o.n,{anchor:'end',dy:36,color:C.blue});
+ CG.tiles(I+'t',[['x',fmt(x,2)],['截面的底',fmt(2*o.w(x))],['截面積 A(x)',fmt(A)],['已掃過的體積',fmt(K.upto(b,s,x))],['總體積',fmt(K.V(b,s))]]);CG.$(I+'s').textContent=`截面是${S[s].n}。左圖橘色截面的面積，就是右圖紅線的高度；右圖藍色面積，就是左圖藍色立體的體積。底面相同，換截面只換係數。`;sc.redraw()}
+const p1=CG.choice(I+'c',[['底面：例題 6 的三角形','tri'],['底面：單位圓','cir']],v=>{b=v;mk()}),p2=CG.choice(I+'c',[['截面：正三角形','eq'],['正方形','sq'],['半圓','semi']],v=>{s=v;mk()});p2(0);p1(0);
+CG.slider(I+'c',{label:'移動截面',min:0,max:1,step:.01,value:.45,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});CG3.tools(I+'v',sc)})()</script>
