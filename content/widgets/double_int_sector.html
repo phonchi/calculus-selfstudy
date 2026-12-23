@@ -1,0 +1,15 @@
+<div id="double_int_sector-c"></div><div class="viz-two"><div id="double_int_sector-m"></div><div id="double_int_sector-p"></div></div><div id="double_int_sector-t"></div><div class="status" id="double_int_sector-s" aria-live="polite"></div>
+<script>(()=>{
+const K=CG.calc.double_int_sector={exact:(r,d,t)=>((r+d)**2-r*r)*t/2,mid:(r,d,t)=>(r+d/2)*d*t,inner:(r,d,t)=>r*d*t,flat:(r,d,t)=>d*t};
+const{C,fmt,range}=CG,T0=.35;let r=2,d=.6,t=.5;
+/* 手機版 CG.plot 會改高度，先反算，讓 xy 圖兩軸單位等長 */
+const hm=typeof innerWidth!=='undefined'&&innerWidth<600?480/1.12:480;
+const m=CG.plot('double_int_sector-m',{x:[-.4,4.4],y:[-.4,4.4],w:480,h:hm,xticks:[1,2,3,4],yticks:[1,2,3,4],label:'xy 平面上的極座標小塊'}),p=CG.plot('double_int_sector-p',{x:[-.3,4.4],y:[-.12,1.72],w:480,h:hm,xname:'r',yname:'θ',xticks:[1,2,3,4],yticks:[Math.PI/6,Math.PI/3,Math.PI/2],yfmt:v=>['','π/6','π/3','π/2'][Math.round(v/(Math.PI/6))],label:'rθ 平面上對應的長方形'});
+const P=(a,b)=>[a*Math.cos(b),a*Math.sin(b)],arc=(a,b,c)=>range(b,c,40).map(u=>P(a,u));
+function draw(){const e=r+d,b=T0+t,M=T0+t/2,x=K.exact(r,d,t);m.clear();p.clear();for(const a of[1,2,3,4])m.line(arc(a,0,Math.PI/2),{color:'#c9c2b3',width:1.2});for(const u of[1,2,3])m.line([[0,0],P(4,u*Math.PI/6)],{color:'#c9c2b3',width:1.2});
+ m.line([[0,0],P(r,T0)],{color:C.muted,width:1.4,dash:'5 4'});m.line([[0,0],P(r,b)],{color:C.muted,width:1.4,dash:'5 4'});m.area([...arc(e,T0,b),...arc(r,b,T0)],{color:'#f5c26b',opacity:1});m.line(arc(e,T0,b),{color:C.blue,width:3});m.line(arc(r,T0,b),{color:C.red,width:3.4});m.line([P(r,T0),P(e,T0)],{color:C.green,width:3.4});m.line([P(r,b),P(e,b)],{color:C.green,width:3.4});
+ const g=P((r+e)/2,T0);m.text(...g,'Δr',{dx:4,dy:20,color:C.green});m.text(...P(e,M),'外弧 r₂Δθ',{dx:8,dy:-4,color:C.blue,anchor:e>3.2?'end':'start'});if(r>.45)m.text(...P(r,M),'內弧 r₁Δθ',{dx:-6,dy:14,color:C.red,anchor:'end'});
+ p.area([[r,T0],[e,T0],[e,b],[r,b]],{color:'#f5c26b',opacity:1});p.line([[r,T0],[e,T0],[e,b],[r,b],[r,T0]],{color:C.ink,width:2.2});p.text((r+e)/2,T0,'Δr',{anchor:'middle',dy:20,color:C.green});p.text(e,M,'Δθ',{dx:8,dy:5,color:C.purple});
+ CG.tiles('double_int_sector-t',[['右圖長方形 ΔrΔθ',fmt(d*t,4)],['左圖小塊的真正面積',fmt(x,4)],['r̄ΔrΔθ，r̄ 取平均半徑',fmt(K.mid(r,d,t),4)],['放大倍率（面積 ÷ ΔrΔθ）',fmt(x/(d*t),3)]]);
+ CG.$('double_int_sector-s').innerHTML=`右圖的長方形不管放在哪裡，面積都是 ${fmt(d*t,3)}。左圖的小塊離原點越遠越寬，面積要乘上 r̄ = (r₁+r₂)/2 = ${fmt(r+d/2,2)}。`+(r<1e-9?'r₁ = 0 時內弧縮成一點，小塊變成扇形。':`改用內半徑 r₁ 算會得到 ${fmt(K.inner(r,d,t),4)}，偏少；Δr 越小，差別越小。`)}
+const h='double_int_sector-c';CG.slider(h,{label:'內半徑 r₁',min:0,max:3,step:.05,value:2,fmt:v=>fmt(v,2),on:v=>{r=v;draw()}});CG.slider(h,{label:'Δr',min:.05,max:1,step:.05,value:.6,fmt:v=>fmt(v,2),on:v=>{d=v;draw()}});CG.slider(h,{label:'Δθ（弧度）',min:.05,max:1,step:.05,value:.5,fmt:v=>fmt(v,2),on:v=>{t=v;draw()}});draw()})()</script>

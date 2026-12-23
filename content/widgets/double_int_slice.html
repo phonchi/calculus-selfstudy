@@ -1,0 +1,23 @@
+<div id="double_int_slice-c"></div><div class="viz-two"><canvas id="double_int_slice-g" style="aspect-ratio:12/11"></canvas><div id="double_int_slice-m"></div></div><div id="double_int_slice-t"></div><div class="status" id="double_int_slice-s" aria-live="polite"></div><div id="double_int_slice-v"></div>
+<script>(()=>{
+const q=v=>Math.sqrt(Math.max(0,v)),ex=x=>Math.exp(-x*x);
+const simp=(f,a,b,n=60)=>{if(b<=a)return 0;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};
+/* lo、hi：立體的下、上表面；X：固定 x 的切法，Y：固定 y 的切法。in：[起,迄] 內層範圍；A：截面積 */
+const D={
+ tet:{lo:()=>0,hi:(x,y)=>2-x-2*y,V:2/3,S:[1.9,2.4,1.9],c:[1.5,.9,1.5],X:{r:[0,2],in:x=>[0,(2-x)/2],A:x=>(2-x)**2/4,t:'A(x) = (2 − x)²/4'},Y:{r:[0,1],in:y=>[0,2-2*y],A:y=>2*(1-y)**2,t:'A(y) = 2(1 − y)²'}},
+ par:{lo:()=>0,hi:(x,y)=>4-x*x-2*y*y,V:4*Math.SQRT2*Math.PI,S:[1.35,1.35,1],c:[0,0,1.7],X:{r:[-2,2],in:x=>[-q((4-x*x)/2),q((4-x*x)/2)],A:x=>4/(3*Math.SQRT2)*q(4-x*x)**3,t:'A(x) = (4/(3√2))(4 − x²)^(3/2)'},Y:{r:[-Math.SQRT2,Math.SQRT2],in:y=>[-q(4-2*y*y),q(4-2*y*y)],A:y=>4/3*q(4-2*y*y)**3,t:'A(y) = (4/3)(4 − 2y²)^(3/2)'}},
+ exp:{lo:()=>0,hi:x=>ex(x),V:(1-Math.exp(-1))/2,S:[3.4,3.4,3.4],c:[1.7,1.2,1.3],X:{r:[0,1],in:x=>[0,x],A:x=>x*ex(x),t:'A(x) = x·e^(−x²)'},Y:{r:[0,1],in:y=>[y,1],A:y=>simp(ex,y,1),t:'A(y) = ∫ e^(−x²) dx，從 y 到 1'}},
+ bet:{lo:(x,y)=>1-y,hi:(x,y)=>1-x*x-y*y,V:Math.PI/32,S:[4,4,4],c:[0,2,1.9],X:{r:[-.5,.5],in:x=>[(1-q(1-4*x*x))/2,(1+q(1-4*x*x))/2],A:x=>q(1-4*x*x)**3/6,t:'A(x) = (1 − 4x²)^(3/2)/6'},Y:{r:[0,1],in:y=>[-q(y-y*y),q(y-y*y)],A:y=>4/3*q(y-y*y)**3,t:'A(y) = (4/3)(y − y²)^(3/2)'}}};
+const K=CG.calc.double_int_slice={D,simp,area:(d,o,u)=>{const[a,b]=D[d][o].in(u),f=v=>{const p=o==='X'?[u,v]:[v,u];return D[d].hi(...p)-D[d].lo(...p)};return simp(f,a,b)},vol:(d,o,u)=>simp(D[d][o].A,D[d][o].r[0],u,240)};
+const{C,fmt,range}=CG;let d='tet',o='X',t=.4;const U=()=>{const[a,b]=D[d][o].r;return a+(b-a)*t};
+const sc=CG3.scene('double_int_slice-g',{axis:4.6,axisZ:4.9,neg:.12,radius:14,phi:1.12,theta:.8,center:[1.1,1.1,1.5],grid:0},A=>{const s=D[d],k=s[o],S=s.S,W=(u,v,w)=>{const[x,y]=o==='X'?[u,v]:[v,u];return[S[0]*x,S[1]*y,S[2]*(w?s.hi(x,y)*w+s.lo(x,y)*(1-w):s.lo(x,y))]},[a,b]=k.r,u=U(),mix=(i,j,z)=>{const[p,r]=k.in(i);return W(i,p+(r-p)*j,z)};
+ const skin=(p,r,c1,op)=>{if(r-p<1e-6)return;A.param((i,j)=>mix(i,j,1),[p,r],[0,1],c1,op,36,24);A.param((i,j)=>mix(i,j,0),[p,r],[0,1],c1,op,36,24);for(const e of[0,1])A.param((i,z)=>mix(i,e,z),[p,r],[0,1],c1,op,36,1)};
+ skin(a,u,0x8fb4ea,1);skin(u,b,0xb9c7dd,.26);const[p,r]=k.in(u);if(r-p>1e-4){A.param((j,z)=>mix(u,j,z),[0,1],[0,1],0xf0a93a,1,30,1);for(const z of[0,1])A.curve(range(0,1,40).map(j=>mix(u,j,z)),0xc0392b,.035)}
+ for(const e of[0,1])A.curve(range(a,b,80).map(i=>mix(i,e,0)),0x2c3e7a,.022);for(const e of d==='bet'?[]:d==='par'?[0]:[0,1])A.curve(range(a,b,60).map(i=>mix(i,e,1)),0x2c3e7a,.018);
+ const T=(n,x,y,z,c)=>A.label(n,[S[0]*x,S[1]*y,S[2]*z],c,.44);if(d==='tet'){T('2',2.05,-.1,0,0xc0392b);T('1',-.12,1.02,0,0x1a6b4a);T('2',-.12,-.05,2,0x2c3e7a)}if(d==='exp'){T('1',1.02,-.1,0,0xc0392b);T('1',-.1,1,0,0x1a6b4a);T('1',-.08,-.02,1,0x2c3e7a)}if(d==='bet'){T('1',-.08,1,0,0x1a6b4a);T('1',-.1,0,1,0x2c3e7a)}});
+let g;function mk(){const k=D[d][o],n=o==='X'?'x':'y',M=Math.max(...range(...k.r,81).map(k.A)),w=k.r[1]-k.r[0];g=CG.plot('double_int_slice-m',{x:[k.r[0]-w*.08,k.r[1]+w*.1],y:[-M*.08,M*1.22],w:480,h:440,xname:n,yname:`A(${n})`,label:'截面積函數'});draw()}
+function draw(){const k=D[d][o],n=o==='X'?'x':'y',m=o==='X'?'y':'x',u=U(),a=k.A(u),v=K.vol(d,o,u),[p,r]=k.in(u),y1=g.y[1];g.clear();if(u>k.r[0])g.area([[k.r[0],0],...range(k.r[0],u,120).map(i=>[i,k.A(i)]),[u,0]],{color:'#a9bfe6',opacity:1});g.line(range(...k.r,200).map(i=>[i,k.A(i)]));g.seg(u,0,u,a,{color:C.red,width:3});g.dot(u,a);g.text(g.x[1],y1,k.t,{anchor:'end',dy:30,color:C.blue});
+ CG.tiles('double_int_slice-t',[[`切面位置 ${n}`,fmt(u,2)],[`${m} 的範圍`,`${fmt(p,2)} 到 ${fmt(r,2)}`],[`截面積 A(${n})`,fmt(a,4)],['已掃過的體積',fmt(v,4)],['總體積',fmt(D[d].V,4)]]);
+ CG.$('double_int_slice-s').textContent=d==='exp'&&o==='Y'?'這個方向的 A(y) 沒有初等反導函數，圖上的值是數值積分算的。手算時走不通，要換成固定 x。':`左圖橘色截面的面積，就是右圖紅線的高度。右圖藍色面積等於左圖已掃過的體積 ${fmt(v,4)}。`;sc.redraw()}
+const cam={tet:[.62,1.12],par:[.7,1.18],exp:[-.62,1.15],bet:[.2,1.42]},h='double_int_slice-c',p1=CG.choice(h,[['四面體 z = 2 − x − 2y','tet'],['例題 3','par'],['例題 4','exp'],['例題 5：兩曲面之間','bet']],v=>{d=v;sc.view(...cam[v]);mk()}),p2=CG.choice(h,[['固定 x 切（先積 y）','X'],['固定 y 切（先積 x）','Y']],v=>{o=v;mk()});
+CG.slider(h,{label:'移動切面',min:0,max:1,step:.01,value:.4,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});p2(0);p1(0);CG3.tools('double_int_slice-v',sc)})()</script>

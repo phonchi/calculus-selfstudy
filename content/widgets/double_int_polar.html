@@ -1,0 +1,37 @@
+<div id="double_int_polar-c"></div><div class="viz-grid"><div id="double_int_polar-m"></div><div><div id="double_int_polar-e" style="font-size:1.05rem;line-height:2.6"></div><div id="double_int_polar-t"></div></div></div><div class="status" id="double_int_polar-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,sec=u=>1/Math.cos(u),B=(a,b,lo,hi,tex,uni)=>({a,b,lo,hi,tex,uni});
+/* o='r'：先 r 後 θ（射線）；o='t'：先 θ 後 r（圓弧）。A 是區域真正的面積 */
+const R={
+ quarter:{o:'r',v:[[-.4,2.6],[-.4,2.4]],A:PI,S:[B(0,PI/2,()=>0,()=>2,['0','\\pi/2','0','2'],['0','2'])]},
+ ring:{o:'r',v:[[-3.9,3.9],[-3.4,3.4]],A:8*PI,S:[B(0,2*PI,()=>1,()=>3,['0','2\\pi','1','3'],['1','3'])]},
+ half:{o:'r',v:[[-2.8,2.8],[-1.2,2.8]],A:2*PI,S:[B(0,PI,()=>0,()=>2,['0','\\pi','0','2'],['0','2'])]},
+ card:{o:'r',v:[[-5.2,5.2],[-1.7,7]],A:27*PI/2,S:[B(0,2*PI,()=>0,u=>3+3*Math.sin(u),['0','2\\pi','0','3+3\\sin\\theta'],['0','3 + 3 sin θ'])]},
+ petal:{o:'r',v:[[-.5,3.5],[-1.7,1.7]],A:3*PI/4,S:[B(-PI/6,PI/6,()=>0,u=>3*Math.cos(3*u),['-\\pi/6','\\pi/6','0','3\\cos3\\theta'],['0','3 cos 3θ'])]},
+ rose:{o:'r',v:[[-2.9,3.7],[-3,3]],A:9*PI/4,twice:1,S:[B(0,2*PI,()=>0,u=>3*Math.cos(3*u),['0','2\\pi','0','3\\cos3\\theta'],['0','3 cos 3θ'])]},
+ disk:{o:'r',v:[[-.8,.8],[-.2,1.2]],A:PI/4,S:[B(0,PI,()=>0,Math.sin,['0','\\pi','0','\\sin\\theta'],['0','sin θ'])]},
+ strip:{o:'r',v:[[-.4,3.7],[-.4,3.4]],A:4,S:[B(0,PI/4,sec,u=>3*sec(u),['0','\\pi/4','\\sec\\theta','3\\sec\\theta'],['sec θ','3 sec θ'])]},
+ spT:{o:'t',v:[[-.3,2.5],[-.3,1.5]],A:PI/3,S:[B(1,2,()=>0,r=>PI/(3*r),['1','2','0','\\pi/(3r)'],['0','π/(3r)'])]},
+ spR:{o:'r',v:[[-.3,2.5],[-.3,1.5]],A:PI/3,S:[B(0,PI/6,()=>1,()=>2,['0','\\pi/6','1','2'],['1','2']),B(PI/6,PI/3,()=>1,u=>PI/(3*u),['\\pi/6','\\pi/3','1','\\pi/(3\\theta)'],['1','π/(3θ)'])]}};
+const simp=(f,a,b,n=240)=>{if(b<=a)return 0;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};
+/* area：有 r 的積分到 u 為止；bare：漏掉 r */
+const K=CG.calc.double_int_polar={R,area:(k,u=1e9)=>R[k].S.reduce((s,p)=>s+simp(R[k].o==='r'?v=>(p.hi(v)**2-p.lo(v)**2)/2:v=>v*(p.hi(v)-p.lo(v)),p.a,Math.min(u,p.b)),0),bare:(k,u=1e9)=>R[k].S.reduce((s,p)=>s+simp(v=>p.hi(v)-p.lo(v),p.a,Math.min(u,p.b)),0)};
+const{C,fmt,range}=CG;let k='ring',t=.12,g;const P=(r,u)=>[r*Math.cos(u),r*Math.sin(u)],Q=(o,u,v)=>o==='r'?P(v,u):P(u,v);
+const patch=(o,s,e)=>[...range(s.a,e,200).map(u=>Q(o,u,s.lo(u))),...range(s.hi(e)===s.lo(e)?0:0,1,30).map(z=>Q(o,e,s.lo(e)+(s.hi(e)-s.lo(e))*z)),...range(e,s.a,200).map(u=>Q(o,u,s.hi(u))),...range(1,0,30).map(z=>Q(o,s.a,s.lo(s.a)+(s.hi(s.a)-s.lo(s.a))*z))];
+function mk(){const q=R[k],[vx,vy]=q.v,w=560,a=(vy[1]-vy[0])/(vx[1]-vx[0]),h=Math.round(Math.max(340,Math.min(500,(w-52)*a+52)));let ux=vx;const need=(vy[1]-vy[0])*(w-52)/(h-52);if(need>vx[1]-vx[0]){const c=(vx[0]+vx[1])/2;ux=[c-need/2,c+need/2]}
+ g=CG.plot('double_int_polar-m',{x:ux,y:vy,w,h:eqH(ux,vy,w,h),label:'極座標區域與射線掃描'});const I=q.o==='r'?['r','\\theta']:['\\theta','r'];
+ CG.$('double_int_polar-e').innerHTML=q.S.map((p,i)=>`<div>${i?'$+$':''}$\\displaystyle\\int_{${p.tex[0]}}^{${p.tex[1]}}\\!\\int_{${p.tex[2]}}^{${p.tex[3]}}r\\,d${I[0]}\\,d${I[1]}$</div>`).join('');CG.typeset(CG.$('double_int_polar-e'));draw()}
+/* 刻度數字重畫在最上層，免得被區域蓋住 */
+const ticksUp=p=>{const b=p.svg.querySelector&&p.svg.querySelector('g');if(b&&b.querySelectorAll)b.querySelectorAll('text').forEach(e=>{const c=e.cloneNode(true);c.setAttribute('paint-order','stroke');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',4);p.top.appendChild(c)})};
+/* 手機版 CG.plot 會改高度，先反算，讓兩軸單位等長、圓不變形 */
+const eqH=(x,y,w,h)=>typeof innerWidth!=='undefined'&&innerWidth<600?((430-52)*(y[1]-y[0])/(x[1]-x[0])+52)*w/430/1.12:h;
+const deg=u=>`${fmt(u,2)}（${fmt(u*180/PI,0)}°）`;
+function draw(){const q=R[k],S=q.S,o=q.o,a=S[0].a,b=S.at(-1).b,u=a+(b-a)*t,p=S.find(s=>u<=s.b+1e-12)||S.at(-1),lo=p.lo(u),hi=p.hi(u);g.clear();ticksUp(g);
+ for(const s of S)g.area(patch(o,s,s.b),{color:'#dfe7f5',opacity:1});for(const s of S){const e=Math.min(u,s.b);if(e>s.a+1e-9)g.area(patch(o,s,e),{color:'#a9bfe6',opacity:1})}
+ for(const s of S){const U=range(s.a,s.b,360);if(U.some(v=>s.lo(v)>0)||o==='t')g.line(U.map(v=>Q(o,v,s.lo(v))));g.line(U.map(v=>Q(o,v,s.hi(v))));if(!(s.b-s.a>2*PI-1e-9))for(const e of[s.a,s.b])g.line([Q(o,e,s.lo(e)),...range(0,1,30).map(z=>Q(o,e,s.lo(e)+(s.hi(e)-s.lo(e))*z))],{width:s===S[0]&&e===s.b&&S.length>1?2:2.4,color:s===S[0]&&e===s.b&&S.length>1?C.amber:C.blue})}
+ if(o==='r'){if(lo>0)g.line([[0,0],P(lo,u)],{color:C.muted,width:1.6,dash:'5 4'});g.line([P(lo,u),P(hi,u)],{color:C.red,width:5});if(hi<0){const L=R[k].v[0][1]*.45;g.line([[0,0],P(L,u)],{color:C.muted,width:1.6,dash:'5 4'})}}else g.line(range(lo,hi,60).map(v=>P(u,v)),{color:C.red,width:5});
+ g.dot(...Q(o,u,lo),{color:C.green});g.dot(...Q(o,u,hi),{color:C.purple});const A=K.area(k,u),n=o==='r'?'r':'θ',m=o==='r'?'θ':'r';
+ CG.tiles('double_int_polar-t',[[`外層變數 ${m}`,o==='r'?deg(u):fmt(u,2)],[`${n} 的範圍`,`${fmt(lo,2)} 到 ${fmt(hi,2)}`],['掃過的面積（有 r）',fmt(A)],['區域真正的面積',fmt(q.A)],['漏掉 r，掃到底會得到',fmt(K.bare(k))]]);
+ CG.$('double_int_polar-s').innerHTML=(o==='r'?`射線停在 θ = ${fmt(u,2)}：從<b style="color:#7fe0ac"> r = ${p.uni[0]} </b>進入，從<b style="color:#e0b0f5"> r = ${p.uni[1]} </b>離開。`:`半徑停在 r = ${fmt(u,2)}：圓弧從<b style="color:#7fe0ac"> θ = ${p.uni[0]} </b>走到<b style="color:#e0b0f5"> θ = ${p.uni[1]}</b>。`)+(q.twice?(hi<0?'現在 r 是負的，點畫在反方向，正在重掃已經算過的花瓣。':'')+(t>.995?`掃完得到 ${fmt(A)}，剛好是真正面積的兩倍。`:''):S.length>1?'外邊界中途換公式，要拆成兩塊。改成先積 θ 就不用拆。':'')}
+CG.select('double_int_polar-c','區域',[['例題 1(b)：半徑 1 和 3 之間的圓環','ring'],['例題 1(a)：四分之一圓','quarter'],['例題 1(c)：心臟線 r = 3 + 3 sin θ','card'],['上半圓盤，半徑 2','half'],['例題 4：玫瑰線的一瓣','petal'],['例題 4 的錯誤範圍：θ 從 0 到 2π','rose'],['14.2 例題 5 的底：圓 r = sin θ','disk'],['2024 小考二 5(b)：x = 1、x = 3 之間','strip'],['2022 春例題 5：螺線，先積 θ','spT'],['2022 春例題 5：螺線，先積 r','spR']],v=>{k=v;mk()});
+CG.slider('double_int_polar-c',{label:'移動外層變數',min:0,max:1,step:.005,value:.12,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});mk()})()</script>

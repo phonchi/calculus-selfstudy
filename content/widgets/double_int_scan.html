@@ -1,0 +1,31 @@
+<div id="double_int_scan-c"></div><div class="viz-grid"><div id="double_int_scan-m"></div><div><div id="double_int_scan-e" style="font-size:1.05rem;line-height:2.6"></div><div id="double_int_scan-t"></div></div></div><div class="status" id="double_int_scan-s" aria-live="polite"></div>
+<script>(()=>{
+const q=Math.sqrt,PI=Math.PI,h2=Math.SQRT1_2,L5=Math.log(5);
+/* 每塊 p：[外層起, 外層迄, 內層起(函數), 內層迄(函數), 起迄四個的 LaTeX, 內層起迄的 Unicode]。V：dy dx；H：dx dy */
+const P=(a,b,lo,hi,tex,uni)=>({a,b,lo,hi,tex,uni});
+const R={
+ ex2:{x:[-.2,2.6],y:[-.2,2.5],A:.5,V:[P(1,2,()=>1,x=>x,['1','2','1','x'],['1','x'])],H:[P(1,2,y=>y,()=>2,['1','2','y','2'],['y','2'])]},
+ ex5:{x:[-.4,4.6],y:[-.4,2.7],A:16/3,V:[P(0,4,()=>0,x=>q(x),['0','4','0','\\sqrt x'],['0','√x'])],H:[P(0,2,y=>y*y,()=>4,['0','2','y^2','4'],['y²','4'])]},
+ tri:{x:[-.5,6.6],y:[-.5,3.8],A:9,V:[P(0,3,()=>0,x=>x,['0','3','0','x'],['0','x']),P(3,6,()=>0,x=>6-x,['3','6','0','6-x'],['0','6 − x'])],H:[P(0,3,y=>y,y=>6-y,['0','3','y','6-y'],['y','6 − y'])]},
+ ex6:{x:[-.4,4.6],y:[-.5,4.7],A:7.5,V:[P(1,2,x=>6-3*x,x=>4*x-x*x,['1','2','6-3x','4x-x^2'],['6 − 3x','4x − x²']),P(2,4,()=>0,x=>4*x-x*x,['2','4','0','4x-x^2'],['0','4x − x²'])],
+  H:[P(0,3,y=>(6-y)/3,y=>2+q(4-y),['0','3','\\frac{6-y}3','2+\\sqrt{4-y}'],['(6 − y)/3','2 + √(4 − y)']),P(3,4,y=>2-q(4-y),y=>2+q(Math.max(0,4-y)),['3','4','2-\\sqrt{4-y}','2+\\sqrt{4-y}'],['2 − √(4 − y)','2 + √(4 − y)'])]},
+ ex4:{x:[-.3,4.7],y:[-1.4,1.5],A:2*Math.SQRT2,V:[P(PI/4,5*PI/4,Math.cos,Math.sin,['\\pi/4','5\\pi/4','\\cos x','\\sin x'],['cos x','sin x'])],
+  H:[P(-1,-h2,y=>Math.acos(y),y=>2*PI-Math.acos(y),['-1','-\\frac{\\sqrt2}2','\\arccos y','2\\pi-\\arccos y'],['arccos y','2π − arccos y']),P(-h2,h2,y=>Math.acos(y),y=>PI-Math.asin(y),['-\\frac{\\sqrt2}2','\\frac{\\sqrt2}2','\\arccos y','\\pi-\\arcsin y'],['arccos y','π − arcsin y']),P(h2,1,y=>Math.asin(y),y=>PI-Math.asin(y),['\\frac{\\sqrt2}2','1','\\arcsin y','\\pi-\\arcsin y'],['arcsin y','π − arcsin y'])]},
+ exp:{x:[-.2,2.1],y:[-.5,5.8],A:5*L5-4,V:[P(0,L5,Math.exp,()=>5,['0','\\ln5','e^x','5'],['eˣ','5'])],H:[P(1,5,()=>0,y=>Math.log(y),['1','5','0','\\ln y'],['0','ln y'])]}};
+/* simp：Simpson；swept(p, 到 u 為止) 用 u=a+(b−a)(1−cos)/2 換元，端點有根號也準 */
+const swept=(p,u)=>{const n=200,w=Math.min(u,p.b)-p.a;if(w<=0)return 0;let s=0;for(let i=0;i<=n;i++){const t=PI*i/n,x=p.a+w*(1-Math.cos(t))/2;s+=(i===0||i===n?1:i%2?4:2)*(p.hi(x)-p.lo(x))*w*Math.sin(t)/2}return s*PI/n/3};
+const K=CG.calc.double_int_scan={R,swept,area:(r,o,u=1e9)=>R[r][o].reduce((s,p)=>s+swept(p,u),0),piece:(r,o,u)=>R[r][o].find(p=>u<=p.b+1e-12)||R[r][o].at(-1)};
+const{C,fmt,range}=CG;let r='ex5',o='H',t=.5,g;
+const pt=(u,v)=>o==='V'?[u,v]:[v,u],edge=p=>[...range(p.a,p.b,90).map(u=>pt(u,p.lo(u))),...range(p.b,p.a,90).map(u=>pt(u,p.hi(u)))];
+function mk(){g=CG.plot('double_int_scan-m',{x:R[r].x,y:R[r].y,w:560,h:430,label:'積分區域與切片'});const[a,b]=o==='V'?['y','x']:['x','y'],S=R[r][o];
+ CG.$('double_int_scan-e').innerHTML=S.map((p,i)=>`<div>${i?'$+$':''}$\\displaystyle\\int_{${p.tex[0]}}^{${p.tex[1]}}\\!\\int_{${p.tex[2]}}^{${p.tex[3]}}d${a}\\,d${b}$</div>`).join('');CG.typeset(CG.$('double_int_scan-e'));draw()}
+function draw(){const S=R[r][o],a=S[0].a,b=S.at(-1).b,u=a+(b-a)*t,p=K.piece(r,o,u),i=S.indexOf(p),v=o==='V',n=v?'y':'x',m=v?'x':'y',lo=p.lo(u),hi=p.hi(u);g.clear();
+ for(const s of S)g.area(edge(s),{color:'#dfe7f5',opacity:1});for(const s of S){const e=Math.min(u,s.b);if(e>s.a)g.area([...range(s.a,e,90).map(w=>pt(w,s.lo(w))),...range(e,s.a,90).map(w=>pt(w,s.hi(w)))],{color:'#a9bfe6',opacity:1})}
+ for(const s of S)g.line([...edge(s),pt(s.a,s.lo(s.a))],{width:2.2});S.slice(1).forEach(s=>g.line([pt(s.a,s.lo(s.a)),pt(s.a,s.hi(s.a))],{color:C.amber,width:2.4,dash:'7 5'}));
+ g.line([pt(u,lo),pt(u,hi)],{color:C.red,width:7});g.dot(...pt(u,lo),{color:C.green,r:6});g.dot(...pt(u,hi),{color:C.purple,r:6});
+ const A=pt(u,lo),B=pt(u,hi),txt=(q,s,c,e)=>v?g.text(...q,s,{anchor:q[0]>(R[r].x[0]+R[r].x[1])/2?'end':'start',dx:q[0]>(R[r].x[0]+R[r].x[1])/2?-10:10,dy:e?-9:20,color:c}):g.text(...q,s,{anchor:'middle',dx:e?-6:6,dy:e?-12:23,color:c});
+ txt(A,`${n} = ${p.uni[0]}`,C.green,0);txt(B,`${n} = ${p.uni[1]}`,C.purple,1);
+ CG.tiles('double_int_scan-t',[[`外層變數 ${m}`,fmt(u)],['切片長度',fmt(hi-lo)],['掃過的面積',fmt(K.area(r,o,u))],['總面積',fmt(R[r].A)]]);
+ CG.$('double_int_scan-s').innerHTML=`固定 ${m} = ${fmt(u,2)}，${n} 從<b style="color:#7fe0ac"> ${p.uni[0]} </b>走到<b style="color:#e0b0f5"> ${p.uni[1]}</b>。`+(S.length>1?`這個次序的邊界公式中途會換，要拆成 ${S.length} 塊，現在在第 ${i+1} 塊。`:'整個區域用同一組公式，一個積分就夠。')}
+const h='double_int_scan-c';CG.select(h,'區域',[['例題 5：x = y²、x = 4、x 軸','ex5'],['例題 2：1 ≤ y ≤ x ≤ 2','ex2'],['2025 期末 6(b) 的三角形','tri'],['例題 6：拋物線、直線、x 軸','ex6'],['例題 4：sin x 與 cos x 之間','ex4'],['2024 期末 5(a)：y = eˣ、y = 5、y 軸','exp']],v=>{r=v;mk()});
+const pick=CG.choice(h,[['先 y 後 x（dy dx，鉛直切片）','V'],['先 x 後 y（dx dy，水平切片）','H']],v=>{o=v;mk()});CG.slider(h,{label:'移動切片',min:0,max:1,step:.005,value:.5,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});pick(1)})()</script>

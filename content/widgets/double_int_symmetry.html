@@ -1,0 +1,29 @@
+<div id="double_int_symmetry-c"></div><div class="viz-grid"><div id="double_int_symmetry-m"></div><div id="double_int_symmetry-t"></div></div><div class="status" id="double_int_symmetry-s" aria-live="polite"></div>
+<script>(()=>{
+const PI=Math.PI,s5=Math.sqrt(5);
+/* 區域都寫成「中心 c、半徑 a 到 b、角度 α 到 β」；X：對 x 軸（y→−y）對稱，Y：對 y 軸（x→−x）對稱 */
+const G={ring:{c:[0,0],r:[1,s5],t:[0,2*PI],X:1,Y:1},up:{c:[0,0],r:[1,s5],t:[0,PI],X:0,Y:1},off:{c:[0,1],r:[0,1],t:[0,2*PI],X:0,Y:1}};
+const F={y:{f:(x,y)=>y,n:'y'},x:{f:x=>x,n:'x'},xy:{f:(x,y)=>x*y,n:'xy'},x2:{f:x=>x*x,n:'x²'},sum:{f:(x,y)=>x*x+y,n:'x² + y'}};
+const par=(f,m)=>{const P=[[1,.7],[.3,1.9],[1.6,-.4]],z=P.map(([x,y])=>[f(x,y),m==='X'?f(x,-y):f(-x,y)]);return z.every(([a,b])=>Math.abs(a+b)<1e-9)?'odd':z.every(([a,b])=>Math.abs(a-b)<1e-9)?'even':'none'};
+const int=(g,f,part=v=>v,n=240)=>{const{c,r,t}=G[g],h=(r[1]-r[0])/n,k=(t[1]-t[0])/n;let s=0;for(let i=0;i<n;i++){const a=r[0]+(i+.5)*h;for(let j=0;j<n;j++){const u=t[0]+(j+.5)*k;s+=part(f(c[0]+a*Math.cos(u),c[1]+a*Math.sin(u)))*a}}return s*h*k};
+const K=CG.calc.double_int_symmetry={G,F,par,int};
+const{C,fmt}=CG;let g='ring',f='y',m='X',w=.15,I=[0,0];
+/* 手機版 CG.plot 會改高度，先反算，讓兩軸單位等長、圓不變形 */
+const eqH=(x,y,w,h)=>typeof innerWidth!=='undefined'&&innerWidth<600?((430-52)*(y[1]-y[0])/(x[1]-x[0])+52)*w/430/1.12:h;
+const V=CG.plot('double_int_symmetry-m',{x:[-3.1,3.1],y:[-2.6,2.6],w:560,h:eqH([-3.1,3.1],[-2.6,2.6],560,470),label:'函數在區域上的正負'});
+const inside=(x,y)=>{const{c,r,t}=G[g],a=Math.hypot(x-c[0],y-c[1]);return a>=r[0]&&a<=r[1]&&(t[1]>4||y>=0)};
+/* 刻度數字重畫在最上層，免得被區域蓋住 */
+const ticksUp=p=>{const b=p.svg.querySelector&&p.svg.querySelector('g');if(b&&b.querySelectorAll)b.querySelectorAll('text').forEach(e=>{const c=e.cloneNode(true);c.setAttribute('paint-order','stroke');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',4);p.top.appendChild(c)})};
+function calc(){I=[int(g,F[f].f,v=>Math.max(v,0)),int(g,F[f].f,v=>Math.min(v,0))];draw()}
+function draw(){const o=G[g],q=F[f].f,mix=(v,c)=>{const z=Math.min(1,Math.abs(v)/3)*.75+.12;return`rgb(${c.map(i=>Math.round(255-(255-i)*z)).join(',')})`};V.clear();ticksUp(V);
+ /* 用極座標小塊上色，邊緣才貼齊圓弧；每塊往內、往前多畫一點，避免露出縫 */
+ const nr=8,nt=o.t[1]>4?60:30,hr=(o.r[1]-o.r[0])/nr,ht=(o.t[1]-o.t[0])/nt,at=(r,u)=>[o.c[0]+r*Math.cos(u),o.c[1]+r*Math.sin(u)];
+ for(let i=nr-1;i>=0;i--)for(let j=0;j<nt;j++){const a=o.r[0]+i*hr,b=a+hr,u=o.t[0]+j*ht,z=j<nt-1?u+ht*1.08:u+ht,v=q(...at(a+hr/2,u+ht/2)),lo=i?a-hr*.08:a;V.area([at(lo,u),at(lo,(u+z)/2),at(lo,z),at(b,z),at(b,(u+z)/2),at(b,u)],{color:mix(v,v>=0?[44,90,190]:[200,60,45]),opacity:1})}
+ const A=CG.range(o.t[0],o.t[1],160),E=a=>A.map(u=>[o.c[0]+a*Math.cos(u),o.c[1]+a*Math.sin(u)]);for(const a of o.r)if(a)V.line(E(a),{color:C.ink,width:2});if(o.t[1]<4)for(const s of[-1,1])V.line([[s*o.r[0],0],[s*o.r[1],0]],{color:C.ink,width:2});
+ V.line(m==='X'?[[-3.1,0],[3.1,0]]:[[0,-2.6],[0,2.6]],{color:C.amber,width:3,dash:'9 6'});
+ const a=o.r[0]+.72*(o.r[1]-o.r[0]),u=o.t[0]+(o.t[1]-o.t[0])*w,P=[o.c[0]+a*Math.cos(u),o.c[1]+a*Math.sin(u)],M=m==='X'?[P[0],-P[1]]:[-P[0],P[1]],inn=inside(...M),v1=q(...P),v2=q(...M);V.line([P,M],{color:C.muted,width:1.6,dash:'4 4'});V.dot(...P,{color:C.ink,r:7});V.dot(...M,{color:inn?C.ink:C.red,r:7,hollow:1});
+ const L=(Z,s)=>V.text(...Z,s,{anchor:Z[0]>1.2?'end':'start',dx:Z[0]>1.2?-11:11,dy:-8});L(P,'P');L(M,'P′');
+ const p=par(q,m),sy=!!o[m],ax=m==='X'?'x 軸':'y 軸',tot=I[0]+I[1];CG.tiles('double_int_symmetry-t',[['f(P)',fmt(v1)],['f(P′)',inn?fmt(v2):'P′ 不在 R 裡'],['正的部分（藍）',fmt(I[0])],['負的部分（紅）',fmt(I[1])],['∬ f dA',fmt(tot)]]);
+ CG.$('double_int_symmetry-s').innerHTML=`對 ${ax}：區域${sy?'對稱':'<b>不對稱</b>'}，f ${p==='odd'?'兩側差一個負號（奇）':p==='even'?'兩側相等（偶）':'兩側既不相等也不只差負號'}。`+(!sy?'鏡像點跑出區域，沒有東西可以抵消，不能用這條軸的對稱性。':p==='odd'?'兩個條件都成立，整個積分是 0，不用算。':p==='even'?'兩側一樣多，可以只算一半再乘 2。':'整體不能直接說是 0。拆成 x² 和 y 兩項，再分別判斷。')}
+const h='double_int_symmetry-c',c1=CG.choice(h,[['整個圓環','ring'],['上半圓環','up'],['圓心在 (0, 1) 的圓盤','off']],v=>{g=v;calc()}),c2=CG.choice(h,Object.keys(F).map(z=>['f = '+F[z].n,z]),v=>{f=v;calc()}),c3=CG.choice(h,[['沿 x 軸對折（y → −y）','X'],['沿 y 軸對折（x → −x）','Y']],v=>{m=v;draw()});
+CG.slider(h,{label:'移動點 P',min:0,max:1,step:.01,value:.15,fmt:v=>fmt(100*v,0)+'%',on:v=>{w=v;draw()}});c3(0);c2(0);c1(0)})()</script>
