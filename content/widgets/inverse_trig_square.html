@@ -1,0 +1,21 @@
+<div id="inverse_trig_square-c"></div><div class="viz-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><div id="inverse_trig_square-q" style="text-align:center;font:600 1.35rem 'Noto Serif TC',serif;background:#fff;border:1px solid #e8e2d6;border-radius:8px;padding:.7rem;margin:.6rem 0"></div><div id="inverse_trig_square-b"></div><div class="status" id="inverse_trig_square-s" aria-live="polite"></div></div><div id="inverse_trig_square-g"></div></div><div id="inverse_trig_square-r"></div>
+<script>(()=>{
+const S=Math.sqrt,A=Math.abs,M=[['arcsin','s'],['arctan','t'],['arcsec','c'],['對數法則','l'],['指數法則','p'],['5.8 節的方法不夠','n']];
+/* p：二次式 [a,b,c]；f：被積函數；F：反導函數；at：檢查點；sq/u/a/ans：解答 */
+const Q=[{n:'1 / (x² − 4x + 7)',p:[1,-4,7],f:x=>1/(x*x-4*x+7),F:x=>Math.atan((x-2)/S(3))/S(3),k:'t',at:3,sq:'(x − 2)² + 3',u:'x − 2',a:'√3',ans:'(1/√3) arctan((x − 2)/√3) + C'},
+{n:'1 / √(3x − x²)',p:[-1,3,0],f:x=>1/S(3*x-x*x),F:x=>Math.asin((2*x-3)/3),k:'s',at:2,sq:'(3/2)² − (x − 3/2)²',u:'x − 3/2',a:'3/2',ans:'arcsin((2x − 3)/3) + C'},
+{n:'(2x − 4) / (x² − 4x + 7)',p:[1,-4,7],f:x=>(2*x-4)/(x*x-4*x+7),F:x=>Math.log(x*x-4*x+7),k:'l',at:3,sq:'不用配方',u:'x² − 4x + 7',a:'—',ans:'ln(x² − 4x + 7) + C'},
+{n:'1 / √(8 + 2x − x²)',p:[-1,2,8],f:x=>1/S(8+2*x-x*x),F:x=>Math.asin((x-1)/3),k:'s',at:2,sq:'9 − (x − 1)²',u:'x − 1',a:'3',ans:'arcsin((x − 1)/3) + C'},
+{n:'1 / (x² + 6x + 9)',p:[1,6,9],f:x=>1/(x+3)**2,F:x=>-1/(x+3),k:'p',at:0,sq:'(x + 3)²，沒有剩下常數',u:'x + 3',a:'—',ans:'−1/(x + 3) + C'},
+{n:'1 / ((x + 2)√(x² + 4x))',p:[1,4,0],f:x=>1/((x+2)*S(x*x+4*x)),F:x=>Math.acos(2/A(x+2))/2,k:'c',at:1,sq:'(x + 2)² − 4',u:'x + 2',a:'2',ans:'(1/2) arcsec(|x + 2|/2) + C'},
+{n:'1 / (4x² + 4x + 10)',p:[4,4,10],f:x=>1/(4*x*x+4*x+10),F:x=>Math.atan((2*x+1)/3)/6,k:'t',at:1,sq:'(2x + 1)² + 9',u:'2x + 1，dx = du/2',a:'3',ans:'(1/6) arctan((2x + 1)/3) + C'},
+{n:'x / √(9 − x²)',p:[-1,0,9],f:x=>x/S(9-x*x),F:x=>-S(9-x*x),k:'p',at:1,sq:'不用配方',u:'9 − x²，x dx = −du/2',a:'—',ans:'−√(9 − x²) + C'},
+{n:'1 / √(x² − 2x + 5)',p:[1,-2,5],f:x=>1/S(x*x-2*x+5),F:x=>Math.log(x-1+S(x*x-2*x+5)),k:'n',at:2,sq:'(x − 1)² + 4',u:'x − 1',a:'2',ans:'ln(x − 1 + √(x² − 2x + 5)) + C（5.9 節）'}];
+const val=(p,x)=>(p[0]*x+p[1])*x+p[2],top=p=>[-p[1]/2/p[0],p[2]-p[1]*p[1]/4/p[0]],num=(F,x)=>(F(x+1e-5)-F(x-1e-5))/2e-5;CG.calc.inverse_trig_square={Q,val,top,num};
+const{$,C,fmt}=CG,h='inverse_trig_square-';let i=0,B=[];const g=CG.plot(h+'g',{x:[-4,6],y:[-6,14],w:520,h:360,label:'題目裡的二次式'});
+const HINT=(o,k)=>o.k==='l'?'先看分子。2x − 4 和分母有什麼關係？':o.n.startsWith('x /')?'先看分子。分子有 x，可以湊根號裡的導數。':o.k==='p'?'配方之後，剩下的常數是多少？':o.k==='n'?'配方後是根號裡「平方加常數」。三條公式裡有這一種嗎？':k==='l'||k==='p'?'分子只有常數，湊不出這種方法要的 du。先配方。':k==='n'?'可以的。先配方，再對照三種長相。':o.k==='s'?'根號裡 x² 的係數是負的，配方後是「常數減平方」。':o.k==='t'?'沒有根號，配方後是「平方加常數」。':'根號外面多了一個和 u 相同的因式。';
+function load(j){i=j;const o=Q[j],[a,b]=top(o.p),z=o.p[0]>0?1:-1,w=o.p[0]===4?2.4:4.2,H=A(o.p[0])*w*w,lo=Math.min(b,0),hi=Math.max(b,0);g.view([a-w,a+w],z>0?[lo-H*.18,b+H*.8]:[b-H*.8,hi+H*.18]);g.clear();g.seg(a,0,a,b,{color:C.muted,dash:'4 4',width:1.5});g.fn(x=>val(o.p,x),{width:3});g.dot(a,b);g.text(a,b,`(${fmt(a)}, ${fmt(b)})`,{dx:12,dy:z>0?(b<=0?20:-8):-10,color:C.red});
+$(h+'q').textContent=`∫ ${o.n} dx`;$(h+'r').innerHTML='';B.forEach(b=>b.classList.remove('on'));const G=z>0?(b>0?'開口向上，頂點在 x 軸上方，值永遠是正的。':b<0?'開口向上，頂點在 x 軸下方，中間有一段是負的。':'開口向上，頂點剛好在 x 軸上。'):'開口向下，只有中間一段是正的。';$(h+'s').textContent=`二次式${G}先看分子，再選方法。`}
+function go(k,j){const o=Q[i];B.forEach((b,m)=>b.classList.toggle('on',m===j));if(k!==o.k){$(h+'r').innerHTML='';$(h+'s').textContent='再想想。'+HINT(o,k);return}$(h+'s').textContent=o.k==='n'?'正確。用到 5.8 節還算不出來，5.9 節的反雙曲函數會補上。':'正確。看下面的步驟，再對照圖上的頂點。';
+CG.table(h+'r',['項目','內容'],[['配方',o.sq],['u',o.u],['a',o.a],['答案',`<b>${o.ans}</b>`],[`驗算：x = ${o.at}`,`答案的斜率 ${fmt(num(o.F,o.at),4)}，被積函數 ${fmt(o.f(o.at),4)}`]])}
+CG.select(h+'c','題目',Q.map((o,j)=>[`${j+1}. ${o.n}`,j]),load);const d=document.createElement('div');d.className='controls';$(h+'b').append(d);B=M.map(([t,k],j)=>CG.button(d,t,()=>go(k,j)));load(0)})()</script>

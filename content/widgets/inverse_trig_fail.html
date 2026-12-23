@@ -1,0 +1,12 @@
+<div id="inverse_trig_fail-c"></div><div class="viz-grid"><div id="inverse_trig_fail-g"></div><div id="inverse_trig_fail-t"></div></div><div class="status" id="inverse_trig_fail-s" aria-live="polite"></div>
+<script>(()=>{
+/* r = f/g，d = f′/g′；x 往 to 走 */
+const F=[{n:'可以用：ln x / x，x → ∞',r:x=>Math.log(x)/x,d:x=>1/x,L:0,DL:0,x:[-6,60],y:[-.15,1.15],s:[1,60,3],k:'∞/∞',v:'可以，兩條線同一個去處',t:'紅線趨近 0，藍線也跟著趨近 0。條件都滿足，法則成立。'},
+{n:'型態不對：eˣ / x，x → 0',r:x=>Math.exp(x)/x,d:x=>Math.exp(x),L:null,DL:1,x:[-2.2,2.2],y:[-9,9],s:[-2,2,1.2],k:'1/0，不是不定型',v:'不可以',b:[0],t:'紅線在 0 附近是 1，藍線卻往上下兩端跑。型態不是 0/0，兩條線沒有任何關係，紅線的 1 是錯的答案。'},
+{n:'沒有結論：(x + sin x) / x，x → ∞',r:x=>1+Math.sin(x)/x,d:x=>1+Math.cos(x),L:1,DL:null,x:[-6,60],y:[-.3,2.6],s:[1,60,4],k:'∞/∞',v:'沒有結論',t:'紅線一直在 0 和 2 之間擺動，沒有極限。但是藍線確實靠近 1。紅線沒有極限時，不能說藍線也沒有。'},
+{n:'繞圈子：x / √(x² + 1)，x → ∞',r:x=>x/Math.hypot(x,1),d:x=>Math.hypot(x,1)/x,L:1,DL:1,x:[-1.2,12],y:[-.2,3],s:[.4,12,1],k:'∞/∞',v:'合法，但算不完',t:'紅線是藍線的倒數，再微分一次又變回藍線。兩條線都靠近 1，法則沒有說錯，只是永遠算不出來。改成上下同除 x。'}];
+CG.calc.inverse_trig_fail=F;const{$,C,fmt}=CG,h='inverse_trig_fail-';let o=F[0],x=3,S;const g=CG.plot(h+'g',{x:F[0].x,y:F[0].y,w:600,h:370,label:'原來的比值與微分後的比值'});
+function draw(){const bad=Math.abs(x)<1e-9;g.clear();if(o.L!=null)g.hline(o.L,{color:C.green,dash:'6 6',width:1.8});const lo=o.b?o.x[0]:o.s[0]*.25;g.fn(o.d,{color:C.red,from:lo,width:2.4,n:900});g.fn(o.r,{breaks:o.b,from:lo,width:3,n:900});if(!bad){g.vline(x,{color:C.muted,dash:'3 4',width:1.3});g.dot(x,o.d(x),{color:C.red});g.dot(x,o.r(x),{color:C.blue})}
+CG.tiles(h+'t',[['x',fmt(x,2)],['原來的 f/g（藍）',bad?'無定義':fmt(o.r(x),4)],['各自微分的 f′/g′（紅）',fmt(o.d(x),4)],['型態',o.k],['能用法則嗎？',o.v]]);$(h+'s').textContent=o.t}
+function set(v){o=v;x=o.s[2];g.view(o.x,o.y);[S.min,S.max]=o.s;S.set(x);draw()}
+CG.select(h+'c','例子',F.map(o=>[o.n,o]),set);S=CG.slider(h+'c',{label:'移動 x',min:1,max:60,step:.05,value:3,fmt:v=>fmt(v,2),on:v=>{x=Math.abs(v)<1e-9?0:v;draw()}});set(F[0])})()</script>

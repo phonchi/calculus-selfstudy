@@ -11,7 +11,7 @@
 | optimization | 3.6–3.9 | 完成 |
 | integration | 4.1–4.5 | 完成 |
 | logs_exp | 5.1–5.5 | 完成 |
-| inverse_trig | 5.6–5.9 | 未開始 |
+| inverse_trig | 5.6–5.9 | 完成 |
 | applications | 7.1–7.4 | 完成 |
 | techniques | 8.1–8.3 | 完成 |
 | techniques2 | 8.4–8.6、8.8 | 完成 |

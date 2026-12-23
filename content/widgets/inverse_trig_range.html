@@ -1,0 +1,16 @@
+<div id="inverse_trig_range-m"></div><div id="inverse_trig_range-c"></div><div class="viz-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div id="inverse_trig_range-g"></div><div id="inverse_trig_range-p"></div></div><div id="inverse_trig_range-t"></div><div class="status" id="inverse_trig_range-s" aria-live="polite"></div>
+<script>(()=>{
+const P=Math.PI,H=P/2,co=Math.cos,si=Math.sin,V=4.7;
+/* seg：限制後的定義域（也就是反函數的值域），b：不連續點 */
+const F={arcsin:{n:'sin',f:si,i:Math.asin,seg:[[-H,H]],b:[],w:'−π/2 ≤ y ≤ π/2'},arccos:{n:'cos',f:co,i:Math.acos,seg:[[0,P]],b:[],w:'0 ≤ y ≤ π'},arctan:{n:'tan',f:Math.tan,i:Math.atan,seg:[[-H,H]],b:[-3*H,-H,H,3*H],w:'−π/2 < y < π/2'},arccot:{n:'cot',f:x=>co(x)/si(x),i:x=>H-Math.atan(x),seg:[[0,P]],b:[-P,0,P],w:'0 < y < π'},arcsec:{n:'sec',f:x=>1/co(x),i:x=>Math.acos(1/x),seg:[[0,H],[H,P]],b:[-3*H,-H,H,3*H],w:'0 ≤ y ≤ π，y ≠ π/2'},arccsc:{n:'csc',f:x=>1/si(x),i:x=>Math.asin(1/x),seg:[[-H,0],[0,H]],b:[-P,0,P],w:'−π/2 ≤ y ≤ π/2，y ≠ 0'}};
+const back=(k,t)=>F[k].i(F[k].f(t)),inside=(k,t)=>t>=F[k].seg[0][0]-1e-9&&t<=F[k].seg.at(-1)[1]+1e-9;CG.calc.inverse_trig_range={F,back,inside};
+const{$,C,fmt,range}=CG,h='inverse_trig_range-',vy=[-3.7,3.7],sm=typeof innerWidth==='number'&&innerWidth<600,eq=(x,y,w)=>sm?((430-52)*(y[1]-y[0])/(x[1]-x[0])+52)*w/430/1.12:(w-52)*(y[1]-y[0])/(x[1]-x[0])+52,pf=v=>({[-P]:'−π',[-H]:'−π/2',[H]:'π/2',[P]:'π',0:'0'})[v]||fmt(v,2);
+let k='arcsin',t=2;const X=[-V,V],T=[-P,-H,0,H,P],g=CG.plot(h+'g',{x:X,y:vy,w:560,h:eq(X,vy,560),label:'三角函數與它的反函數'}),q=CG.plot(h+'p',{x:X,y:vy,w:560,h:eq(X,vy,560),xname:'θ',yname:'結果',xticks:T,yticks:T,xfmt:pf,yfmt:pf,label:'先取三角函數再取反函數'});
+function draw(){const o=F[k],y=o.f(t),r=o.i(y),near=o.b.some(b=>Math.abs(b-t)<.012),ok=inside(k,t);g.clear();q.clear();
+g.line([[-9,-9],[9,9]],{color:C.muted,dash:'6 6',width:1.4});g.fn(o.f,{color:'#b4bccd',width:2,breaks:o.b,n:900});for(const[a,b]of o.seg){const e=1e-4,p=range(a+e,b-e,500).map(x=>[x,o.f(x)]);g.line(p,{width:3.4});g.line(p.map(([a,b])=>[b,a]),{color:C.purple,width:3.4})}
+for(const s of[o.seg[0][0],o.seg.at(-1)[1]])q.hline(s,{color:C.purple,dash:'4 5',width:1.6});q.line([[-9,-9],[9,9]],{color:C.muted,dash:'6 6',width:1.4});q.fn(x=>back(k,x),{color:'#b4bccd',width:3,breaks:o.b,n:900});for(const[a,b]of o.seg)q.line([[a,a],[b,b]],{width:4});
+if(!near){g.dot(t,y,{color:ok?C.blue:C.red});if(Math.abs(y)<V){if(!ok)g.seg(t,y,r,y,{color:C.red,dash:'3 4',width:1.6});g.seg(r,y,y,r,{color:C.muted,dash:'3 4',width:1.6})}g.dot(r,y,{color:C.blue});g.dot(y,r,{color:C.purple});if(!ok)g.dot(t,y,{color:C.red});q.seg(t,0,t,r,{color:C.muted,dash:'3 4',width:1.3});q.dot(t,r,{color:ok?C.blue:C.red})}
+g.text(-V+.1,vy[1]-.35,`${o.n}：灰、藍`,{color:C.blue});g.text(-V+.1,vy[1]-.85,`${k}：紫`,{color:C.purple});
+CG.tiles(h+'t',[['輸入角度 θ',`${fmt(t,2)}（${fmt(t*180/P,0)}°）`],[`${o.n} θ`,near?'無定義':fmt(y,3)],[`${k}(${o.n} θ)`,near?'無定義':`${fmt(r,3)}（${fmt(r*180/P,0)}°）`],[`${k} 的值域`,o.w]]);
+$(h+'s').textContent=near?`${o.n} 在這個角度沒有定義。`:ok?`θ 在限制的範圍裡，${k}(${o.n} θ) = θ，兩個動作互相抵消。`:`θ 跑出範圍了。${k} 只會回答值域裡的角度 ${fmt(r,3)}，也就是第一張圖同一個高度的藍點，${o.n} 值相同，但不是 θ = ${fmt(t,2)}。`}
+CG.choice(h+'m',Object.keys(F).map(n=>[n,n]),n=>{k=n;draw()})(0);CG.slider(h+'c',{label:'角度 θ',min:-4.5,max:4.5,step:.01,value:2,fmt:v=>fmt(v,2),on:v=>{t=v;draw()}})})()</script>

@@ -11,6 +11,9 @@ SITE = json.loads((T/'pages.json').read_text()); PAGES = SITE['pages']; DONE = l
 ORDER = ['index'] + [p for g in SITE['groups'] for p in g['pages']]
 DECKS = load(D/'decks.json', {}); EXAMS = {x['id']: x for x in load(D/'exams.json', [])}
 VIDEOS = load(D/'videos.json', {}); CODES = load(D/'timecodes.json', {})
+SEEN = set(load(D/'videos_checked.json', []))   # 影格看過的影片；其餘只嵌入，不放起點與例題時間點
+VIDEOS = {k: [v if v['id'] in SEEN else {**v, 'start': 0, 'untimed': True} for v in x] for k, x in VIDEOS.items()}
+CODES = {k: [c for c in x if c[0] in SEEN] for k, x in CODES.items()}
 INV = {}
 for f in (D/'examples').glob('*.json'):
     for x in json.loads(f.read_text()): INV.setdefault((f.stem, x['kind'], x['sec'], str(x['n'])), x)

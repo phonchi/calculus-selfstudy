@@ -576,7 +576,7 @@
    "id": "XPSQKtO4Wxc",
    "title": "微積分1031 - 3.6 Curve sketching and 3.7  Optimization problems",
    "dur": 2713,
-   "start": 1384
+   "start": 1820
   },
   {
    "id": "0xu9dANUoyc",
@@ -604,7 +604,7 @@
    "id": "Psx3WEgKtSM",
    "title": "微積分1031 - 3.8 Newton's method and 3.9 Differentials",
    "dur": 2647,
-   "start": 404
+   "start": 798
   }
  ],
  "4.1": [
@@ -634,23 +634,21 @@
    "id": "TB-STsgDEJM",
    "title": "微積分1114 - 4.2 Area and 4.3 Riemann sums",
    "dur": 1312,
-   "start": 154
+   "start": 489
   },
   {
    "id": "xGRxjUqKdMA",
    "title": "微積分1121 - 4.3 Definite Integrals",
    "dur": 2631,
-   "start": 0,
-   "untimed": true
+   "start": 99
   }
  ],
  "4.4": [
   {
    "id": "6sl9Yj8Sf8I",
    "title": "微積分1121 - 4.4 The Fundamental Theorem of Calculus",
-   "dur": 2911,
-   "start": 0,
-   "untimed": true
+   "dur": 2910,
+   "start": 34
   }
  ],
  "4.5": [
@@ -658,8 +656,7 @@
    "id": "K3kIuzwl-Dk",
    "title": "微積分1121 - 4.5 Integration by substitution",
    "dur": 2904,
-   "start": 0,
-   "untimed": true
+   "start": 456
   }
  ],
  "5.1": [

@@ -68,3 +68,7 @@ jlOK0ShjZR8|微積分1114 - 4.1 Antiderivatives and indefinite integration|2670|
 qq0p_LOqw30|微積分1114 - 4.2 Area|2968|20251114|unlisted|True
 TB-STsgDEJM|微積分1114 - 4.2 Area and 4.3 Riemann sums|1312|20251114|unlisted|True
 xGRxjUqKdMA|微積分1121 - 4.3 Definite Integrals|2631|20251121|unlisted|True
+6sl9Yj8Sf8I|微積分1121 - 4.4 The Fundamental Theorem of Calculus|2910|20251121|unlisted|True
+K3kIuzwl-Dk|微積分1121 - 4.5 Integration by substitution|2904|20251121|unlisted|True
+pxWFy7zJozA|微積分1128 - 5.1 The natural log function: differentiation|3456|20251128|unlisted|True
+k25b2vLrHYA|微積分1128 - 5.2 The natural log function: integration|2539|20251128|unlisted|True

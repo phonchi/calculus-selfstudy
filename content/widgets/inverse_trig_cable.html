@@ -1,0 +1,9 @@
+<div id="inverse_trig_cable-c"></div><div class="viz-grid"><div id="inverse_trig_cable-g"></div><div id="inverse_trig_cable-t"></div></div><div class="status" id="inverse_trig_cable-s" aria-live="polite"></div>
+<script>(()=>{
+/* 半跨距 H = 50 m；a = 最低點張力 ÷ 每公尺重量 */
+const H=50,cat=(a,x)=>a*(Math.cosh(x/a)-1),sag=a=>cat(a,H),par=(a,x)=>sag(a)*(x/H)**2,len=a=>2*a*Math.sinh(H/a),top=a=>a*Math.cosh(H/a),gap=a=>{let m=0;for(let x=0;x<=H;x+=.1)m=Math.max(m,Math.abs(cat(a,x)-par(a,x)));return m};CG.calc.inverse_trig_cable={H,cat,sag,par,len,top,gap};
+const{$,C,fmt}=CG,h='inverse_trig_cable-';let a=30;const g=CG.plot(h+'g',{x:[-58,58],y:[-8,84],w:600,h:480,xname:'x',yname:'y',label:'懸鏈線與拋物線'});
+function draw(){const s=sag(a);g.clear();for(const x of[-H,H])g.seg(x,0,x,s,{color:'#8b8478',width:7});g.fn(x=>par(a,x),{from:-H,to:H,color:C.red,dash:'8 6',width:2.4});g.fn(x=>cat(a,x),{from:-H,to:H,width:3.4});g.seg(0,0,0,s,{color:C.green,width:2,dash:'4 4'});g.seg(-H,s,H,s,{color:C.muted,width:1.2,dash:'3 5'});g.text(0,s/2,'下垂量',{dx:8,color:C.green,dy:5});g.dot(0,0,{color:C.green});
+CG.tiles(h+'t',[['a（公尺）',fmt(a,0)],['下垂量',`${fmt(s,2)} 公尺`],['線長 2a sinh(50/a)',`${fmt(len(a),2)} 公尺`],['塔頂張力 ÷ 最低點張力',`${fmt(top(a)/a,3)} 倍`],['和拋物線最大差距',`${fmt(gap(a),2)} 公尺`]]);
+$(h+'s').textContent=a<35?'線很鬆。懸鏈線在底部比較平、靠近塔的地方比較陡，和拋物線明顯分開。塔頂要撐住半條線的重量，張力比最低點大很多。':a<90?'下垂量變小，兩條線靠近了。線長只比 100 公尺多一點。':'線拉得很緊，兩條曲線幾乎重合，這時用拋物線近似就夠了。代價是最低點的張力很大。'}
+CG.slider(h+'c',{label:'a（越大越緊）',min:25,max:200,step:1,value:30,fmt:v=>`${fmt(v,0)} 公尺`,on:v=>{a=v;draw()}});draw()})()</script>

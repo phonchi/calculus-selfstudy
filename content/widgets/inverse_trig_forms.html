@@ -1,0 +1,26 @@
+<div id="inverse_trig_forms-c"></div><div id="inverse_trig_forms-q" style="text-align:center;font:600 1.45rem 'Noto Serif TC',serif;background:#fff;border:1px solid #e8e2d6;border-radius:8px;padding:.7rem;margin:.6rem 0"></div><p style="margin:.4rem 0 0"><b>第一步：代入，是哪一型？</b></p><div id="inverse_trig_forms-b"></div><div id="inverse_trig_forms-w" style="display:none"><p style="margin:.4rem 0 0"><b>第二步：先做什麼？</b></p><div id="inverse_trig_forms-m"></div></div><div class="status" id="inverse_trig_forms-s" aria-live="polite"></div><div id="inverse_trig_forms-r"></div>
+<script>(()=>{
+/* k：型態；m：做法；L：極限；at：取樣的 x；e：代入的樣子；d：下一步 */
+const K=[['0/0','00'],['∞/∞','ii'],['0 · ∞','0i'],['∞ − ∞','i-'],['1^∞','1i'],['0⁰','0^0'],['∞⁰','i0'],['不是不定型','no']],M=[['直接各自微分','dir'],['搬一個到分母','mov'],['通分','com'],['取 ln','log']],E=Math.exp,L=Math.log,z=[.1,.01,.001],b=[10,100,1000];
+const Q=[{n:'(e²ˣ − 1) / x，x → 0',f:x=>(E(2*x)-1)/x,k:'00',m:'dir',L:2,at:z,e:'分子 e⁰ − 1 = 0，分母 0',d:'各自微分得 2e²ˣ / 1，代 0 得 2。'},
+{n:'e⁻ˣ √x，x → ∞',f:x=>E(-x)*Math.sqrt(x),k:'0i',m:'mov',L:0,at:[1,10,20],e:'e⁻ˣ → 0，√x → ∞',d:'寫成 √x / eˣ，是 ∞/∞ 型。各自微分後趨近 0。'},
+{n:'x^(1/x)，x → 0⁺',f:x=>x**(1/x),k:'no',L:0,at:[.5,.1,.01],e:'底數 → 0⁺，指數 1/x → ∞，是 0^∞',d:'很小的正數乘自己很多次，只會更小，極限是 0。'},
+{n:'(1 + 1/x)ˣ，x → ∞',f:x=>(1+1/x)**x,k:'1i',m:'log',L:Math.E,at:b,e:'底數 → 1，指數 → ∞',d:'ln y = x ln(1 + 1/x) → 1，還原得 e。'},
+{n:'1/ln x − 1/(x − 1)，x → 1⁺',f:x=>1/L(x)-1/(x-1),k:'i-',m:'com',L:.5,at:[1.1,1.01,1.001],e:'兩項都 → ∞',d:'通分成 (x − 1 − ln x) / ((x − 1) ln x)，是 0/0 型，用兩次得 1/2。'},
+{n:'eˣ / x，x → 0⁺',f:x=>E(x)/x,k:'no',L:Infinity,at:z,e:'分子 → 1，分母 → 0⁺，是 1/0',d:'分子固定在 1 附近，分母越來越小，右極限是 ∞。'},
+{n:'ln x / x，x → ∞',f:x=>L(x)/x,k:'ii',m:'dir',L:0,at:[100,1e4,1e6],e:'ln x → ∞，x → ∞',d:'各自微分得 (1/x) / 1 → 0。'},
+{n:'(sin x)ˣ，x → 0⁺',f:x=>Math.sin(x)**x,k:'0^0',m:'log',L:1,at:z,e:'底數 → 0⁺，指數 → 0',d:'ln y = x ln(sin x) → 0，還原得 e⁰ = 1。'},
+{n:'cos x / (x + 1)，x → 0',f:x=>Math.cos(x)/(x+1),k:'no',L:1,at:z,e:'分子 → 1，分母 → 1',d:'分母不是 0，函數連續，直接代入得 1。硬用法則會得到 0，是錯的。'},
+{n:'x^(1/x)，x → ∞',f:x=>x**(1/x),k:'i0',m:'log',L:1,at:[10,1e3,1e5],e:'底數 → ∞，指數 1/x → 0',d:'ln y = ln x / x → 0，還原得 1。'},
+{n:'(cos x)^(1/x²)，x → 0',f:x=>Math.cos(x)**(1/(x*x)),k:'1i',m:'log',L:E(-.5),at:[.5,.1,.01],e:'底數 → 1，指數 → ∞',d:'ln y = ln(cos x) / x² → −1/2，還原得 e^(−1/2)。'},
+{n:'eˣ + x²，x → ∞',f:x=>E(x)+x*x,k:'no',L:Infinity,at:[2,5,10],e:'兩項都 → ∞，是 ∞ + ∞',d:'兩個往同一邊跑，極限是 ∞。相減的時候才是不定型。'},
+{n:'ln x / x，x → 0⁺',f:x=>L(x)/x,k:'no',L:-Infinity,at:z,e:'ln x → −∞，x → 0⁺，是 −∞/0⁺',d:'分子很大、分母很小，兩邊都讓它變大，極限是 −∞。和 x → ∞ 那題只差箭頭。'}];
+CG.calc.inverse_trig_forms={Q};const{$,fmt}=CG,h='inverse_trig_forms-';let i=0,B=[],D=[],ok=false;
+const NM={'0i':'乘積要先變成分式：把其中一個搬到分母。','i-':'相減要先合併成一個分式。','1i':'底數和指數都在動，要先取 ln 把指數搬下來。','0^0':'底數和指數都在動，要先取 ln 把指數搬下來。','i0':'底數和指數都在動，要先取 ln 把指數搬下來。','00':'已經是分式，而且型態符合，不用再改寫。','ii':'已經是分式，而且型態符合，不用再改寫。'};
+const sg=v=>v===Infinity?'∞':v===-Infinity?'−∞':Math.abs(v)>1e4?`${v<0?'−':''}${fmt(Math.abs(v)/10**Math.floor(Math.log10(Math.abs(v))),2)} × 10^${Math.floor(Math.log10(Math.abs(v)))}`:Math.abs(v)<1e-4&&v!==0?'不到 0.0001':fmt(v,4);
+function show(){const o=Q[i];CG.table(h+'r',['x',...o.at.map(v=>fmt(v,3)),'極限'],[['算式的值',...o.at.map(x=>sg(o.f(x))),`<b>${o.L===Math.E?'e ≈ 2.7183':sg(o.L)}</b>`]])}
+function load(j){i=j;ok=false;$(h+'q').textContent=Q[j].n;$(h+'r').innerHTML='';$(h+'w').style.display='none';[...B,...D].forEach(b=>b.classList.remove('on'));$(h+'s').textContent='把箭頭指向的值代進去，分別看每一塊往哪裡跑。'}
+function type(k,j){const o=Q[i];B.forEach((b,m)=>b.classList.toggle('on',m===j));$(h+'r').innerHTML='';D.forEach(b=>b.classList.remove('on'));ok=k===o.k;$(h+'w').style.display=ok&&k!=='no'?'':'none';if(!ok){$(h+'s').textContent=`再看一次：${o.e}。`+(k==='no'?'每一塊各往不同方向拉，看不出結果，所以是不定型。':o.k==='no'?'每一塊是互相幫忙，還是互相拉扯？':'對照八個型態。');return}
+if(k==='no'){$(h+'s').textContent=`正確，不能用羅必達法則。${o.e}。${o.d}`;show()}else $(h+'s').textContent=`正確。${o.e}。接著選第一個動作。`}
+function how(m,j){const o=Q[i];if(!ok||o.k==='no')return;D.forEach((b,q)=>b.classList.toggle('on',q===j));if(m!==o.m){$(h+'r').innerHTML='';$(h+'s').textContent='還不行。'+NM[o.k];return}$(h+'s').textContent='正確。'+o.d;show()}
+CG.select(h+'c','題目',Q.map((o,j)=>[`${j+1}. ${o.n}`,j]),load);const mk=(p,A,f)=>{const d=document.createElement('div');d.className='controls';$(h+p).append(d);return A.map(([t,k],j)=>CG.button(d,t,()=>f(k,j)))};B=mk('b',K,type);D=mk('m',M,how);load(0)})()</script>
