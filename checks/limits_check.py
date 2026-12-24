@@ -8,6 +8,10 @@ def both(e, c, v): lr(e, c, v, v)
 # 先備與 1.1
 assert expand((x-1)*(x**2+x+1)) == x**3-1 and expand((sqrt(x+1)-1)*(sqrt(x+1)+1)) == x
 assert expand(((1+h)**2-1)/h) == h+2 and integrate(x**2+1, (x, 0, 2)) == Rational(14, 3)
+for n, lo, hi in ((4, 3.75, 5.75), (8, 4.1875, 5.1875), (64, 4.6045, 4.7295), (512, 4.6589, 4.6745)):   # 面積問題的表
+    R_ = lambda r: sum(((2*(i+r)/n)**2+1)*2/n for i in range(n)); assert near(R_(0), lo, 6e-5) and near(R_(1), hi, 6e-5)
+n_, i_ = symbols('n i', positive=True, integer=True)
+for r in (0, 1): assert limit(summation(expand(((2*(i_-1+r)/n_)**2+1)*2/n_), (i_, 1, n_)), n_, oo) == Rational(14, 3)
 # 1.2
 F = (x**3-1)/(x-1)
 for v, w in ((.9, 2.71), (.99, 2.970), (.999, 2.997), (1.001, 3.003), (1.01, 3.030), (1.1, 3.31)): assert near(N_(F, v), w, 6e-4)

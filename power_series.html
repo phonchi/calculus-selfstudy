@@ -380,7 +380,7 @@ addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(
 </div></details><details class="reveal qa"><summary><span class="rv-tag">問答</span><span class="rv-t">3. $|x-2|\lt3$ 是哪個區間？</span></summary><div class="rv-body"><p>距離 $2$ 不到 $3$，就是 $-1\lt x\lt5$。收斂區間全靠這個讀法。</p>
 </div></details><details class="reveal qa"><summary><span class="rv-tag">問答</span><span class="rv-t">4. 把 $\frac{1}{x^2-1}$ 拆成部分分式。</span></summary><div class="rv-body"><p>$\frac1{x^2-1}=\frac{1/2}{x-1}-\frac{1/2}{x+1}$。通分檢查：$\frac12\cdot\frac{(x+1)-(x-1)}{x^2-1}=\frac1{x^2-1}$。方法在 8.5。</p>
 </div></details><details class="reveal qa"><summary><span class="rv-tag">問答</span><span class="rv-t">5. 均值定理說什麼？</span></summary><div class="rv-body"><p>$f$ 在 $[c,x]$ 連續、在 $(c,x)$ 可微，就存在介於 $c$ 和 $x$ 之間的 $z$，使得 $f(x)=f(c)+f&#x27;(z)(x-c)$。定理只說 $z$ 存在，不告訴你它在哪裡。9.7 的泰勒定理是它的推廣，回去讀 3.2。</p>
-</div></details><details class="reveal qa"><summary><span class="rv-tag">問答</span><span class="rv-t">先備回顧：沒讀 9.1–9.6 也能用的八個工具</span></summary><div class="rv-body"><p>本課程把 9.1–9.6 列為選讀，這裡只列本頁用得到的結論。</p>
+</div></details><details class="reveal qa"><summary><span class="rv-tag">問答</span><span class="rv-t">先備回顧：9.1–9.6 的八個工具</span></summary><div class="rv-body"><p>這裡只列本頁用得到的結論。完整的說明、證明和例題在<a href="series.html">數列與級數</a>，還沒讀過的話請先讀那一頁。</p>
 <p><strong>級數的和是什麼。</strong> $\sum_{n=1}^\infty a_n$ 的意思是先算部分和 $S_N=a_1+a_2+\cdots+a_N$，再看 $N\to\infty$ 時 $S_N$ 靠向哪個數。有極限就說級數<strong>收斂</strong>，極限就是它的和；沒有極限就說<strong>發散</strong>。</p>
 <p><strong>1. 幾何級數。</strong> 每一項是前一項乘上固定的公比 $r$：
 <div class="math">$$\sum_{n=0}^\infty ar^n=a+ar+ar^2+\cdots=\frac a{1-r}\qquad(|r|\lt1)$$</div>
@@ -749,7 +749,7 @@ a. $\displaystyle \sum_{n=0}^\infty\frac{x^n}{n!}$　b. $\displaystyle \sum_{n=0
 <li>寫出區間。收斂的端點用方括號，發散的用圓括號。</li>
 </ol>
 <p>端點不能用比值檢定，因為那裡正好 $L=1$，沒有結論。</p>
-</div><p>今年講義沒有放求半徑的例題，但是考卷幾乎每年都考。下面三題取自 2022 年春季的講義，三種情形各一題。</p>
+</div><p>求收斂半徑是考卷的常客。下面三題各代表一種情形。</p>
 <div class="example" id="ex-ee9-9_8-2"><div class="ex-head"><span class="ex-tag past">講義例題 2（2022 春）</span><h4>半徑是 0</h4><span class="ex-src">§9.8・<a href="https://phonchi.github.io/nsysu-EE1004A/static_files/assignments/Calculus_Chapter9.pdf#page=120" target="_blank" rel="noopener">講義 p.120</a></span></div><div class="ex-q"><p>求 $\displaystyle \sum_{n=0}^\infty n!\,x^n$ 的收斂半徑。</p>
 <details class="orig"><summary>英文原題</summary><div><p>Find the radius of convergence of $\displaystyle \sum_{n=0}^{\infty}n!x^n$.</p>
 </div></details></div><div class="code-tabs" id="t10"><div class="ct-bar" role="tablist"><button type="button" role="tab" id="t10-b0" aria-controls="t10-p0" aria-selected="true" class="ct-btn active">步驟</button><button type="button" role="tab" id="t10-b1" aria-controls="t10-p1" aria-selected="false" class="ct-btn">為什麼這麼極端</button><button type="button" role="tab" id="t10-b2" aria-controls="t10-p2" aria-selected="false" class="ct-btn">驗算與錯法</button></div><div class="ct-panel active" id="t10-p0" role="tabpanel" aria-labelledby="t10-b0"><div class="st-bar"><button type="button" class="btn btn-step" data-st="hide">遮住，自己先算</button><button type="button" class="btn btn-play" data-st="next" hidden>下一步</button><button type="button" class="btn btn-reset" data-st="all" hidden>全部顯示</button><span class="st-count" aria-live="polite"></span></div><ol class="steps"><li class="step"><div class="st-do">$\displaystyle x=0$：$\displaystyle 1+0+0+\cdots=1$，收斂</div><div class="st-why">中心一定收斂，先寫下來。</div></li><li class="step"><div class="st-do">$\displaystyle x\ne0$，令 $\displaystyle u_n=n!\,x^n$</div><div class="st-why">比值檢定要除以 $u_n$，所以要先排除 $x=0$。</div></li><li class="step"><div class="st-do">$\displaystyle \left|\frac{u_{n+1}}{u_n}\right|=\left|\frac{(n+1)!\,x^{n+1}}{n!\,x^n}\right|=(n+1)|x|$</div><div class="st-why">$(n+1)!=(n+1)\,n!$，$n!$ 約掉；$x^n$ 也約掉。</div></li><li class="step"><div class="st-do">$\displaystyle \lim_{n\to\infty}(n+1)|x|=\infty$</div><div class="st-why">$|x|$ 是固定的正數，乘上越來越大的 $n+1$。</div></li><li class="step"><div class="st-do">$\displaystyle L=\infty\gt1$，每個 $\displaystyle x\ne0$ 都發散</div><div class="st-why">比值檢定。</div></li><li class="step"><div class="st-do">$\displaystyle R=0$</div><div class="st-why">只在 $x=0$ 收斂，收斂區間退化成一個點 $\{0\}$。</div></li></ol></div><div class="ct-panel" id="t10-p1" role="tabpanel" aria-labelledby="t10-b1"><p>$x=0.01$ 看起來很小，$x^n=10^{-2n}$ 一開始壓得住 $n!$。但是從 $n=100$ 開始，每多一項就乘上超過 $1$ 的數，之後無法阻擋。階乘長得比任何幾何數列都快，所以不管 $x$ 多小都會輸。</p>
@@ -1404,7 +1404,7 @@ CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;draw()})(0)})()</script>
 <td>泰勒級數、二項級數、估計積分</td>
 </tr>
 </tbody>
-</table></div><p>9.8 想多練收斂區間，往年清單另外列了 19, 21, 23, 25, 27, 31, 49。</p>
+</table></div><p>9.8 想多練收斂區間，可以再做 19, 21, 23, 25, 27, 31, 49。</p>
 </section>
 <section id="cheat"><h2>速查表</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
 <tr>

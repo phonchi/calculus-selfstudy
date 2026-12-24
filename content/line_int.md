@@ -640,7 +640,8 @@ $C$ 是封閉曲線，走一圈回到起點。$\int f\,ds$ 沒有正負抵消，
 
 力 $\mathbf F$ 推著物體沿 $C$ 走。只有**順著前進方向**的分力做功。前進方向是單位切向量 $\mathbf T$，分力大小是 $\mathbf F\cdot\mathbf T$。走一小段 $\Delta s_i$，功大約是
 $$\Delta W_i\approx\left[\mathbf F(x_i,y_i,z_i)\cdot\mathbf T(x_i,y_i,z_i)\right]\Delta s_i$$
-全部加起來取極限，就是 $W=\int_C\mathbf F\cdot\mathbf T\,ds$。
+全部加起來，讓最長的一段趨近 $0$，總和的極限就是功：
+$$W=\lim_{\lVert\Delta\rVert\to0}\sum_{i=1}^n\left[\mathbf F(x_i,y_i,z_i)\cdot\mathbf T(x_i,y_i,z_i)\right]\Delta s_i=\int_C\mathbf F\cdot\mathbf T\,ds$$
 
 計算時不用真的求 $\mathbf T$，速率會消掉：
 $$\mathbf F\cdot\mathbf T\,ds=\mathbf F\cdot\frac{\mathbf r'(t)}{\lVert\mathbf r'(t)\rVert}\lVert\mathbf r'(t)\rVert\,dt=\mathbf F\cdot\mathbf r'(t)\,dt=\mathbf F\cdot d\mathbf r$$
@@ -1392,7 +1393,7 @@ $C_1$ 是上半單位圓，從 $(1,0)$ 到 $(-1,0)$。想用格林定理求 $\in
 
 ## 考古題練習 {#exams}
 
-網站收錄的公開考卷（2023 年秋季以後）沒有考過 15.1–15.4，所以這裡沒有考古題。想檢查自己會不會，把下面這些講義例題蓋住答案重做一次，每一類至少一題。
+網站收錄的公開考卷沒有考過 15.1–15.4，所以這裡沒有考古題。想檢查自己會不會，把下面這些講義例題蓋住答案重做一次，每一類至少一題。
 
 | 要會的事 | 回去做 |
 |---|---|

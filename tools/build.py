@@ -107,7 +107,7 @@ class Page:
         s.n['example'] += 1; s.used.append(key); q, sol = s.solution(b); year = dk.get('year')
         src = f'<a href="{esc(dk["url"])}#page={x["page"]}" target="_blank" rel="noopener">講義 p.{x["page"]}</a>' if dk.get('url') else f'講義 p.{x["page"]}'
         vid = ''.join(f'<a class="vt" href="https://youtu.be/{v}?t={t}" data-v="{v}" data-t="{t}" target="_blank" rel="noopener">▶ 看老師講這題 {mmss(t)}</a>' for v, t in CODES.get('/'.join((m[1], m[2], m[3])), []))
-        head = f'<div class="ex-head"><span class="ex-tag{" past" if year else ""}">講義例題 {esc(m[3])}{"（" + year + "）" if year else ""}</span><h4>{s.il(m[4])}</h4><span class="ex-src">§{m[2]}・{src}</span></div>'
+        head = f'<div class="ex-head"><span class="ex-tag{" past" if year else ""}">講義例題{"" if m[3].startswith("u") else " " + esc(m[3])}{"（" + year + "）" if year else ""}</span><h4>{s.il(m[4])}</h4><span class="ex-src">§{m[2]}・{src}</span></div>'
         body = f'<div class="ex-q">{q}{s.orig(x["statement"])}{vid}</div>'
         i = f'ex-{m[1]}-{m[2]}-{m[3]}'.replace('.', '_')
         return f'<div class="example" id="{i}">{head}{body}' + (f'<details class="sol"><summary>看完整解答</summary>{sol}</details>' if m[5] else sol) + '</div>'
@@ -153,10 +153,8 @@ class Page:
             for p in g['pages']:
                 if p == 'index': continue
                 M = PAGES[p]; f = T/f'test-runs/{p}.json'; ok = p in DONE and f.exists()
-                r = json.loads(f.read_text()) if ok else {}
                 rg, _, tag = M['range'].partition(' '); tag = f'<span class="cm-tag">{esc(tag)}</span>' if tag else ''
-                num = f'{r.get("example", 0)} 題講義例題・{r.get("exam", 0)} 題考古題・{r.get("quiz", 0)} 題測驗' if ok else '製作中'
-                inner = f'<span class="cm-sec">{esc(rg)}{tag}</span><span class="cm-title">{esc(M["title"])}</span><span class="cm-sub">{esc(M["subtitle"])}</span><span class="cm-num">{num}</span>'
+                inner = f'<span class="cm-sec">{esc(rg)}{tag}</span><span class="cm-title">{esc(M["title"])}</span><span class="cm-sub">{esc(M["subtitle"])}</span>{"" if ok else '<span class="cm-num">製作中</span>'}'
                 c += f'<a class="cm-card" href="{p}.html">{inner}</a>' if ok else f'<div class="cm-card off">{inner}</div>'
             h += f'<section id="course{k}"><h2>{esc(g["title"])}</h2><div class="cm-grid">{c}</div></section>'
         return h

@@ -828,7 +828,11 @@ function mk(){const o=D[d];p=CG.plot(I+'p',{x:o.x,y:o.y,w:480,h:440,label:'平�
 CG.select(I+'c','立體',[['例題 1：y = x − x³ 繞 y 軸','e1'],['例題 2：x = e^(−y²) 繞 x 軸','e2'],['例題 3：y = x² + 1 下方繞 y 軸','e3']],v=>{d=v;mk()});
 CG.slider(I+'c',{label:'半徑 p',min:.15,max:.92,step:.01,value:.6,fmt:v=>fmt(v,2),on:v=>{a=v;draw()}});CG.slider(I+'c',{label:'厚度',min:.03,max:.16,step:.01,value:.1,fmt:v=>fmt(v,2),on:v=>{w=v;draw()}});CG.slider(I+'c',{label:'剪開攤平',min:0,max:1,step:.02,value:0,fmt:v=>fmt(100*v,0)+'%',on:v=>{t=v;draw()}});mk();CG3.tools(I+'v',sc)})()</script>
 <div class="viz-cap"><p>先移動半徑 $p$，看殼怎麼從裡到外一層一層長出來。再把「剪開攤平」拉到底，殼變成長 $2\pi p$、高 $h$、厚 $\Delta x$ 的板子。「長 × 高 × 厚」和「大圓柱 − 小圓柱」一直相同。例題 2 的軸是水平的，殼也跟著躺下來。</p>
-</div></div><p>把 $n$ 層殼加起來，厚度趨近 $0$：</p>
+</div></div><p>把立體切成 $n$ 層殼。以水平的旋轉軸為例，代表長方形是水平的，厚 $\Delta y$，第 $i$ 層殼的平均半徑是 $p(y_i)$、高是 $h(y_i)$，加起來得到近似值：
+<div class="math">$$V\approx\sum_{i=1}^n2\pi\,p(y_i)\,h(y_i)\,\Delta y$$</div>
+層數越多、每一層越薄，近似越好。體積就是這個總和的極限：
+<div class="math">$$V=\lim_{\|\Delta\|\to0}2\pi\sum_{i=1}^np(y_i)\,h(y_i)\,\Delta y=2\pi\int_c^dp(y)\,h(y)\,dy$$</div>
+軸是鉛直的時候做法相同，把 $y$ 換成 $x$：</p>
 <div class="thm-box"><div class="thm-label">定理 （圓柱殼法 The Shell Method）</div><p>$p$ 是代表長方形到旋轉軸的距離，$h$ 是長方形的長度，則</p>
 <div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
 <tr>
@@ -975,7 +979,8 @@ CG.choice(I+'c',[['畫鉛直的長方形','X'],['畫水平的長方形','Y']],v=
 <div class="math">$$\Delta s_i\approx\sqrt{(\Delta x_i)^2+(\Delta y_i)^2}=\sqrt{1+\left(\frac{\Delta y_i}{\Delta x_i}\right)^2}\,\Delta x_i$$</div>
 $f$ 可微時，由均值定理（3.2 節），每一小段裡都有一點 $c_i$ 使 $\frac{\Delta y_i}{\Delta x_i}=f&#x27;(c_i)$。所以折線總長是
 <div class="math">$$\sum_{i=1}^n\sqrt{1+[f&#x27;(c_i)]^2}\,\Delta x_i$$</div>
-$f&#x27;$ 連續，這個黎曼和的極限就存在，得到弧長公式。</p>
+折線總長只是近似。讓最長的一段趨近 $0$，總和的極限才是弧長。$f&#x27;$ 連續，$\sqrt{1+[f&#x27;(x)]^2}$ 也連續，所以這個黎曼和的極限存在：
+<div class="math">$$s=\lim_{\|\Delta\|\to0}\sum_{i=1}^n\sqrt{1+[f&#x27;(c_i)]^2}\,\Delta x_i=\int_a^b\sqrt{1+[f&#x27;(x)]^2}\,dx$$</div></p>
 <div class="thm-box def"><div class="thm-label">定義 7.1（弧長 Arc length）</div><p>$y=f(x)$ 在 $[a,b]$ 上是<strong>平滑曲線</strong>，$f$ 在 $a$ 和 $b$ 之間的弧長是
 <div class="math">$$s=\int_a^b\sqrt{1+[f&#x27;(x)]^2}\,dx$$</div>
 同理，平滑曲線 $x=g(y)$ 在 $c$ 和 $d$ 之間的弧長是
@@ -1046,7 +1051,9 @@ CG.select(I+'c','曲線',[['例題 2：x³/6 + 1/(2x)','a'],['例題 4：ln(cos 
 $r_1=r_2$ 時補不成圓錐，但那是圓柱，側面積本來就是 $2\pi rL$，公式一樣成立。</p>
 </div><p>把曲線切成小段，每一段轉出一條窄帶。第 $i$ 段的斜長是 $\sqrt{(\Delta x_i)^2+(\Delta y_i)^2}$，平均半徑由中間值定理，等於某一點的 $f(d_i)$：
 <div class="math">$$\Delta S_i=2\pi f(d_i)\sqrt{1+[f&#x27;(c_i)]^2}\,\Delta x_i$$</div>
-加起來取極限，就是面積公式。$d_i$ 和 $c_i$ 不一定是同一點，但是段長趨近 $0$ 時不影響極限。</p>
+加起來是近似值，讓段長趨近 $0$ 取極限，就是面積公式：
+<div class="math">$$S=\lim_{\|\Delta\|\to0}2\pi\sum_{i=1}^nf(d_i)\sqrt{1+[f&#x27;(c_i)]^2}\,\Delta x_i=2\pi\int_a^bf(x)\sqrt{1+[f&#x27;(x)]^2}\,dx$$</div>
+$d_i$ 和 $c_i$ 不一定是同一點，但是段長趨近 $0$ 時不影響極限。</p>
 <details class="reveal predict"><summary><span class="rv-tag">先猜猜看</span><span class="rv-t">圓盤法用 $\Delta x$ 當厚度就夠了，為什麼表面積一定要用斜長 $\Delta s$？</span><span class="rv-hint">先想好答案再打開</span></summary><div class="rv-body"><p>看誤差會不會消失。圓盤的邊緣被切掉一小圈楔形，體積大約是 $\Delta x\cdot\Delta y$ 的大小，加起來會趨近 $0$。表面積如果用 $\Delta x$，每一條帶子都少了固定的<strong>比例</strong> $\sqrt{1+(f&#x27;)^2}$ 倍，切再細比例都不變，誤差不會消失。</p>
 </div></details><div class="viz-panel" id="w-applications_surf"><div class="viz-head"><span class="viz-tag">互動</span><h4>帶子的寬度要用 ds，不是 dx</h4></div><div id="applications_surf-c"></div><div class="viz-two"><div id="applications_surf-p"></div><canvas id="applications_surf-g" style="aspect-ratio:12/11"></canvas></div><div id="applications_surf-t"></div><div class="status" id="applications_surf-s" aria-live="polite"></div><div id="applications_surf-v"></div>
 <script>(()=>{
