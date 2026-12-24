@@ -371,9 +371,9 @@ addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(
 <ul>
 <li>看到 $\sqrt{a^2-u^2}$、$\sqrt{a^2+u^2}$、$\sqrt{u^2-a^2}$，選對代換，說得出 $\theta$ 的範圍，並用三角形換回 $x$。</li>
 <li>把有理函數拆成部分分式：先看要不要長除，再分解分母，寫出足夠的項，最後解係數。</li>
+<li>用梯形法與辛普森法算近似值，並保證誤差不超過指定的大小。</li>
 <li>判斷一個積分是不是瑕積分，找出瑕點，拆開，寫成極限，再決定收斂或發散。</li>
 <li>算不出反導函數時，用比較判斷法決定收斂或發散。</li>
-<li>選讀：用梯形法與辛普森法算近似值，並保證誤差不超過指定的大小。</li>
 </ul>
 <p><strong>怎麼讀。</strong> 前兩個方法都有固定流程，錯誤集中在幾個地方：絕對值、忘了換上下限、少寫一項、沒有先長除。瑕積分的計算反而簡單，難在一開始有沒有看出它是瑕積分。</p>
 <p><strong>先檢查先備知識。</strong> 下面五題卡住的話，先補起來再往下讀。</p>
@@ -753,9 +753,8 @@ p=CG.plot(h+'g',{x:o.x,y:o.y,h:420,yticks:[],label:'原式（粗藍）、各項�
 </div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(A)</span><span class="opt-text">$1$</span></button><template>那是 $B$。代 $x=-3$：$-4=-4B$。</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(B)</span><span class="opt-text">$2$</span></button><template>對。$3x+5=A(x+3)+B(x-1)$，代 $x=1$ 得 $8=4A$。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(C)</span><span class="opt-text">$8$</span></button><template>忘了除以 $x+3$ 在 $x=1$ 的值 $4$。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(D)</span><span class="opt-text">$3$</span></button><template>$3$ 是 $A+B$，也就是 $x$ 的係數。</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz9"><div class="quiz-label">QUIZ 9・8.5 積分每一項</div><div class="quiz-q"><p>$\int\frac5{(x-2)^3}dx$ 等於？</p>
 </div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(A)</span><span class="opt-text">$5\ln|(x-2)^3|+C$</span></button><template>只有一次方的分母才得到對數。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(B)</span><span class="opt-text">$-\frac5{(x-2)^2}+C$</span></button><template>次方加一變 $-2$，要除以 $-2$，不是 $-1$。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(C)</span><span class="opt-text">$-\frac5{4(x-2)^4}+C$</span></button><template>$-3$ 加 $1$ 是 $-2$，不是 $-4$。</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(D)</span><span class="opt-text">$-\frac5{2(x-2)^2}+C$</span></button><template>對。$5\cdot\frac{(x-2)^{-2}}{-2}$。</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz10"><div class="quiz-label">QUIZ 10・8.5 選方法</div><div class="quiz-q"><p>下面哪一個的分子剛好是分母的導數，一步就能用對數公式？</p>
 </div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(A)</span><span class="opt-text">$\int\frac{2x+5}{x^2+5x+6}dx$</span></button><template>對。分子就是分母的導數，答案是 $\ln|x^2+5x+6|+C$。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(B)</span><span class="opt-text">$\int\frac{dx}{x^2+5x+6}$</span></button><template>分母是 $(x+2)(x+3)$，分子是常數，不是分母的導數 $2x+5$，要拆。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(C)</span><span class="opt-text">$\int\frac{x}{x^2+5x+6}dx$</span></button><template>分子差了常數項，要拆。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(D)</span><span class="opt-text">$\int\frac{dx}{x(x^2+1)}$</span></button><template>分子不是分母的導數。拆成 $\frac1x-\frac x{x^2+1}$ 再積分。</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section>
-<section id="numeric"><div class="section-number">§ 8.6</div><h2>數值積分<span class="sec-badge">選讀</span></h2><div class="info-box purple"><div class="info-label">為什麼要學</div><p>測引擎的示功圖時，感測器每隔一段體積記下一次缸內壓力。活塞做的功是 $W=\int P\,dV$，但你手上只有十幾個數據點，沒有 $P(V)$ 的公式。就算有公式也不一定積得出來，例如 $\int e^{-x^2}dx$ 寫不成初等函數。這時候改成估計面積，而且要說得出誤差最多是多少。</p>
-</div><p class="no-video">§8.6 沒有課堂錄影，請直接讀本節內容。</p><p>這一節是選讀，可以先跳到 8.8，需要時再回來。</p>
-<h3>梯形法：用斜線當屋頂</h3>
+<section id="numeric"><div class="section-number">§ 8.6</div><h2>數值積分</h2><div class="info-box purple"><div class="info-label">為什麼要學</div><p>測引擎的示功圖時，感測器每隔一段體積記下一次缸內壓力。活塞做的功是 $W=\int P\,dV$，但你手上只有十幾個數據點，沒有 $P(V)$ 的公式。就算有公式也不一定積得出來，例如 $\int e^{-x^2}dx$ 寫不成初等函數。這時候改成估計面積，而且要說得出誤差最多是多少。</p>
+</div><p class="no-video">§8.6 沒有課堂錄影，請直接讀本節內容。</p><h3>梯形法：用斜線當屋頂</h3>
 <p>把 $[a,b]$ 分成 $n$ 等份，每份寬 $\Delta x=\frac{b-a}n$，分點是 $a=x_0\lt x_1\lt\cdots\lt x_n=b$。每一小段用直線連接曲線上的兩點，形成一個梯形。第 $i$ 個梯形的面積是</p>
 <div class="math">$$\frac{f(x_{i-1})+f(x_i)}2\cdot\frac{b-a}n$$</div><p>全部加起來時，中間每個分點同時屬於左右兩個梯形，所以算了兩次。頭尾只算一次。</p>
 <div class="thm-box"><div class="thm-label">定理 8.3（梯形法 Trapezoidal Rule）</div><p>設 $f$ 在 $[a,b]$ 連續，則
@@ -1342,7 +1341,7 @@ $L=1$ 是正的有限數，兩者同時發散。如果題目是 $\sqrt{x^2+0.1}$
 <tr>
 <td>8.6</td>
 <td>3, 13, 17, 25, 29</td>
-<td>選讀</td>
+<td>梯形法、辛普森法、誤差估計</td>
 </tr>
 <tr>
 <td>8.8</td>
