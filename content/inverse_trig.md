@@ -102,7 +102,7 @@ $x\to c^+$ 時，$z$ 被夾在中間，也跟著 $\to c^+$，所以左右兩邊�
 
 | 條件 | 少了它 |
 |---|---|
-| 型態是 $\frac00$ 或 $\frac\infty\infty$ | 得到錯的答案，而且不會有任何警訊 |
+| 型態是 $\frac00$ 或 $\frac\infty\infty$ | 答案不可靠，通常是錯的，而且不會有任何警訊 |
 | 分母的導數在附近不是 $0$ | $\frac{f'}{g'}$ 沒有意義 |
 | $\lim\frac{f'}{g'}$ 存在或是無窮大 | 不能下結論。原來的極限可能存在，也可能不存在 |
 
@@ -168,7 +168,7 @@ $\ln x$ 和 $x$ 都會跑到無窮大，但是 $x$ 快太多。
 - $=0$ :: 分子固定是 $2$，分母 $\to\infty$。這不是不定型，直接得到答案。
 
 == 為什麼一定會停
-每微分一次，$x^2$ 的次方就少 $1$，$e^{-x}$ 卻一點都沒變小。不管分子是 $x$ 的幾次方，微分夠多次之後都會變成常數，所以指數函數一定贏。
+每微分一次，$x^2$ 的次方就少 $1$，$e^{-x}$ 卻一點都沒變小。分子是 $x^n$（$n$ 是正整數）時，微分 $n$ 次就變成常數，所以指數函數一定贏。
 
 == 驗算與錯法
 **驗算。** $\frac{x^2}{e^{-x}}=x^2e^x$：$x=-5$ 得 $0.168$，$x=-10$ 得 $0.00454$，$x=-20$ 得 $8.2\times10^{-7}$。
@@ -320,7 +320,7 @@ $$\lim_{x\to0}\frac{e^x}x\ \text{寫成}\ \lim_{x\to0}\frac{e^x}1=1$$
 :::quiz 5.6 認型態
 $x\to0^+$ 時，下列哪一個**不是**不定型？
 - [ ] $x\ln x$ :: $0\cdot(-\infty)$ 型，是不定型。改寫成 $\frac{\ln x}{1/x}$ 再算，極限是 $0$。
-- [ ] $(1+x)^{1/x}$ :: $1^\infty$ 型，是不定型。取對數後得到極限 $e$。
+- [ ] $(1+x)^{1/x}$ :: $1^\infty$ 型，是不定型。取對數後的極限是 $1$，還原得到 $e$。
 - [ ] $\frac1x-\frac1{\sin x}$ :: 兩項都 $\to\infty$，$\infty-\infty$ 型。通分後極限是 $0$。
 - [x] $x^{1/x}$ :: 對。底數 $\to0^+$，指數 $\to\infty$，$0^\infty$ 的結果固定是 $0$。
 :::
@@ -413,12 +413,12 @@ $\arcsin x$ 讀作「正弦值是 $x$ 的那個角度」。角度有很多個，
 
 **b.**
 
-- 令 $y=\arccos0$，則 $\cos y=0$，$0\le y\le\pi$ :: 餘弦的值域是 $0$ 到 $\pi$。
+- 令 $y=\arccos0$，則 $\cos y=0$，$0\le y\le\pi$ :: 反餘弦的值域是 $0$ 到 $\pi$。
 - $y=\frac\pi2$ :: 這個範圍裡只有它的餘弦是 $0$。
 
 **c.**
 
-- 令 $y=\arctan\sqrt3$，則 $\tan y=\sqrt3$，$-\frac\pi2\lt y\lt\frac\pi2$ :: 正切的值域是開區間。
+- 令 $y=\arctan\sqrt3$，則 $\tan y=\sqrt3$，$-\frac\pi2\lt y\lt\frac\pi2$ :: 反正切的值域是開區間。
 - $y=\frac\pi3$ :: $\tan\frac\pi3=\frac{\sqrt3/2}{1/2}=\sqrt3$。
 
 == 圖形
@@ -519,6 +519,8 @@ $u$ 是 $x$ 的可微函數，則
 | $\text{arcsec}\,u$ | $\frac{u'}{\lvert u\rvert\sqrt{u^2-1}}$ | $\text{arccsc}\,u$ | $\frac{-u'}{\lvert u\rvert\sqrt{u^2-1}}$ |
 
 右半邊都是左半邊加一個負號，所以只要記三條。
+
+公式用在分母不是 $0$ 的地方：$\arcsin$、$\arccos$ 要 $|u|\lt1$，$\text{arcsec}$、$\text{arccsc}$ 要 $|u|\gt1$。
 :::
 
 :::proof 隱微分，加上直角三角形
@@ -528,8 +530,8 @@ $u$ 是 $x$ 的可微函數，則
 
 **$\text{arcsec}$。** $\sec y=x$，微分得 $\sec y\tan y\cdot y'=1$，所以 $y'=\frac1{x\tan y}$。$\tan y=\pm\sqrt{x^2-1}$，正負號要看 $y$ 在哪裡：
 
-- $x\ge1$ 時 $y$ 在第一象限，$\tan y=\sqrt{x^2-1}$，$x\tan y=x\sqrt{x^2-1}$。
-- $x\le-1$ 時 $y$ 在第二象限，$\tan y=-\sqrt{x^2-1}$，$x\tan y=-x\sqrt{x^2-1}$，還是正的。
+- $x\gt1$ 時 $y$ 在第一象限，$\tan y=\sqrt{x^2-1}$，$x\tan y=x\sqrt{x^2-1}$。
+- $x\lt-1$ 時 $y$ 在第二象限，$\tan y=-\sqrt{x^2-1}$，$x\tan y=-x\sqrt{x^2-1}$，還是正的。
 
 兩種情形合起來就是 $|x|\sqrt{x^2-1}$。所以 $\text{arcsec}$ 的斜率**永遠是正的**，絕對值就是這樣來的。
 
@@ -623,7 +625,7 @@ $$\int\sqrt{1-x^2}\,dx=\frac12\left[x\sqrt{1-x^2}+\arcsin x\right]+C$$
 - $=\frac{2(1-2x\arctan x)}{(1+x^2)^2}$ :: 分子第一項約成 $2$，再提出 $2$。
 - $y''=0\ \Rightarrow\ 2x\arctan x=1$ :: 沒有公式解，用牛頓法（3.8 節）。
 - $x\approx\pm0.765$ :: 從 $0.8$ 開始：$0.8\to0.7658\to0.7654$。
-- $|x|\lt0.765$ 時 $y''\gt0$，$|x|\gt0.765$ 時 $y''\lt0$ :: 凹向上變凹向下，所以兩個都是反曲點，高度約 $0.427$。
+- 正根記作 $\alpha\approx0.765$。$|x|\lt\alpha$ 時 $y''\gt0$，$|x|\gt\alpha$ 時 $y''\lt0$ :: 凹向上變凹向下，所以兩個都是反曲點，高度約 $0.427$。
 - $\lim_{x\to\pm\infty}(\arctan x)^2=\left(\frac\pi2\right)^2=\frac{\pi^2}4$ :: 水平漸近線 $y=\frac{\pi^2}4\approx2.467$，左右兩邊是同一條。
 
 == 圖形
@@ -704,7 +706,7 @@ $x\gt0$，$\sin(\arctan x)$ 等於？
 ## 反三角函數：積分 {#invint 5.8}
 
 :::why
-滑塊接在彈簧上，在光滑平面左右振動，振幅是 $A$。由能量守恆，位置在 $x$ 時的速率是 $v=\omega\sqrt{A^2-x^2}$，$\omega$ 由彈簧和質量決定。從中間走到 $x$ 要多久？時間等於距離除以速率，一小段一小段加起來：$t=\int_0^x\frac{ds}{\omega\sqrt{A^2-s^2}}$。根號裡是「常數減平方」，分子又沒有 $s$，前面學過的代換都用不上。這一節會得到 $t=\frac1\omega\arcsin\frac xA$，倒過來就是 $x=A\sin\omega t$，簡諧運動。
+滑塊接在彈簧上，在光滑平面左右振動，振幅是 $A$。由能量守恆，位置在 $x$ 時的速率是 $v=\omega\sqrt{A^2-x^2}$，$\omega$ 由彈簧和質量決定。從中間往正方向出發，第一次走到 $x$（$0\le x\le A$）要多久？時間等於距離除以速率，一小段一小段加起來：$t=\int_0^x\frac{ds}{\omega\sqrt{A^2-s^2}}$。根號裡是「常數減平方」，分子又沒有 $s$，前面學過的代換都用不上。這一節會得到 $t=\frac1\omega\arcsin\frac xA$，倒過來就是 $x=A\sin\omega t$，簡諧運動。
 :::
 
 :::video 5.8
@@ -847,7 +849,7 @@ $$\begin{aligned}x^2+bx+c&=x^2+bx+\left(\frac b2\right)^2-\left(\frac b2\right)^
 :::strategy 配方的四步
 1. $x^2$ 的係數不是 $1$（特別是 $-1$），先把它從前兩項提出來。
 2. 取一次項係數的一半，平方，加上去再減掉。
-3. 寫成 $(x+h)^2+k$，令 $u=x+h$，$du=dx$。
+3. 括號裡寫成 $(x+h)^2+k$，令 $u=x+h$，$du=dx$。
 4. 看是「常數加平方」「常數減平方」還是「平方減常數」，選公式。
 :::
 
@@ -948,7 +950,7 @@ $f$ 只在 $0\lt x\lt3$ 有定義，兩端都衝到無窮大，像一個 U 形�
 - 令 $u=x^2-1$ :: 沒有 $x\,dx$ 可以湊，失敗。
 - 對 $\text{arcsec}$ 公式：根號外面少一個 $x$ :: 只有常數能補，$x$ 不能補，失敗。
 - 對 $\arcsin$ 公式：要的是 $1-x^2$，這裡是 $x^2-1$ :: 兩個相差負號，根號裡不能提出 $-1$，失敗。
-- 結論：用到 5.8 節為止的方法，算不出來 :: 這就是答案。5.9 節的定理 5.22 會補上這一條。
+- 結論：這一節的三條公式都套不上，現在還算不出來 :: 這就是答案。5.9 節的定理 5.22 會補上這一條。
 
 == 差別只在分子和外面的 $x$
 | $x$ 在哪裡 | 方法 |
@@ -1260,6 +1262,8 @@ $u$ 是 $x$ 的可微函數，則
 | $\sinh^{-1}u$ | $\frac{u'}{\sqrt{u^2+1}}$ | $\cosh^{-1}u$ | $\frac{u'}{\sqrt{u^2-1}}$ |
 | $\tanh^{-1}u$ | $\frac{u'}{1-u^2}$ | $\coth^{-1}u$ | $\frac{u'}{1-u^2}$ |
 | $\text{sech}^{-1}u$ | $\frac{-u'}{u\sqrt{1-u^2}}$ | $\text{csch}^{-1}u$ | $\frac{-u'}{\lvert u\rvert\sqrt{1+u^2}}$ |
+
+$\cosh^{-1}u$ 用在 $u\gt1$，$\text{sech}^{-1}u$ 用在 $0\lt u\lt1$，$\tanh^{-1}u$ 用在 $|u|\lt1$，$\coth^{-1}u$ 用在 $|u|\gt1$，$\text{csch}^{-1}u$ 用在 $u\ne0$。
 
 $a\gt0$ 時，對應的積分寫成對數：
 1. $\int\frac{du}{\sqrt{u^2\pm a^2}}=\ln\left|u+\sqrt{u^2\pm a^2}\right|+C$
@@ -1734,7 +1738,7 @@ $\int\frac{dx}{\sqrt{x^2+4}}$ 是？
 |---|---|---|
 | $\frac00$、$\frac\infty\infty$ | 各自微分 | 每一輪都要確認型態 |
 | $0\cdot\infty$ | 搬一個到分母 | 搬錯會越算越複雜 |
-| $\infty-\infty$ | 通分或提因式 | 不等於 $0$ |
+| $\infty-\infty$ | 通分或提因式 | 不能直接當成 $0$ |
 | $1^\infty$、$0^0$、$\infty^0$ | 取 $\ln$ | 最後還原成 $e^{(\ )}$ |
 | $0^\infty$、$\infty+\infty$、$\frac0\infty$ | 直接有答案 | 不能用羅必達法則 |
 
@@ -1746,6 +1750,8 @@ $\int\frac{dx}{\sqrt{x^2+4}}$ 是？
 | $\text{arccot}\,u$ | $(0,\pi)$ | $\frac{-u'}{1+u^2}$ |
 | $\text{arcsec}\,u$ | $[0,\pi]$，$y\ne\frac\pi2$ | $\frac{u'}{\lvert u\rvert\sqrt{u^2-1}}$ |
 | $\text{arccsc}\,u$ | $\left[-\frac\pi2,\frac\pi2\right]$，$y\ne0$ | $\frac{-u'}{\lvert u\rvert\sqrt{u^2-1}}$ |
+
+導數公式用在分母不是 $0$ 的地方：$\arcsin$、$\arccos$ 要 $|u|\lt1$，$\text{arcsec}$、$\text{arccsc}$ 要 $|u|\gt1$。
 
 | 看到 | 答案 |
 |---|---|

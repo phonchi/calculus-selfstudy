@@ -675,6 +675,8 @@ $f$ 在原點是 $0$，在角落 $(4,3)$ 是 $6$，沿兩條座標軸都是 $0$�
 :::
 
 :::key 用對稱性寫 0，兩個條件缺一不可
+前提是 $f$ 在 $R$ 上可積，例如連續。
+
 1. **區域對稱**：$R$ 對 $x$ 軸對稱，也就是 $(x,y)$ 在 $R$ 裡，$(x,-y)$ 也在。
 2. **函數是奇的**：$f(x,-y)=-f(x,y)$。
 
@@ -811,9 +813,9 @@ $$\{(r,\theta):r_1\le r\le r_2,\ \theta_1\le\theta\le\theta_2\}$$
 $$\begin{aligned}\Delta A&=\frac{\Delta\theta}{2\pi}\left(\pi r_2^2-\pi r_1^2\right)\\&=\frac{r_2+r_1}2(r_2-r_1)\,\Delta\theta=\bar r\,\Delta r\,\Delta\theta\end{aligned}$$
 第二個等號用了 $r_2^2-r_1^2=(r_2+r_1)(r_2-r_1)$。
 
-在每一塊取中間的點，黎曼和是
+用射線和圓弧在 $R$ 上畫格子，只留**完全在 $R$ 裡面**的扇形塊，這叫極座標的內分割。分割的範數 $\lVert\Delta\rVert$ 是這些扇形塊裡最長的對角線。在每一塊取中間的點，黎曼和是
 $$\sum_{i=1}^nf(r_i\cos\theta_i,r_i\sin\theta_i)\,r_i\,\Delta r_i\,\Delta\theta_i$$
-這可以看成 $r\theta$ 平面上的黎曼和，函數是 $f(r\cos\theta,r\sin\theta)\cdot r$，格子是普通的長方形 $\Delta r_i\,\Delta\theta_i$。取極限就得到換變數公式。
+這可以看成 $r\theta$ 平面上的黎曼和，函數是 $f(r\cos\theta,r\sin\theta)\cdot r$，格子是普通的長方形 $\Delta r_i\,\Delta\theta_i$。令 $\lVert\Delta\rVert\to0$，每一塊都縮小，留下的扇形塊填滿 $R$，極限就是換變數公式。
 
 :::theorem 14.3（極座標換變數 Change of variables to polar form）
 設平面區域 $R$ 由所有滿足 $0\le g_1(\theta)\le r\le g_2(\theta)$、$\alpha\le\theta\le\beta$ 的點 $(x,y)=(r\cos\theta,r\sin\theta)$ 組成，其中 $0\le\beta-\alpha\le2\pi$。若 $g_1$、$g_2$ 在 $[\alpha,\beta]$ 連續，$f$ 在 $R$ 連續，則
@@ -1418,7 +1420,7 @@ $\iint_R(3+x)\,dA$，$R$ 是圓盤 $x^2+y^2\le4$。最快的正確算法是哪�
 - 截面積函數 $A(x)$ :: 內層積分的結果，固定 $x$ 切出的面積
 - 可以拆成兩個單積分相乘的條件 :: 長方形區域，而且 $f=g(x)h(y)$
 - 平均值 average value :: $\frac1A\iint_Rf\,dA$
-- 對稱性寫 $0$ 的兩個條件 :: 區域對稱，而且函數在兩側差一個負號
+- 對稱性寫 $0$ 的兩個條件（$f$ 可積） :: 區域對稱，而且函數在兩側差一個負號
 - 極座標的面積元素 :: $dA=r\,dr\,d\theta$
 - 為什麼有 $r$？ :: 小塊的弧長是 $r\,\Delta\theta$，越遠越寬
 - $r$ 單純與 $\theta$ 單純 :: 沿射線先積 $r$；沿圓弧先積 $\theta$

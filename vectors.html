@@ -439,7 +439,7 @@ return{scene,tools}})();
 </div></details></section>
 <section id="s116"><div class="section-number">§ 11.6</div><h2>空間中的曲面<span class="sec-badge">選讀</span></h2><div class="info-box purple"><div class="info-label">為什麼要學</div><p>碟形天線做成拋物面，平行於軸的訊號反射後會集中到焦點。發電廠的冷卻塔常做成單葉雙曲面，這種彎曲的曲面可以完全由直線構成，施工時能用直的模板和鋼筋。畫這些零件之前，要先能從方程式看出形狀。</p>
 <p>後面幾章也靠它。二重積分、三重積分的第一步是畫出區域，畫不出 $z=x^2+y^2$ 和 $z^2=x^2+y^2$ 的差別，上下限就寫不出來。</p>
-<p>課堂上這一節是補充影片，考試仍會要求辨認曲面。</p>
+<p>後面的二重、三重積分都要先認出曲面，所以這一節先學會辨認。</p>
 </div><div class="video" data-v="j4etlRzL0Vk" data-t="0"><button type="button" class="vd-play" aria-label="播放：微積分0424 - 11.6 Surface in space (補充)"><img loading="lazy" src="https://i.ytimg.com/vi/j4etlRzL0Vk/mqdefault.jpg" alt="" width="320" height="180"><span class="vd-ic">▶</span></button><div class="vd-info"><div class="vd-tag">課堂錄影</div><p class="vd-title">微積分0424 - 11.6 Surface in space (補充)</p><p class="vd-meta">本節從 0:00 開始・全長 31:44　<a href="https://youtu.be/j4etlRzL0Vk?t=0" target="_blank" rel="noopener">在 YouTube 開啟</a></p></div></div><p>你已經認識兩種曲面：球面 $(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=r^2$，和平面 $ax+by+cz+d=0$。這一節再加三類：柱面、二次曲面、旋轉曲面。</p>
 <h3>柱面：少一個變數</h3>
 <details class="reveal predict"><summary><span class="rv-tag">先猜猜看</span><span class="rv-t">在空間中，$x^2+y^2=4$ 的圖形是圓嗎？</span><span class="rv-hint">先想好答案再打開</span></summary><div class="rv-body"><p>不是。這個方程式沒有提到 $z$，表示 $z$ 可以是任何數。$(2,0,0)$、$(2,0,5)$、$(2,0,-100)$ 都滿足它。所以圖形是把圓沿 $z$ 軸上下推出去，得到一根無限長的圓管。要表示空間中的圓，得寫兩個條件，例如 $x^2+y^2=4$ 而且 $z=0$。</p>
@@ -705,7 +705,7 @@ CG.slider(h,{label:'旋轉角度',min:0,max:360,step:10,value:250,fmt:v=>v+'°',
 </div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(A)</span><span class="opt-text">$xz$ 平面上的圓</span></button><template>圓只是 $y=0$ 的截痕。方程式沒有限制 $y$，$(3,7,0)$ 也滿足它。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(B)</span><span class="opt-text">球面</span></button><template>球面需要三個變數的平方，$x^2+y^2+z^2=9$。這裡少了 $y$。</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(C)</span><span class="opt-text">沿 $y$ 軸延伸的圓柱面</span></button><template>對。缺 $y$，直紋線平行 $y$ 軸，半徑是 $3$。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(D)</span><span class="opt-text">沿 $z$ 軸延伸的圓柱面</span></button><template>延伸方向是「缺」的那個變數。方程式裡有 $z$，所以不是 $z$ 軸。</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz2"><div class="quiz-label">QUIZ 2・11.6 數負號</div><div class="quiz-q"><p>$x^2+y^2-z^2=-4$ 是哪一種曲面？</p>
 </div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(A)</span><span class="opt-text">單葉雙曲面</span></button><template>直接數到一個負號，但右邊是 $-4$，還沒化成 $1$。</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(B)</span><span class="opt-text">雙葉雙曲面</span></button><template>對。除以 $-4$ 得 $\frac{z^2}4-\frac{x^2}4-\frac{y^2}4=1$，兩個負號。$\lvert z\rvert\lt2$ 時沒有點。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(C)</span><span class="opt-text">橢錐面</span></button><template>錐面的右邊要是 $0$。這裡是 $-4$。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(D)</span><span class="opt-text">沒有圖形</span></button><template>$(0,0,2)$ 代入：$-4=-4$，有點。右邊化成 $1$ 後三個都是負號才沒有圖形。</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz3"><div class="quiz-label">QUIZ 3・11.6 拋物面</div><div class="quiz-q"><p>$y=x^2-z^2$ 是哪一種曲面？</p>
 </div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(A)</span><span class="opt-text">雙曲拋物面，軸是 $y$ 軸</span></button><template>對。$y$ 只有一次方，兩個平方項異號。固定 $z$ 的截痕往正 $y$ 開，固定 $x$ 的截痕往負 $y$ 開。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(B)</span><span class="opt-text">橢圓拋物面，軸是 $y$ 軸</span></button><template>橢圓拋物面的兩個平方項要同號。這裡 $x^2$ 和 $-z^2$ 異號。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(C)</span><span class="opt-text">單葉雙曲面</span></button><template>雙曲面要三個變數都有平方。這裡 $y$ 只有一次方。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(D)</span><span class="opt-text">拋物柱面</span></button><template>柱面會缺一個變數。這裡三個變數都有。</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz4"><div class="quiz-label">QUIZ 4・11.6 旋轉曲面</div><div class="quiz-q"><p>$yz$ 平面上的射線 $z=2y$（$y\ge0$）繞 $y$ 軸旋轉，曲面方程式是什麼？</p>
-</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(A)</span><span class="opt-text">$x^2+y^2=4z^2$</span></button><template>這是繞 $z$ 軸的形式，而且把半徑函數用反了。繞 $y$ 軸時左邊是 $x^2+z^2$。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(B)</span><span class="opt-text">$x^2+z^2=2y$</span></button><template>半徑是 $2y$，右邊要放半徑的平方。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(C)</span><span class="opt-text">$z^2=4y^2$</span></button><template>還是平面上那條直線的平方，沒有加入轉出來的 $x$ 方向。</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(D)</span><span class="opt-text">$x^2+z^2=4y^2$</span></button><template>對。半徑函數 $r(y)=2y$，到 $y$ 軸的距離平方是 $x^2+z^2$。原來的射線 $y\ge0$，所以只有圓錐的一半。</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz5"><div class="quiz-label">QUIZ 5・11.6 截痕</div><div class="quiz-q"><p>某曲面平行 $xy$ 平面的截痕，在 $\lvert z\rvert\lt3$ 時沒有，其餘是橢圓。它可能是哪一個？</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(A)</span><span class="opt-text">$x^2+y^2=4z^2$</span></button><template>這是繞 $z$ 軸的形式，而且把半徑函數用反了。繞 $y$ 軸時左邊是 $x^2+z^2$。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(B)</span><span class="opt-text">$x^2+z^2=2y$</span></button><template>半徑是 $2y$，右邊要放半徑的平方。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(C)</span><span class="opt-text">$z^2=4y^2$</span></button><template>還是平面上那條直線的平方，沒有加入轉出來的 $x$ 方向。</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(D)</span><span class="opt-text">$x^2+z^2=4y^2$</span></button><template>對。半徑函數 $r(y)=2y$，到 $y$ 軸的距離平方是 $x^2+z^2$。原來的射線 $y\ge0$，所以只有圓錐的一半。</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz5"><div class="quiz-label">QUIZ 5・11.6 截痕</div><div class="quiz-q"><p>某曲面平行 $xy$ 平面的截痕，在 $\lvert z\rvert\lt3$ 時沒有，$\lvert z\rvert=3$ 時是一點，$\lvert z\rvert\gt3$ 時是橢圓。它可能是哪一個？</p>
 </div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(A)</span><span class="opt-text">$\frac{x^2}4+y^2-\frac{z^2}9=1$</span></button><template>單葉雙曲面，每個 $z$ 都有橢圓，$z=0$ 時是 $\frac{x^2}4+y^2=1$。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(B)</span><span class="opt-text">$\frac{x^2}4+y^2+\frac{z^2}9=1$</span></button><template>橢球面剛好相反，只有 $\lvert z\rvert\le3$ 時有截痕。</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(C)</span><span class="opt-text">$\frac{z^2}9-\frac{x^2}4-y^2=1$</span></button><template>對。$\frac{x^2}4+y^2=\frac{z^2}9-1$，$\lvert z\rvert\lt3$ 時右邊是負的。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(D)</span><span class="opt-text">$\frac{x^2}4+y^2=\frac{z^2}9$</span></button><template>橢錐面只有 $z=0$ 縮成一點，其他高度都有橢圓。</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section>
 <section id="s117"><div class="section-number">§ 11.7</div><h2>柱座標與球座標</h2><div class="info-box purple"><div class="info-label">為什麼要學</div><p>有一種機械手臂的基座可以旋轉，立柱可以升降，前臂可以伸縮。控制器下的指令是「轉多少、伸多長、升多高」，這就是柱座標 $(r,\theta,z)$。要讓夾爪停在零件的 $(x,y,z)$，就得把直角座標換成這三個數。</p>
 <p>雷達、雲台相機和光達量到的是距離與兩個角度，這就是球座標。換算時 $\theta$ 放錯象限，手臂會轉到正後方。這也是考試最常扣分的地方。</p>
@@ -809,7 +809,7 @@ CG.slider(h,{label:'旋轉角度',min:0,max:360,step:10,value:250,fmt:v=>v+'°',
 </tr>
 <tr>
 <td>含 $z$ 軸的垂直平面</td>
-<td>$y=x\tan c$</td>
+<td>$y\cos c=x\sin c$（$\cos c\ne0$ 時就是 $y=x\tan c$）</td>
 <td>$\theta=c$</td>
 </tr>
 <tr>
@@ -870,6 +870,7 @@ CG.slider(h,{label:'旋轉角度',min:0,max:360,step:10,value:250,fmt:v=>v+'°',
 </tr>
 </tbody>
 </table></div><p><strong>為什麼 $\phi$ 只到 $\pi$？</strong> $\theta$ 已經繞一整圈。$\phi$ 從北極掃到南極，配上 $\theta$ 的一圈，就走遍所有方向。如果 $\phi$ 也到 $2\pi$，每個方向會被算兩次。$0\le\phi\le\pi$ 時 $\sin\phi\ge0$，所以 $r=\rho\sin\phi\ge0$，$x$、$y$ 的正負完全由 $\theta$ 決定。</p>
+<p><strong>原點和 $z$ 軸。</strong> $\phi=\arccos\frac z\rho$ 要 $\rho\gt0$ 才能用。原點的 $\rho=0$，$\theta$、$\phi$ 可以任意取。$z$ 軸上的其他點，$\theta$ 可以任意取。</p>
 <p><strong>為什麼 $\phi$ 沒有象限問題？</strong> $\arccos$ 的值域是 $[0,\pi]$，剛好就是 $\phi$ 的範圍。$z\lt0$ 時會自動得到鈍角。所以求 $\phi$ 用 $\arccos\frac z\rho$，不要用 $\arctan\frac rz$，後者在 $z\lt0$ 時又要修正。</p>
 <div class="viz-panel" id="w-vectors_coord"><div class="viz-head"><span class="viz-tag">互動</span><h4>三種座標同步看</h4></div><div class="viz-grid"><canvas id="vectors_coord-g" style="aspect-ratio:1/1"></canvas><div><div id="vectors_coord-m"></div><div id="vectors_coord-a"></div><div id="vectors_coord-b"></div><div id="vectors_coord-f"></div></div></div><div id="vectors_coord-t"></div><div class="status" id="vectors_coord-s" aria-live="polite"></div><div id="vectors_coord-v"></div>
 <script>(()=>{
@@ -982,7 +983,7 @@ const E=document.createElement('div');E.className='controls';CG.at('vectors_coor
 <p>三個容易忽略的地方：</p>
 <ul>
 <li><strong>曲線有方向。</strong> 箭頭指向 $t$ 增加的方向，叫定向（orientation）。</li>
-<li><strong>同一個圖形可以有不同的走法。</strong> $\langle\sin t,\cos t\rangle$ 和 $\langle\sin t^2,\cos t^2\rangle$ 都畫出單位圓，後者越走越快。圖形相同，仍算不同的曲線。</li>
+<li><strong>同一個圖形可以有不同的走法。</strong> $\langle\sin t,\cos t\rangle$ 和 $\langle\sin t^2,\cos t^2\rangle$ 都畫出單位圓，$t\ge0$ 時後者越走越快。圖形相同，仍算不同的曲線。</li>
 <li><strong>定義域是各分量定義域的交集。</strong> 例如 $\mathbf r(t)=\ln t\,\mathbf i+\sqrt{1-t}\,\mathbf j+t\,\mathbf k$，第一個要 $t\gt0$，第二個要 $t\le1$，所以定義域是 $(0,1]$。</li>
 </ul>
 <div class="info-box green"><div class="info-label">解題策略</div><p class="box-title">畫 $\mathbf r(t)$ 的圖形</p><ol>
@@ -1191,7 +1192,7 @@ const B=document.createElement('div');B.className='controls';CG.at(c).append(B);
 <li>一直按「Δt 減半」。棕色縮到看不見，紫色卻沒有變短，而是貼上綠色。</li>
 <li>把 $\Delta t$ 拉到負的。棕色反向，紫色仍指向前方。</li>
 <li>把 $\Delta t$ 拉到 $0$，差商沒有值。</li>
-<li>螺線上的 $\mathbf r&#x27;(t)=\langle-4\sin t,4\cos t,1\rangle$，不管 $t$ 是多少，第三個分量都是 $1$，所以上升的坡度固定。</li>
+<li>螺線上的 $\mathbf r&#x27;(t)=\langle-4\sin t,4\cos t,1\rangle$，不管 $t$ 是多少，第三個分量都是 $1$，水平速率都是 $\sqrt{16\sin^2t+16\cos^2t}=4$，所以上升的坡度固定是 $\frac14$。</li>
 </ol>
 </div></div><div class="thm-box"><div class="thm-label">定理 12.1（向量值函數的微分）</div><ol>
 <li>若 $\mathbf r(t)=f(t)\,\mathbf i+g(t)\,\mathbf j$，$f$、$g$ 可微，則 $\mathbf r&#x27;(t)=f&#x27;(t)\,\mathbf i+g&#x27;(t)\,\mathbf j$。</li>
@@ -1224,7 +1225,7 @@ const B=document.createElement('div');B.className='controls';CG.at(c).append(B);
 <li>對 $I$ 中每個 $t$，$\mathbf r&#x27;(t)\ne\mathbf0$。</li>
 </ol>
 </div><ul>
-<li><strong>少了條件 1</strong>，切線方向會突然跳掉。例如 $\langle t,\lvert t\rvert\rangle$ 在 $t=0$ 有折角，$g&#x27;$ 不存在。</li>
+<li><strong>少了條件 1</strong>，切線方向可能突然跳掉。例如 $\langle t,\lvert t\rvert\rangle$ 在 $t=0$ 有折角，$g&#x27;$ 不存在。</li>
 <li><strong>少了條件 2</strong>，點會停下來。停下來之後可以往任何方向出發，所以可能出現尖點。</li>
 </ul>
 <p>$\mathbf r&#x27;(t)=\mathbf0$ 要<strong>所有分量同時</strong>為 $0$。只要有一個分量不是 $0$，向量就不是零向量。</p>
@@ -1302,7 +1303,7 @@ S=CG.slider(c,{label:'t',min:0,max:2*PI,value:.6,fmt:v=>fmt(v,2),on:v=>{t=v;draw
 <ul>
 <li>$\mathbf r\cdot\mathbf r&#x27;\gt0$：正在遠離原點。</li>
 <li>$\mathbf r\cdot\mathbf r&#x27;\lt0$：正在靠近原點。</li>
-<li>只在<strong>某一刻</strong> $\mathbf r\cdot\mathbf r&#x27;=0$：那一刻距離不變，不代表整條曲線在圓上。</li>
+<li>只在<strong>某一刻</strong> $\mathbf r\cdot\mathbf r&#x27;=0$：那一刻「距離平方」的變化率是 $0$，不代表整條曲線在圓上。</li>
 </ul>
 <p>把同一條用在 $\mathbf r&#x27;$ 上：速率 $\lVert\mathbf r&#x27;\rVert$ 固定時，$\mathbf r&#x27;\cdot\mathbf r&#x27;&#x27;=0$。等速轉彎時加速度垂直於速度，只改變方向，不改變快慢。</p>
 <div class="viz-panel" id="w-vectors_motion"><div class="viz-head"><span class="viz-tag">互動</span><h4>$\mathbf r$、$\mathbf r&#x27;$、$\mathbf r&#x27;&#x27;$ 的方向關係</h4></div><div id="vectors_motion-c"></div><div id="vectors_motion-p"></div><div id="vectors_motion-t"></div><div class="status" id="vectors_motion-s" aria-live="polite"></div>
@@ -1349,7 +1350,7 @@ S=CG.slider(c,{label:'t',min:0,max:2*PI,value:.8,fmt:v=>fmt(v,2),on:v=>{t=v;draw
 </div><p>不定積分時，三個分量各有自己的常數，$C_1$、$C_2$、$C_3$ 彼此無關。把它們收在一起就是一個<strong>常數向量</strong>：
 <div class="math">$$\begin{aligned}\int\mathbf r(t)\,dt&amp;=\left[F(t)+C_1\right]\mathbf i+\left[G(t)+C_2\right]\mathbf j+\left[H(t)+C_3\right]\mathbf k\\&amp;=\mathbf R(t)+\mathbf C\end{aligned}$$</div>
 其中 $\mathbf R&#x27;(t)=\mathbf r(t)$，$\mathbf C=C_1\,\mathbf i+C_2\,\mathbf j+C_3\,\mathbf k$。</p>
-<p>幾何上，換一個 $\mathbf C$ 就是把整條曲線平移。所有反導函數的形狀一樣，只差位置。給定一個條件 $\mathbf r(t_0)$，就能把三個常數一次定下來。</p>
+<p>幾何上，換一個 $\mathbf C$ 就是把整條曲線平移。所有反導函數的形狀一樣，只差位置。給定反導函數在某一刻的值 $\mathbf R(t_0)+\mathbf C=\mathbf v$，就能把三個常數一次定下來：$\mathbf C=\mathbf v-\mathbf R(t_0)$。</p>
 <div class="info-box"><div class="info-label">說明</div><p class="box-title">兩次積分得到拋體運動</p><p>忽略空氣阻力，$\mathbf r&#x27;&#x27;(t)=\langle0,-9.8\rangle$（公尺每秒平方）。</p>
 <p>積分一次：$\mathbf r&#x27;(t)=\langle0,-9.8t\rangle+\mathbf C$。代 $t=0$，$\mathbf C=\mathbf r&#x27;(0)$ 就是初速度。設初速度 $\langle12,16\rangle$，則 $\mathbf r&#x27;(t)=\langle12,16-9.8t\rangle$。</p>
 <p>再積分一次：$\mathbf r(t)=\langle12t,\ 16t-4.9t^2\rangle+\mathbf D$，$\mathbf D$ 是初位置。取原點，$\mathbf D=\mathbf0$。</p>
@@ -1579,7 +1580,7 @@ S=CG.slider(c,{label:'t',min:0,max:2*PI,value:.8,fmt:v=>fmt(v,2),on:v=>{t=v;draw
 <tr>
 <td>直角 → 球</td>
 <td>$\rho=\sqrt{x^2+y^2+z^2},\ \phi=\arccos\frac z\rho$</td>
-<td>$0\le\phi\le\pi$，從正 $z$ 軸量</td>
+<td>$\rho\gt0$；$0\le\phi\le\pi$，從正 $z$ 軸量</td>
 </tr>
 </tbody>
 </table></div><p><strong>向量值函數</strong></p>

@@ -602,7 +602,7 @@ $$\int_Cf\,ds=\int_{C_1}f\,ds+\int_{C_2}f\,ds+\cdots+\int_{C_n}f\,ds$$
 == 圖形
 互動「簾幕」選「例題 3 的 $y=x^2$」就是第二段。高度從 $(0,0)$ 的 $0$ 升到 $(1,1)$ 的 $1$。攤平以後不是直線，因為 $x$ 和弧長不成正比。
 
-$C$ 是封閉曲線，走一圈回到起點。$\int f\,ds$ 沒有正負抵消，所以答案不會因為回到起點就變成 $0$。
+$C$ 是封閉曲線，走一圈回到起點。這一題 $x\ge0$，每一小段的貢獻都不是負的，所以答案不會因為回到起點就變成 $0$。
 
 == 驗算與錯法
 **換方向驗算第二段。** 改用 $\langle t,t^2\rangle$、$0\le t\le1$，得 $\int_0^1t\sqrt{1+4t^2}\,dt=\frac{5\sqrt5-1}{12}$，完全相同。對 $ds$ 積分可以挑好算的方向走。
@@ -637,6 +637,8 @@ $C$ 是封閉曲線，走一圈回到起點。$\int f\,ds$ 沒有正負抵消，
 :::
 
 ### 向量場的線積分：功
+
+力固定、路線又是直線的時候，功是力乘距離。實際上兩者都會變。以指向中心的平方反比力場為例：沿著以中心為圓心的圓走，力的**大小**不變，方向一直在轉；沿著拋物線走，離中心的距離一路在變，連大小都不同。所以要切成小段，一段一段看。
 
 力 $\mathbf F$ 推著物體沿 $C$ 走。只有**順著前進方向**的分力做功。前進方向是單位切向量 $\mathbf T$，分力大小是 $\mathbf F\cdot\mathbf T$。走一小段 $\Delta s_i$，功大約是
 $$\Delta W_i\approx\left[\mathbf F(x_i,y_i,z_i)\cdot\mathbf T(x_i,y_i,z_i)\right]\Delta s_i$$
@@ -949,7 +951,7 @@ $$f(x,y)=\int_{(x_0,y_0)}^{(x,y)}\mathbf F\cdot d\mathbf r$$
 
 **用法要注意方向。** 想證明不保守，找到**一條**封閉曲線的積分不是 $0$ 就夠了。想證明保守，只試一條得到 $0$ 不夠，要每一條都是 $0$，所以實際上都用偏導數或直接找 $f$。
 
-「$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$」不在這張清單上。要多一個條件，區域沒有洞，它才能加進來。原因在 [15.4 節](#hole)。
+偏導數的檢定不在這張清單上。平面上是 $\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$，空間中是 $\operatorname{curl}\mathbf F=\mathbf 0$（三個分量都是 $0$）。要多一個條件，它才能加進來：平面區域沒有洞，或空間區域裡每一條封閉曲線都能在區域內縮成一點。原因在 [15.4 節](#hole)。
 
 :::example ch15/15.3/4 空間中的保守力場
 力場 $\mathbf F(x,y,z)=e^x\cos y\,\mathbf i-e^x\sin y\,\mathbf j+2\,\mathbf k$。證明 $\displaystyle\int_C\mathbf F\cdot d\mathbf r$ 路徑無關，並求物體沿曲線 $C$ 從 $\left(0,\frac\pi2,1\right)$ 移到 $(1,\pi,3)$ 時 $\mathbf F$ 做的功。
@@ -1021,7 +1023,7 @@ $$\sin^4t+\sin t+3\sin^2t\cos t-3\sin^2t\cos^2t+\cos t$$
 :::
 
 :::strategy 看到 $\int_C\mathbf F\cdot d\mathbf r$，先問三個問題
-1. **保守嗎？** 比較 $\frac{\partial M}{\partial y}$ 和 $\frac{\partial N}{\partial x}$，並確認定義域沒有洞。保守的話：封閉曲線是 $0$；不封閉就找 $f$ 相減，或換一條好走的路。
+1. **保守嗎？** 平面上比較 $\frac{\partial M}{\partial y}$ 和 $\frac{\partial N}{\partial x}$；空間中看 $\operatorname{curl}\mathbf F$ 是不是 $\mathbf 0$。並確認定義域沒有洞、一階偏導數連續。保守的話：封閉曲線是 $0$；不封閉就找 $f$ 相減，或換一條好走的路。
 2. **不保守，但曲線封閉嗎？** 平面上用格林定理（15.4 節）。
 3. **不保守也不封閉？** 參數化直接算，或補一條邊讓它封閉。
 :::
@@ -1307,7 +1309,7 @@ $$\oint_C\mathbf F\cdot d\mathbf r=\int_0^{2\pi}1\,dt=2\pi\ne0$$
 - **換一塊沒有洞的區域就沒事。** 上面的場限制在右半平面 $x\gt0$，就是保守的。
 
 :::supp 有洞的區域也能用格林定理
-區域有洞時，邊界有兩條：外圈 $C_1$ 和內圈 $C_2$。只要兩條都讓區域在左手邊，定理依然成立。外圈逆時針，**內圈順時針**。互動「小格環流量」挖掉中間一格，看到的就是這件事。
+區域有一個洞時，邊界有兩條：外圈 $C_1$ 和內圈 $C_2$。只要兩條都讓區域在左手邊，定理依然成立。洞不只一個時，每個洞各有一條內圈，做法相同。外圈逆時針，**內圈順時針**。互動「小格環流量」挖掉中間一格，看到的就是這件事。
 
 如果兩圈都改成逆時針來寫，而且 $\frac{\partial N}{\partial x}=\frac{\partial M}{\partial y}$，就得到
 $$\oint_{C_1}\mathbf F\cdot d\mathbf r=\oint_{C_2}\mathbf F\cdot d\mathbf r$$
@@ -1393,7 +1395,7 @@ $C_1$ 是上半單位圓，從 $(1,0)$ 到 $(-1,0)$。想用格林定理求 $\in
 
 ## 考古題練習 {#exams}
 
-網站收錄的公開考卷沒有考過 15.1–15.4，所以這裡沒有考古題。想檢查自己會不會，把下面這些講義例題蓋住答案重做一次，每一類至少一題。
+想檢查自己會不會，把下面這些講義例題蓋住答案重做一次，每一類至少一題。
 
 | 要會的事 | 回去做 |
 |---|---|
@@ -1416,7 +1418,7 @@ $\mathbf F=\langle2x\cos y,\ -x^2\sin y\rangle$，$C$ 是一條從 $(0,0)$ 到 $
 :::quiz 綜合
 下列哪一組「題目」和「方法」配錯了？
 - [ ] 鋼索的質量：$\int_Cf\,ds$ :: 配對正確。密度乘長度再加總，和方向無關。
-- [ ] 不保守的場沿圓走一圈的功：格林定理 :: 配對正確，只要場在圓盤裡面都有定義。
+- [ ] 不保守的場沿圓走一圈的功：格林定理 :: 配對正確，只要 $M$、$N$ 在包含整個圓盤的開區域上有連續的一階偏導數。
 - [ ] 重力把物體從 $A$ 移到 $B$ 的功：位勢函數相減 :: 配對正確，重力場是保守的。
 - [x] $\int_Cf\,ds$：用 $f(\text{終點})-f(\text{起點})$ :: 對，這組配錯了。基本定理只用在 $\int_C\nabla f\cdot d\mathbf r$。$\int_Cf\,ds$ 要參數化。
 :::
@@ -1438,12 +1440,12 @@ $\mathbf F=\langle2x\cos y,\ -x^2\sin y\rangle$，$C$ 是一條從 $(0,0)$ 到 $
 | 題目問什麼 | 做法 | 別忘了 |
 |---|---|---|
 | 是不是保守場（平面） | 比較 $\frac{\partial N}{\partial x}$ 和 $\frac{\partial M}{\partial y}$ | 定義域不能有洞 |
-| 是不是保守場（空間） | $\operatorname{curl}\mathbf F=\mathbf 0$ | 三個分量都要檢查 |
+| 是不是保守場（空間） | $\operatorname{curl}\mathbf F=\mathbf 0$ | 三個分量都要檢查；區域要夠好（例如整個空間） |
 | 位勢函數 | 對 $x$ 積分，加 $g(y)$ 或 $g(y,z)$，再比較 | 最後微分回去 |
 | 質量、長度、簾幕面積 | $\displaystyle\int_a^bf(\mathbf r(t))\lVert\mathbf r'(t)\rVert\,dt$ | 和方向無關 |
 | 功 | $\displaystyle\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt$ | 起點到終點，反向變號 |
 | 保守場的功 | $f(\text{終點})-f(\text{起點})$ | 封閉曲線是 $0$ |
-| 平面封閉曲線 | $\displaystyle\iint_R\left(\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right)dA$ | 逆時針；裡面處處有定義 |
+| 平面封閉曲線 | $\displaystyle\iint_R\left(\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right)dA$ | 逆時針；裡面和邊界上一階偏導數都連續 |
 | 平面不封閉 | 補一條邊，用格林定理，再扣掉 | 補的邊要接得起來 |
 | 面積 | $\displaystyle\frac12\int_Cx\,dy-y\,dx$ | 逆時針 |
 
@@ -1479,5 +1481,5 @@ $\mathbf F=\langle2x\cos y,\ -x^2\sin y\rangle$，$C$ 是一條從 $(0,0)$ 到 $
 - 正向是哪個方向？ :: 走的時候區域在左手邊，外圈是逆時針
 - 用線積分求面積 :: $\frac12\oint x\,dy-y\,dx$
 - 不封閉怎麼用格林定理？ :: 補一條邊，算完再扣掉那條邊
-- $\frac{\langle-y,x\rangle}{x^2+y^2}$ 繞原點一圈 :: $2\pi$，因為原點是洞
+- $\frac{\langle-y,x\rangle}{x^2+y^2}$ 逆時針繞原點一圈 :: $2\pi$，因為原點是洞；順時針是 $-2\pi$
 :::

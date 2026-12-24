@@ -208,7 +208,7 @@ $w=2xy$，$x=s^2+t^2$，$y=\frac st$。先代入，再求 $\frac{\partial w}{\pa
 :::
 
 :::supp 一般情形：$n$ 個中間變數、$m$ 個自變數
-$w=f(x_1,\dots,x_n)$，每個 $x_i$ 是 $t_1,\dots,t_m$ 的函數。對每一個 $t_j$ 都有一條公式：
+$w=f(x_1,\dots,x_n)$ 可微，每個 $x_i$ 也是 $t_1,\dots,t_m$ 的可微函數。對每一個 $t_j$ 都有一條公式：
 $$\frac{\partial w}{\partial t_j}=\frac{\partial w}{\partial x_1}\frac{\partial x_1}{\partial t_j}+\frac{\partial w}{\partial x_2}\frac{\partial x_2}{\partial t_j}+\cdots+\frac{\partial w}{\partial x_n}\frac{\partial x_n}{\partial t_j}$$
 總共 $m$ 條公式，每條 $n$ 項。這正是矩陣乘法：$1\times n$ 的列乘上 $n\times m$ 的矩陣。機器人學的 Jacobian 就是右邊那個矩陣。
 :::
@@ -372,9 +372,9 @@ $x^2+y^2+z^2=9$ 在 $(1,2,2)$ 的 $\frac{\partial z}{\partial x}$ 是多少？
 :::
 
 :::quiz 13.5 觀念
-曲線 $F(x,y)=0$ 上有一點，$F_x=3$、$F_y=0$。可以得到什麼？
+$F$ 有連續的一階偏導數。曲線 $F(x,y)=0$ 上有一點，$F_x=3$、$F_y=0$。可以得到什麼？
 - [ ] $\frac{dy}{dx}=0$，切線水平 :: 水平切線是 $F_x=0$、$F_y\ne0$。這裡反過來。
-- [ ] $F$ 在那一點不可微 :: 兩個偏導數都有值，$F$ 沒有問題。有問題的是「把 $y$ 寫成 $x$ 的函數」。
+- [ ] $F$ 在那一點不可微 :: 一階偏導數連續，$F$ 就可微，它沒有問題。有問題的是「把 $y$ 寫成 $x$ 的函數」。
 - [ ] $\frac{dy}{dx}=-3$ :: 不能忽略分母。$-\frac30$ 沒有定義。
 - [x] 切線是鉛直的，$\frac{dy}{dx}$ 不存在 :: 對。這時可以反過來把 $x$ 看成 $y$ 的函數，$\frac{dx}{dy}=-\frac{F_y}{F_x}=0$。
 :::
@@ -401,7 +401,7 @@ $$x=x_0+t\cos\theta,\qquad y=y_0+t\sin\theta$$
 
 站在 $L$ 上立一片鉛直的平面，它把曲面切出一條曲線 $C$。$C$ 在 $P$ 上方的切線斜率，就是往 $\mathbf u$ 方向走的坡度。
 
-$L$ 上的點 $Q$ 和 $P$ 的距離是 $\sqrt{(t\cos\theta)^2+(t\sin\theta)^2}=\lvert t\rvert$，所以 $t$ 剛好就是走的距離。割線斜率是「高度差除以 $t$」，令 $t\to0$ 就得到定義。
+$L$ 上的點 $Q$ 和 $P$ 的距離是 $\sqrt{(t\cos\theta)^2+(t\sin\theta)^2}=\lvert t\rvert$，所以 $\lvert t\rvert$ 剛好就是走的距離，$t$ 的正負表示往 $\mathbf u$ 走或往反方向走。割線斜率是「高度差除以 $t$」，令 $t\to0$ 就得到定義。
 
 :::definition 13.8（方向導數 Directional derivative）
 設 $f$ 是 $x$、$y$ 的函數，$\mathbf u=\cos\theta\,\mathbf i+\sin\theta\,\mathbf j$ 是**單位向量**。$f$ 沿 $\mathbf u$ 的方向導數是
@@ -422,11 +422,11 @@ $$g'(t)=f_x(x,y)\cos\theta+f_y(x,y)\sin\theta$$
 令 $t=0$，右邊是 $f_x(x_0,y_0)\cos\theta+f_y(x_0,y_0)\sin\theta$。另一方面，$g'(0)=\lim_{t\to0}\frac{g(t)-g(0)}t$ 正是定義 13.8。兩者相等。
 :::
 
-**偏導數是特例。** $\theta=0$ 時 $\mathbf u=\mathbf i$，$D_{\mathbf i}f=f_x$。$\theta=\frac\pi2$ 時 $\mathbf u=\mathbf j$，$D_{\mathbf j}f=f_y$。每一點都有無限多個方向導數，但只要知道 $f_x$ 和 $f_y$ 這兩個，其他全部算得出來。
+**偏導數是特例。** $\theta=0$ 時 $\mathbf u=\mathbf i$，$D_{\mathbf i}f=f_x$。$\theta=\frac\pi2$ 時 $\mathbf u=\mathbf j$，$D_{\mathbf j}f=f_y$。在 $f$ **可微**的點，方向導數有無限多個，但只要知道 $f_x$ 和 $f_y$ 這兩個，其他全部算得出來。
 
 **條件少了會怎樣。**
 
-- **$\mathbf u$ 不是單位向量**：$t$ 不再是距離。用 $2\mathbf u$ 代進公式，答案變成兩倍，可是山坡沒有變陡，只是你把「走兩公尺」當成「走一公尺」。
+- **$\mathbf u$ 不是單位向量**：$\lvert t\rvert$ 不再是距離。用 $2\mathbf u$ 代進公式，答案變成兩倍，可是山坡沒有變陡，只是你把「走兩公尺」當成「走一公尺」。
 - **$f$ 不可微**：公式可能錯。$f(x,y)=\frac{x^2y}{x^2+y^2}$、$f(0,0)=0$，在原點用定義算得 $D_{\mathbf u}f=\cos^2\theta\sin\theta$，可是 $f_x=f_y=0$，公式給 $0$。
 
 :::warn 給的方向不是單位向量時，先除以長度
@@ -439,7 +439,7 @@ $$g'(t)=f_x(x,y)\cos\theta+f_y(x,y)\sin\theta$$
 | 從 $P$ 往 $Q$ | 先算 $\overrightarrow{PQ}=Q-P$，再除以長度 |
 :::
 
-:::predict $f$ 在 $P$ 的偏導數是 $f_x=3$、$f_y=4$。方向導數最大可以到多少？往哪個方向？
+:::predict $f$ 在 $P$ 可微，偏導數是 $f_x=3$、$f_y=4$。方向導數最大可以到多少？往哪個方向？
 最大是 $5$，不是 $4$ 也不是 $7$。方向是 $\left\langle\frac35,\frac45\right\rangle$：$3\cdot\frac35+4\cdot\frac45=\frac{25}5=5$。
 
 $5=\sqrt{3^2+4^2}$ 剛好是向量 $\langle3,4\rangle$ 的長度，方向也剛好是它自己。下面會看到這不是巧合。
@@ -506,7 +506,7 @@ $$\begin{aligned}&f\approx4-1.010025-\tfrac14(4.03471)\approx1.98130\\&\frac{1.9
 :::
 
 :::quiz 13.6 計算
-$f_x(P)=2$、$f_y(P)=1$。沿 $\mathbf v=\langle4,3\rangle$ 方向的方向導數是多少？
+$f$ 在 $P$ 可微，$f_x(P)=2$、$f_y(P)=1$。沿 $\mathbf v=\langle4,3\rangle$ 方向的方向導數是多少？
 - [ ] $11$ :: 這是 $2\cdot4+1\cdot3$，沒有除以 $\lVert\mathbf v\rVert=5$。
 - [x] $\frac{11}5$ :: 對。$\mathbf u=\left\langle\frac45,\frac35\right\rangle$，$2\cdot\frac45+1\cdot\frac35=\frac{11}5$。
 - [ ] $3$ :: 這是 $f_x+f_y$，完全沒用到方向。
@@ -672,7 +672,7 @@ $f(x,y)=x^2+3y^2$ 在 $(1,1)$，沿哪個方向**減少**最快？
 :::
 
 :::quiz 13.6 觀念
-$\nabla f(P)=\langle5,-12\rangle$。下列哪個數**不可能**是 $f$ 在 $P$ 的某個方向導數？
+$f$ 在 $P$ 可微，$\nabla f(P)=\langle5,-12\rangle$。下列哪個數**不可能**是 $f$ 在 $P$ 的某個方向導數？
 - [ ] $-13$ :: 可能。沿 $-\nabla f$ 就是 $-13$。
 - [ ] $0$ :: 可能。沿著和 $\nabla f$ 垂直的方向，例如 $\frac{\langle12,5\rangle}{13}$。
 - [ ] $12$ :: 可能。沿 $-\mathbf j$ 就是 $12$。
@@ -693,7 +693,7 @@ $\mathbf r'(t)$ 是等高線的切向量，內積是 $0$，所以垂直。
 
 直覺也很簡單：沿等高線走，高度不變，方向導數是 $0$，所以 $\cos\phi=0$，$\phi=90^\circ$。
 
-**$\nabla f\ne\mathbf 0$ 的作用。** 它保證附近的等高線是一條光滑曲線，有明確的切線。$\nabla f=\mathbf 0$ 時等高線可能縮成一點（山頂），也可能交叉（鞍點），連切線都說不清楚，也就沒有「垂直」可言。
+**$\nabla f\ne\mathbf 0$ 的作用。** 如果 $f$ 在附近有連續的一階偏導數，它保證附近的等高線是一條光滑曲線，有明確的切線（這是隱函數定理）。$\nabla f=\mathbf 0$ 時等高線可能縮成一點（山頂），也可能交叉（鞍點），連切線都說不清楚，也就沒有「垂直」可言。
 
 :::widget gradient_ascent 拖動點，看梯度怎麼垂直等高線
 在圖上拖點 $P$。綠箭頭是 $\nabla f$ 的方向，黑色虛線是等高線的切線，兩者永遠垂直。按「沿 ∇f 走」畫出最陡上升路徑，它每一步都垂直穿過等高線。在「溫度」和「馬鞍」按「放到 (0, 0)」，看梯度是 $\mathbf 0$ 時發生什麼事。
@@ -1410,7 +1410,7 @@ $f(x,y)=xy$。在 $(2,1)$ 沿 $\mathbf v=\langle3,4\rangle$ 方向的方向導�
 - $F_y=0$、$F_x\ne0$ 代表什麼？ :: 切線鉛直，$\frac{dy}{dx}$ 不存在。
 - $\frac{\partial z}{\partial y}$（$F(x,y,z)=0$） :: $-\frac{F_y}{F_z}$，分母是要解的變數。
 - 方向導數 directional derivative :: 沿單位向量 $\mathbf u$ 走，$f$ 每單位距離的變化率。
-- 為什麼 $\mathbf u$ 要是單位向量？ :: 這樣 $t$ 才等於走的距離，否則答案會放大。
+- 為什麼 $\mathbf u$ 要是單位向量？ :: 這樣 $\lvert t\rvert$ 才等於走的距離。否則答案會多乘一個向量長度。
 - 梯度 gradient $\nabla f$ :: 向量 $\langle f_x,f_y\rangle$，畫在 $xy$ 平面上。
 - 方向導數的內積公式 :: $D_{\mathbf u}f=\nabla f\cdot\mathbf u=\lVert\nabla f\rVert\cos\phi$
 - 增加最快的方向與變化率 :: 方向 $\nabla f$，變化率 $\lVert\nabla f\rVert$。

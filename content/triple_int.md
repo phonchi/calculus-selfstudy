@@ -143,7 +143,7 @@ $$\text{曲面面積}=\iint_R dS=\iint_R\sqrt{1+[f_x(x,y)]^2+[f_y(x,y)]^2}\;dA$$
 
 **合起來**
 
-- $S=\left[x\sqrt{2+4x^2}+\ln\left(\sqrt2x+\sqrt{1+2x^2}\right)-\frac{(2+4x^2)^{3/2}}6\right]_0^1$ :: 第一項減第二項。
+- $\begin{aligned}S=\Big[&x\sqrt{2+4x^2}+\ln\left(\sqrt2x+\sqrt{1+2x^2}\right)\\&-\tfrac16(2+4x^2)^{3/2}\Big]_0^1\end{aligned}$ :: 第一項減第二項。
 - 上限 $x=1$：$\sqrt6+\ln(\sqrt2+\sqrt3)-\sqrt6$ :: $6^{3/2}=6\sqrt6$，除以 $6$ 剩 $\sqrt6$，兩個 $\sqrt6$ 抵消。
 - 下限 $x=0$：$0+\ln1-\frac{2\sqrt2}6=-\frac{\sqrt2}3$ :: $2^{3/2}=2\sqrt2$。下限不是 $0$，要減掉。
 - $S=\ln(\sqrt2+\sqrt3)+\frac{\sqrt2}3\approx1.618$ :: 減去負數變成加。
@@ -333,7 +333,7 @@ $$\iiint_Q f(x,y,z)\,dV=\int_a^b\int_{h_1(x)}^{h_2(x)}\int_{g_1(x,y)}^{g_2(x,y)}
 :::
 
 :::warn 交換次序不是交換積分符號
-$dz\,dy\,dx$ 改成 $dy\,dz\,dx$ 時，不能只把兩個積分符號對調。每一層的上下限都要從立體重新讀。只有當 $Q$ 是長方體，三層都是常數時，才可以直接對調。
+$dz\,dy\,dx$ 改成 $dy\,dz\,dx$ 時，不能只把兩個積分符號對調。每一層的上下限都要從立體重新讀。相鄰兩層可以直接對調，條件是這兩層的上下限**互不依賴對方**。$Q$ 是長方體時三層都是常數，怎麼換都行。
 :::
 
 :::example ch14/14.6/1 三層依序積分
@@ -459,7 +459,7 @@ c. 下方是拋物面 $z=x^2+y^2$，上方是球面 $x^2+y^2+z^2=6$。
 - $V=\int_{-\sqrt2}^{\sqrt2}\int_{-\sqrt{2-x^2}}^{\sqrt{2-x^2}}\int_{x^2+y^2}^{\sqrt{6-x^2-y^2}}dz\,dy\,dx$ :: 中層是半徑 $\sqrt2$ 的圓。
 
 == 怎麼看投影
-三題找影子的方法不同：
+這些立體找影子的方法不同：
 
 | 小題 | 影子的邊緣來自 |
 |---|---|
@@ -595,10 +595,14 @@ $$\Delta V\approx r\,\Delta r\,\Delta\theta\,\Delta z,\qquad dV=r\,dz\,dr\,d\the
 3. 看紅色虛線，那是漏掉 $r$ 的結果。它是水平線，不管切多細都不會變對，只有在 $r\approx1$ 附近碰巧接近。
 :::
 
-若 $Q$ 在曲面 $z=h_1(x,y)$ 與 $z=h_2(x,y)$ 之間，投影 $R$ 用極座標寫成 $\theta_1\le\theta\le\theta_2$、$g_1(\theta)\le r\le g_2(\theta)$，則
+公式怎麼來？設 $f$ 在 $Q$ 上連續，$Q$ 在曲面 $z=h_1(x,y)$ 與 $z=h_2(x,y)$ 之間，投影是 $R$。先沿 $z$ 積分，剩下 $R$ 上的二重積分：
+$$\iiint_Qf(x,y,z)\,dV=\iint_R\left[\int_{h_1(x,y)}^{h_2(x,y)}f(x,y,z)\,dz\right]dA$$
+外面這個二重積分，用 14.3 節的方法換成極座標，$dA=r\,dr\,d\theta$。如果 $R$ 寫成 $\theta_1\le\theta\le\theta_2$、$g_1(\theta)\le r\le g_2(\theta)$，就得到
 $$\iiint_Q f(x,y,z)\,dV=\int_{\theta_1}^{\theta_2}\int_{g_1(\theta)}^{g_2(\theta)}\int_{h_1(r\cos\theta,\,r\sin\theta)}^{h_2(r\cos\theta,\,r\sin\theta)}f(r\cos\theta,r\sin\theta,z)\;r\,dz\,dr\,d\theta$$
 
 要改寫的地方有三個：被積函數、三層上下限、$dV$。少改一個就錯。
+
+如果 $R$ 比較適合先固定 $r$，寫成 $r_1\le r\le r_2$、$k_1(r)\le\theta\le k_2(r)$，次序就是 $dz\,d\theta\,dr$，一樣要乘 $r$。
 
 次序可以更換。每積一層，圖形就多一個維度。以 $dr\,d\theta\,dz$ 為例，$r$ 先走，一個點掃成一條徑向線段；$\theta$ 再走，線段掃成扇形；最後 $z$ 走，扇形往上堆成一塊楔形。
 
@@ -690,8 +694,10 @@ $$\Delta V\approx(\Delta\rho)(\rho\,\Delta\phi)(\rho\sin\phi\,\Delta\theta)=\rho
 4. 把 $\rho$ 加倍。因子變成 $4$ 倍，因為有兩個邊都和 $\rho$ 成正比。
 :::
 
-$f$ 在 $Q$ 上連續時：
-$$\iiint_Q f\,dV=\int_{\theta_1}^{\theta_2}\int_{\phi_1}^{\phi_2}\int_{\rho_1}^{\rho_2}f(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi)\;\rho^2\sin\phi\,d\rho\,d\phi\,d\theta$$
+接下來和前面一樣：把 $Q$ 切成許多球座標小塊，只留完全在 $Q$ 裡面的，在每一塊取一點 $P_i$，加起來再讓小塊縮小，取極限：
+$$\iiint_Qf\,dV=\lim_{\lVert\Delta\rVert\to0}\sum_{i=1}^nf(P_i)\,\rho_i^2\sin\phi_i\,\Delta\rho_i\,\Delta\phi_i\,\Delta\theta_i$$
+$f$ 在 $Q$ 上連續，而且 $\theta_2-\theta_1\le2\pi$（不要繞超過一圈，重複計算）時：
+$$\begin{aligned}&\iiint_Q f\,dV=\int_{\theta_1}^{\theta_2}\int_{\phi_1}^{\phi_2}\int_{\rho_1}^{\rho_2}\\&\quad f(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi)\;\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\end{aligned}$$
 上下限不一定都是常數。例如平面 $z=2$ 是 $\rho\cos\phi=2$，寫成 $\rho=\frac2{\cos\phi}$。
 
 :::predict 描述整個球，為什麼 $\phi$ 只到 $\pi$，不是 $2\pi$？
@@ -867,7 +873,7 @@ $$\iint_R f(x,y)\,dx\,dy=\iint_S f(g(u,v),h(u,v))\left\lvert\frac{\partial(x,y)}
 條件少了會怎樣：
 
 - **一對一。** 如果 $S$ 的兩塊蓋到 $R$ 的同一塊，面積會重複計算。極座標讓 $\theta$ 走 $4\pi$ 就是這種錯。
-- **Jacobian 不為 $0$。** 等於 $0$ 表示小格被壓扁成線段。只在邊界上為 $0$ 不影響積分，例如極座標的 $r=0$。
+- **Jacobian 不為 $0$。** 等於 $0$ 表示在那一點附近的線性近似，把小格壓扁成線段或一點，面積倍率的說法就失效了。只在邊界上為 $0$ 不影響積分，例如極座標的 $r=0$。
 - **絕對值。** $du\,dv$ 和 $dx\,dy$ 都是正的面積，倍率也必須是正的。單變數不必取絕對值，是因為 $g'\lt0$ 時上下限會跟著顛倒，把負號抵消。
 
 :::strategy 換變數的流程

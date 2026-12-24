@@ -480,7 +480,7 @@ $$\sqrt{\left(\frac{\Delta x}{\Delta t}\right)^2+\left(\frac{\Delta y}{\Delta t}
 加總取極限，結果相同。
 :::
 
-看成運動：根號裡是速率，速率乘時間再加總就是走過的距離。所以**曲線重複描兩次，積分就算出兩倍**。定理要求「不和自己相交」，就是為了讓距離等於曲線的長度。只在幾個點交叉不會影響積分的值；整段重描才會。
+看成運動：根號裡是速率的平方，開根號得到速率，速率乘時間再加總就是走過的距離。所以**曲線重複描兩次，積分就算出兩倍**。定理要求「不和自己相交」，就是為了讓距離等於曲線的長度。只在幾個點交叉不會影響積分的值；整段重描才會。
 
 :::widget polar_arc 用折線逼近弧長
 1. 選外擺線，增加折線段數。折線總長一直小於 $40$，而且越來越接近。
@@ -1142,6 +1142,7 @@ $$A=\frac12\int_\alpha^\beta[f(\theta)]^2\,d\theta=\frac12\int_\alpha^\beta r^2\
 1. 聯立 $f(\theta)=g(\theta)$。
 2. 把其中一條改寫成同一條曲線的另一種式子再聯立一次，也就是解 $f(\theta)=-g(\theta+\pi)$。
 3. 檢查極點：$f(\theta)=0$ 和 $g(\theta)=0$ 是不是各自有解。角度不同也算交點。
+   （第 1、2 步適用於 $f$、$g$ 都以 $2\pi$ 為週期的曲線，本頁例題都是。螺線這種不重複的曲線，角度差 $2\pi$ 的其他倍數也要試。）
 4. **畫圖核對個數。**
 :::
 
@@ -1180,7 +1181,7 @@ $$A=\frac12\int_\alpha^\beta[f(\theta)]^2\,d\theta=\frac12\int_\alpha^\beta r^2\
 
 == 驗算與錯法
 **換方法驗算。** 心臟線的總面積是 $\frac12\int_0^{2\pi}(2-2\cos\theta)^2\,d\theta=6\pi$。扣掉在圓外面的部分。上半的這部分是
-$$\begin{aligned}\frac12\int_0^{2\pi/3}(2-2\cos\theta)^2d\theta-\frac12\int_{\pi/2}^{2\pi/3}36\cos^2\theta\,d\theta&=\left(2\pi-\frac{9\sqrt3}4\right)-\left(\frac{3\pi}2-\frac{9\sqrt3}4\right)\\&=\frac\pi2\end{aligned}$$
+$$\begin{aligned}&\frac12\int_0^{2\pi/3}(2-2\cos\theta)^2d\theta-\frac12\int_{\pi/2}^{2\pi/3}36\cos^2\theta\,d\theta\\&=\left(2\pi-\frac{9\sqrt3}4\right)-\left(\frac{3\pi}2-\frac{9\sqrt3}4\right)\\&=\frac\pi2\end{aligned}$$
 兩半合計 $\pi$，$6\pi-\pi=5\pi$，相同。
 
 **常見錯法一。** 圓的那一段從 $\theta=0$ 開始積。$0\le\theta\le\frac\pi2$ 時 $-6\cos\theta\le0$，畫的是圓的**下半部**，光是上半的算式就多出 $\frac{9\pi}2$。
@@ -1550,7 +1551,7 @@ $t$ 在根號裡，所以 $t\ge0$。
 
 == 驗算與錯法
 **逐段驗算。** 上半平面：$0\le\theta\le\frac\pi2$ 兩條都在，$\frac\pi2\le\theta\le\pi$ 只有心臟線。
-$$\begin{aligned}\frac12\int_0^{\pi/2}a^2(1+2\cos\theta)\,d\theta+\frac12\int_{\pi/2}^\pi a^2(1+\cos\theta)^2\,d\theta&=a^2\left(\frac\pi4+1\right)+a^2\left(\frac{3\pi}8-1\right)\\&=\frac{5\pi a^2}8\end{aligned}$$
+$$\begin{aligned}&\frac12\int_0^{\pi/2}a^2(1+2\cos\theta)\,d\theta+\frac12\int_{\pi/2}^\pi a^2(1+\cos\theta)^2\,d\theta\\&=a^2\left(\frac\pi4+1\right)+a^2\left(\frac{3\pi}8-1\right)\\&=\frac{5\pi a^2}8\end{aligned}$$
 乘 $2$ 得 $\frac{5\pi a^2}4$，相同。第一個積分用了 $(1+\cos\theta)^2-\cos^2\theta=1+2\cos\theta$。
 
 **常見錯法。** 一律從 $0$ 到 $2\pi$：$\frac12\int_0^{2\pi}\left[a^2(1+\cos\theta)^2-a^2\cos^2\theta\right]d\theta=\pi a^2$。圓被掃了兩次，多扣了一個 $\frac{\pi a^2}4$。

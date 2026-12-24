@@ -151,7 +151,7 @@ $$\mathbf r_u\times\mathbf r_v=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\[2p
 是一個法向量，偏導數都在 $(u_0,v_0)$ 取值。
 :::
 
-**平滑**（smooth）的意思是 $D$ 內每一點的 $\mathbf r_u\times\mathbf r_v$ 都不是 $\mathbf 0$。直觀上，曲面沒有尖角或摺痕，處處有切平面。球面、橢球面、拋物面都平滑。圓錐不平滑，頂點是尖的。
+**平滑**（smooth）有兩個條件：$x$、$y$、$z$ 對 $u$、$v$ 的一階偏導數都連續，而且 $D$ 內每一點的 $\mathbf r_u\times\mathbf r_v$ 都不是 $\mathbf 0$。直觀上，曲面沒有尖角或摺痕，處處有切平面。球面、橢球面、拋物面都平滑。圓錐不平滑，頂點是尖的。
 
 :::note 記號提醒
 $\mathbf r_u\times\mathbf r_v$ 的長度通常不是 $1$。從 15.6 節開始，粗體 $\mathbf N$ 專指**單位**法向量。另外，斜體的 $N$ 是向量場 $\mathbf F=M\,\mathbf i+N\,\mathbf j+P\,\mathbf k$ 的第二個分量，是純量函數。三個東西長得像，看粗體與上下文分辨。
@@ -327,7 +327,7 @@ $\mathbf r(u,v)=\langle u,v,uv\rangle$ 在 $(u,v)=(2,3)$ 的一個法向量是�
 
 設 $S$ 是 $z=g(x,y)$，$R$ 是它在 $xy$ 平面的投影。把 $R$ 切成小方格，曲面跟著切成小塊，在每塊取一點的 $f$ 值，乘上那塊的面積：
 $$\iint_Sf(x,y,z)\,dS=\lim_{\lVert\Delta\rVert\to0}\sum_{i=1}^nf(x_i,y_i,z_i)\,\Delta S_i$$
-這叫 $f$ 在 $S$ 上的**曲面積分**（也叫第一類曲面積分）。小塊面積 $\Delta S_i\approx\sqrt{1+g_x^2+g_y^2}\,\Delta A_i$，所以它可以變成二重積分。
+這個極限存在時，叫 $f$ 在 $S$ 上的**曲面積分**（也叫第一類曲面積分）。小塊面積 $\Delta S_i\approx\sqrt{1+g_x^2+g_y^2}\,\Delta A_i$，所以它可以變成二重積分。
 
 :::theorem 15.10（曲面積分的計算 Evaluating a surface integral）
 設 $S$ 的方程式是 $z=g(x,y)$，$R$ 是它在 $xy$ 平面的投影。若 $g$、$g_x$、$g_y$ 在 $R$ 上連續，$f$ 在 $S$ 上連續，則
@@ -422,9 +422,9 @@ $$\iint_Sf\,dS=\iint_Df(\mathbf r(u,v))\,\lVert\mathbf r_u\times\mathbf r_v\rVer
 
 ### 曲面的方向：先選哪一側
 
-通量要問「從哪一側穿到哪一側」，所以曲面要先選定一側。做法是在每一點選一個單位法向量 $\mathbf N$，而且沿著曲面移動時連續變化。
+通量要問「從哪一側穿到哪一側」，所以曲面要先選定一側。做法是在每一點（邊界上的點除外）選一個單位法向量 $\mathbf N$，而且沿著曲面移動時連續變化。
 
-**可定向**（orientable）：做得到這件事的曲面。選好 $\mathbf N$ 之後，稱為**有向曲面**（oriented surface）。每個可定向曲面都有兩種選法，互差一個負號。球面、拋物面、橢球面、平面都可定向。
+**可定向**（orientable）：做得到這件事的曲面。選好 $\mathbf N$ 之後，稱為**有向曲面**（oriented surface）。連成一片的可定向曲面有兩種選法，互差一個負號。球面、拋物面、橢球面、平面都可定向。
 
 不是每張面都有兩側。
 
@@ -602,7 +602,7 @@ $\mathbf F=\langle x,y,z\rangle$，$S$ 是半徑 $3$ 的球面，朝外。最快
 - [ ] $\mathbf F\cdot\mathbf N=1$，答案 $36\pi$ :: $\mathbf N=\frac{\mathbf r}3$，$\mathbf F\cdot\mathbf N=\frac{9}{3}=3$，不是 $1$。
 - [ ] $\mathbf F\cdot\mathbf N=9$，答案 $324\pi$ :: 忘了把 $\mathbf N$ 除以長度 $3$。
 - [x] $\mathbf F\cdot\mathbf N=3$，答案 $108\pi$ :: 對。常數 $3$ 乘上球面積 $36\pi$。
-- [ ] 球面對稱，答案 $0$ :: 等速流才會進出抵消。這個場處處朝外，全部都是流出。
+- [ ] 球面對稱，答案 $0$ :: 球面對稱不代表流進和流出會抵消。這個場在球面上處處朝外，全部都是流出。
 :::
 
 ## 散度定理 {#s157 15.7}
@@ -1144,7 +1144,7 @@ $S$ 是整個球面，朝外。$\displaystyle\iint_S(\operatorname{curl}\mathbf 
 
 :::strategy 曲面積分
 1. 是 $\iint_Sf\,dS$ 嗎？沒有定理可用，寫參數式，乘 $\lVert\mathbf r_u\times\mathbf r_v\rVert$。
-2. 是 $\iint_S\mathbf F\cdot\mathbf N\,dS$，$S$ 封閉，裡面沒有奇異點：散度定理。
+2. 是 $\iint_S\mathbf F\cdot\mathbf N\,dS$，$S$ 封閉、朝外，場在整個立體上有連續的一階偏導數（沒有奇異點）：散度定理。
 3. $S$ 差一片就封閉：補上那一片，用散度定理，再扣掉。
 4. 被積的是 $\operatorname{curl}\mathbf F$：斯托克斯定理，換成線積分或換一張平的面。
 5. $\mathbf F\cdot\mathbf N$ 是常數：乘上面積。
@@ -1183,7 +1183,7 @@ $\mathbf F=\langle x,y,z\rangle$，$S$ 是半徑 $1$、高 $2$ 的圓柱**側面
 
 ## 考古題練習 {#exams}
 
-網站收錄的公開考卷沒有考過 15.5–15.8，所以這裡沒有考古題。想檢查自己會不會，把下面這些講義例題蓋住答案重做一次，每一類至少一題。
+想檢查自己會不會，把下面這些講義例題蓋住答案重做一次，每一類至少一題。
 
 | 要會的事 | 回去做 |
 |---|---|
@@ -1210,7 +1210,7 @@ $\mathbf F=\langle x,y,z\rangle$，$S$ 是半徑 $1$、高 $2$ 的圓柱**側面
 | 圖形的通量，朝上 | $\displaystyle\iint_R\mathbf F\cdot\langle-g_x,-g_y,1\rangle\,dA$ | 沒有根號 |
 | 圖形的通量，朝下 | $\displaystyle\iint_R\mathbf F\cdot\langle g_x,g_y,-1\rangle\,dA$ | $z$ 換成 $g(x,y)$ |
 | 參數曲面的通量 | $\displaystyle\pm\iint_D\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,dA$ | 代點檢查方向 |
-| 封閉曲面的通量 | $\displaystyle\iiint_Q\operatorname{div}\mathbf F\,dV$ | 朝外、裡面沒有奇異點 |
+| 封閉曲面的通量 | $\displaystyle\iiint_Q\operatorname{div}\mathbf F\,dV$ | 朝外；整個立體上一階偏導數連續 |
 | 少一片的曲面 | 補上，散度定理，扣掉 | 補的面也朝外 |
 | 空間封閉曲線 | $\displaystyle\iint_S(\operatorname{curl}\mathbf F)\cdot\mathbf N\,dS$ | 右手定則 |
 | 包住原點的 $\frac{\mathbf r}{\lVert\mathbf r\rVert^3}$ | 通量 $4\pi$ | 不包住就是 $0$ |
@@ -1230,7 +1230,7 @@ $\mathbf F=\langle x,y,z\rangle$，$S$ 是半徑 $1$、高 $2$ 的圓柱**側面
 - 參數曲面 parametric surface :: 用兩個參數 $u$、$v$ 描出的曲面 $\mathbf r(u,v)$
 - $\mathbf r_u$ 是什麼？ :: $v$ 固定時那條格線的切向量
 - $\mathbf r_u\times\mathbf r_v$ :: 曲面的法向量，長度是面積放大倍率
-- 平滑曲面 smooth surface :: 處處 $\mathbf r_u\times\mathbf r_v\ne\mathbf 0$
+- 平滑曲面 smooth surface :: 一階偏導數連續，而且處處 $\mathbf r_u\times\mathbf r_v\ne\mathbf 0$
 - $dS$ 和 $dA$ :: $dS=\lVert\mathbf r_u\times\mathbf r_v\rVert\,dA$，彎的對平的
 - 圖形 $z=g(x,y)$ 的 $dS$ :: $\sqrt{1+g_x^2+g_y^2}\,dA$
 - 球面的 $dS$ :: $a^2\sin\phi\,d\phi\,d\theta$
@@ -1241,7 +1241,7 @@ $\mathbf F=\langle x,y,z\rangle$，$S$ 是半徑 $1$、高 $2$ 的圓柱**側面
 - $\mathbf N\,dS$ 朝上 :: $\langle-g_x,-g_y,1\rangle\,dA$，根號已抵消
 - 封閉曲面的 $\mathbf N$ :: 習慣朝外，正的通量是淨流出
 - 散度定理 Divergence Theorem :: $\iint_S\mathbf F\cdot\mathbf N\,dS=\iiint_Q\operatorname{div}\mathbf F\,dV$
-- 散度定理的條件 :: 封閉、朝外、裡面沒有奇異點
+- 散度定理的條件 :: 曲面封閉、朝外；場在整個立體上有連續的一階偏導數
 - 曲面沒有底怎麼辦？ :: 補一片朝外的面，算完再扣掉
 - 高斯定律 Gauss's Law :: 包住電荷 $q$ 的通量都是 $4\pi kq$
 - 斯托克斯定理 Stokes's Theorem :: $\int_C\mathbf F\cdot d\mathbf r=\iint_S(\operatorname{curl}\mathbf F)\cdot\mathbf N\,dS$

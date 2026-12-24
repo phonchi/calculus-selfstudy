@@ -986,7 +986,7 @@ CG.choice(I+'c',Object.keys(F).map(t=>[t,t]),t=>{k=t;draw()})(0);CG.slider(I+'c'
 <div class="viz-cap"><p>左圖是加進去的每一項 $a_n$，右圖是加起來的 $S_n$。</p>
 <ol>
 <li>選 $\sum\frac1n$，把 $N$ 一路拉到最大。$a_n$ 早就貼近 $0$，$S_N$ 卻沒有停下來。看「再加 $N$ 項會多多少」那一格，它永遠不小於 $0.5$。</li>
-<li>選 $\sum\frac1{n^2}$ 比較。同樣那一格很快變成 $0$。</li>
+<li>選 $\sum\frac1{n^2}$ 比較。同樣那一格很快趨近 $0$，畫面顯示 $0$ 是四捨五入的結果。</li>
 <li>選 $\sum\frac n{n+1}$。通項不趨近 $0$，部分和幾乎是一條直線往上。</li>
 </ol>
 </div></div><div class="example" id="ex-ch9_2025-9_2-1"><div class="ex-head"><span class="ex-tag past">講義例題 1（2025 春）</span><h4>用定義判斷三個級數</h4><span class="ex-src">§9.2・<a href="https://phonchi.github.io/nsysu-calculus2-2025/static_files/presentations/Calculus_Chapter9.pdf#page=32" target="_blank" rel="noopener">講義 p.32</a></span></div><div class="ex-q"><p>判斷級數收斂或發散。</p>
@@ -1147,7 +1147,7 @@ $|r|\lt1$ 時 $r^n\to0$，$S_n\to\frac a{1-r}$。$|r|\gt1$ 時 $|r^n|\to\infty$�
 </div><ul>
 <li><strong>兩個都要收斂才能拆。</strong> $\sum\left(\frac1n-\frac1{n+1}\right)=1$，拆開後兩個都發散。</li>
 <li><strong>一個收斂、一個發散，相加一定發散。</strong> 如果和收斂，減掉收斂的那個，另一個也要收斂，矛盾。</li>
-<li><strong>沒有乘法。</strong> $\sum a_nb_n$ 不等於 $AB$。</li>
+<li><strong>沒有乘法。</strong> $\sum a_nb_n$ 一般不等於 $AB$。</li>
 </ul>
 <h3>第 $n$ 項檢定：只能用來判斷發散</h3>
 <div class="thm-box"><div class="thm-label">定理 9.8（收斂級數第 $n$ 項的極限 Limit of the $n$th term of a convergent series）</div><p>如果 $\sum_{n=1}^\infty a_n$ 收斂，那麼 $\lim_{n\to\infty}a_n=0$。</p>
@@ -1396,7 +1396,7 @@ $p\gt1$：$b^{1-p}\to0$，積分是 $\frac1{p-1}$，收斂。$p\lt1$：$b^{1-p}\
 <div class="math">$$\int_{N+1}^\infty f(x)\,dx\le R_N\le\int_N^\infty f(x)\,dx$$</div></p>
 <p>以 $\sum\frac1{n^2}$、$N=10$ 為例，$S_{10}=1.549768$。
 <div class="math">$$\frac1{11}\le R_{10}\le\frac1{10}$$</div>
-所以 $1.6407\le S\le1.6498$。真正的和是 $\frac{\pi^2}6=1.6449$，在中間。</p>
+所以 $1.6406\le S\le1.6498$（下界往下取、上界往上取）。真正的和是 $\frac{\pi^2}6=1.6449$，在中間。</p>
 <p>反過來問：想讓誤差小於 $0.001$ 要加幾項？要 $\frac1N\le0.001$，取 $N=1000$。加減乘很便宜，但是收斂慢的級數真的要加很多項。</p>
 </div></details><div class="quiz-box" id="quiz7"><div class="quiz-label">QUIZ 7・條件</div><div class="quiz-q"><p>想對 $\sum\frac{2+\sin n}{n^2}$ 直接用積分檢定，取 $f(x)=\frac{2+\sin x}{x^2}$。最先要懷疑哪個條件？</p>
 </div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(A)</span><span class="opt-text">正的</span></button><template>$2+\sin x\ge1$，一定是正的。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(B)</span><span class="opt-text">連續</span></button><template>$x\ge1$ 時分母不為 $0$，連續。</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(C)</span><span class="opt-text">遞減</span></button><template>對。$\sin x$ 會起伏，遞減不能只憑分母判斷，要另外檢查。這題用 $\frac{2+\sin n}{n^2}\le\frac3{n^2}$ 比較，立刻得到收斂。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(D)</span><span class="opt-text">$a_n=f(n)$</span></button><template>這是取 $f$ 的方式，已經成立。</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz8"><div class="quiz-label">QUIZ 8・p 級數</div><div class="quiz-q"><p>下列哪一個收斂？</p>
@@ -1463,7 +1463,7 @@ $p\gt1$：$b^{1-p}\to0$，積分是 $\frac1{p-1}$，收斂。$p\lt1$：$b^{1-p}\
 <td><strong>不知道</strong></td>
 </tr>
 </tbody>
-</table></div><p>而且項必須是正的。$-n\le\frac1{n^2}$ 對所有 $n$ 成立，但 $\sum(-n)$ 當然發散。</p>
+</table></div><p>而且項不能是負的（可以是 $0$）。$-n\le\frac1{n^2}$ 對所有 $n$ 成立，但 $\sum(-n)$ 當然發散。</p>
 </div><p>不等式只要從某一項以後成立就夠了，前面有限項不影響收斂。</p>
 <details class="reveal predict"><summary><span class="rv-tag">先猜猜看</span><span class="rv-t">$\sum\frac1{2+3^n}$ 像哪個會判斷的級數？你猜收斂還是發散？</span><span class="rv-hint">先想好答案再打開</span></summary><div class="rv-body"><p>$n$ 大時 $2$ 不重要，它像 $\sum\frac1{3^n}$，公比 $\frac13$ 的幾何級數，所以猜收斂。要證明收斂，得找一個比它<strong>大</strong>的收斂級數。$\frac1{3^n}$ 剛好比較大。</p>
 </div></details><div class="example" id="ex-ch9_2025-9_4-1"><div class="ex-head"><span class="ex-tag past">講義例題 1（2025 春）</span><h4>和幾何級數比</h4><span class="ex-src">§9.4・<a href="https://phonchi.github.io/nsysu-calculus2-2025/static_files/presentations/Calculus_Chapter9.pdf#page=55" target="_blank" rel="noopener">講義 p.55</a></span></div><div class="ex-q"><p>判斷 $\displaystyle \sum_{n=1}^\infty\frac1{2+3^n}$ 收斂或發散。</p>
@@ -1544,7 +1544,7 @@ $p\gt1$：$b^{1-p}\to0$，積分是 $\frac1{p-1}$，收斂。$p\lt1$：$b^{1-p}\
 $L$ 是<strong>有限的正數</strong>。那麼 $\sum a_n$ 和 $\sum b_n$ 同時收斂，或同時發散。</p>
 </div><div class="thm-box proof"><div class="thm-label">證明 為什麼</div><p>$L\gt0$，所以 $n$ 夠大以後比值在 $\frac L2$ 和 $\frac{3L}2$ 之間：
 <div class="math">$$\frac L2b_n\lt a_n\lt\frac{3L}2b_n$$</div>
-$a_n$ 被 $b_n$ 的兩個常數倍夾住。乘上常數不改變收斂或發散，用兩次直接比較就得到結論。</p>
+$a_n$ 被 $b_n$ 的兩個常數倍夾住。乘上不是 $0$ 的常數，不改變收斂或發散，用兩次直接比較就得到結論。</p>
 </div><ul>
 <li><strong>$L$ 是多少不重要</strong>，只要不是 $0$ 也不是 $\infty$。$L$ 也不是級數的和。</li>
 <li><strong>$L=0$ 或 $L=\infty$ 時定理不適用。</strong> 通常表示比較對象選錯了，換一個。</li>
@@ -1873,7 +1873,7 @@ $\sin1,\sin2,\sin3$ 是正的，$\sin4,\sin5,\sin6$ 是負的，交錯級數檢�
 <div class="info-box green"><div class="info-label">解題策略</div><p class="box-title">含正負號的級數，照這個順序</p><ol>
 <li><strong>通項趨近 $0$ 嗎？</strong> 不是，發散，結束。</li>
 <li><strong>判斷 $\sum|a_n|$。</strong> 收斂，就是絕對收斂，結束，不必再用交錯級數檢定。</li>
-<li><strong>$\sum|a_n|$ 發散時</strong>，回頭用交錯級數檢定看原級數。收斂，就是條件收斂。</li>
+<li><strong>$\sum|a_n|$ 發散時</strong>，回頭看原級數。如果從某一項起<strong>正負輪流</strong>，用交錯級數檢定；有正有負但不輪流，要另找方法，例如看部分和。原級數收斂，就是條件收斂。</li>
 </ol>
 <p>考卷問「絕對、條件或發散」時，條件收斂要寫<strong>兩段</strong>理由：$\sum|a_n|$ 發散，以及 $\sum a_n$ 收斂。</p>
 </div><div class="example" id="ex-ch9_2025-9_5-6"><div class="ex-head"><span class="ex-tag past">講義例題 6（2025 春）</span><h4>發散與條件收斂</h4><span class="ex-src">§9.5・<a href="https://phonchi.github.io/nsysu-calculus2-2025/static_files/presentations/Calculus_Chapter9.pdf#page=75" target="_blank" rel="noopener">講義 p.75</a></span></div><div class="ex-q"><p>判斷收斂或發散；收斂的再分類為絕對收斂或條件收斂。</p>
@@ -2211,7 +2211,7 @@ CG.select(I+'c','通項 aₙ',Object.keys(F).map(t=>[t,t]),t=>{k=t;draw()});CG.c
 <li><strong>能和認得的類型比較嗎？</strong> 有理式和根號，留最高次方，用極限比較。</li>
 <li><strong>有階乘或指數？</strong> 用比值檢定。<strong>整個是 $n$ 次方？</strong> 用根式檢定。</li>
 <li><strong>$f(x)$ 容易積分？</strong> 用積分檢定，例如有 $\frac1x$ 配 $\ln x$，或 $x$ 配 $e^{-x^2}$。</li>
-<li><strong>有正有負？</strong> 先判斷 $\sum|a_n|$，發散時再用交錯級數檢定。</li>
+<li><strong>有正有負？</strong> 先判斷 $\sum|a_n|$。發散而且正負輪流時，再用交錯級數檢定。</li>
 </ol>
 <p>一個方法沒有結論就換下一個，不是做錯。</p>
 </div><p>講義把第 5 類和比值、根式放在同一步，把比較放在最後。順序不是定理，哪個快就先用哪個。</p>
@@ -2290,7 +2290,7 @@ function load(i){q=Q[i];zr=0;best=0;done=0;$(I+'q').innerHTML=`<p style="font-si
 CG.select(I+'c','級數',Q.map((o,i)=>['Σ '+o.s,i]),i=>load(+i));load(0)})()</script>
 <div class="viz-cap"><p>每題三步：先判斷通項是否趨近 $0$，再選檢定，最後下結論。</p>
 <p>選錯沒關係，選了之後會說明<strong>為什麼這個檢定在這裡行或不行</strong>。建議先選你覺得對的，做完再把其他的也按一遍，看它們失敗在哪個條件。</p>
-</div></div><div class="example" id="ex-ch9_2025-9_6-5"><div class="ex-head"><span class="ex-tag past">講義例題 5（2025 春）</span><h4>七題綜合練習</h4><span class="ex-src">§9.6・<a href="https://phonchi.github.io/nsysu-calculus2-2025/static_files/presentations/Calculus_Chapter9.pdf#page=88" target="_blank" rel="noopener">講義 p.88</a></span></div><div class="ex-q"><p>判斷收斂或發散。</p>
+</div></div><div class="example" id="ex-ch9_2025-9_6-5"><div class="ex-head"><span class="ex-tag past">講義例題 5（2025 春）</span><h4>綜合練習</h4><span class="ex-src">§9.6・<a href="https://phonchi.github.io/nsysu-calculus2-2025/static_files/presentations/Calculus_Chapter9.pdf#page=88" target="_blank" rel="noopener">講義 p.88</a></span></div><div class="ex-q"><p>判斷收斂或發散。</p>
 <p>a. $\displaystyle \sum_{n=1}^\infty\frac{n+1}{3n+1}$　　b. $\displaystyle \sum_{n=1}^\infty\left(\frac\pi6\right)^n$　　c. $\displaystyle \sum_{n=1}^\infty ne^{-n^2}$　　d. $\displaystyle \sum_{n=1}^\infty\frac1{3n+1}$</p>
 <p>e. $\displaystyle \sum_{n=1}^\infty(-1)^n\frac3{4n+1}$　　f. $\displaystyle \sum_{n=1}^\infty\frac{n!}{10^n}$　　g. $\displaystyle \sum_{n=1}^\infty\left(\frac{n+1}{2n+1}\right)^n$</p>
 <details class="orig"><summary>英文原題</summary><div><p>Determine the convergence or divergence of a. $\displaystyle \sum_{n=1}^\infty \frac{n+1}{3n+1}$ b. $\displaystyle \sum_{n=1}^\infty \left(\frac{\pi}{6}\right)^n$ c. $\displaystyle \sum_{n=1}^\infty ne^{-n^2}$ d. $\displaystyle \sum_{n=1}^\infty \frac{1}{3n+1}$ e. $\displaystyle \sum_{n=1}^\infty (-1)^n \frac{3}{4n+1}$ f. $\displaystyle \sum_{n=1}^\infty \frac{n!}{10^n}$ g. $\displaystyle \sum_{n=1}^\infty \left(\frac{n+1}{2n+1}\right)^n$</p>
@@ -2542,7 +2542,7 @@ CG.select(I+'c','級數',Q.map((o,i)=>['Σ '+o.s,i]),i=>load(+i));load(0)})()</s
 </tr>
 <tr>
 <td>直接比較</td>
-<td>$0\lt a_n\le b_n$</td>
+<td>$0\le a_n\le b_n$</td>
 <td>$\sum b_n$ 收斂 ⇒ $\sum a_n$ 收斂</td>
 <td>$\sum a_n$ 發散 ⇒ $\sum b_n$ 發散</td>
 <td>另外兩個方向</td>

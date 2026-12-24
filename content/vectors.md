@@ -93,7 +93,7 @@ $(1,1,1)$ 到 $6x+3y+2z-6=0$：$D=\frac{\lvert6+3+2-6\rvert}{\sqrt{36+9+4}}=\fra
 
 後面幾章也靠它。二重積分、三重積分的第一步是畫出區域，畫不出 $z=x^2+y^2$ 和 $z^2=x^2+y^2$ 的差別，上下限就寫不出來。
 
-課堂上這一節是補充影片，考試仍會要求辨認曲面。
+後面的二重、三重積分都要先認出曲面，所以這一節先學會辨認。
 :::
 
 :::video 11.6
@@ -413,7 +413,7 @@ $yz$ 平面上的射線 $z=2y$（$y\ge0$）繞 $y$ 軸旋轉，曲面方程式�
 :::
 
 :::quiz 11.6 截痕
-某曲面平行 $xy$ 平面的截痕，在 $\lvert z\rvert\lt3$ 時沒有，其餘是橢圓。它可能是哪一個？
+某曲面平行 $xy$ 平面的截痕，在 $\lvert z\rvert\lt3$ 時沒有，$\lvert z\rvert=3$ 時是一點，$\lvert z\rvert\gt3$ 時是橢圓。它可能是哪一個？
 - [ ] $\frac{x^2}4+y^2-\frac{z^2}9=1$ :: 單葉雙曲面，每個 $z$ 都有橢圓，$z=0$ 時是 $\frac{x^2}4+y^2=1$。
 - [ ] $\frac{x^2}4+y^2+\frac{z^2}9=1$ :: 橢球面剛好相反，只有 $\lvert z\rvert\le3$ 時有截痕。
 - [x] $\frac{z^2}9-\frac{x^2}4-y^2=1$ :: 對。$\frac{x^2}4+y^2=\frac{z^2}9-1$，$\lvert z\rvert\lt3$ 時右邊是負的。
@@ -521,7 +521,7 @@ $\arctan$ 只會給 $-\frac{\pi}2$ 到 $\frac{\pi}2$ 之間的角度，也就是
 | 拋物面 | $x^2+y^2=4z$ | $r=2\sqrt z$ |
 | 圓錐面 | $x^2+y^2=z^2$ | $r=z$ |
 | 單葉雙曲面 | $x^2+y^2-z^2=1$ | $r^2=z^2+1$ |
-| 含 $z$ 軸的垂直平面 | $y=x\tan c$ | $\theta=c$ |
+| 含 $z$ 軸的垂直平面 | $y\cos c=x\sin c$（$\cos c\ne0$ 時就是 $y=x\tan c$） | $\theta=c$ |
 | 水平面 | $z=c$ | $z=c$ |
 
 $r=z$ 能代表上下兩半錐面，是因為允許 $r$ 為負。同理，$\theta=c$ 在 $r$ 可正可負時是整個平面。如果規定 $r\ge0$，錐面要寫 $r=\lvert z\rvert$，$\theta=c$ 只剩半個平面。
@@ -604,6 +604,8 @@ b 的方程式沒有 $z$，是沿 $z$ 軸延伸的拋物柱面。換成柱座標
 | 柱 → 球（$r\ge0$） | $\rho=\sqrt{r^2+z^2},\quad \theta=\theta,\quad \phi=\arccos\frac z{\sqrt{r^2+z^2}}$ |
 
 **為什麼 $\phi$ 只到 $\pi$？** $\theta$ 已經繞一整圈。$\phi$ 從北極掃到南極，配上 $\theta$ 的一圈，就走遍所有方向。如果 $\phi$ 也到 $2\pi$，每個方向會被算兩次。$0\le\phi\le\pi$ 時 $\sin\phi\ge0$，所以 $r=\rho\sin\phi\ge0$，$x$、$y$ 的正負完全由 $\theta$ 決定。
+
+**原點和 $z$ 軸。** $\phi=\arccos\frac z\rho$ 要 $\rho\gt0$ 才能用。原點的 $\rho=0$，$\theta$、$\phi$ 可以任意取。$z$ 軸上的其他點，$\theta$ 可以任意取。
 
 **為什麼 $\phi$ 沒有象限問題？** $\arccos$ 的值域是 $[0,\pi]$，剛好就是 $\phi$ 的範圍。$z\lt0$ 時會自動得到鈍角。所以求 $\phi$ 用 $\arccos\frac z\rho$，不要用 $\arctan\frac rz$，後者在 $z\lt0$ 時又要修正。
 
@@ -740,7 +742,7 @@ $$\mathbf r(t)=f(t)\,\mathbf i+g(t)\,\mathbf j+h(t)\,\mathbf k\quad\text{（空�
 三個容易忽略的地方：
 
 - **曲線有方向。** 箭頭指向 $t$ 增加的方向，叫定向（orientation）。
-- **同一個圖形可以有不同的走法。** $\langle\sin t,\cos t\rangle$ 和 $\langle\sin t^2,\cos t^2\rangle$ 都畫出單位圓，後者越走越快。圖形相同，仍算不同的曲線。
+- **同一個圖形可以有不同的走法。** $\langle\sin t,\cos t\rangle$ 和 $\langle\sin t^2,\cos t^2\rangle$ 都畫出單位圓，$t\ge0$ 時後者越走越快。圖形相同，仍算不同的曲線。
 - **定義域是各分量定義域的交集。** 例如 $\mathbf r(t)=\ln t\,\mathbf i+\sqrt{1-t}\,\mathbf j+t\,\mathbf k$，第一個要 $t\gt0$，第二個要 $t\le1$，所以定義域是 $(0,1]$。
 
 :::strategy 畫 $\mathbf r(t)$ 的圖形
@@ -1012,7 +1014,7 @@ $$\mathbf r'(t)=\lim_{\Delta t\to0}\frac{\mathbf r(t+\Delta t)-\mathbf r(t)}{\De
 1. 一直按「Δt 減半」。棕色縮到看不見，紫色卻沒有變短，而是貼上綠色。
 2. 把 $\Delta t$ 拉到負的。棕色反向，紫色仍指向前方。
 3. 把 $\Delta t$ 拉到 $0$，差商沒有值。
-4. 螺線上的 $\mathbf r'(t)=\langle-4\sin t,4\cos t,1\rangle$，不管 $t$ 是多少，第三個分量都是 $1$，所以上升的坡度固定。
+4. 螺線上的 $\mathbf r'(t)=\langle-4\sin t,4\cos t,1\rangle$，不管 $t$ 是多少，第三個分量都是 $1$，水平速率都是 $\sqrt{16\sin^2t+16\cos^2t}=4$，所以上升的坡度固定是 $\frac14$。
 :::
 
 :::theorem 12.1（向量值函數的微分）
@@ -1097,7 +1099,7 @@ $\mathbf r(t)=f(t)\,\mathbf i+g(t)\,\mathbf j+h(t)\,\mathbf k$ 在開區間 $I$ 
 2. 對 $I$ 中每個 $t$，$\mathbf r'(t)\ne\mathbf0$。
 :::
 
-- **少了條件 1**，切線方向會突然跳掉。例如 $\langle t,\lvert t\rvert\rangle$ 在 $t=0$ 有折角，$g'$ 不存在。
+- **少了條件 1**，切線方向可能突然跳掉。例如 $\langle t,\lvert t\rvert\rangle$ 在 $t=0$ 有折角，$g'$ 不存在。
 - **少了條件 2**，點會停下來。停下來之後可以往任何方向出發，所以可能出現尖點。
 
 $\mathbf r'(t)=\mathbf0$ 要**所有分量同時**為 $0$。只要有一個分量不是 $0$，向量就不是零向量。
@@ -1177,7 +1179,7 @@ $\mathbf r\cdot\mathbf r=\lVert\mathbf r\rVert^2$，是到原點距離的平方�
 
 - $\mathbf r\cdot\mathbf r'\gt0$：正在遠離原點。
 - $\mathbf r\cdot\mathbf r'\lt0$：正在靠近原點。
-- 只在**某一刻** $\mathbf r\cdot\mathbf r'=0$：那一刻距離不變，不代表整條曲線在圓上。
+- 只在**某一刻** $\mathbf r\cdot\mathbf r'=0$：那一刻「距離平方」的變化率是 $0$，不代表整條曲線在圓上。
 
 把同一條用在 $\mathbf r'$ 上：速率 $\lVert\mathbf r'\rVert$ 固定時，$\mathbf r'\cdot\mathbf r''=0$。等速轉彎時加速度垂直於速度，只改變方向，不改變快慢。
 
@@ -1243,7 +1245,7 @@ $$\int_a^b\mathbf r(t)\,dt=\left[\int_a^b\!f\,dt\right]\mathbf i+\left[\int_a^b\
 $$\begin{aligned}\int\mathbf r(t)\,dt&=\left[F(t)+C_1\right]\mathbf i+\left[G(t)+C_2\right]\mathbf j+\left[H(t)+C_3\right]\mathbf k\\&=\mathbf R(t)+\mathbf C\end{aligned}$$
 其中 $\mathbf R'(t)=\mathbf r(t)$，$\mathbf C=C_1\,\mathbf i+C_2\,\mathbf j+C_3\,\mathbf k$。
 
-幾何上，換一個 $\mathbf C$ 就是把整條曲線平移。所有反導函數的形狀一樣，只差位置。給定一個條件 $\mathbf r(t_0)$，就能把三個常數一次定下來。
+幾何上，換一個 $\mathbf C$ 就是把整條曲線平移。所有反導函數的形狀一樣，只差位置。給定反導函數在某一刻的值 $\mathbf R(t_0)+\mathbf C=\mathbf v$，就能把三個常數一次定下來：$\mathbf C=\mathbf v-\mathbf R(t_0)$。
 
 :::note 兩次積分得到拋體運動
 忽略空氣阻力，$\mathbf r''(t)=\langle0,-9.8\rangle$（公尺每秒平方）。
@@ -1732,7 +1734,7 @@ $\mathbf r(t)=\frac1{\sqrt{t+1}}\,\mathbf i+\frac{\sin2t}t\,\mathbf j+\frac1t\,\
 | 柱 → 直角 | $x=r\cos\theta,\ y=r\sin\theta,\ z=z$ | |
 | 直角 → 柱 | $r=\sqrt{x^2+y^2},\ \tan\theta=\frac yx$ | $x\lt0$ 時 $\arctan$ 要加 $\pi$ |
 | 球 → 直角 | $x=\rho\sin\phi\cos\theta,\ y=\rho\sin\phi\sin\theta,\ z=\rho\cos\phi$ | 先算 $r=\rho\sin\phi$ |
-| 直角 → 球 | $\rho=\sqrt{x^2+y^2+z^2},\ \phi=\arccos\frac z\rho$ | $0\le\phi\le\pi$，從正 $z$ 軸量 |
+| 直角 → 球 | $\rho=\sqrt{x^2+y^2+z^2},\ \phi=\arccos\frac z\rho$ | $\rho\gt0$；$0\le\phi\le\pi$，從正 $z$ 軸量 |
 
 **向量值函數**
 
