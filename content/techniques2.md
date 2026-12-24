@@ -1173,7 +1173,7 @@ $$\int_1^\infty x^{-p}dx=\lim_{b\to\infty}\Big[\frac{x^{1-p}}{1-p}\Big]_1^b=\lim
 
 :::supp 靠近 0 的版本剛好相反
 $$\int_0^1\frac{dx}{x^p}=\begin{cases}\dfrac1{1-p},&p\lt1\\[2pt]\text{發散},&p\ge1\end{cases}$$
-因為 $\int_c^1x^{-p}dx=\frac{1-c^{1-p}}{1-p}$，（$p\ne1$），$c\to0^+$ 時要 $1-p\gt0$ 才會趨近有限的數。$p=1$ 時積分是 $-\ln c$，趨近無窮，發散。
+因為 $p\ne1$ 時 $\int_c^1x^{-p}dx=\frac{1-c^{1-p}}{1-p}$，$c\to0^+$ 時要 $1-p\gt0$ 才會趨近有限的數。$p=1$ 時積分是 $-\ln c$，趨近無窮，發散。
 
 記法：$p$ 大的函數，在遠處降得快，在 $0$ 附近升得兇。所以遠處喜歡 $p$ 大，靠近 $0$ 喜歡 $p$ 小。$p=1$ 兩邊都發散。
 :::

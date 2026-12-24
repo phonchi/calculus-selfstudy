@@ -830,7 +830,7 @@ $\theta$ 換成 $-\theta$ 時，$\cos(-\theta)=\cos\theta$，$\frac{\sin(-\theta
 <li>太早丟掉 $\lim$。約分後、代入前，每一行都要有 $\lim$。</li>
 <li>$\frac00$ 寫成 $1$ 或 $0$。它不是數。</li>
 <li>$\lim[f\cdot g]$ 拆開時沒確認兩個極限都存在。遇到 $\sin\frac1x$ 這種因子要改用夾擠。</li>
-<li>$\sqrt{x^2}=x$。正確是 $|x|$：$x\gt0$ 時是 $x$，$x\lt0$ 時是 $-x$。除以 $x$ 之後，左右極限就會不同。</li>
+<li>$\sqrt{x^2}=x$。正確是 $|x|$：$x\gt0$ 時是 $x$，$x\lt0$ 時是 $-x$。</li>
 </ul>
 </div><div class="quiz-box" id="quiz7"><div class="quiz-label">QUIZ 7・1.3 選方法</div><div class="quiz-q"><p>$\lim_{x\to4}\frac{\sqrt x-2}{x-4}$ 用哪個方法最直接？</p>
 </div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(A)</span><span class="opt-text">直接代入</span></button><template>代入得 $\frac{2-2}{4-4}=\frac00$，要先化簡。</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">(B)</span><span class="opt-text">把分母寫成 $(\sqrt x-2)(\sqrt x+2)$ 再約分</span></button><template>對。約分後是 $\frac1{\sqrt x+2}$，極限 $\frac14$。乘共軛 $\sqrt x+2$ 會得到一樣的結果。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(C)</span><span class="opt-text">用夾擠定理</span></button><template>夾擠定理適合有界振盪的因子。這裡沒有振盪，要找上下界反而更麻煩。</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">(D)</span><span class="opt-text">分子分母是 $0$，所以極限不存在</span></button><template>$\frac00$ 是不定形，代表還要化簡，不是不存在。</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz8"><div class="quiz-label">QUIZ 8・1.3 定理的條件</div><div class="quiz-q"><p>已知 $\lim_{x\to0}f(x)=0$，$\lim_{x\to0}g(x)$ 不存在。關於 $\lim_{x\to0}f(x)g(x)$，下列何者正確？</p>
